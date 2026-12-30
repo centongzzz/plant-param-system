@@ -1,0 +1,57 @@
+{
+  "batch": "softline-02",
+  "creatures": [
+    {
+      "slug": "soft_line_tree_02",
+      "name_cn": "疏影枝",
+      "recipe": "ginkgoaceae",
+      "life_form": "tree",
+      "seed": 774131,
+      "concept": "裸子小树，无花。主干一道缓弧，侧枝斜上后梢头回垂，枝条不密、枝间留风；叶为小扇面，薄、浅、边缘微卷，沿枝疏挂，整树靠枝线成立。",
+      "signature_intent": "线：主干曲率 0.11、枝序 2 级、梢回垂 / 疏：叶 58mm、叶角 71°、每节 1 叶 / 薄：叶厚 1.9mm、面弯 24°、扇面微卷",
+      "signature": {
+        "stem.ref_length_mm": 1750,
+        "stem.axis_length": 0.94,
+        "stem.habit": "ascending",
+        "stem.curvature": 0.11,
+        "stem.curvature_direction_deg": 9,
+        "stem.diameter_base": 0.03,
+        "stem.diameter_tip": 0.0065,
+        "stem.stem_diameter_profile": -0.6,
+        "stem.internode_count": 16,
+        "stem.internode_length": 0.12,
+        "stem.branch_order": 2,
+        "stem.count": 2,
+        "stem.scale": 0.96,
+        "stem.tilt_deg": 17,
+        "stem.base_hue": 24,
+        "stem.base_saturation": 0.14,
+        "stem.base_lightness": 0.2,
+        "stem.apex_hue": 86,
+        "stem.roughness": 0.68,
+        "leaf.ref_length_mm": 58,
+        "leaf.outline_shape": "flabellate",
+        "leaf.length_width_ratio": 1.6,
+        "leaf.leaf_angle_deg": 71,
+        "leaf.curvature_deg": 33,
+        "leaf.leaf_thickness": 0.0016,
+        "leaf.count": 1,
+        "leaf.tilt_deg": 38,
+        "leaf.base_hue": 138,
+        "leaf.base_saturation": 0.27,
+        "leaf.base_lightness": 0.36,
+        "leaf.apex_hue": 106,
+        "leaf.apex_lightness": 0.49,
+        "leaf.secondary_vein_count": 0,
+        "leaf.margin_type": "undulate",
+        "leaf.leaf_arrangement": "alternate"
+      },
+      "overrides": {
+        "flower_mode": "none",
+        "flower_count": 1,
+        "leaf_mode": "blade"
+      },
+      "notes": "银杏骨架裸子植物，本来无花，不靠关花开关。"
+    }
+  ]
+}

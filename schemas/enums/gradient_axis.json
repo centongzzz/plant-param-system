@@ -1,0 +1,83 @@
+{
+  "enum_id": "gradient_axis",
+  "version": "1.0",
+  "module": "color",
+  "description": "渐变方向",
+  "value_case": "lower_snake_case",
+  "authority": "petal v0.4 模块 E（§11.1 沿用，值不变）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "none",
+      "label_cn": "均匀",
+      "label_en": "none",
+      "description": "无渐变",
+      "program_hint": "常数色场",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "gradient_field",
+        "params": {
+          "axis": "none"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "无渐变，纯色"
+      }
+    },
+    {
+      "value": "base_to_apex",
+      "label_cn": "基→顶",
+      "label_en": "base_to_apex",
+      "description": "自基部向先端渐变",
+      "program_hint": "线性插值 y",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "gradient_field",
+        "params": {
+          "axis": "base_to_apex"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "基→顶，最常见"
+      }
+    },
+    {
+      "value": "margin_to_center",
+      "label_cn": "边缘→中心",
+      "label_en": "margin_to_center",
+      "description": "自边缘向中心渐变",
+      "program_hint": "按到边界距离插值",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "gradient_field",
+        "params": {
+          "axis": "margin_to_center"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "边缘→中心"
+      }
+    },
+    {
+      "value": "apex_to_base",
+      "label_cn": "顶→基",
+      "label_en": "apex_to_base",
+      "description": "自先端向基部渐变",
+      "program_hint": "线性插值 1-y",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "gradient_field",
+        "params": {
+          "axis": "apex_to_base"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "顶→基"
+      }
+    }
+  ]
+}

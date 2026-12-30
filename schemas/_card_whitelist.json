@@ -1,0 +1,19 @@
+{
+  "_comment": "T-07 贴图归属白名单：跨物种复用的通用卡 / 已登记配对，豁免 slug 归属核对。新增复用必须在此登记原因。",
+  "version": 1,
+  "generic_cards": {
+    "ginkgo": "通用绿叶占位卡（ginkgo_leaf_green），非物种专属"
+  },
+  "allowed_pairs": [
+    {
+      "preset": "*",
+      "card_slug": "ginkgo",
+      "reason": "通用绿叶"
+    },
+    {
+      "preset": "acer_pictum_blade",
+      "card_slug": "acer_pictum",
+      "reason": "同物种派生变体：blade 档与 quad/mesh 档共用同一张 α 卡（几何变、卡不变）"
+    }
+  ]
+}

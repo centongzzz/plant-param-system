@@ -1,0 +1,83 @@
+{
+  "enum_id": "leaf_surface",
+  "version": "1.0",
+  "module": "leaf",
+  "description": "叶面被毛/纹理",
+  "value_case": "lower_snake_case",
+  "authority": "待 docs/01-organ-taxonomy.md §8 术语映射表确认",
+  "status": "pending_01",
+  "values": [
+    {
+      "value": "glabrous",
+      "label_cn": "无毛",
+      "label_en": "glabrous",
+      "description": "叶面无毛",
+      "program_hint": "",
+      "default": true,
+      "status": "pending_01"
+    },
+    {
+      "value": "pubescent",
+      "label_cn": "被毛",
+      "label_en": "pubescent",
+      "description": "被柔毛",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "villous",
+      "label_cn": "被长柔毛",
+      "label_en": "villous",
+      "description": "被长密柔毛",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "hispid",
+      "label_cn": "被刚毛",
+      "label_en": "hispid",
+      "description": "被硬毛",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "glaucous",
+      "label_cn": "被白粉",
+      "label_en": "glaucous",
+      "description": "表面覆白粉",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "punctate",
+      "label_cn": "有腺点",
+      "label_en": "punctate",
+      "description": "散布透明腺点",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "rugose",
+      "label_cn": "皱缩",
+      "label_en": "rugose",
+      "description": "叶面皱缩",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "plicate",
+      "label_cn": "折叠状",
+      "label_en": "plicate",
+      "description": "叶面呈褶",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    }
+  ]
+}

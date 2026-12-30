@@ -1,0 +1,49 @@
+{
+  "enum_id": "lobe_pattern",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/20-leaf.md §3/§9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "opposite",
+      "label_cn": "对生",
+      "label_en": "opposite",
+      "description": "裂片左右对称排列",
+      "program_hint": "镜像成对",
+      "default": true
+    },
+    {
+      "value": "alternate",
+      "label_cn": "互生",
+      "label_en": "alternate",
+      "description": "裂片交错排列",
+      "program_hint": "左右相位偏移",
+      "default": false
+    },
+    {
+      "value": "pinnatifid",
+      "label_cn": "羽状全裂",
+      "label_en": "pinnatifid",
+      "description": "沿主轴两侧深裂",
+      "program_hint": "主轴 + 两侧交替裂口",
+      "default": false
+    },
+    {
+      "value": "decurrent",
+      "label_cn": "羽状延伸",
+      "label_en": "decurrent",
+      "description": "裂片基部沿主轴下延",
+      "program_hint": "裂口底沿轴延伸",
+      "default": false
+    },
+    {
+      "value": "palmatifid",
+      "label_cn": "掌状全裂",
+      "label_en": "palmatifid",
+      "description": "自叶基放射分裂",
+      "program_hint": "放射状裂口",
+      "default": false
+    }
+  ]
+}

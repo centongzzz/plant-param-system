@@ -1,0 +1,66 @@
+{
+  "violet": {
+    "auxin_peak_pos": 0.6,
+    "auxin_spread": 0.35,
+    "growth_anisotropy": 1.6,
+    "margin_activity": 0.2,
+    "apex_arrest_shape": "obtuse",
+    "base_arrest_shape": "rounded",
+    "polarity_ad_ab": 0.45,
+    "thickness_center_mm": 0.35,
+    "vein_primary_count": 90,
+    "pigment_class": "anthocyanin",
+    "pigment_pattern": "tip_heavy",
+    "pigment_concentration": 0.62,
+    "base_color_hsl": [
+      342.0,
+      0.58,
+      0.8
+    ],
+    "throat_color_hsl": [
+      350.0,
+      0.1,
+      0.96
+    ],
+    "vein_color_delta": 0.0,
+    "vein_groove_ratio": 0.0
+  },
+  "rose": {
+    "auxin_peak_pos": 0.52,
+    "auxin_spread": 0.45,
+    "growth_anisotropy": 1.15,
+    "margin_activity": 0.45,
+    "apex_arrest_shape": "rounded",
+    "base_arrest_shape": "cuneate",
+    "polarity_ad_ab": 0.6,
+    "thickness_center_mm": 0.42,
+    "vein_primary_count": 6,
+    "pigment_class": "anthocyanin",
+    "pigment_pattern": "uniform",
+    "pigment_concentration": 0.7,
+    "base_color_hsl": [
+      345.0,
+      0.66,
+      0.55
+    ]
+  },
+  "daisy": {
+    "auxin_peak_pos": 0.55,
+    "auxin_spread": 0.3,
+    "growth_anisotropy": 2.6,
+    "margin_activity": 0.2,
+    "apex_arrest_shape": "truncate",
+    "base_arrest_shape": "attenuate",
+    "polarity_ad_ab": 0.3,
+    "thickness_center_mm": 0.18,
+    "vein_primary_count": 5,
+    "pigment_class": "flavonoid",
+    "pigment_pattern": "vein_heavy",
+    "pigment_concentration": 0.35,
+    "base_color_hsl": [
+      45.0,
+      0.55,
+      0.92
+    ]
+  }
+}

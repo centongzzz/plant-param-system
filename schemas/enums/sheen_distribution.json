@@ -1,0 +1,65 @@
+{
+  "enum_id": "sheen_distribution",
+  "version": "1.0",
+  "module": "surface",
+  "description": "光泽分布位置",
+  "value_case": "lower_snake_case",
+  "authority": "petal v0.4 模块 D（§11.1 沿用，值不变）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "uniform",
+      "label_cn": "均匀",
+      "label_en": "uniform",
+      "description": "全表面均匀",
+      "program_hint": "常数权重",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "sheen_field",
+        "params": {
+          "distribution": "uniform"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "均匀分布"
+      }
+    },
+    {
+      "value": "base",
+      "label_cn": "集中基部",
+      "label_en": "base",
+      "description": "基部最亮",
+      "program_hint": "沿 y 递减权重",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "sheen_field",
+        "params": {
+          "distribution": "base"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "集中基部"
+      }
+    },
+    {
+      "value": "margin",
+      "label_cn": "集中边缘",
+      "label_en": "margin",
+      "description": "边缘最亮",
+      "program_hint": "边缘距离权重",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "sheen_field",
+        "params": {
+          "distribution": "margin"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "集中边缘"
+      }
+    }
+  ]
+}

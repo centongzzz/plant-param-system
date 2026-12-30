@@ -1,0 +1,40 @@
+{
+  "batch": "luck-009",
+  "creatures": [
+    {
+      "slug": "baoyuan_tuanqi",
+      "name_cn": "抱元团气",
+      "recipe": "ericaceae_rhododendron",
+      "life_form": "woody",
+      "seed": 20261220,
+      "concept": "不往上长，而是从一根粗短主干的中段向四面连续四级分叉，枝越往外越短、越密，全部收成一颗闭合的绿球；球体下半留一道横向缺口，金色花团从缺口里透出来，像一团气被双臂抱住。整株是一个实心团，不是散开的苗。",
+      "signature_intent": "直：粗短主干、中段起密枝、枝长逐级收短围成闭合球 / 卷：外层枝向下内收，球体睁一道缝 / 光：哑光，金花从缝内透出",
+      "signature": {
+        "stem.ref_length_mm": 1250,
+        "stem.diameter_base": 0.038,
+        "stem.diameter_tip": 0.009,
+        "stem.branch_order": 4,
+        "stem.habit": "erect",
+        "stem.curvature": 0.01,
+        "stem.internode_length": 0.014,
+        "flower.petal_cup_deg": 34,
+        "flower.length_mm": 34,
+        "flower.opening_angle_deg": 40,
+        "flower.growth_anisotropy": "1.5",
+        "flower.base_color_hsl": "43,0.78,0.55",
+        "flower.cuticle_waxiness": "0.25",
+        "leaf.length_width_ratio": 1.5,
+        "leaf.widest_point": 0.5,
+        "leaf.curvature_deg": 6,
+        "leaf.secondary_vein_count": 5,
+        "leaf.count": 2,
+        "leaf.ref_length_mm": 42,
+        "inflorescence.flower_count": 7,
+        "inflorescence.axis_length_mm": 48.5,
+        "inflorescence.spread_deg": 70
+      },
+      "overrides": { "leaf_mode": "mesh" },
+      "notes": "团成球：密枝短节 + 四级分叉，花从下半缺口透出。"
+    }
+  ]
+}

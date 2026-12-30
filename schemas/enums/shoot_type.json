@@ -1,0 +1,41 @@
+{
+  "enum_id": "shoot_type",
+  "version": "1.0",
+  "module": "stem",
+  "description": "枝型（长枝 / 短枝二型，shoot dimorphism，§8.11）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8.11 术语映射表",
+  "status": "confirmed",
+  "_binding": "枝型不是独立的字符串字段，由整数参数 stem.assembly.spur_level 承载：spur_level=0 全为长枝；spur_level=k 时第 k 级分枝按 spur 短枝生成。本枚举是该参数取值的权威语义来源。",
+  "values": [
+    {
+      "value": "long_shoot",
+      "label_cn": "长枝（营养枝）",
+      "label_en": "long shoot",
+      "description": "节间正常伸长、负责树冠扩展的营养枝；叶按正常叶序沿轴着生。",
+      "program_hint": "spur_level 未指向该级时的默认枝型",
+      "default": true,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_branch_system",
+        "source": "botanical_standard",
+        "ref": "docs/162-spur-short-shoot.md"
+      }
+    },
+    {
+      "value": "spur",
+      "label_cn": "短枝（簇生枝）",
+      "label_en": "spur / dwarf shoot",
+      "description": "节间极度缩短的有节枝：多节挤在几厘米内、每节 1 叶，视觉上形成叶簇/花簇。银杏、苹果、梨、樱花。",
+      "program_hint": "order == spur_level 时 has_nodes=True，节数 spur_nodes、节间 spur_internode_mm",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_branch_system",
+        "source": "botanical_standard",
+        "ref": "docs/162-spur-short-shoot.md",
+        "discriminator": "簇内叶插入点沿枝轴跨度 ≈ (spur_nodes-1)×spur_internode_mm（>0）；同节多叶伪装该跨度恒为 0"
+      }
+    }
+  ]
+}

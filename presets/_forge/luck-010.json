@@ -1,0 +1,41 @@
+{
+  "batch": "luck-010",
+  "creatures": [
+    {
+      "slug": "baoyuan_xuanyue",
+      "name_cn": "抱元悬月",
+      "recipe": "moraceae_fig",
+      "life_form": "tree",
+      "seed": 20261221,
+      "concept": "一棵真正的树，不是丛。主干笔直拔到三米才分叉，冠部三级枝条先向外张开、末级再向内收，收成一个悬空的球——像树上抱着一轮金月。球面朝观者一侧裂开一道口，花只从裂口里往外涌，其余部位全被叶封住。下面留出干净的干，让那颗“月”显得是浮在半空的。",
+      "signature_intent": "直：光净主干三米才起冠 / 抱：末级枝内收围球、单侧裂口 / 金：暖金花只在裂口处成堆",
+      "signature": {
+        "stem.ref_length_mm": 3000,
+        "stem.diameter_base": 0.095,
+        "stem.diameter_tip": 0.016,
+        "stem.branch_order": 3,
+        "stem.habit": "erect",
+        "stem.curvature": 0.008,
+        "stem.internode_length": 0.032,
+        "flower.petal_cup_deg": 42,
+        "flower.length_mm": 46,
+        "flower.opening_angle_deg": 55,
+        "flower.growth_anisotropy": "1.7",
+        "flower.base_color_hsl": "44,0.82,0.60",
+        "flower.cuticle_waxiness": "0.35",
+        "leaf.length_width_ratio": 1.35,
+        "leaf.widest_point": 0.55,
+        "leaf.curvature_deg": 5,
+        "leaf.secondary_vein_count": 6,
+        "leaf.count": 2,
+        "inflorescence.flower_count": 3,
+        "inflorescence.axis_length_mm": 26.5,
+        "inflorescence.spread_deg": 85
+      },
+      "overrides": {
+        "leaf_mode": "mesh"
+      },
+      "notes": "树：净干三米，末级枝内收成球，单侧裂口吐花。"
+    }
+  ]
+}

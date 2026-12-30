@@ -1,0 +1,65 @@
+{
+  "enum_id": "orientation",
+  "version": "1.0",
+  "module": "meta",
+  "description": "朝向（全局唯一词表）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §2.4.1",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "apex_up",
+      "label_cn": "先端朝上",
+      "label_en": "apex_up",
+      "description": "尖端指向画面上方",
+      "program_hint": "瓣片类/叶片/果实/种子",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "base_up",
+      "label_cn": "基部朝上",
+      "label_en": "base_up",
+      "description": "基部/着生端朝上",
+      "program_hint": "叶柄/茎节段",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "tip_down",
+      "label_cn": "尖端朝下",
+      "label_en": "tip_down",
+      "description": "尖端朝下",
+      "program_hint": "根/下垂花",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "horizontal",
+      "label_cn": "水平",
+      "label_en": "horizontal",
+      "description": "长轴水平放置",
+      "program_hint": "侧卧果实/横卧种子",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "radial",
+      "label_cn": "放射",
+      "label_en": "radial",
+      "description": "绕轴均布不指定朝向",
+      "program_hint": "花被片环/花序单元",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "free",
+      "label_cn": "自由",
+      "label_en": "free",
+      "description": "由装配参数决定",
+      "program_hint": "雄蕊/雌蕊",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "enum_id": "spine_shape",
+  "version": "1.0",
+  "module": "thorn",
+  "description": "刺的形态（§30 §3.6）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/30-stem-branch.md §3.6",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "straight",
+      "label_cn": "直刺",
+      "label_en": "straight",
+      "description": "刺的轴线笔直",
+      "program_hint": "刺的轴线几何",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "curved",
+      "label_cn": "弯刺",
+      "label_en": "curved",
+      "description": "刺的轴线弯曲",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "hooked",
+      "label_cn": "钩刺",
+      "label_en": "hooked",
+      "description": "刺端弯成钩",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "recurved",
+      "label_cn": "反曲刺",
+      "label_en": "recurved",
+      "description": "刺整体反曲",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "flat",
+      "label_cn": "扁刺",
+      "label_en": "flat",
+      "description": "刺压扁成片",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "580e4c4fc948",
+  "generated_at": "2026-12-22T17:26:51Z",
+  "batch": "yumi_01",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/yumi_01.json",
+  "dry_run": false,
+  "no_gates": true,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 4,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "jinsui_yumi",
+      "recipe": "poaceae_grass",
+      "name_cn": "金穗玉米",
+      "life_form": "grass",
+      "seed": 20261223,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R5",
+          "severity": "warn",
+          "msg": "flower.overlap_amount 当前不适用（条件 `flower.aestivation != 'valvate'` 为假，C22：镊合状边缘相接、互不重叠）⇒ 造物允许保留，但它在当前组合下不改变形态"
+        },
+        {
+          "id": "R5",
+          "severity": "warn",
+          "msg": "stem.branch_order 当前不适用（条件 `stem.branching_pattern != 'none'` 为假，docs/130 茎：单轴不分枝时级数无意义）⇒ 造物允许保留，但它在当前组合下不改变形态"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C05-filament-hidden/medium]（植物学建议，造物可保留） **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出） ⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C22-valvate-no-overlap/medium]（植物学建议，造物可保留） 镊合状(valvate)花被**边缘相接、互不重叠**（docs/92 §2）⇒ overlap_amount 必须为 0，否则这个叠压量是无效输入 ⇒ overlap_amount 改 0；或 aestivation 改 imbricate/quincuncial/contorted"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 4
+      },
+      "gates": {},
+      "files": [
+        "presets/jinsui_yumi.json",
+        "presets/_forge/yumi_01.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.844,
+        "skeleton_distance": 0.398,
+        "axes": {
+          "silhouette": 5,
+          "gesture": 5,
+          "flora": 7,
+          "palette": 2,
+          "surface": 7,
+          "rhythm": 7
+        },
+        "signature_keys": 33,
+        "judged_keys": 32,
+        "vector_keys": 33,
+        "skeleton_shared_keys": 30,
+        "petal_total": 3
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=jinsui_yumi",
+      "signature_intent": "直：单秆直立有节 / 叶：宽带二列互生、弧形外展下披 / 顶：雄穗生于秆顶",
+      "coverage": {
+        "(top)": 8,
+        "stem": 20,
+        "leaf": 21,
+        "inflorescence": 7,
+        "flower": 13
+      },
+      "coverage_total": 69,
+      "compiled_keys": 159,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "直：单秆直立有节 / 叶：宽带二列互生、弧形外展下披 / 顶：雄穗生于秆顶",
+        "signature": {
+          "stem.ref_length_mm": 2100,
+          "stem.axis_length": 0.92,
+          "stem.diameter_base": 0.014,
+          "stem.diameter_tip": 0.0045,
+          "stem.habit": "erect",
+          "stem.curvature": 0.015,
+          "stem.internode_length": 0.045,
+          "stem.branch_order": 1,
+          "leaf.outline_shape": "linear",
+          "leaf.length_width_ratio": 6.2,
+          "leaf.widest_point": 0.45,
+          "leaf.apex": "acuminate",
+          "leaf.base": "attenuate",
+          "leaf.margin_type": "entire",
+          "leaf.leaf_arrangement": "distichous",
+          "leaf.curvature_deg": -20,
+          "leaf.count": 1,
+          "flower.petal_count": 3,
+          "flower.length_mm": 16,
+          "flower.base_color_hsl": "52,0.45,0.55",
+          "inflorescence.inflorescence_type": "panicle",
+          "inflorescence.axis_length_mm": 260,
+          "inflorescence.flower_count": 120,
+          "inflorescence.spread_deg": 30,
+          "flower.pigment_class": "carotenoid",
+          "flower.opening_angle_deg": 55,
+          "flower.insertion_radius": 0.08,
+          "flower.overlap_amount": 0.08,
+          "flower.growth_anisotropy": "1.45",
+          "flower.auxin_peak_pos": "0.50",
+          "flower.petal_cup_deg": 35,
+          "flower.tip_incurvature_deg": 8,
+          "flower.petal_tip_inward_ratio": "0.25"
+        },
+        "batch": "yumi_01",
+        "slug": "jinsui_yumi",
+        "concept": "单秆直立玉米：粗壮有节茎秆、二列互生宽带叶向外拱垂，顶生雄穗",
+        "seed": 20261223,
+        "generated_at": "2024-08-22T12:07:03Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "poaceae_grass",
+          "contract": "sha256:580e4c4fc948",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "yumi_01.json",
+          "life_form": "grass"
+        }
+      },
+      "reason": "--no-gates：规则通过，闸未跑"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/yumi_01.report.json"
+  }
+}

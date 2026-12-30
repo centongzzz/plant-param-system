@@ -1,0 +1,74 @@
+{
+  "enum_id": "receptacle_surface_texture",
+  "version": "1.0",
+  "module": "receptacle",
+  "description": "花托表面纹理（§3.5.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "smooth",
+      "label_cn": "平滑",
+      "label_en": "smooth",
+      "description": "花托表面平滑",
+      "program_hint": "花托表皮质感",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "rugose",
+      "label_cn": "皱缩",
+      "label_en": "rugose",
+      "description": "花托表面皱缩",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "scabrous",
+      "label_cn": "粗糙",
+      "label_en": "scabrous",
+      "description": "花托表面粗糙",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "pubescent",
+      "label_cn": "被毛",
+      "label_en": "pubescent",
+      "description": "花托被毛",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "glandular",
+      "label_cn": "具腺体",
+      "label_en": "glandular",
+      "description": "花托具腺体",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "papillose",
+      "label_cn": "乳突状",
+      "label_en": "papillose",
+      "description": "花托表面具乳突",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "farinose",
+      "label_cn": "粉被",
+      "label_en": "farinose",
+      "description": "花托覆白粉",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "enum_id": "floral_formula",
+  "version": "1.0",
+  "module": "flower",
+  "description": "花程式（§3.6）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "actinomorphic",
+      "label_cn": "辐射对称式",
+      "label_en": "actinomorphic",
+      "description": "⚥ 辐射对称",
+      "program_hint": "花程式记号；用于检索标签",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "zygomorphic",
+      "label_cn": "两侧对称式",
+      "label_en": "zygomorphic",
+      "description": "% 两侧对称",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "unisexual",
+      "label_cn": "单性花",
+      "label_en": "unisexual",
+      "description": "♀/♂ 单性",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "bisexual",
+      "label_cn": "两性花",
+      "label_en": "bisexual",
+      "description": "⚥ 两性",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "polypetalous",
+      "label_cn": "离瓣",
+      "label_en": "polypetalous",
+      "description": "花瓣离生",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "sympetalous",
+      "label_cn": "合瓣",
+      "label_en": "sympetalous",
+      "description": "花冠合生",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "polyosepalous",
+      "label_cn": "离萼",
+      "label_en": "polyosepalous",
+      "description": "萼片离生",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "gamosepalous",
+      "label_cn": "合萼",
+      "label_en": "gamosepalous",
+      "description": "萼筒合生",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

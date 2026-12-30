@@ -1,0 +1,41 @@
+{
+  "batch": "luck-b00",
+  "creatures": [
+    {
+      "slug": "danxin_yingri",
+      "name_cn": "丹心映日",
+      "recipe": "theaceae_camellia",
+      "life_form": "woody",
+      "seed": 20261200,
+      "concept": "直立矮壮山茶形，厚叶沉绿，单朵深红碗状花顶在枝端，瓣厚收口，像把一颗丹心捧到日光下。",
+      "signature_intent": "直：主干直立、近零曲率 / 姿：冠形收拢不铺张 / 光：哑光不发光",
+      "signature": {
+        "stem.ref_length_mm": 2280.0,
+        "flower.length_mm": 48.8,
+        "flower.base_color_hsl": "356,0.72,0.46",
+        "flower.opening_angle_deg": 66.0,
+        "stem.habit": "erect",
+        "stem.curvature": 0.006,
+        "leaf.length_width_ratio": 1.55,
+        "inflorescence.flower_count": 1,
+        "inflorescence.axis_length_mm": 15.5,
+        "leaf.ref_length_mm": 63.8,
+        "leaf.count": 1,
+        "leaf.base_hue": 118.0,
+        "leaf.base_saturation": 0.45,
+        "leaf.base_lightness": 0.26,
+        "stem.internode_length": 0.0187,
+        "inflorescence.spread_deg": 86.0,
+        "stem.diameter_base": 0.0276,
+        "leaf.widest_point": 0.5,
+        "flower.cuticle_waxiness": "0.2",
+        "flower.growth_anisotropy": "1.6",
+        "leaf.curvature_deg": 4.0
+      },
+      "overrides": {
+        "leaf_mode": "mesh"
+      },
+      "notes": "默认直立姿态，只做花色与花形差量。"
+    }
+  ]
+}

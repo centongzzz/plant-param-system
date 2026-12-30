@@ -1,0 +1,122 @@
+{
+  "enum_id": "capitulum_shape",
+  "version": "1.0",
+  "module": "geometry",
+  "description": "头状花序花盘（花托）形状（docs/114 §2.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/114-capitulum-morphology.md",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "flat",
+      "label_cn": "平面",
+      "label_en": "flat",
+      "description": "花盘近平面，盘花铺成平盘（矢车菊、水飞蓟）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "capitulum_profile",
+        "params": {
+          "radial_exp": 0.3,
+          "height_exp": 2.6
+        },
+        "source": "botanical_standard",
+        "ref": "docs/114-capitulum-morphology.md",
+        "note": "浅盘：半径几乎不收，高度集中在外缘"
+      }
+    },
+    {
+      "value": "convex",
+      "label_cn": "丘状",
+      "label_en": "convex",
+      "description": "花盘半球/丘状隆起（普通雏菊、春白菊）",
+      "program_hint": "",
+      "default": true,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "capitulum_profile",
+        "params": {
+          "radial_exp": 0.8,
+          "height_exp": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/114-capitulum-morphology.md",
+        "note": "标准丘状穹面"
+      }
+    },
+    {
+      "value": "conical",
+      "label_cn": "锥状",
+      "label_en": "conical",
+      "description": "花盘中央隆起成锥（向日葵）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "capitulum_profile",
+        "params": {
+          "radial_exp": 1.25,
+          "height_exp": 0.4
+        },
+        "source": "botanical_standard",
+        "ref": "docs/114-capitulum-morphology.md",
+        "note": "锥面：中心先快速抬升"
+      }
+    },
+    {
+      "value": "umbellate",
+      "label_cn": "浅碟",
+      "label_en": "umbellate",
+      "description": "浅碟状，中心略隆（绣球式）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "capitulum_profile",
+        "params": {
+          "radial_exp": 0.55,
+          "height_exp": 1.6
+        },
+        "source": "botanical_standard",
+        "ref": "docs/114-capitulum-morphology.md",
+        "note": "介于平面与丘状之间"
+      }
+    },
+    {
+      "value": "columnar",
+      "label_cn": "柱状",
+      "label_en": "columnar",
+      "description": "花托近柱形（菊科少见型）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "capitulum_profile",
+        "params": {
+          "radial_exp": 0.1,
+          "height_exp": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/114-capitulum-morphology.md",
+        "note": "半径几乎不收，边缘近垂直壁"
+      }
+    },
+    {
+      "value": "none",
+      "label_cn": "不适用（非头状花序）",
+      "label_en": "n/a (not a capitulum)",
+      "description": "哨兵值：非头状花序的种显式写 none ⇒ 引擎不生成花盘几何（归一化为空串，走旧路径）。⚠ 不要写 null —— resolve 回退链会把 null 当作未给并回落到词表默认值（=启用头状花序几何）。",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "none",
+        "params": {},
+        "source": "sentinel",
+        "ref": "docs/114-capitulum-morphology.md",
+        "note": "不适用哨兵；归一化为空串后不参与任何几何生成"
+      }
+    }
+  ]
+}

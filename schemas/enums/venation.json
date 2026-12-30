@@ -1,0 +1,479 @@
+{
+  "enum_id": "venation",
+  "version": "1.0",
+  "module": "venation",
+  "description": "脉序类型（§8.5）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "parallel",
+      "label_cn": "平行脉",
+      "label_en": "parallel",
+      "description": "单子叶类",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "parallel",
+          "ray_count": 1,
+          "spread": 0.3
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "平行脉，基部放射后趋平行"
+      }
+    },
+    {
+      "value": "pinnate",
+      "label_cn": "羽状脉",
+      "label_en": "pinnate",
+      "description": "单侧脉",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "pinnate",
+          "ray_count": 1,
+          "spread": 0.4
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "羽状脉，中脉+侧脉"
+      }
+    },
+    {
+      "value": "palmate",
+      "label_cn": "掌状脉",
+      "label_en": "palmate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "radial",
+          "ray_count": 5,
+          "spread": 0.55
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "掌状脉，基部放射"
+      }
+    },
+    {
+      "value": "radiate",
+      "label_cn": "放射脉",
+      "label_en": "radiate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "radial",
+          "ray_count": 7,
+          "spread": 0.62
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "放射脉，扇形散开"
+      }
+    },
+    {
+      "value": "longitudinal",
+      "label_cn": "纵向粗脉",
+      "label_en": "longitudinal",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "longitudinal",
+          "ray_count": 3,
+          "spread": 0.35
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "纵向粗脉"
+      }
+    },
+    {
+      "value": "invisible",
+      "label_cn": "隐脉",
+      "label_en": "invisible",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "none",
+          "ray_count": 0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "隐脉，不生成"
+      }
+    },
+    {
+      "value": "reticulate",
+      "label_cn": "网状脉",
+      "label_en": "reticulate",
+      "description": "叶片新增",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "reticulate",
+          "ray_count": 0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "网状脉"
+      }
+    },
+    {
+      "value": "triplinerved",
+      "label_cn": "三出脉",
+      "label_en": "triplinerved",
+      "description": "叶片新增",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "radial",
+          "ray_count": 3,
+          "spread": 0.45
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "三出脉"
+      }
+    },
+    {
+      "value": "pinnatifid",
+      "label_cn": "羽状半裂脉",
+      "label_en": "pinnatifid",
+      "description": "叶片新增",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "pinnate",
+          "ray_count": 1,
+          "spread": 0.5
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "羽状半裂脉"
+      }
+    },
+    {
+      "value": "palmatifid",
+      "label_cn": "掌状半裂脉",
+      "label_en": "palmatifid",
+      "description": "叶片新增",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "radial",
+          "ray_count": 5,
+          "spread": 0.6
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "掌状半裂脉"
+      }
+    },
+    {
+      "value": "brochidodromous",
+      "label_cn": "脉端聚集",
+      "label_en": "brochidodromous",
+      "description": "叶片新增",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "loop",
+          "ray_count": 0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "环行脉"
+      }
+    },
+    {
+      "value": "eucamptodromous",
+      "label_cn": "直出脉",
+      "label_en": "eucamptodromous",
+      "description": "叶片新增",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "curved",
+          "ray_count": 1
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "曲行脉"
+      }
+    },
+    {
+      "value": "actinodromous",
+      "label_cn": "放射状脉",
+      "label_en": "actinodromous",
+      "description": "With three or more primary veins diverging radially from a single point at or above the base of the blade and running toward the margin, reaching it or not.",
+      "program_hint": "",
+      "default": false,
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "actinodromous",
+          "origin": "single",
+          "n_primary": 5,
+          "spread": 1.15,
+          "reach_margin": false
+        },
+        "source": "botanical_standard",
+        "ref": "FLOPO GlossaryAttributes.txt (Hickey 1973) + docs/10 §3.1.3",
+        "note": "放射状脉；Hickey(1973) 分类"
+      }
+    },
+    {
+      "value": "palinactinodromous",
+      "label_cn": "复放射状脉",
+      "label_en": "palinactinodromous",
+      "description": "Actinodromous, the primary veins with one or more subsidiary radiations above the primary one.",
+      "program_hint": "",
+      "default": false,
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "palinactinodromous",
+          "origin": "single",
+          "n_primary": 4,
+          "spread": 1.05,
+          "subsidiary_radiations": 2
+        },
+        "source": "botanical_standard",
+        "ref": "FLOPO GlossaryAttributes.txt (Hickey 1973) + docs/10 §3.1.3",
+        "note": "复放射状脉；Hickey(1973) 分类"
+      }
+    },
+    {
+      "value": "acrodromous",
+      "label_cn": "顶出脉",
+      "label_en": "acrodromous",
+      "description": "With two or more primary or strongly developed secondary veins diverging at or above the base of the blade and running in convergent arches toward the apex over some or all of the blade length.",
+      "program_hint": "",
+      "default": false,
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "acrodromous",
+          "origin": "single",
+          "n_primary": 3,
+          "spread": 0.85,
+          "arch": 0.75
+        },
+        "source": "botanical_standard",
+        "ref": "FLOPO GlossaryAttributes.txt (Hickey 1973) + docs/10 §3.1.3",
+        "note": "顶出脉；Hickey(1973) 分类"
+      }
+    },
+    {
+      "value": "camptodromous",
+      "label_cn": "曲行脉",
+      "label_en": "camptodromous",
+      "description": "With a single primary vein, the secondary veins curved upward and gradually diminishing distally.",
+      "program_hint": "",
+      "default": false,
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "camptodromous",
+          "origin": "single",
+          "n_primary": 1,
+          "spread": 0.0,
+          "curvature": 0.9
+        },
+        "source": "botanical_standard",
+        "ref": "FLOPO GlossaryAttributes.txt (Hickey 1973) + docs/10 §3.1.3",
+        "note": "曲行脉；Hickey(1973) 分类"
+      }
+    },
+    {
+      "value": "cladodromous",
+      "label_cn": "枝状脉",
+      "label_en": "cladodromous",
+      "description": "With a single primary vein, the secondary veins not terminating at the margin and freely ramified toward it.",
+      "program_hint": "",
+      "default": false,
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "cladodromous",
+          "origin": "single",
+          "n_primary": 1,
+          "spread": 0.0,
+          "branch_depth": 3
+        },
+        "source": "botanical_standard",
+        "ref": "FLOPO GlossaryAttributes.txt (Hickey 1973) + docs/10 §3.1.3",
+        "note": "枝状脉；Hickey(1973) 分类"
+      }
+    },
+    {
+      "value": "reticulodromous",
+      "label_cn": "网状脉",
+      "label_en": "reticulodromous",
+      "description": "With a single primary vein, the secondary veins losing their identities near the margin by repeated branching, yielding a dense reticulum.",
+      "program_hint": "",
+      "default": false,
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "reticulodromous",
+          "origin": "single",
+          "n_primary": 1,
+          "spread": 0.0,
+          "reticulum": 0.8
+        },
+        "source": "botanical_standard",
+        "ref": "FLOPO GlossaryAttributes.txt (Hickey 1973) + docs/10 §3.1.3",
+        "note": "网状脉；Hickey(1973) 分类"
+      }
+    },
+    {
+      "value": "hyphodromous",
+      "label_cn": "隐脉",
+      "label_en": "hyphodromous",
+      "description": "With a single primary vein and all other venation absent, rudimentary, or concealed.",
+      "program_hint": "",
+      "default": false,
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "hyphodromous",
+          "origin": "single",
+          "n_primary": 1,
+          "spread": 0.0,
+          "secondaries": false
+        },
+        "source": "botanical_standard",
+        "ref": "FLOPO GlossaryAttributes.txt (Hickey 1973) + docs/10 §3.1.3",
+        "note": "隐脉；Hickey(1973) 分类"
+      }
+    },
+    {
+      "value": "craspedodromous",
+      "label_cn": "达缘脉",
+      "label_en": "craspedodromous",
+      "description": "With a single primary vein, all of the secondary veins and their branches terminating at the margin.",
+      "program_hint": "",
+      "default": false,
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "craspedodromous",
+          "origin": "single",
+          "n_primary": 1,
+          "spread": 0.0,
+          "reach_margin": true
+        },
+        "source": "botanical_standard",
+        "ref": "FLOPO GlossaryAttributes.txt (Hickey 1973) + docs/10 §3.1.3",
+        "note": "达缘脉；Hickey(1973) 分类"
+      }
+    },
+    {
+      "value": "semicraspedodromous",
+      "label_cn": "半达缘脉",
+      "label_en": "semicraspedodromous",
+      "description": "With a single primary vein, the secondary veins branching just within the margin, one branch terminating at the margin and the other forming a marginal loop.",
+      "program_hint": "",
+      "default": false,
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "semicraspedodromous",
+          "origin": "single",
+          "n_primary": 1,
+          "spread": 0.0,
+          "half_reach": true
+        },
+        "source": "botanical_standard",
+        "ref": "FLOPO GlossaryAttributes.txt (Hickey 1973) + docs/10 §3.1.3",
+        "note": "半达缘脉；Hickey(1973) 分类"
+      }
+    },
+    {
+      "value": "parallelodromous",
+      "label_cn": "平行脉",
+      "label_en": "parallelodromous",
+      "description": "With two or more primary veins originating beside one another at the blade base and running more or less parallel to the apex where they converge.",
+      "program_hint": "",
+      "default": false,
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "parallelodromous",
+          "origin": "distributed",
+          "n_primary": 7,
+          "spread": 0.14,
+          "converge_apex": true
+        },
+        "source": "botanical_standard",
+        "ref": "FLOPO GlossaryAttributes.txt (Hickey 1973) + docs/10 §3.1.3",
+        "note": "平行脉；Hickey(1973) 分类"
+      }
+    },
+    {
+      "value": "dichotomous",
+      "label_cn": "二歧脉",
+      "label_en": "dichotomous",
+      "description": "With veins branching or forking in pairs equally.",
+      "program_hint": "",
+      "default": false,
+      "algorithm": {
+        "primitive": "vein_pattern",
+        "params": {
+          "family": "dichotomous",
+          "origin": "single",
+          "n_primary": 1,
+          "spread": 0.0,
+          "fork_equal": true,
+          "fork_levels": 3
+        },
+        "source": "botanical_standard",
+        "ref": "FLOPO GlossaryAttributes.txt (Hickey 1973) + docs/10 §3.1.3",
+        "note": "二歧脉；Hickey(1973) 分类"
+      }
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+{
+  "_comment": "分类树：taxon → {rank, parent, cn}。分类系统：被子植物 APG IV；裸子/银杏单型。",
+  "_system": "APG IV (2016)；Ginkgophyta 为单型门",
+  "Plantae": {
+    "rank": "kingdom",
+    "parent": null,
+    "cn": "植物界"
+  },
+  "Angiospermae": {
+    "rank": "phylum",
+    "parent": "Plantae",
+    "cn": "被子植物门"
+  },
+  "Ginkgophyta": {
+    "rank": "phylum",
+    "parent": "Plantae",
+    "cn": "银杏门"
+  },
+  "Magnoliopsida": {
+    "rank": "class",
+    "parent": "Angiospermae",
+    "cn": "木兰纲（真双子叶）"
+  },
+  "Ginkgoopsida": {
+    "rank": "class",
+    "parent": "Ginkgophyta",
+    "cn": "银杏纲"
+  },
+  "Rosales": {
+    "rank": "order",
+    "parent": "Magnoliopsida",
+    "cn": "蔷薇目"
+  },
+  "Sapindales": {
+    "rank": "order",
+    "parent": "Magnoliopsida",
+    "cn": "无患子目"
+  },
+  "Ginkgoales": {
+    "rank": "order",
+    "parent": "Ginkgoopsida",
+    "cn": "银杏目"
+  },
+  "Rosaceae": {
+    "rank": "family",
+    "parent": "Rosales",
+    "cn": "蔷薇科"
+  },
+  "Sapindaceae": {
+    "rank": "family",
+    "parent": "Sapindales",
+    "cn": "无患子科"
+  },
+  "Ginkgoaceae": {
+    "rank": "family",
+    "parent": "Ginkgoales",
+    "cn": "银杏科"
+  },
+  "Malus": {
+    "rank": "genus",
+    "parent": "Rosaceae",
+    "cn": "苹果属"
+  },
+  "Acer": {
+    "rank": "genus",
+    "parent": "Sapindaceae",
+    "cn": "槭属"
+  },
+  "Ginkgo": {
+    "rank": "genus",
+    "parent": "Ginkgoaceae",
+    "cn": "银杏属"
+  },
+  "Malus halliana": {
+    "rank": "species",
+    "parent": "Malus",
+    "cn": "垂丝海棠"
+  },
+  "Acer pictum": {
+    "rank": "species",
+    "parent": "Acer",
+    "cn": "色木槭"
+  },
+  "Ginkgo biloba": {
+    "rank": "species",
+    "parent": "Ginkgo",
+    "cn": "银杏"
+  },
+  "Prunus": {
+    "rank": "genus",
+    "parent": "Rosaceae",
+    "cn": "李属（含桃）"
+  },
+  "Prunus persica": {
+    "rank": "species",
+    "parent": "Prunus",
+    "cn": "桃"
+  },
+  "Pyrus": {
+    "rank": "genus",
+    "parent": "Rosaceae",
+    "cn": "梨属"
+  },
+  "Pyrus bretschneideri": {
+    "rank": "species",
+    "parent": "Pyrus",
+    "cn": "白梨"
+  },
+  "Anacardiaceae": {
+    "rank": "family",
+    "parent": "Sapindales",
+    "cn": "漆树科"
+  },
+  "Mangifera": {
+    "rank": "genus",
+    "parent": "Anacardiaceae",
+    "cn": "芒果属"
+  },
+  "Mangifera indica": {
+    "rank": "species",
+    "parent": "Mangifera",
+    "cn": "芒果"
+  },
+  "Ericales": {
+    "rank": "order",
+    "parent": "Magnoliopsida",
+    "cn": "杜鹃花目"
+  },
+  "Ericaceae": {
+    "rank": "family",
+    "parent": "Ericales",
+    "cn": "杜鹃花科"
+  },
+  "Rhododendron": {
+    "rank": "genus",
+    "parent": "Ericaceae",
+    "cn": "杜鹃属"
+  },
+  "Rhododendron simsii": {
+    "rank": "species",
+    "parent": "Rhododendron",
+    "cn": "杜鹃"
+  },
+  "Malvales": {
+    "rank": "order",
+    "parent": "Magnoliopsida",
+    "cn": "锦葵目"
+  },
+  "Malvaceae": {
+    "rank": "family",
+    "parent": "Malvales",
+    "cn": "锦葵科"
+  },
+  "Hibiscus": {
+    "rank": "genus",
+    "parent": "Malvaceae",
+    "cn": "木槿属"
+  },
+  "Hibiscus syriacus": {
+    "rank": "species",
+    "parent": "Hibiscus",
+    "cn": "木槿"
+  },
+  "Cornales": {
+    "rank": "order",
+    "parent": "Magnoliopsida",
+    "cn": "山茱萸目"
+  },
+  "Cornaceae": {
+    "rank": "family",
+    "parent": "Cornales",
+    "cn": "山茱萸科"
+  },
+  "Cornus": {
+    "rank": "genus",
+    "parent": "Cornaceae",
+    "cn": "山茱萸属"
+  },
+  "Cornus florida": {
+    "rank": "species",
+    "parent": "Cornus",
+    "cn": "大花四照花"
+  },
+  "Prunus mume": {
+    "rank": "species",
+    "parent": "Prunus",
+    "cn": "梅"
+  },
+  "Eriobotrya": {
+    "rank": "genus",
+    "parent": "Rosaceae",
+    "cn": "枇杷属"
+  },
+  "Eriobotrya japonica": {
+    "rank": "species",
+    "parent": "Eriobotrya",
+    "cn": "枇杷"
+  },
+  "Hibiscus rosa-sinensis": {
+    "rank": "species",
+    "parent": "Hibiscus",
+    "cn": "朱槿"
+  },
+  "Solanales": {
+    "rank": "order",
+    "parent": "Magnoliopsida",
+    "cn": "茄目"
+  },
+  "Convolvulaceae": {
+    "rank": "family",
+    "parent": "Solanales",
+    "cn": "旋花科"
+  },
+  "Ipomoea": {
+    "rank": "genus",
+    "parent": "Convolvulaceae",
+    "cn": "番薯属"
+  },
+  "Ipomoea quamoclit": {
+    "rank": "species",
+    "parent": "Ipomoea",
+    "cn": "茑萝松"
+  },
+  "Liliopsida": {
+    "rank": "class",
+    "parent": "Angiospermae",
+    "cn": "百合纲（单子叶）"
+  },
+  "Asparagales": {
+    "rank": "order",
+    "parent": "Liliopsida",
+    "cn": "天门冬目"
+  },
+  "Amaryllidaceae": {
+    "rank": "family",
+    "parent": "Asparagales",
+    "cn": "石蒜科"
+  },
+  "Lycoris": {
+    "rank": "genus",
+    "parent": "Amaryllidaceae",
+    "cn": "石蒜属"
+  },
+  "Lycoris radiata": {
+    "rank": "species",
+    "parent": "Lycoris",
+    "cn": "石蒜"
+  },
+  "Moraceae": {
+    "rank": "family",
+    "parent": "Rosales",
+    "cn": "桑科"
+  },
+  "Ficus": {
+    "rank": "genus",
+    "parent": "Moraceae",
+    "cn": "榕属"
+  },
+  "Ficus carica": {
+    "rank": "species",
+    "parent": "Ficus",
+    "cn": "无花果"
+  },
+  "Vaccinium": {
+    "rank": "genus",
+    "parent": "Ericaceae",
+    "cn": "越橘属"
+  },
+  "Vaccinium corymbosum": {
+    "rank": "species",
+    "parent": "Vaccinium",
+    "cn": "高丛蓝莓"
+  },
+  "Myrtales": {
+    "rank": "order",
+    "parent": "Magnoliopsida",
+    "cn": "桃金娘目"
+  },
+  "Myrtaceae": {
+    "rank": "family",
+    "parent": "Myrtales",
+    "cn": "桃金娘科"
+  },
+  "Rhodomyrtus": {
+    "rank": "genus",
+    "parent": "Myrtaceae",
+    "cn": "桃金娘属"
+  },
+  "Rhodomyrtus tomentosa": {
+    "rank": "species",
+    "parent": "Rhodomyrtus",
+    "cn": "桃金娘"
+  },
+  "Lamiales": {
+    "rank": "order",
+    "parent": "Magnoliopsida",
+    "cn": "唇形目"
+  },
+  "Lamiaceae": {
+    "rank": "family",
+    "parent": "Lamiales",
+    "cn": "唇形科"
+  },
+  "Salvia": {
+    "rank": "genus",
+    "parent": "Lamiaceae",
+    "cn": "鼠尾草属"
+  },
+  "Salvia splendens": {
+    "rank": "species",
+    "parent": "Salvia",
+    "cn": "一串红"
+  },
+  "Malpighiales": {
+    "rank": "order",
+    "parent": "Magnoliopsida",
+    "cn": "金虎尾目"
+  },
+  "Salicaceae": {
+    "rank": "family",
+    "parent": "Malpighiales",
+    "cn": "杨柳科"
+  },
+  "Salix": {
+    "rank": "genus",
+    "parent": "Salicaceae",
+    "cn": "柳属"
+  },
+  "Salix babylonica": {
+    "rank": "species",
+    "parent": "Salix",
+    "cn": "垂柳"
+  },
+  "Ebenaceae": {
+    "rank": "family",
+    "parent": "Ericales",
+    "cn": "柿科"
+  },
+  "Diospyros": {
+    "rank": "genus",
+    "parent": "Ebenaceae",
+    "cn": "柿属"
+  },
+  "Diospyros kaki": {
+    "rank": "species",
+    "parent": "Diospyros",
+    "cn": "柿"
+  },
+  "Caryophyllales": {
+    "rank": "order",
+    "parent": "Angiospermae",
+    "cn": "石竹目"
+  },
+  "Portulacaceae": {
+    "rank": "family",
+    "parent": "Caryophyllales",
+    "cn": "马齿苋科"
+  },
+  "Portulaca": {
+    "rank": "genus",
+    "parent": "Portulacaceae",
+    "cn": "马齿苋属"
+  },
+  "Portulaca oleracea": {
+    "rank": "species",
+    "parent": "Portulaca",
+    "cn": "马齿苋"
+  },
+  "Iridaceae": {
+    "rank": "family",
+    "parent": "Asparagales",
+    "cn": "鸢尾科"
+  },
+  "Iris": {
+    "rank": "genus",
+    "parent": "Iridaceae",
+    "cn": "鸢尾属"
+  },
+  "Iris japonica": {
+    "rank": "species",
+    "parent": "Iris",
+    "cn": "蝴蝶花"
+  },
+  "Magnoliales": {
+    "rank": "order",
+    "parent": "Magnoliopsida",
+    "cn": "木兰目"
+  },
+  "Magnoliaceae": {
+    "rank": "family",
+    "parent": "Magnoliales",
+    "cn": "木兰科"
+  },
+  "Magnolia": {
+    "rank": "genus",
+    "parent": "Magnoliaceae",
+    "cn": "木兰属"
+  },
+  "Magnolia liliiflora": {
+    "rank": "species",
+    "parent": "Magnolia",
+    "cn": "紫玉兰"
+  },
+  "Nyssaceae": {
+    "rank": "family",
+    "parent": "Cornales",
+    "cn": "蓝果树科"
+  },
+  "Davidia": {
+    "rank": "genus",
+    "parent": "Nyssaceae",
+    "cn": "珙桐属"
+  },
+  "Davidia involucrata": {
+    "rank": "species",
+    "parent": "Davidia",
+    "cn": "珙桐"
+  },
+  "Fabales": {
+    "rank": "order",
+    "parent": "Magnoliopsida",
+    "cn": "豆目"
+  },
+  "Fabaceae": {
+    "rank": "family",
+    "parent": "Fabales",
+    "cn": "豆科"
+  },
+  "Cercis": {
+    "rank": "genus",
+    "parent": "Fabaceae",
+    "cn": "紫荆属"
+  },
+  "Cercis chinensis": {
+    "rank": "species",
+    "parent": "Cercis",
+    "cn": "紫荆"
+  },
+  "Wisteria": {
+    "rank": "genus",
+    "parent": "Fabaceae",
+    "cn": "紫藤属"
+  },
+  "Wisteria sinensis": {
+    "rank": "species",
+    "parent": "Wisteria",
+    "cn": "紫藤"
+  },
+  "Fragaria": {
+    "rank": "genus",
+    "parent": "Rosaceae",
+    "cn": "草莓属"
+  },
+  "Fragaria × ananassa": {
+    "rank": "species",
+    "parent": "Fragaria",
+    "cn": "草莓（园艺草莓）"
+  },
+  "Magnolia denudata": {
+    "rank": "species",
+    "parent": "Magnolia",
+    "cn": "白玉兰"
+  }
+}

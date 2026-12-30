@@ -1,0 +1,96 @@
+{
+  "sci": "Portulaca oleracea L.",
+  "cn": "马齿苋（长命菜、五行草）",
+  "family": "Portulacaceae 马齿苋科",
+  "wiring_audit": [],
+  "wiring_checked_at": "2026-11-14",
+  "card_contract_version": 2,
+  "fetches": 1,
+  "life_form": "herb",
+  "leaf_arrangement": "alternate",
+  "leaves_per_node": 1,
+  "inflorescence": "cyme（花无梗，常 3–5 朵簇生枝端，午时盛开；苞片 2–6 膜质近轮生；萼片 2 盔形；花瓣 5 黄色；雄蕊 8；蒴果盖裂。顶生多花簇为引擎缺口 E02，建模以 flower_mode=both + flower_count=4 近似）",
+  "ranges": {
+    "plant_height_mm": [
+      80,
+      160
+    ],
+    "leaf_length_mm": [
+      10,
+      30
+    ],
+    "leaf_width_mm": [
+      6,
+      15
+    ],
+    "leaf_lw_ratio": [
+      1.3,
+      2.5
+    ],
+    "internode_mm": [
+      8,
+      14
+    ],
+    "leaf_internode_mm": [
+      8,
+      14
+    ],
+    "flower_length_mm": [
+      3,
+      5
+    ],
+    "flower_width_mm": [
+      4,
+      5
+    ],
+    "flowers_per_inflorescence": [
+      3,
+      5
+    ],
+    "flower_hue_deg": [
+      45,
+      55
+    ]
+  },
+  "organs": {
+    "pedicel_length_mm": 0,
+    "filament_length_mm": 3.5,
+    "anther_length_mm": 0.8,
+    "style_length_mm": 5.0,
+    "ovary_length_mm": 1.5,
+    "ovary_width_mm": 1.2,
+    "stamens": 8,
+    "carpels": 5,
+    "sepals": 2,
+    "tepals": 5
+  },
+  "flower_density_per_m": 60,
+  "sources": [
+    "中国植物志 FRPS 26:38（Portulaca oleracea L.）https://www.iplant.cn/frps/pdf/26/038.pdf —— 一年生草本全株无毛；茎平卧或斜倚、伏地铺散、多分枝、圆柱形，长 10–15 cm，淡绿或带暗红；叶互生、有时近对生，扁平肥厚倒卵形似马齿状，长 1–3 cm、宽 0.6–1.5 cm，顶端圆钝或平截、有时微凹，基部楔形，全缘，上面暗绿、下面淡绿或带暗红，中脉微隆起，叶柄粗短；花无梗、直径 4–5 mm，常 3–5 朵簇生枝端；苞片 2–6；萼片 2 对生盔形长约 4 mm；花瓣 5（稀 4）黄色倒卵形、长 3–5 mm、顶端微凹、基部合生；雄蕊通常 8 或更多，花药黄色；子房无毛、花柱稍长于雄蕊、柱头 4–6 裂；蒴果卵球形约 5 mm 盖裂，种子多数直径不及 1 mm；花期 5–8 月。",
+    "中国植物志 FRPS 26:36（马齿苋科 Portulacaceae 科描述）https://www.iplant.cn/frps/pdf/26/036.pdf —— 一年生或多年生草本，常肉质；茎圆柱形、平卧或斜倚；叶互生或近对生、单叶全缘、扁平肥厚、无托叶；花两性辐射对称、无梗、3–5 朵簇生枝端；萼片 2；花瓣 5（稀 4）；雄蕊 8 或更多；子房半下位 1 室、胚珠多数、花柱 4–6 裂；蒴果盖裂。",
+    "engineering_derived（建模参量推导，非志书直引）：internode_mm / leaf_internode_mm 8–14（单枝茎长 100–150 mm ÷ 10–14 节 ⇒ 约 11.8 mm；preset 取 ref_length_mm 130 × 11 节）；plant_height_mm 80–160 为建模对象尺度＝单枝茎长（志书成体平卧铺散，冠幅大于竖直高，竖直高约 50–100 mm）；flower_density_per_m 60（每枝端 3–5 朵成簇，13 cm 茎上折算 7–8 簇 × 4 朵 ≈ 30 朵，落在志书「多分枝、每枝端 3–5 朵」的全株口径 30–50 朵内）；flower_length_mm 3–5 取花瓣长；flower_width_mm 4–5 取花径；flower_hue_deg 45–55 为「黄色」取样（carotenoid 色相带内）；stamens 8 取志书「通常 8」；carpels 5 取柱头 4–6 裂中值；页内器官比例如下：filament_length_mm 3.5、anther_length_mm 0.8、style_length_mm 5.0（志书「花柱比雄蕊稍长」）、ovary_length_mm 1.5、ovary_width_mm 1.2 按花径 5 mm 比例派生；pedicel_length_mm = 0（志书「花无梗」）。"
+  ],
+  "notes": "出处：中国植物志 FRPS 26:36（科）+ 26:38（种），逐条见 sources。\n志书直接给出：一年生草本全株无毛；茎平卧铺散多分枝圆柱形 10–15 cm；叶互生（有时近对生）倒卵形扁平肥厚 1–3×0.6–1.5 cm，顶端圆钝/平截/微凹，基部楔形，全缘，中脉微隆起，叶柄粗短；花无梗、径 4–5 mm、3–5 朵簇生枝端；萼片 2 盔形 4 mm；花瓣 5（稀 4）黄色倒卵形 3–5 mm 顶端微凹；雄蕊通常 8；子房半下位、柱头 4–6 裂；蒴果盖裂。\n工程派生（标 engineering_derived）：节间 8–14 mm、花密度 28 朵/m、花径派生器官尺寸、建模株高 130 mm（单枝茎长口径）。\n引擎缺口 E02（顶生多花簇 truss）：志书为「3–5 朵无梗簇生枝端」，引擎顶生通道只出 1 朵，故用 flower_mode=both + inflorescence.flower_count=4 近似；报告需写明这是近似不是志书事实。\n低模口径：本物种走 mesh 线低模（不走 QUAD 卡片），叶为实体网格叶 + 顶点色，花为实体低模 3D 花。",
+  "value_sources": {
+    "plant_height_mm": "engineering_derived（建模参量推导，非志书直引）：internode_mm / leaf_internode_mm 8–14（单枝茎长 100–150 mm ÷ 10–14 节 ⇒ 约 11.8 mm；preset 取 ref_length_mm 130 × 11 节）；plant_height_mm 80–160 为建模对象尺度＝单枝茎长（志书成体平卧铺散，冠幅大于竖直高，竖直高约 50–100 mm）；flower_density_per_m 60（每枝端 3–5 朵成簇，13 cm 茎上折算 7–8 簇 × 4 朵 ≈ 30 朵，落在志书「多分枝、每枝端 3–5 朵」的全株口径 30–50 朵内）；flower_length_mm 3–5 取花瓣长；flower_width_mm 4–5 取花径；flower_hue_deg 45–55 为「黄色」取样（carotenoid 色相带内）；stamens 8 取志书「通常 8」；carpels 5 取柱头 4–6 裂中值；页内器官比例如下：filament_length_mm 3.5、anther_length_mm 0.8、style_length_mm 5.0（志书「花柱比雄蕊稍长」）、ovary_length_mm 1.5、ovary_width_mm 1.2 按花径 5 mm 比例派生；pedicel_length_mm = 0（志书「花无梗」）。",
+    "internode_mm": "engineering_derived（建模参量推导，非志书直引）：internode_mm / leaf_internode_mm 8–14（单枝茎长 100–150 mm ÷ 10–14 节 ⇒ 约 11.8 mm；preset 取 ref_length_mm 130 × 11 节）；plant_height_mm 80–160 为建模对象尺度＝单枝茎长（志书成体平卧铺散，冠幅大于竖直高，竖直高约 50–100 mm）；flower_density_per_m 60（每枝端 3–5 朵成簇，13 cm 茎上折算 7–8 簇 × 4 朵 ≈ 30 朵，落在志书「多分枝、每枝端 3–5 朵」的全株口径 30–50 朵内）；flower_length_mm 3–5 取花瓣长；flower_width_mm 4–5 取花径；flower_hue_deg 45–55 为「黄色」取样（carotenoid 色相带内）；stamens 8 取志书「通常 8」；carpels 5 取柱头 4–6 裂中值；页内器官比例如下：filament_length_mm 3.5、anther_length_mm 0.8、style_length_mm 5.0（志书「花柱比雄蕊稍长」）、ovary_length_mm 1.5、ovary_width_mm 1.2 按花径 5 mm 比例派生；pedicel_length_mm = 0（志书「花无梗」）。",
+    "leaf_internode_mm": "engineering_derived（建模参量推导，非志书直引）：internode_mm / leaf_internode_mm 8–14（单枝茎长 100–150 mm ÷ 10–14 节 ⇒ 约 11.8 mm；preset 取 ref_length_mm 130 × 11 节）；plant_height_mm 80–160 为建模对象尺度＝单枝茎长（志书成体平卧铺散，冠幅大于竖直高，竖直高约 50–100 mm）；flower_density_per_m 60（每枝端 3–5 朵成簇，13 cm 茎上折算 7–8 簇 × 4 朵 ≈ 30 朵，落在志书「多分枝、每枝端 3–5 朵」的全株口径 30–50 朵内）；flower_length_mm 3–5 取花瓣长；flower_width_mm 4–5 取花径；flower_hue_deg 45–55 为「黄色」取样（carotenoid 色相带内）；stamens 8 取志书「通常 8」；carpels 5 取柱头 4–6 裂中值；页内器官比例如下：filament_length_mm 3.5、anther_length_mm 0.8、style_length_mm 5.0（志书「花柱比雄蕊稍长」）、ovary_length_mm 1.5、ovary_width_mm 1.2 按花径 5 mm 比例派生；pedicel_length_mm = 0（志书「花无梗」）。",
+    "flower_density_per_m": "engineering_derived（建模参量推导，非志书直引）：internode_mm / leaf_internode_mm 8–14（单枝茎长 100–150 mm ÷ 10–14 节 ⇒ 约 11.8 mm；preset 取 ref_length_mm 130 × 11 节）；plant_height_mm 80–160 为建模对象尺度＝单枝茎长（志书成体平卧铺散，冠幅大于竖直高，竖直高约 50–100 mm）；flower_density_per_m 60（每枝端 3–5 朵成簇，13 cm 茎上折算 7–8 簇 × 4 朵 ≈ 30 朵，落在志书「多分枝、每枝端 3–5 朵」的全株口径 30–50 朵内）；flower_length_mm 3–5 取花瓣长；flower_width_mm 4–5 取花径；flower_hue_deg 45–55 为「黄色」取样（carotenoid 色相带内）；stamens 8 取志书「通常 8」；carpels 5 取柱头 4–6 裂中值；页内器官比例如下：filament_length_mm 3.5、anther_length_mm 0.8、style_length_mm 5.0（志书「花柱比雄蕊稍长」）、ovary_length_mm 1.5、ovary_width_mm 1.2 按花径 5 mm 比例派生；pedicel_length_mm = 0（志书「花无梗」）。",
+    "flower_length_mm": "engineering_derived（建模参量推导，非志书直引）：internode_mm / leaf_internode_mm 8–14（单枝茎长 100–150 mm ÷ 10–14 节 ⇒ 约 11.8 mm；preset 取 ref_length_mm 130 × 11 节）；plant_height_mm 80–160 为建模对象尺度＝单枝茎长（志书成体平卧铺散，冠幅大于竖直高，竖直高约 50–100 mm）；flower_density_per_m 60（每枝端 3–5 朵成簇，13 cm 茎上折算 7–8 簇 × 4 朵 ≈ 30 朵，落在志书「多分枝、每枝端 3–5 朵」的全株口径 30–50 朵内）；flower_length_mm 3–5 取花瓣长；flower_width_mm 4–5 取花径；flower_hue_deg 45–55 为「黄色」取样（carotenoid 色相带内）；stamens 8 取志书「通常 8」；carpels 5 取柱头 4–6 裂中值；页内器官比例如下：filament_length_mm 3.5、anther_length_mm 0.8、style_length_mm 5.0（志书「花柱比雄蕊稍长」）、ovary_length_mm 1.5、ovary_width_mm 1.2 按花径 5 mm 比例派生；pedicel_length_mm = 0（志书「花无梗」）。",
+    "flower_width_mm": "engineering_derived（建模参量推导，非志书直引）：internode_mm / leaf_internode_mm 8–14（单枝茎长 100–150 mm ÷ 10–14 节 ⇒ 约 11.8 mm；preset 取 ref_length_mm 130 × 11 节）；plant_height_mm 80–160 为建模对象尺度＝单枝茎长（志书成体平卧铺散，冠幅大于竖直高，竖直高约 50–100 mm）；flower_density_per_m 60（每枝端 3–5 朵成簇，13 cm 茎上折算 7–8 簇 × 4 朵 ≈ 30 朵，落在志书「多分枝、每枝端 3–5 朵」的全株口径 30–50 朵内）；flower_length_mm 3–5 取花瓣长；flower_width_mm 4–5 取花径；flower_hue_deg 45–55 为「黄色」取样（carotenoid 色相带内）；stamens 8 取志书「通常 8」；carpels 5 取柱头 4–6 裂中值；页内器官比例如下：filament_length_mm 3.5、anther_length_mm 0.8、style_length_mm 5.0（志书「花柱比雄蕊稍长」）、ovary_length_mm 1.5、ovary_width_mm 1.2 按花径 5 mm 比例派生；pedicel_length_mm = 0（志书「花无梗」）。",
+    "flower_hue_deg": "engineering_derived（建模参量推导，非志书直引）：internode_mm / leaf_internode_mm 8–14（单枝茎长 100–150 mm ÷ 10–14 节 ⇒ 约 11.8 mm；preset 取 ref_length_mm 130 × 11 节）；plant_height_mm 80–160 为建模对象尺度＝单枝茎长（志书成体平卧铺散，冠幅大于竖直高，竖直高约 50–100 mm）；flower_density_per_m 60（每枝端 3–5 朵成簇，13 cm 茎上折算 7–8 簇 × 4 朵 ≈ 30 朵，落在志书「多分枝、每枝端 3–5 朵」的全株口径 30–50 朵内）；flower_length_mm 3–5 取花瓣长；flower_width_mm 4–5 取花径；flower_hue_deg 45–55 为「黄色」取样（carotenoid 色相带内）；stamens 8 取志书「通常 8」；carpels 5 取柱头 4–6 裂中值；页内器官比例如下：filament_length_mm 3.5、anther_length_mm 0.8、style_length_mm 5.0（志书「花柱比雄蕊稍长」）、ovary_length_mm 1.5、ovary_width_mm 1.2 按花径 5 mm 比例派生；pedicel_length_mm = 0（志书「花无梗」）。",
+    "filament_length_mm": "engineering_derived（建模参量推导，非志书直引）：internode_mm / leaf_internode_mm 8–14（单枝茎长 100–150 mm ÷ 10–14 节 ⇒ 约 11.8 mm；preset 取 ref_length_mm 130 × 11 节）；plant_height_mm 80–160 为建模对象尺度＝单枝茎长（志书成体平卧铺散，冠幅大于竖直高，竖直高约 50–100 mm）；flower_density_per_m 60（每枝端 3–5 朵成簇，13 cm 茎上折算 7–8 簇 × 4 朵 ≈ 30 朵，落在志书「多分枝、每枝端 3–5 朵」的全株口径 30–50 朵内）；flower_length_mm 3–5 取花瓣长；flower_width_mm 4–5 取花径；flower_hue_deg 45–55 为「黄色」取样（carotenoid 色相带内）；stamens 8 取志书「通常 8」；carpels 5 取柱头 4–6 裂中值；页内器官比例如下：filament_length_mm 3.5、anther_length_mm 0.8、style_length_mm 5.0（志书「花柱比雄蕊稍长」）、ovary_length_mm 1.5、ovary_width_mm 1.2 按花径 5 mm 比例派生；pedicel_length_mm = 0（志书「花无梗」）。",
+    "anther_length_mm": "engineering_derived（建模参量推导，非志书直引）：internode_mm / leaf_internode_mm 8–14（单枝茎长 100–150 mm ÷ 10–14 节 ⇒ 约 11.8 mm；preset 取 ref_length_mm 130 × 11 节）；plant_height_mm 80–160 为建模对象尺度＝单枝茎长（志书成体平卧铺散，冠幅大于竖直高，竖直高约 50–100 mm）；flower_density_per_m 60（每枝端 3–5 朵成簇，13 cm 茎上折算 7–8 簇 × 4 朵 ≈ 30 朵，落在志书「多分枝、每枝端 3–5 朵」的全株口径 30–50 朵内）；flower_length_mm 3–5 取花瓣长；flower_width_mm 4–5 取花径；flower_hue_deg 45–55 为「黄色」取样（carotenoid 色相带内）；stamens 8 取志书「通常 8」；carpels 5 取柱头 4–6 裂中值；页内器官比例如下：filament_length_mm 3.5、anther_length_mm 0.8、style_length_mm 5.0（志书「花柱比雄蕊稍长」）、ovary_length_mm 1.5、ovary_width_mm 1.2 按花径 5 mm 比例派生；pedicel_length_mm = 0（志书「花无梗」）。",
+    "style_length_mm": "engineering_derived（建模参量推导，非志书直引）：internode_mm / leaf_internode_mm 8–14（单枝茎长 100–150 mm ÷ 10–14 节 ⇒ 约 11.8 mm；preset 取 ref_length_mm 130 × 11 节）；plant_height_mm 80–160 为建模对象尺度＝单枝茎长（志书成体平卧铺散，冠幅大于竖直高，竖直高约 50–100 mm）；flower_density_per_m 60（每枝端 3–5 朵成簇，13 cm 茎上折算 7–8 簇 × 4 朵 ≈ 30 朵，落在志书「多分枝、每枝端 3–5 朵」的全株口径 30–50 朵内）；flower_length_mm 3–5 取花瓣长；flower_width_mm 4–5 取花径；flower_hue_deg 45–55 为「黄色」取样（carotenoid 色相带内）；stamens 8 取志书「通常 8」；carpels 5 取柱头 4–6 裂中值；页内器官比例如下：filament_length_mm 3.5、anther_length_mm 0.8、style_length_mm 5.0（志书「花柱比雄蕊稍长」）、ovary_length_mm 1.5、ovary_width_mm 1.2 按花径 5 mm 比例派生；pedicel_length_mm = 0（志书「花无梗」）。",
+    "ovary_length_mm": "engineering_derived（建模参量推导，非志书直引）：internode_mm / leaf_internode_mm 8–14（单枝茎长 100–150 mm ÷ 10–14 节 ⇒ 约 11.8 mm；preset 取 ref_length_mm 130 × 11 节）；plant_height_mm 80–160 为建模对象尺度＝单枝茎长（志书成体平卧铺散，冠幅大于竖直高，竖直高约 50–100 mm）；flower_density_per_m 60（每枝端 3–5 朵成簇，13 cm 茎上折算 7–8 簇 × 4 朵 ≈ 30 朵，落在志书「多分枝、每枝端 3–5 朵」的全株口径 30–50 朵内）；flower_length_mm 3–5 取花瓣长；flower_width_mm 4–5 取花径；flower_hue_deg 45–55 为「黄色」取样（carotenoid 色相带内）；stamens 8 取志书「通常 8」；carpels 5 取柱头 4–6 裂中值；页内器官比例如下：filament_length_mm 3.5、anther_length_mm 0.8、style_length_mm 5.0（志书「花柱比雄蕊稍长」）、ovary_length_mm 1.5、ovary_width_mm 1.2 按花径 5 mm 比例派生；pedicel_length_mm = 0（志书「花无梗」）。",
+    "ovary_width_mm": "engineering_derived（建模参量推导，非志书直引）：internode_mm / leaf_internode_mm 8–14（单枝茎长 100–150 mm ÷ 10–14 节 ⇒ 约 11.8 mm；preset 取 ref_length_mm 130 × 11 节）；plant_height_mm 80–160 为建模对象尺度＝单枝茎长（志书成体平卧铺散，冠幅大于竖直高，竖直高约 50–100 mm）；flower_density_per_m 60（每枝端 3–5 朵成簇，13 cm 茎上折算 7–8 簇 × 4 朵 ≈ 30 朵，落在志书「多分枝、每枝端 3–5 朵」的全株口径 30–50 朵内）；flower_length_mm 3–5 取花瓣长；flower_width_mm 4–5 取花径；flower_hue_deg 45–55 为「黄色」取样（carotenoid 色相带内）；stamens 8 取志书「通常 8」；carpels 5 取柱头 4–6 裂中值；页内器官比例如下：filament_length_mm 3.5、anther_length_mm 0.8、style_length_mm 5.0（志书「花柱比雄蕊稍长」）、ovary_length_mm 1.5、ovary_width_mm 1.2 按花径 5 mm 比例派生；pedicel_length_mm = 0（志书「花无梗」）。",
+    "pedicel_length_mm": "engineering_derived（建模参量推导，非志书直引）：internode_mm / leaf_internode_mm 8–14（单枝茎长 100–150 mm ÷ 10–14 节 ⇒ 约 11.8 mm；preset 取 ref_length_mm 130 × 11 节）；plant_height_mm 80–160 为建模对象尺度＝单枝茎长（志书成体平卧铺散，冠幅大于竖直高，竖直高约 50–100 mm）；flower_density_per_m 60（每枝端 3–5 朵成簇，13 cm 茎上折算 7–8 簇 × 4 朵 ≈ 30 朵，落在志书「多分枝、每枝端 3–5 朵」的全株口径 30–50 朵内）；flower_length_mm 3–5 取花瓣长；flower_width_mm 4–5 取花径；flower_hue_deg 45–55 为「黄色」取样（carotenoid 色相带内）；stamens 8 取志书「通常 8」；carpels 5 取柱头 4–6 裂中值；页内器官比例如下：filament_length_mm 3.5、anther_length_mm 0.8、style_length_mm 5.0（志书「花柱比雄蕊稍长」）、ovary_length_mm 1.5、ovary_width_mm 1.2 按花径 5 mm 比例派生；pedicel_length_mm = 0（志书「花无梗」）。",
+    "stamens": "中国植物志 FRPS 26:38（Portulaca oleracea L.）https://www.iplant.cn/frps/pdf/26/038.pdf —— 一年生草本全株无毛；茎平卧或斜倚、伏地铺散、多分枝、圆柱形，长 10–15 cm，淡绿或带暗红；叶互生、有时近对生，扁平肥厚倒卵形似马齿状，长 1–3 cm、宽 0.6–1.5 cm，顶端圆钝或平截、有时微凹，基部楔形，全缘，上面暗绿、下面淡绿或带暗红，中脉微隆起，叶柄粗短；花无梗、直径 4–5 mm，常 3–5 朵簇生枝端；苞片 2–6；萼片 2 对生盔形长约 4 mm；花瓣 5（稀 4）黄色倒卵形、长 3–5 mm、顶端微凹、基部合生；雄蕊通常 8 或更多，花药黄色；子房无毛、花柱稍长于雄蕊、柱头 4–6 裂；蒴果卵球形约 5 mm 盖裂，种子多数直径不及 1 mm；花期 5–8 月。",
+    "carpels": "engineering_derived（建模参量推导，非志书直引）：internode_mm / leaf_internode_mm 8–14（单枝茎长 100–150 mm ÷ 10–14 节 ⇒ 约 11.8 mm；preset 取 ref_length_mm 130 × 11 节）；plant_height_mm 80–160 为建模对象尺度＝单枝茎长（志书成体平卧铺散，冠幅大于竖直高，竖直高约 50–100 mm）；flower_density_per_m 60（每枝端 3–5 朵成簇，13 cm 茎上折算 7–8 簇 × 4 朵 ≈ 30 朵，落在志书「多分枝、每枝端 3–5 朵」的全株口径 30–50 朵内）；flower_length_mm 3–5 取花瓣长；flower_width_mm 4–5 取花径；flower_hue_deg 45–55 为「黄色」取样（carotenoid 色相带内）；stamens 8 取志书「通常 8」；carpels 5 取柱头 4–6 裂中值；页内器官比例如下：filament_length_mm 3.5、anther_length_mm 0.8、style_length_mm 5.0（志书「花柱比雄蕊稍长」）、ovary_length_mm 1.5、ovary_width_mm 1.2 按花径 5 mm 比例派生；pedicel_length_mm = 0（志书「花无梗」）。",
+    "leaf_lw_ratio": "中国植物志 FRPS 26:38（Portulaca oleracea L.）https://www.iplant.cn/frps/pdf/26/038.pdf —— 一年生草本全株无毛；茎平卧或斜倚、伏地铺散、多分枝、圆柱形，长 10–15 cm，淡绿或带暗红；叶互生、有时近对生，扁平肥厚倒卵形似马齿状，长 1–3 cm、宽 0.6–1.5 cm，顶端圆钝或平截、有时微凹，基部楔形，全缘，上面暗绿、下面淡绿或带暗红，中脉微隆起，叶柄粗短；花无梗、直径 4–5 mm，常 3–5 朵簇生枝端；苞片 2–6；萼片 2 对生盔形长约 4 mm；花瓣 5（稀 4）黄色倒卵形、长 3–5 mm、顶端微凹、基部合生；雄蕊通常 8 或更多，花药黄色；子房无毛、花柱稍长于雄蕊、柱头 4–6 裂；蒴果卵球形约 5 mm 盖裂，种子多数直径不及 1 mm；花期 5–8 月。",
+    "organs": "中国植物志 FRPS 26:38（Portulaca oleracea L.）https://www.iplant.cn/frps/pdf/26/038.pdf —— 一年生草本全株无毛；茎平卧或斜倚、伏地铺散、多分枝、圆柱形，长 10–15 cm，淡绿或带暗红；叶互生、有时近对生，扁平肥厚倒卵形似马齿状，长 1–3 cm、宽 0.6–1.5 cm，顶端圆钝或平截、有时微凹，基部楔形，全缘，上面暗绿、下面淡绿或带暗红，中脉微隆起，叶柄粗短；花无梗、直径 4–5 mm，常 3–5 朵簇生枝端；苞片 2–6；萼片 2 对生盔形长约 4 mm；花瓣 5（稀 4）黄色倒卵形、长 3–5 mm、顶端微凹、基部合生；雄蕊通常 8 或更多，花药黄色；子房无毛、花柱稍长于雄蕊、柱头 4–6 裂；蒴果卵球形约 5 mm 盖裂，种子多数直径不及 1 mm；花期 5–8 月。",
+    "flowers_per_inflorescence": "中国植物志 FRPS 26:38（Portulaca oleracea L.）https://www.iplant.cn/frps/pdf/26/038.pdf —— 一年生草本全株无毛；茎平卧或斜倚、伏地铺散、多分枝、圆柱形，长 10–15 cm，淡绿或带暗红；叶互生、有时近对生，扁平肥厚倒卵形似马齿状，长 1–3 cm、宽 0.6–1.5 cm，顶端圆钝或平截、有时微凹，基部楔形，全缘，上面暗绿、下面淡绿或带暗红，中脉微隆起，叶柄粗短；花无梗、直径 4–5 mm，常 3–5 朵簇生枝端；苞片 2–6；萼片 2 对生盔形长约 4 mm；花瓣 5（稀 4）黄色倒卵形、长 3–5 mm、顶端微凹、基部合生；雄蕊通常 8 或更多，花药黄色；子房无毛、花柱稍长于雄蕊、柱头 4–6 裂；蒴果卵球形约 5 mm 盖裂，种子多数直径不及 1 mm；花期 5–8 月。",
+    "leaf_length_mm": "中国植物志 FRPS 26:38（Portulaca oleracea L.）https://www.iplant.cn/frps/pdf/26/038.pdf —— 一年生草本全株无毛；茎平卧或斜倚、伏地铺散、多分枝、圆柱形，长 10–15 cm，淡绿或带暗红；叶互生、有时近对生，扁平肥厚倒卵形似马齿状，长 1–3 cm、宽 0.6–1.5 cm，顶端圆钝或平截、有时微凹，基部楔形，全缘，上面暗绿、下面淡绿或带暗红，中脉微隆起，叶柄粗短；花无梗、直径 4–5 mm，常 3–5 朵簇生枝端；苞片 2–6；萼片 2 对生盔形长约 4 mm；花瓣 5（稀 4）黄色倒卵形、长 3–5 mm、顶端微凹、基部合生；雄蕊通常 8 或更多，花药黄色；子房无毛、花柱稍长于雄蕊、柱头 4–6 裂；蒴果卵球形约 5 mm 盖裂，种子多数直径不及 1 mm；花期 5–8 月。",
+    "leaf_width_mm": "中国植物志 FRPS 26:38（Portulaca oleracea L.）https://www.iplant.cn/frps/pdf/26/038.pdf —— 一年生草本全株无毛；茎平卧或斜倚、伏地铺散、多分枝、圆柱形，长 10–15 cm，淡绿或带暗红；叶互生、有时近对生，扁平肥厚倒卵形似马齿状，长 1–3 cm、宽 0.6–1.5 cm，顶端圆钝或平截、有时微凹，基部楔形，全缘，上面暗绿、下面淡绿或带暗红，中脉微隆起，叶柄粗短；花无梗、直径 4–5 mm，常 3–5 朵簇生枝端；苞片 2–6；萼片 2 对生盔形长约 4 mm；花瓣 5（稀 4）黄色倒卵形、长 3–5 mm、顶端微凹、基部合生；雄蕊通常 8 或更多，花药黄色；子房无毛、花柱稍长于雄蕊、柱头 4–6 裂；蒴果卵球形约 5 mm 盖裂，种子多数直径不及 1 mm；花期 5–8 月。"
+  }
+}

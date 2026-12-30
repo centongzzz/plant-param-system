@@ -1,0 +1,18 @@
+{
+  "Plantae": {
+    "traits": {
+      "cell_type": "eukaryotic",
+      "nutrition": "photoautotrophic",
+      "cell_wall": "cellulose",
+      "body_plan": "multicellular_apical_meristem",
+      "pigments": ["chlorophyll", "carotenoid", "anthocyanin"]
+    },
+    "param_map": {
+      "plant.nutrition_mode": {"from": "nutrition", "override": "fixed", "note": "概念参数，未注册"},
+      "plant.cell_wall": {"from": "cell_wall", "override": "fixed", "note": "概念参数，未注册"},
+      "leaf.base_hue": {"value": [70, 150], "override": "range", "note": "叶绿素叶色相带（绿-黄）"}
+    },
+    "constraints": [],
+    "engine_gaps": []
+  }
+}

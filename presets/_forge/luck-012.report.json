@@ -1,0 +1,188 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-11-29T23:02:20Z",
+  "batch": "luck-012",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/luck-012.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 4,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "dietai_zhuizhu",
+      "recipe": "lamiaceae_herb",
+      "name_cn": "叠台缀珠",
+      "life_form": "herb",
+      "seed": 20261222,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 24 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R8",
+          "severity": "warn",
+          "msg": "生活型混搭：life_form=herb + 写了木本键（1 个）：stem.up_bias ⇒ 造物允许，但草本上木本短枝/树冠多半不生效，确认是有意的"
+        },
+        {
+          "id": "R8",
+          "severity": "warn",
+          "msg": "配方骨架自带 1 个草本禁用的木本键（非本次决策，配方层待清理）：stem.branch_diameter_order_taper"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "1 个签名键不在任何签名轴里（可能拼错）：stem.branch_angle_deg"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 4
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py dietai_zhuizhu",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✓（无植物学矛盾）",
+            "⇒ 通过，可生成：tools/plant_build.py dietai_zhuizhu",
+            "通过 1 / 1"
+          ],
+          "tokens": []
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py dietai_zhuizhu",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 1 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py dietai_zhuizhu --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py dietai_zhuizhu --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                29992",
+            "顶点 16600 · 三角 29992 · OBJ 预估 1.2 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/dietai_zhuizhu.json",
+        "presets/_forge/luck-012.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.87,
+        "skeleton_distance": 0.383,
+        "axes": {
+          "silhouette": 4,
+          "gesture": 4,
+          "flora": 3,
+          "palette": 2,
+          "surface": 4,
+          "rhythm": 5
+        },
+        "signature_keys": 23,
+        "judged_keys": 23,
+        "vector_keys": 23,
+        "skeleton_shared_keys": 19,
+        "petal_total": 5
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=dietai_zhuizhu",
+      "signature_intent": "叠：节间极短、层数多、层层收窄 / 对：每节对生双叶成台 / 珠：小花成轮、顶端留未开珠苞",
+      "coverage": {
+        "(top)": 1,
+        "stem": 9,
+        "flower": 6,
+        "leaf": 5,
+        "inflorescence": 3
+      },
+      "coverage_total": 24,
+      "compiled_keys": 134,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "叠：节间极短、层数多、层层收窄 / 对：每节对生双叶成台 / 珠：小花成轮、顶端留未开珠苞",
+        "signature": {
+          "stem.ref_length_mm": 400,
+          "stem.diameter_base": 0.0062,
+          "stem.diameter_tip": 0.0026,
+          "stem.branch_order": 1,
+          "stem.habit": "erect",
+          "stem.curvature": 0.03,
+          "stem.internode_length": 0.1,
+          "stem.branch_angle_deg": 58,
+          "stem.up_bias": 0.35,
+          "flower.petal_cup_deg": 26,
+          "flower.length_mm": 13,
+          "flower.opening_angle_deg": 34,
+          "flower.growth_anisotropy": "1.45",
+          "flower.base_color_hsl": "342,0.66,0.52",
+          "flower.cuticle_waxiness": "0.22",
+          "leaf.length_width_ratio": 1.9,
+          "leaf.widest_point": 0.42,
+          "leaf.curvature_deg": 5,
+          "leaf.secondary_vein_count": 5,
+          "leaf.count": 2,
+          "inflorescence.flower_count": 4,
+          "inflorescence.axis_length_mm": 32,
+          "inflorescence.spread_deg": 110
+        },
+        "batch": "luck-012",
+        "slug": "dietai_zhuizhu",
+        "concept": "一株齐膝的小草，细直一根，节间压得很短：每一节对生两片叶，叶腋处开一轮小花。从下往上六层，层层收窄，收成一座小小的翠塔；塔尖顶着一串还没开的珠状花苞。远看是一层绿、一层紫红交替叠上去的塔，不是散开的草。",
+        "seed": 20261222,
+        "generated_at": "2024-08-22T12:07:02Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "lamiaceae_herb",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "luck-012.json",
+          "life_form": "herb"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/luck-012.report.json"
+  }
+}

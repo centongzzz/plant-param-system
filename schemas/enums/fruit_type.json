@@ -1,0 +1,128 @@
+{
+  "enum_id": "fruit_type",
+  "version": "1.0",
+  "module": "fruit",
+  "description": "果实类型（§8.7，F1–F13 code）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "fruit_follicle",
+      "label_cn": "蓇葖果",
+      "label_en": "fruit_follicle",
+      "description": "单心皮，一缝开裂",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_capsule",
+      "label_cn": "蒴果",
+      "label_en": "fruit_capsule",
+      "description": "多心皮，多缝开裂",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_achene",
+      "label_cn": "瘦果",
+      "label_en": "fruit_achene",
+      "description": "小型闭果",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_nut",
+      "label_cn": "坚果",
+      "label_en": "fruit_nut",
+      "description": "硬壳",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_drupe",
+      "label_cn": "核果",
+      "label_en": "fruit_drupe",
+      "description": "有硬核",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_berry",
+      "label_cn": "浆果",
+      "label_en": "fruit_berry",
+      "description": "多汁无硬核",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_pepo",
+      "label_cn": "瓠果",
+      "label_en": "fruit_pepo",
+      "description": "葫芦科",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_samara",
+      "label_cn": "翅果",
+      "label_en": "fruit_samara",
+      "description": "带翅",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_schizocarp",
+      "label_cn": "裂果",
+      "label_en": "fruit_schizocarp",
+      "description": "分离成小果",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_pome",
+      "label_cn": "梨果",
+      "label_en": "fruit_pome",
+      "description": "苹果属",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_fig",
+      "label_cn": "隐花果",
+      "label_en": "fruit_fig",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_aggregate",
+      "label_cn": "聚合果",
+      "label_en": "fruit_aggregate",
+      "description": "单花多心皮",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_multiple",
+      "label_cn": "复果",
+      "label_en": "fruit_multiple",
+      "description": "多花合生",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

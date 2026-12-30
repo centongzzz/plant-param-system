@@ -1,0 +1,17 @@
+{
+  "anchors": [
+    "anther_length_mm",
+    "filament_length_mm",
+    "length_mm",
+    "opening_angle_deg",
+    "petal_count",
+    "stamen_count",
+    "stigma_size_mm",
+    "style_length_mm",
+    "whorls",
+    "crown_form",
+    "crown_mode",
+    "crown_profile",
+    "crown_height_ratio"
+  ]
+}

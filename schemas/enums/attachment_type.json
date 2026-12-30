@@ -1,0 +1,137 @@
+{
+  "enum_id": "attachment_type",
+  "version": "1.0",
+  "module": "attachment",
+  "description": "着生模式（§5.5）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "radial_ring",
+      "label_cn": "辐射轮生",
+      "label_en": "radial_ring",
+      "description": "花被、雄蕊",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "whorl",
+      "label_cn": "轮生",
+      "label_en": "whorl",
+      "description": "叶、花被",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "alternate",
+      "label_cn": "互生",
+      "label_en": "alternate",
+      "description": "叶",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "opposite",
+      "label_cn": "对生",
+      "label_en": "opposite",
+      "description": "叶",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "decussate",
+      "label_cn": "交互对生",
+      "label_en": "decussate",
+      "description": "叶",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "basal",
+      "label_cn": "基生",
+      "label_en": "basal",
+      "description": "叶",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "terminal",
+      "label_cn": "顶生",
+      "label_en": "terminal",
+      "description": "花序",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "axillary",
+      "label_cn": "腋生",
+      "label_en": "axillary",
+      "description": "花序",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "pedicel_cluster",
+      "label_cn": "花梗簇",
+      "label_en": "pedicel_cluster",
+      "description": "花序",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "capitulum",
+      "label_cn": "头状",
+      "label_en": "capitulum",
+      "description": "头状花序",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "sheathing",
+      "label_cn": "鞘状",
+      "label_en": "sheathing",
+      "description": "苞片 / 叶",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "adnate",
+      "label_cn": "贴生",
+      "label_en": "adnate",
+      "description": "苞片",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "connate",
+      "label_cn": "合生",
+      "label_en": "connate",
+      "description": "花被轮",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "superposed",
+      "label_cn": "重叠",
+      "label_en": "superposed",
+      "description": "苞片",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

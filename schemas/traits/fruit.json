@@ -1,0 +1,45 @@
+{
+  "trait": "fruit",
+  "organ": "fruit",
+  "source": "docs/50；docs/171 §2.5 C；schemas/enums",
+  "_comment": "声明式性状：enums 从 schemas/enums 复制，逐项透传到引擎参数。",
+  "inputs": {
+    "fruit_type": {
+      "type": "enum",
+      "values": [
+        "fruit_follicle",
+        "fruit_capsule",
+        "fruit_achene",
+        "fruit_nut",
+        "fruit_drupe",
+        "fruit_berry",
+        "fruit_pepo",
+        "fruit_samara",
+        "fruit_schizocarp",
+        "fruit_pome",
+        "fruit_fig",
+        "fruit_aggregate",
+        "fruit_multiple"
+      ]
+    },
+    "dehiscence": {
+      "type": "enum",
+      "values": [
+        "none",
+        "poricidal",
+        "transverse",
+        "longitudinal",
+        "circumscissile"
+      ]
+    }
+  },
+  "outputs": {
+    "fruit.fruit_type": {
+      "from": "fruit_type"
+    },
+    "fruit.dehiscence": {
+      "from": "dehiscence"
+    }
+  },
+  "rules": {}
+}

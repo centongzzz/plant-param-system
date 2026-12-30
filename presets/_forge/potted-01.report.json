@@ -1,0 +1,216 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-11-30T16:21:57Z",
+  "batch": "potted-01",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/potted-01.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 4,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "frost_edge_lone_01",
+      "recipe": "amaryllidaceae",
+      "name_cn": "霜棱独盏",
+      "life_form": "herb",
+      "seed": 20261202,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 50 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "22 个签名键不在任何签名轴里（可能拼错）：stem.base_hue, stem.base_saturation, stem.base_lightness, stem.apex_hue, stem.apex_lightness, leaf.ref_length_mm"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C08-leaf-curvature/medium]（植物学建议，造物可保留） **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展 ⇒ leaf.curvature_deg 取 0–6"
+        },
+        {
+          "id": "GATE-plant_check",
+          "severity": "warn",
+          "msg": "plant_check 只剩植物学冲突（造物可保留）：conflict:C08-leaf-curvature"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 4
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py frost_edge_lone_01",
+          "exit": 1,
+          "ok": false,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✗ 1 条：",
+            "[C08-leaf-curvature/medium] **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展",
+            "⇒ leaf.curvature_deg 取 0–6",
+            "⇒ 不进入后续流程",
+            "通过 0 / 1"
+          ],
+          "tokens": [
+            "conflict:C08-leaf-curvature",
+            "gate③"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py frost_edge_lone_01",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 5 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py frost_edge_lone_01 --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py frost_edge_lone_01 --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                20018",
+            "顶点 10020 · 三角 20018 · OBJ 预估 0.7 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/frost_edge_lone_01.json",
+        "presets/_forge/potted-01.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.81,
+        "skeleton_distance": 0.356,
+        "axes": {
+          "silhouette": 3,
+          "gesture": 4,
+          "flora": 5,
+          "palette": 6,
+          "surface": 3,
+          "rhythm": 3
+        },
+        "signature_keys": 46,
+        "judged_keys": 42,
+        "vector_keys": 43,
+        "skeleton_shared_keys": 39,
+        "petal_total": 26
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=frost_edge_lone_01",
+      "signature_intent": "破常规花型：十三片双层不等长，瓣端强外翻，杯深近筒 / 弯：外层反卷 70°、内层收 22°，两层反向 / 光：瓣背近黑紫、瓣内霜青白，正背双色、蜡质 0.62、瓣脊成棱",
+      "coverage": {
+        "(top)": 9,
+        "stem": 11,
+        "leaf": 10,
+        "flower": 17,
+        "inflorescence": 3
+      },
+      "coverage_total": 50,
+      "compiled_keys": 205,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "破常规花型：十三片双层不等长，瓣端强外翻，杯深近筒 / 弯：外层反卷 70°、内层收 22°，两层反向 / 光：瓣背近黑紫、瓣内霜青白，正背双色、蜡质 0.62、瓣脊成棱",
+        "signature": {
+          "stem.ref_length_mm": 175,
+          "stem.habit": "erect",
+          "stem.curvature": 0.008,
+          "stem.curvature_direction_deg": 12,
+          "stem.diameter_base": 0.055,
+          "stem.diameter_tip": 0.034,
+          "stem.base_hue": 108,
+          "stem.base_saturation": 0.62,
+          "stem.base_lightness": 0.16,
+          "stem.apex_hue": 96,
+          "stem.apex_lightness": 0.24,
+          "leaf.ref_length_mm": 205,
+          "leaf.outline_shape": "lanceolate",
+          "leaf.length_width_ratio": 8.5,
+          "leaf.leaf_angle_deg": 26,
+          "leaf.curvature_deg": 34,
+          "leaf.base_hue": 112,
+          "leaf.base_saturation": 0.68,
+          "leaf.base_lightness": 0.15,
+          "leaf.apex_hue": 92,
+          "leaf.apex_lightness": 0.26,
+          "flower.length_mm": 58,
+          "flower.petal_count": 13,
+          "flower.whorls": 2,
+          "flower.opening_angle_deg": 26,
+          "flower.petal_cup_deg": 64,
+          "flower.thickness_center_mm": 0.42,
+          "flower.growth_anisotropy": "2.3",
+          "flower.base_color_hsl": "288,0.52,0.17",
+          "flower.throat_color_hsl": "188,0.16,0.94",
+          "flower.pigment_class": "anthocyanin",
+          "flower.pigment_concentration": 0.78,
+          "flower.pigment_pattern": "throat_distinct",
+          "flower.throat_radius": "0.22",
+          "flower.midrib_pigment": "anthocyanin_vein",
+          "flower.midrib_pigment_strength": 0.72,
+          "flower.cuticle_waxiness": "0.62",
+          "inflorescence.inflorescence_type": "umbel",
+          "inflorescence.flower_count": 1,
+          "inflorescence.axis_length_mm": 18,
+          "flower_tilt_jitter_deg": 6,
+          "flower_peduncle_mm": 32,
+          "pedicel_radius_mm": 1.1,
+          "pedicel_bend_deg": 6,
+          "pedicel_color_hsl": "108,0.58,0.18",
+          "flower.pedicel_bend_deg": 6
+        },
+        "batch": "potted-01",
+        "slug": "frost_edge_lone_01",
+        "concept": "矮盆栽，三片带状叶向外倒伏，中间一支短葶直立，顶端只有一朵花。花是深杯，两层共十三片窄瓣，外层长、内层短，瓣缘强烈外卷翻起；每片瓣背近黑紫，瓣内壁冷霜青白，正背两色几乎不像同一朵花；瓣脊隆起成棱，表面一层厚蜡光。远看像一盏结霜的深色灯。",
+        "seed": 20261202,
+        "generated_at": "2024-08-22T12:06:42Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "amaryllidaceae",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "potted-01.json",
+          "life_form": "herb"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/potted-01.report.json"
+  }
+}

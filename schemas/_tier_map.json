@@ -1,0 +1,21 @@
+{
+  "version": "2026-11-25",
+  "_note": "交付档映射（docs/217 §4.3 / §9.6-2）：按用途决定默认 tier，不写进 preset 里当形态参数。CLI --tier 与导出 query 覆盖它；本文件只提供缺省。",
+  "slots": {
+    "closeup": "特写 / 商品主图（花瓣与花心细节）",
+    "whole": "整株 / 网页实时预览",
+    "sea": "远景 / 花海（只做内部资产，不上架；SDF 档下线后回落 pom_card）"
+  },
+  "default": {
+    "closeup": "mesh",
+    "whole": "pom_card",
+    "sea": "pom_card"
+  },
+  "species": {
+    "magnolia_denudata_blade": {
+      "closeup": "mesh",
+      "whole": "pom_card",
+      "sea": "pom_card"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "batch": "luck-008",
+  "creatures": [
+    {
+      "slug": "jiyun_yingtai",
+      "name_cn": "霁云盈台",
+      "recipe": "oleaceae_syringa",
+      "life_form": "woody",
+      "seed": 20261134,
+      "concept": "两根干从基部就并立上扬，四成不到就连续分四级枝，枝端全部堆到同一高度收成圆平的冠台；细碎紫花开在枝端，密成一层薄薄的云，冠台边缘微微下垂，像把紫云托在台上的托盘。干数多、级数多、冠顶平，靠这三件事立住形态。",
+      "signature_intent": "直：双干并立、四级密枝、冠顶压平成台 / 卷：冠缘末梢微垂 / 光：哑光紫，碎花不成高光",
+      "signature": {
+        "stem.ref_length_mm": 1450,
+        "stem.diameter_base": 0.0107,
+        "stem.diameter_tip": 0.004,
+        "stem.branch_order": 3,
+        "stem.start_ratio": 0.18,
+        "stem.length_taper": 0.32,
+        "stem.habit": "ascending",
+        "stem.curvature": 0.06,
+        "stem.tilt_taper": 0.25,
+        "stem.up_bias": 0.72,
+        "flower.length_mm": 4.2,
+        "flower.opening_angle_deg": 96,
+        "flower.petal_cup_deg": 10,
+        "flower.growth_anisotropy": "1.9",
+        "flower.overlap_amount": 0.0,
+        "flower.base_color_hsl": "278,58,60",
+        "flower.cuticle_waxiness": "0.45",
+        "leaf.ref_length_mm": 62,
+        "leaf.length_width_ratio": 1.35,
+        "leaf.widest_point": 0.68,
+        "leaf.curvature_deg": 4,
+        "leaf.secondary_vein_count": 4,
+        "leaf.count": 1,
+        "stem.internode_length": 0.05,
+        "inflorescence.flower_count": 7,
+        "inflorescence.axis_length_mm": 48.5,
+        "inflorescence.spread_deg": 52
+      },
+      "overrides": {
+        "leaf_mode": "mesh"
+      },
+      "notes": "双干四级的圆平冠台，碎紫花密成薄云。"
+    }
+  ]
+}

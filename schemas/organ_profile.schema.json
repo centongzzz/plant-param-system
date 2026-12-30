@@ -1,0 +1,452 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plant-params.local/schemas/organ_profile/v1.0",
+  "title": "器官元档案 Schema v1.0",
+  "description": "描述一类器官（不是某个物种的具体器官）的通用元信息：分类归属、是否可单片剥离、贴图规格、建模方式、适用物种范围、默认 profile 引用。对齐 docs/00-meta-conventions.md v1.0。",
+  "type": "object",
+  "required": [
+    "organ_code",
+    "label_cn",
+    "label_en",
+    "category",
+    "profile_schema_ref",
+    "model_type"
+  ],
+  "properties": {
+    "organ_code": {
+      "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/organCode"
+    },
+    "label_cn": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label_en": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "器官大类。权威分类见 docs/01-organ-taxonomy.md。",
+      "enum": [
+        "reproductive_flower",
+        "reproductive_fruit",
+        "reproductive_seed",
+        "vegetative_leaf",
+        "vegetative_stem",
+        "vegetative_root",
+        "structural",
+        "whole_organism",
+        null
+      ]
+    },
+    "subcategory": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "子类（由分类总纲定义） 自由字符串（§8 未收录该维度；新值须先入 §8 再落 schema） 自由字符串（§8 未收录该维度；新值须先入 §8 再落 schema）"
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "botanical_definition": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "植物学定义原文转写"
+    },
+    "parent_organ_code": {
+      "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/organCode",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "is_detachable": {
+      "type": "boolean",
+      "description": "是否可从植株上单独剥离。决定能否用『单片贴图』SOP（纯黑底单片）。花瓣/叶/苞片为 true；整株/花序为 false。",
+      "default": true
+    },
+    "detachment_difficulty": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "trivial",
+        "easy",
+        "moderate",
+        "hard",
+        "not_applicable",
+        null
+      ],
+      "description": "剥离难度"
+    },
+    "detachment_notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "剥离风险说明（如基部残留花管/花萼）"
+    },
+    "requires_detachment_fix": {
+      "type": "boolean",
+      "description": "是否需要生成后定点修复（如去绿管）",
+      "default": false
+    },
+    "has_front_back": {
+      "type": "boolean",
+      "description": "是否有正反概念（V-27）。薄片器官 true；茎/根/花轴 false。",
+      "default": true
+    },
+    "default_face": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "adaxial",
+        "abaxial",
+        "both",
+        "n_a",
+        null
+      ],
+      "description": "默认贴图面（§2.4.2）"
+    },
+    "default_orientation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "apex_up",
+        "base_up",
+        "tip_down",
+        "horizontal",
+        "radial",
+        "free",
+        null
+      ],
+      "description": "默认朝向（§2.4.1）"
+    },
+    "default_uv_mode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "full",
+        "mirrored_half",
+        null
+      ],
+      "description": "默认 UV 模式（§2.5.2）"
+    },
+    "ref_length_definition": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "§2.3 该器官 ref_length 的具体定义（避免归一化歧义）。"
+    },
+    "origin_definition": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "§2.2 该器官原点的解剖位置（着生基点）。"
+    },
+    "texture_spec": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "background": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "black",
+            "neutral_gray",
+            "transparent",
+            null
+          ],
+          "description": "背景色约定（§9.2）"
+        },
+        "orientation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "apex_up",
+            "base_up",
+            "tip_down",
+            "horizontal",
+            "radial",
+            "free",
+            null
+          ],
+          "description": "朝向（§2.4.1）"
+        },
+        "canvas_px": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "贴图画幅边长（px）",
+          "normalization": "dimensionless"
+        },
+        "grid": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "网格边数（3 = 3×3 九宫格）",
+          "normalization": "dimensionless"
+        },
+        "channels": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "albedo",
+              "alpha",
+              "normal",
+              "roughness",
+              "height",
+              "ao",
+              "metallic",
+              "sss",
+              "thickness",
+              "translucency",
+              "sheen",
+              "mask",
+              "emissive"
+            ]
+          },
+          "description": "§9.4 输出通道集",
+          "enum": [
+            "albedo",
+            "alpha",
+            "normal",
+            "roughness",
+            "height",
+            "ao",
+            "metallic",
+            "sss",
+            "thickness",
+            "translucency",
+            "sheen",
+            "mask",
+            "emissive",
+            null
+          ]
+        },
+        "content_span_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "§2.5 器官本体占画幅比例（标准 0.70，内容边界 0.15~0.85）",
+          "normalization": "dimensionless"
+        },
+        "background_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "§9.2 背景色约定说明"
+        }
+      },
+      "additionalProperties": false,
+      "description": "§9 贴图/网格通用规格。",
+      "title": "贴图规格 (texture_spec)"
+    },
+    "model_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "2d",
+        "3d",
+        "both",
+        null
+      ],
+      "description": "建模方式（2D 贴图 / 3D 网格 / 两者）"
+    },
+    "modeling_notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generator_hint": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "程序化生成器线索"
+    },
+    "applicable_species": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "适用物种范围。空数组表示通用。",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "all",
+              "clade",
+              "family",
+              "genus",
+              "species",
+              null
+            ],
+            "description": "限定层级"
+          },
+          "taxon_ref": {
+            "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/taxonRef",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "taxon_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "scope"
+        ]
+      }
+    },
+    "default_profile_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "该器官的默认/通用 profile 引用"
+    },
+    "profile_schema_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "本器官对应的 profile schema URI",
+      "default": "https://plant-params.local/schemas/petal/v1.0"
+    },
+    "template_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "对应空白模板文件路径"
+    },
+    "module_list": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "description": "该器官 profile 的模块列表（§7.2）"
+    },
+    "enum_refs": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/enumRef"
+      },
+      "description": "该器官使用的枚举词表引用（§12）"
+    },
+    "default_confidence": {
+      "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/confidence"
+    },
+    "schema_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^v[0-9]+\\.[0-9]+$"
+    },
+    "version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "license": {
+      "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/license",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tags": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

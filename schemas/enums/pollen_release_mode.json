@@ -1,0 +1,56 @@
+{
+  "enum_id": "pollen_release_mode",
+  "version": "1.0",
+  "module": "stamen",
+  "description": "花粉释放方式（§3.3.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "poricidal",
+      "label_cn": "孔裂弹射",
+      "label_en": "poricidal",
+      "description": "顶孔开裂弹射",
+      "program_hint": "开裂缝的走向与散粉方式",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "longitudinal",
+      "label_cn": "纵裂抖落",
+      "label_en": "longitudinal",
+      "description": "纵向裂缝抖落",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "transverse",
+      "label_cn": "横裂抖落",
+      "label_en": "transverse",
+      "description": "横向裂缝抖落",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "apical",
+      "label_cn": "顶裂",
+      "label_en": "apical",
+      "description": "顶端开裂",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "circumscissile",
+      "label_cn": "环裂",
+      "label_en": "circumscissile",
+      "description": "环向开裂",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "enum_id": "root_system_type",
+  "version": "1.0",
+  "module": "root",
+  "description": "根系类型（§8.11）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "taproot",
+      "label_cn": "直根",
+      "label_en": "taproot",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fibrous",
+      "label_cn": "须根系",
+      "label_en": "fibrous",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "tuberous",
+      "label_cn": "块根",
+      "label_en": "tuberous",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

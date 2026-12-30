@@ -1,0 +1,56 @@
+{
+  "enum_id": "pedicel_orientation",
+  "version": "1.0",
+  "module": "receptacle",
+  "description": "花梗姿态（§3.5.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "erect",
+      "label_cn": "直立",
+      "label_en": "erect",
+      "description": "花梗直立",
+      "program_hint": "花梗在空间中的姿态",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "ascending",
+      "label_cn": "斜升",
+      "label_en": "ascending",
+      "description": "花梗斜向上",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "horizontal",
+      "label_cn": "水平",
+      "label_en": "horizontal",
+      "description": "花梗水平伸出",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "deflexed",
+      "label_cn": "下弯",
+      "label_en": "deflexed",
+      "description": "花梗向下弯垂",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "nodding",
+      "label_cn": "俯垂",
+      "label_en": "nodding",
+      "description": "花梗顶端下垂（钟形花）",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

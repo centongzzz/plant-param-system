@@ -1,0 +1,161 @@
+{
+ "_note": "滑杆区间覆盖：tools/param_range_audit.py 实测生成；服务端启动时用它覆盖 META 默认区间",
+ "_preset": "shuangsheng_kurong_r",
+ "dead": [
+  {
+   "key": "petal.growth_anisotropy",
+   "kind": "wired"
+  },
+  {
+   "key": "petal.curl_radius_ratio",
+   "kind": "wired"
+  },
+  {
+   "key": "petal.curl_start_ratio",
+   "kind": "wired"
+  },
+  {
+   "key": "petal.curl_gap_ratio",
+   "kind": "wired"
+  },
+  {
+   "key": "petal.ad_ab_color_ratio",
+   "kind": "wired"
+  },
+  {
+   "key": "flower.spiral_angle_deg",
+   "kind": "cond"
+  },
+  {
+   "key": "flower.whorl_angle_step_deg",
+   "kind": "cond"
+  },
+  {
+   "key": "flower.whorl_scale_step",
+   "kind": "cond"
+  },
+  {
+   "key": "flower.whorl_tilt_step_deg",
+   "kind": "cond"
+  },
+  {
+   "key": "flower.whorl_z_step",
+   "kind": "cond"
+  },
+  {
+   "key": "flower.overlap_amount",
+   "kind": "cond"
+  },
+  {
+   "key": "flower.petal_tip_inward_exp",
+   "kind": "wired"
+  },
+  {
+   "key": "flower.curl_radius_ratio",
+   "kind": "wired"
+  },
+  {
+   "key": "flower.curl_start_ratio",
+   "kind": "wired"
+  },
+  {
+   "key": "flower.curl_gap_ratio",
+   "kind": "wired"
+  },
+  {
+   "key": "flower.relax_iters",
+   "kind": "cond"
+  },
+  {
+   "key": "flower.tilt_jitter_deg",
+   "kind": "cond"
+  },
+  {
+   "key": "flower.zygomorphy",
+   "kind": "cond"
+  },
+  {
+   "key": "flower.growth_anisotropy",
+   "kind": "wired"
+  },
+  {
+   "key": "flower.ad_ab_color_ratio",
+   "kind": "wired"
+  },
+  {
+   "key": "organ.calyx_opening_deg",
+   "kind": "cond"
+  },
+  {
+   "key": "organ.calyx_width_ratio",
+   "kind": "cond"
+  },
+  {
+   "key": "organ.calyx_base_width",
+   "kind": "cond"
+  },
+  {
+   "key": "organ.calyx_vein_count",
+   "kind": "cond"
+  },
+  {
+   "key": "organ.pedicel_length_mm",
+   "kind": "cond"
+  },
+  {
+   "key": "organ.pedicel_radius_mm",
+   "kind": "cond"
+  },
+  {
+   "key": "organ.carpel_count",
+   "kind": "cond"
+  },
+  {
+   "key": "organ.nectary_radius_mm",
+   "kind": "cond"
+  },
+  {
+   "key": "organ.nectary_height_mm",
+   "kind": "cond"
+  },
+  {
+   "key": "organ.ovule_count",
+   "kind": "cond"
+  },
+  {
+   "key": "organ.ovule_size_mm",
+   "kind": "cond"
+  }
+ ],
+ "sections": {
+  "petal": {
+   "lateral_growth_bias": {
+    "min": -0.3025,
+    "max": 0.24,
+    "step": 0.005
+   },
+   "curl_turns": {
+    "min": -0.7562,
+    "max": 0.6,
+    "step": 0.01
+   },
+   "length_mm": {
+    "min": 80.075,
+    "max": 185.8625,
+    "step": 1.0
+   }
+  },
+  "flower": {
+   "curl_turns": {
+    "min": -1.125,
+    "max": 0.8125,
+    "step": 0.01
+   },
+   "length_mm": {
+    "min": 95.1875,
+    "max": 170.75,
+    "step": 0.5
+   }
+  }
+ }
+}

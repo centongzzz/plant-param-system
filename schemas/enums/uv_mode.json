@@ -1,0 +1,29 @@
+{
+  "enum_id": "uv_mode",
+  "version": "1.0",
+  "module": "geometry",
+  "description": "UV 展开模式",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §2.5.2",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "full",
+      "label_cn": "完整域",
+      "label_en": "full",
+      "description": "[0,1]² 矩形域",
+      "program_hint": "离瓣器官一律 full",
+      "default": true,
+      "status": "confirmed"
+    },
+    {
+      "value": "mirrored_half",
+      "label_cn": "镜像半域",
+      "label_en": "mirrored_half",
+      "description": "[0,0.5]×[0,1] + 镜像",
+      "program_hint": "合瓣花冠",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

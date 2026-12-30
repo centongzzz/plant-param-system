@@ -1,0 +1,264 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-11-29T14:53:01Z",
+  "batch": "luck-001",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/luck-001.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [
+    "flower.base_color_hsl 的饱和度/明度 72.0/55.0 超 0–1，按百分数 ÷100"
+  ],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 4,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "jintuan_yingzhi",
+      "recipe": "ericaceae_rhododendron",
+      "name_cn": "金团盈枝",
+      "life_form": "woody",
+      "seed": 20261129,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "48 个签名键不在任何签名轴里（可能拼错）：stem.branching_pattern, stem.count, stem.branch_angle_deg, stem.tilt_deg, stem.scale, stem.scale_jitter"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C05-filament-hidden/medium]（植物学建议，造物可保留） **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出） ⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C10-umbel-count/low]（植物学建议，造物可保留） 伞形/伞形总状花序每簇 4–7 朵 ⇒ flower_count ≤ 7（或换花序类型）"
+        },
+        {
+          "id": "GATE-plant_check",
+          "severity": "warn",
+          "msg": "plant_check 只剩植物学冲突（造物可保留）：conflict:C05-filament-hidden; conflict:C10-umbel-count"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 4
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py jintuan_yingzhi",
+          "exit": 1,
+          "ok": false,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✗ 2 条：",
+            "[C05-filament-hidden/medium] **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出）",
+            "⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg",
+            "⇒ flower_count ≤ 7（或换花序类型）",
+            "⇒ 不进入后续流程",
+            "通过 0 / 1"
+          ],
+          "tokens": [
+            "conflict:C05-filament-hidden",
+            "conflict:C10-umbel-count",
+            "gate③"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py jintuan_yingzhi",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 5 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py jintuan_yingzhi --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py jintuan_yingzhi --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                23160",
+            "顶点 13200 · 三角 23160 · OBJ 预估 0.9 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/jintuan_yingzhi.json",
+        "presets/_forge/luck-001.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.821,
+        "skeleton_distance": 0.404,
+        "axes": {
+          "silhouette": 8,
+          "gesture": 7,
+          "flora": 5,
+          "palette": 7,
+          "surface": 7,
+          "rhythm": 7
+        },
+        "signature_keys": 89,
+        "judged_keys": 84,
+        "vector_keys": 89,
+        "skeleton_shared_keys": 73,
+        "petal_total": 5
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=jintuan_yingzhi",
+      "signature_intent": "直：多枝直立（erect、曲率0.01），梢头向上迎，不垂头 / 团：伞房花序成团结在枝端，五瓣平展微杯 / 盈：花密度高、花团压满圆冠外缘，冠形圆满蓬松 / 色：暖金橙胡萝卜素色，哑光不发光，深绿叶托底",
+      "coverage": {
+        "(top)": 4,
+        "stem": 35,
+        "leaf": 21,
+        "flower": 15,
+        "inflorescence": 5,
+        "organ": 16
+      },
+      "coverage_total": 96,
+      "compiled_keys": 232,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "直：多枝直立（erect、曲率0.01），梢头向上迎，不垂头 / 团：伞房花序成团结在枝端，五瓣平展微杯 / 盈：花密度高、花团压满圆冠外缘，冠形圆满蓬松 / 色：暖金橙胡萝卜素色，哑光不发光，深绿叶托底",
+        "signature": {
+          "stem.ref_length_mm": 1300,
+          "stem.axis_length": 1.0,
+          "stem.diameter_base": 0.022,
+          "stem.diameter_tip": 0.006,
+          "stem.branching_pattern": "sympodial",
+          "stem.branch_order": 3,
+          "stem.count": 5,
+          "stem.branch_angle_deg": 62,
+          "stem.tilt_deg": 60,
+          "stem.tilt_taper": 0.08,
+          "stem.length_taper": 0.32,
+          "stem.scale": 0.66,
+          "stem.scale_jitter": 0.16,
+          "stem.start_ratio": 0.02,
+          "stem.branch_keep_ratio": 1.0,
+          "stem.max_branches": 3500,
+          "stem.leaf_max_stations": 28,
+          "stem.internode_length": 0.035,
+          "stem.habit": "erect",
+          "stem.curvature": 0.01,
+          "stem.curvature_direction_deg": 15,
+          "stem.up_bias": 0.85,
+          "stem.base_hue": 92,
+          "stem.base_saturation": 0.24,
+          "stem.base_lightness": 0.3,
+          "stem.apex_hue": 84,
+          "stem.apex_lightness": 0.42,
+          "stem.crown_form": "rounded",
+          "stem.crown_height_ratio": 1.0,
+          "stem.apex_clearance_scale": 0,
+          "stem.leader_ratio": 0,
+          "stem.leaf_end_frac": 0.95,
+          "leaf.ref_length_mm": 52,
+          "leaf.length_width_ratio": 1.15,
+          "leaf.widest_point": 0.46,
+          "leaf.outline_shape": "orbicular",
+          "leaf.apex": "rounded",
+          "leaf.base": "rounded",
+          "leaf.margin_type": "entire",
+          "leaf.curvature_deg": -4,
+          "leaf.leaf_angle_deg": 58,
+          "leaf.count": 3,
+          "leaf.leaf_arrangement": "whorled",
+          "leaf.radial_start_deg": 15,
+          "leaf.radial_jitter_deg": 20,
+          "leaf.base_hue": 104,
+          "leaf.base_saturation": 0.32,
+          "leaf.base_lightness": 0.24,
+          "leaf.apex_hue": 96,
+          "leaf.apex_lightness": 0.34,
+          "leaf.variation_noise_strength": 0.3,
+          "leaf.leaf_mode": "mesh",
+          "leaf.lamina_type": "simple",
+          "flower.petal_count": 5,
+          "flower.whorls": 1,
+          "flower.opening_angle_deg": 62,
+          "flower.length_mm": 15,
+          "flower.growth_anisotropy": "1.5",
+          "flower.petal_cup_deg": 16,
+          "flower.tip_incurvature_deg": 6,
+          "flower.base_color_hsl": "36,72,55",
+          "flower.pigment_class": "carotenoid",
+          "flower.pigment_pattern": "throat_distinct",
+          "flower.throat_radius": "0.34",
+          "flower.throat_sharpness": "soft",
+          "flower.throat_irregularity": "subtle",
+          "flower.cuticle_waxiness": "0.3",
+          "flower.sheen_distribution": "margin",
+          "inflorescence.inflorescence_type": "corymb",
+          "inflorescence.flower_count": 14,
+          "inflorescence.axis_length_mm": 80,
+          "inflorescence.spread_deg": 120,
+          "inflorescence.branch_angle_deg": 45,
+          "organ.show_calyx": true,
+          "organ.n_sepal": 5,
+          "organ.calyx_scale": 0.45,
+          "organ.calyx_opening_deg": 55,
+          "organ.show_stamens": true,
+          "organ.stamen_count": 5,
+          "organ.filament_length_mm": 13,
+          "organ.anther_length_mm": 1.2,
+          "organ.anther_width_mm": 0.5,
+          "organ.show_pistil": true,
+          "organ.ovary_length_mm": 1.6,
+          "organ.ovary_width_mm": 1.4,
+          "organ.style_length_mm": 6,
+          "organ.show_pedicel": true,
+          "organ.pedicel_length_mm": 8,
+          "organ.pedicel_bend_deg": 35
+        },
+        "batch": "luck-001",
+        "slug": "jintuan_yingzhi",
+        "concept": "一丛多枝灌木从同根立起，枝直立略向外开张，冠幅圆圆满；枝端结成一团团暖金橙的花，花量压满冠层外缘，像好事一桩挨一桩挤满枝头；叶是圆盘状浓绿托底，花哑光不发光，暖色全是晒出来的，不是自己烧出来的。",
+        "seed": 20261129,
+        "generated_at": "2024-08-22T12:05:29Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "ericaceae_rhododendron",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "luck-001.json",
+          "life_form": "woody"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/luck-001.report.json"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plant-params.local/schemas/bract/v1.0",
+  "title": "程序化苞片参数档案 Schema v1.0（瓣片类，共用 petal 模块结构）",
+  "description": "§4 瓣片类统一方案：苞片 与 petal 共用同一套 8 模块结构与同一套生成器（geometry / margin / venation / surface / color / pattern / deformation / material），零字段差异。分类专有字段只在 attachment 模块：bract_position。 复用 petal.schema.json 的 $defs/lamina_* 定义。",
+  "type": "object",
+  "required": [
+    "meta",
+    "species"
+  ],
+  "properties": {
+    "meta": {
+      "$ref": "https://plant-params.local/schemas/petal/v1.0#/$defs/lamina_meta"
+    },
+    "species": {
+      "$ref": "https://plant-params.local/schemas/petal/v1.0#/$defs/lamina_species"
+    },
+    "geometry": {
+      "$ref": "https://plant-params.local/schemas/petal/v1.0#/$defs/lamina_geometry"
+    },
+    "margin": {
+      "$ref": "https://plant-params.local/schemas/petal/v1.0#/$defs/lamina_margin"
+    },
+    "venation": {
+      "$ref": "https://plant-params.local/schemas/petal/v1.0#/$defs/lamina_venation"
+    },
+    "surface": {
+      "$ref": "https://plant-params.local/schemas/petal/v1.0#/$defs/lamina_surface"
+    },
+    "color": {
+      "$ref": "https://plant-params.local/schemas/petal/v1.0#/$defs/lamina_color"
+    },
+    "pattern": {
+      "$ref": "https://plant-params.local/schemas/petal/v1.0#/$defs/lamina_pattern"
+    },
+    "deformation": {
+      "$ref": "https://plant-params.local/schemas/petal/v1.0#/$defs/lamina_deformation"
+    },
+    "material": {
+      "$ref": "https://plant-params.local/schemas/petal/v1.0#/$defs/lamina_material"
+    },
+    "attachment": {
+      "type": "object",
+      "properties": {
+        "attachment_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "§10.2 着生模式。权威取值见 docs/01-organ-taxonomy.md §5.3。",
+          "enum": [
+            "radial_ring",
+            "whorl",
+            "alternate",
+            "opposite",
+            "decussate",
+            "basal",
+            "terminal",
+            "axillary",
+            "pedicel_cluster",
+            "capitulum",
+            "sheathing",
+            "adnate",
+            "connate",
+            "superposed",
+            null
+          ]
+        },
+        "insertion_point": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/vec3",
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "insertion_axis": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/vec3",
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "parent_organ_code": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/organCode",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attachment_angle_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -180,
+          "maximum": 180,
+          "description": "§3.4 相对父级轴的夹角",
+          "unit": "deg"
+        },
+        "is_free": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "是否可自由脱落"
+        },
+        "is_detachable": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "是否可单片剥离（决定能否用『单片贴图』SOP）"
+        },
+        "detachment_notes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "剥离风险说明（如基部残留花管/花萼）"
+        }
+      },
+      "additionalProperties": false,
+      "description": "§7.2 新增模块。着生方式、连接点与母体关系。",
+      "title": "着生与连接 (attachment)"
+    },
+    "assembly": {
+      "$ref": "https://plant-params.local/schemas/petal/v1.0#/$defs/lamina_assembly"
+    },
+    "absolute": {
+      "$ref": "https://plant-params.local/schemas/petal/v1.0#/$defs/lamina_absolute"
+    },
+    "evidence": {
+      "$ref": "https://plant-params.local/schemas/petal/v1.0#/$defs/lamina_evidence"
+    }
+  }
+}

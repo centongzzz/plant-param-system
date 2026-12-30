@@ -1,0 +1,64 @@
+{
+ "cn": "白梨（大鸭梨）",
+ "sci": "Pyrus bretschneideri Rehder",
+ "family": "Rosaceae",
+ "life_form": "落叶乔木，高 5–8 m；栽培梨园中年结果树（短枝/短果枝结果）",
+ "leaf_arrangement": "互生（短枝上簇生）",
+ "leaves_per_node": 1,
+ "inflorescence": "伞形总状花序（raceme umbel-like），短枝顶生，每序 7–10 朵；花梗 1.5–3 cm；花与叶同放，无长花序轴",
+ "flower_hue_deg": [
+  40,
+  60
+ ],
+ "ranges": {
+  "plant_height_mm": [
+   5000,
+   8000
+  ],
+  "leaf_length_mm": [
+   50,
+   110
+  ],
+  "leaf_width_mm": [
+   35,
+   60
+  ],
+  "leaf_lw_ratio": [
+   1.4,
+   2.0
+  ],
+  "petiole_mm": [
+   25,
+   70
+  ],
+  "internode_mm": [
+   45,
+   65
+  ],
+  "flower_length_mm": [
+   12,
+   15
+  ],
+  "flowers_per_inflorescence": [
+   7,
+   10
+  ]
+ },
+ "organs": {
+  "tepals": 5,
+  "stamens": 20,
+  "carpels": 5,
+  "sepals": 5
+ },
+ "flower_density_per_m": 60,
+ "sources": [
+  "Flora of China 9: 177（Pyrus bretschneideri Rehder，FOC 200011180）http://efloras.org/florataxon.aspx?flora_id=2&taxon_id=200011180 —— Trees to 5–8 m tall; petiole 2.5–7 cm; leaf blade ovate or elliptic-ovate, 5–11 × 3.5–6 cm, base broadly cuneate, margin spinulose-serrate, apex acuminate; Raceme umbel-like, 7–10-flowered; pedicel 1.5–3 cm; Flowers 2–3.5 cm in diam.; Sepals triangular 3.5–5 mm; Petals white, ovate, 1.2–1.4 × 1–1.2 cm, base shortly clawed; Stamens 20, ca. 1/2 as long as petals; Ovary 5- or 4-loculed, 2 ovules per locule; styles 5 or 4, ca. as long as stamens; Pome yellow, ovoid or subglobose 2–2.5 cm diam. Fl. Apr.",
+  "Flora of China 9: 173（Pyrus L. 属描述 + 分种检索表，FOC 127801）http://efloras.org/florataxon.aspx?flora_id=2&taxon_id=127801 —— Trees or shrubs, deciduous; Leaves alternate, simple, petiolate, venation camptodromous, margin serrate or entire; Inflorescences corymbose-racemose; Flowers precocious or synantherous; Hypanthium cupular; Sepals 5; Petals 5, white, rarely pink, clawed; Stamens 15–30, anthers usually dark red or purple; Ovary inferior, 2–5-loculed; styles 2–5, free. 检索表 KEY-1-3：P. bretschneideri = 叶缘刺状锯齿、styles 4 or 5、梨果黄色、叶基宽楔形（对照 P. pyrifolia：梨果褐色、叶基圆形/近心形 ⇒ 品种群非本种）。",
+  "engineering_derived（志书不载的建模参量）：① internode_mm 45–65（mid 55）：梨为短枝/中庸枝结果树种，长枝节间实际 30–45 mm；引擎不变量「叶长 ≤ 节间×2.6」要求 75 mm 叶至少 29 mm 节间，取 55 mm 落在真实范围内且满足不变量；② internode_count = 5500 ÷ 55 = 100 节（internode_count × internode_length = axis_length 守恒）；③ 叶密度期望 = 1000 ÷ 55 × 1 ≈ 18.2 片/m；④ 每序 7–10 朵（FOC 直引，mid 8）；全株花数 = flower_density × ref_length ÷ 1000。"
+ ],
+ "notes": "①口径声明：株高取 FOC 5–8 m 全幅，本 preset 面向「中年结果树」取 5500 mm（幅内、偏中低端以压低模面数）；叶长取 50–110 mm 全幅（mid 75 mm），叶宽 35–60 mm（FOC 5–11 × 3.5–6 cm）；flower_length_mm 记的是**瓣长**（引擎 flower.length_mm 语义=花瓣长），FOC 花瓣 1.2–1.4 cm ⇒ 取 14 mm，花径 2–3.5 cm 见本段说明而非另立键。②物种口径冲突裁决：任务书「大鸭梨」按商品名对应白梨 P. bretschneideri（FOC 9: 177）。同属检索表 KEY-1-3/检索表 11–12 行判物种：P. pyrifolia 梨果褐色、叶基圆形/近心形；本种梨果黄色、叶基宽楔形、叶缘刺状锯齿 ⇒ 任务书线索与志书一致，无需退回。③每序朵数 ≠ 全株花数：FOC 每序 7–10 朵（伞形总状），全株花数由 flower_density 控制。④着生模式：花生于短枝顶端的伞形总状花序，短梗 1.5–3 cm ⇒ flower_mode=axillary（短枝叶腋/短枝顶的腋生簇）+ organ.pedicel_length_mm = 20（FOC 15–30 mm）+ stem.flower_stem.enabled=false（无长花序轴）。⑤花色：白色（FOC Petals white；属描述 white, rarely pink）⇒ pigment_class=achromatic，色相无意义，S 取 0.05 ≤ tolerances.achromatic_saturation_max 0.12 ⇒ 形态自检免判色相带；flower_hue_deg 仅作外包记录不参与判色。⑥推导项：见 sources[engineering_derived]（节间/节数/叶密度/全株花数）。⑦与线索的其它差异：无（形态、器官数、花序型均与 FOC 一致）。⑧预设建议值（种子值组）：ref_length_mm 5500 / internode_count 100 / internode_length 0.01 （= 55 mm ÷ 5500 mm）/ leaf.ref_length_mm 75 / leaf.length_width_ratio 1.65（⇒ 叶宽 45.5 mm）/ leaf.petiole_length 0.4（= 30 mm ÷ 75 mm）/ flower.length_mm 14 / inflorescence.flower_count 8 / flower_density 300（= 300 × 5.5 ≈ 1650 朵 ≥ 每序 8 朵）。⑨形态自检预警：梨为子房下位（FOC 属描述 Ovary inferior，hypanthium cupular）+ 梨果；Rosaceae 骨架默认 organ.ovary_position=superior、receptacle_shape=domed，本种应取 inferior/concave，若冲突闸拒绝则在报告里登记为引擎缺口而非改判据。E01 合瓣花冠筒：梨为离瓣 5 瓣，不适用。⑩ flower_density 口径：引擎按【花序密度】生成（花序数=flower_density×ref/1000），每序 8 朵 ⇒ 60×5.5=330 花序×8=2640 花；原写 300 是「每米花数」，与引擎口径不符，已改 60。",
+ "cached": true,
+ "cached_at": "2026-11-10",
+ "wiring_audit": [],
+ "wiring_checked_at": "2026-11-10"
+}

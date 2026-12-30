@@ -1,0 +1,201 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-12-01T01:07:00Z",
+  "batch": "softline-02",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/softline-02.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 4,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "soft_line_tree_02",
+      "recipe": "ginkgoaceae",
+      "name_cn": "疏影枝",
+      "life_form": "tree",
+      "seed": 774131,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 38 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "19 个签名键不在任何签名轴里（可能拼错）：stem.stem_diameter_profile, stem.internode_count, stem.count, stem.scale, stem.tilt_deg, stem.base_hue"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C08-leaf-curvature/medium]（植物学建议，造物可保留） **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展 ⇒ leaf.curvature_deg 取 0–6"
+        },
+        {
+          "id": "GATE-plant_check",
+          "severity": "warn",
+          "baseline": true,
+          "msg": "plant_check 红，但与配方骨架基线同款（配方债，不计造物）：conflict:C08-leaf-curvature; gate③"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 4
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py soft_line_tree_02",
+          "exit": 1,
+          "ok": false,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✗ 1 条：",
+            "[C08-leaf-curvature/medium] **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展",
+            "⇒ leaf.curvature_deg 取 0–6",
+            "⇒ 不进入后续流程",
+            "通过 0 / 1"
+          ],
+          "tokens": [
+            "conflict:C08-leaf-curvature",
+            "gate③"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py soft_line_tree_02",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py soft_line_tree_02 --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py soft_line_tree_02 --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                20000",
+            "顶点 10000 · 三角 20000 · OBJ 预估 0.7 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/soft_line_tree_02.json",
+        "presets/_forge/softline-02.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 4,
+        "non_default_rate": 0.794,
+        "skeleton_distance": 0.398,
+        "axes": {
+          "silhouette": 5,
+          "gesture": 3,
+          "surface": 5,
+          "rhythm": 3
+        },
+        "signature_keys": 35,
+        "judged_keys": 34,
+        "vector_keys": 35,
+        "skeleton_shared_keys": 35
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=soft_line_tree_02",
+      "signature_intent": "线：主干曲率 0.11、枝序 2 级、梢回垂 / 疏：叶 58mm、叶角 71°、每节 1 叶 / 薄：叶厚 1.9mm、面弯 24°、扇面微卷",
+      "coverage": {
+        "(top)": 3,
+        "stem": 19,
+        "leaf": 16
+      },
+      "coverage_total": 38,
+      "compiled_keys": 81,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "线：主干曲率 0.11、枝序 2 级、梢回垂 / 疏：叶 58mm、叶角 71°、每节 1 叶 / 薄：叶厚 1.9mm、面弯 24°、扇面微卷",
+        "signature": {
+          "stem.ref_length_mm": 1750,
+          "stem.axis_length": 0.94,
+          "stem.habit": "ascending",
+          "stem.curvature": 0.11,
+          "stem.curvature_direction_deg": 9,
+          "stem.diameter_base": 0.03,
+          "stem.diameter_tip": 0.0065,
+          "stem.stem_diameter_profile": -0.6,
+          "stem.internode_count": 16,
+          "stem.internode_length": 0.12,
+          "stem.branch_order": 2,
+          "stem.count": 2,
+          "stem.scale": 0.96,
+          "stem.tilt_deg": 17,
+          "stem.base_hue": 24,
+          "stem.base_saturation": 0.14,
+          "stem.base_lightness": 0.2,
+          "stem.apex_hue": 86,
+          "stem.roughness": 0.68,
+          "leaf.ref_length_mm": 58,
+          "leaf.outline_shape": "flabellate",
+          "leaf.length_width_ratio": 1.6,
+          "leaf.leaf_angle_deg": 71,
+          "leaf.curvature_deg": 33,
+          "leaf.leaf_thickness": 0.0016,
+          "leaf.count": 1,
+          "leaf.tilt_deg": 38,
+          "leaf.base_hue": 138,
+          "leaf.base_saturation": 0.27,
+          "leaf.base_lightness": 0.36,
+          "leaf.apex_hue": 106,
+          "leaf.apex_lightness": 0.49,
+          "leaf.secondary_vein_count": 0,
+          "leaf.margin_type": "undulate",
+          "leaf.leaf_arrangement": "alternate"
+        },
+        "batch": "softline-02",
+        "slug": "soft_line_tree_02",
+        "concept": "裸子小树，无花。主干一道缓弧，侧枝斜上后梢头回垂，枝条不密、枝间留风；叶为小扇面，薄、浅、边缘微卷，沿枝疏挂，整树靠枝线成立。",
+        "seed": 774131,
+        "generated_at": "2024-01-09T23:02:11Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "ginkgoaceae",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "softline-02.json",
+          "life_form": "tree"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/softline-02.report.json"
+  }
+}

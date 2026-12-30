@@ -1,0 +1,56 @@
+{
+  "enum_id": "floret_type",
+  "version": "1.0",
+  "module": "inflorescence",
+  "description": "小花类型（头状花序）",
+  "value_case": "lower_snake_case",
+  "authority": "待 docs/01-organ-taxonomy.md §8 术语映射表确认",
+  "status": "pending_01",
+  "values": [
+    {
+      "value": "ray",
+      "label_cn": "舌状花",
+      "label_en": "ray",
+      "description": "边缘舌状小花",
+      "program_hint": "",
+      "default": true,
+      "status": "pending_01"
+    },
+    {
+      "value": "disc",
+      "label_cn": "管状花",
+      "label_en": "disc",
+      "description": "中央管状小花",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "ligulate",
+      "label_cn": "舌状小花",
+      "label_en": "ligulate",
+      "description": "五齿舌状",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "pistillate",
+      "label_cn": "雌性花",
+      "label_en": "pistillate",
+      "description": "具退化雄蕊",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "staminate",
+      "label_cn": "雄性花",
+      "label_en": "staminate",
+      "description": "具退化雌蕊",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    }
+  ]
+}

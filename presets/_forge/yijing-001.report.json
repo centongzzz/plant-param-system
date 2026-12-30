@@ -1,0 +1,256 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-11-29T14:24:05Z",
+  "batch": "yijing-001",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/yijing-001.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 6,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "canye_yidi",
+      "recipe": "liliaceae_bulb",
+      "name_cn": "残夜一滴",
+      "life_form": "herb",
+      "seed": 20261129,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R5",
+          "severity": "warn",
+          "msg": "organ.n_sepal 当前不适用（条件 `organ.show_calyx` 为假，docs/130：需 show_calyx）⇒ 造物允许保留，但它在当前组合下不改变形态"
+        },
+        {
+          "id": "R5",
+          "severity": "warn",
+          "msg": "organ.calyx_scale 当前不适用（条件 `organ.show_calyx` 为假，同上）⇒ 造物允许保留，但它在当前组合下不改变形态"
+        },
+        {
+          "id": "R5",
+          "severity": "warn",
+          "msg": "stem.branch_order 当前不适用（条件 `stem.branching_pattern != 'none'` 为假，docs/130 茎：单轴不分枝时级数无意义）⇒ 造物允许保留，但它在当前组合下不改变形态"
+        },
+        {
+          "id": "R8",
+          "severity": "warn",
+          "msg": "生活型混搭：life_form=herb + 写了木本键（1 个）：stem.up_bias ⇒ 造物允许，但草本上木本短枝/树冠多半不生效，确认是有意的"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "27 个签名键不在任何签名轴里（可能拼错）：leaf.ref_length_mm, stem.base_hue, stem.base_saturation, stem.base_lightness, stem.apex_hue, stem.apex_lightness"
+        },
+        {
+          "id": "R17",
+          "severity": "warn",
+          "msg": "flower.tip_incurvature_deg=72.00 超过强偏离阈值 35.00，但意图里没提（直瓣靠近 0）"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 6
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py canye_yidi",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✓（无植物学矛盾）",
+            "⇒ 通过，可生成：tools/plant_build.py canye_yidi",
+            "通过 1 / 1"
+          ],
+          "tokens": []
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py canye_yidi",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 3 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py canye_yidi --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py canye_yidi --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                20018",
+            "顶点 10020 · 三角 20018 · OBJ 预估 0.7 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/canye_yidi.json",
+        "presets/_forge/yijing-001.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.986,
+        "skeleton_distance": 0.608,
+        "axes": {
+          "silhouette": 7,
+          "gesture": 8,
+          "flora": 13,
+          "palette": 7,
+          "surface": 10,
+          "rhythm": 8
+        },
+        "signature_keys": 80,
+        "judged_keys": 74,
+        "vector_keys": 79,
+        "skeleton_shared_keys": 71,
+        "petal_total": 6
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=canye_yidi",
+      "signature_intent": "黑滴垂落 / 极端收杯垂吊 / 细弧杆几乎无叶",
+      "coverage": {
+        "(top)": 5,
+        "stem": 22,
+        "flower": 23,
+        "leaf": 18,
+        "inflorescence": 4,
+        "organ": 16
+      },
+      "coverage_total": 88,
+      "compiled_keys": 188,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "黑滴垂落 / 极端收杯垂吊 / 细弧杆几乎无叶",
+        "signature": {
+          "stem.ref_length_mm": 520,
+          "stem.axis_length": 0.86,
+          "stem.diameter_base": 0.012,
+          "stem.diameter_tip": 0.0015,
+          "stem.branch_order": 0,
+          "stem.start_ratio": 0.88,
+          "stem.length_taper": 0.92,
+          "stem.habit": "ascending",
+          "stem.curvature": 0.95,
+          "stem.curvature_direction_deg": -90,
+          "stem.tilt_taper": 0.92,
+          "stem.up_bias": -0.28,
+          "flower.petal_cup_deg": 150,
+          "flower.tip_incurvature_deg": 72,
+          "flower.petal_tip_inward_ratio": 0.42,
+          "flower.length_mm": 140,
+          "flower.petal_count": 3,
+          "flower.whorls": 2,
+          "flower.opening_angle_deg": 6,
+          "flower.insertion_radius": 0.004,
+          "flower.overlap_amount": 0.12,
+          "flower.aestivation": "contorted",
+          "flower.growth_anisotropy": "4.4",
+          "flower.auxin_peak_pos": "0.30",
+          "flower.auxin_spread": "0.46",
+          "flower.margin_activity": "0.10",
+          "flower.apex_arrest_shape": "acuminate",
+          "flower.lateral_growth_bias": 0.16,
+          "flower.base_color_hsl": "276,0.42,0.11",
+          "flower.pigment_class": "betalain",
+          "flower.pigment_pattern": "throat_distinct",
+          "flower.throat_radius": "0.18",
+          "flower.throat_sharpness": "sharp",
+          "flower.sheen_distribution": "uniform",
+          "flower.cuticle_waxiness": "0.72",
+          "leaf.ref_length_mm": 70,
+          "leaf.length_width_ratio": 13.5,
+          "leaf.widest_point": 0.22,
+          "leaf.outline_shape": "linear",
+          "leaf.margin_type": "undulate",
+          "leaf.margin_depth": 0.02,
+          "leaf.margin_frequency": 4,
+          "leaf.curvature_deg": -78,
+          "leaf.secondary_vein_count": 1,
+          "leaf.apex": "caudate",
+          "leaf.base": "attenuate",
+          "stem.internode_length": 0.09,
+          "leaf.count": 2,
+          "leaf.leaf_arrangement": "basal",
+          "inflorescence.inflorescence_type": "cyme",
+          "inflorescence.flower_count": 1,
+          "inflorescence.spread_deg": 60,
+          "inflorescence.axis_length_mm": 18,
+          "flower_density": 0.8,
+          "stem.base_hue": 268,
+          "stem.base_saturation": 0.22,
+          "stem.base_lightness": 0.08,
+          "stem.apex_hue": 282,
+          "stem.apex_lightness": 0.15,
+          "leaf.base_hue": 68,
+          "leaf.base_saturation": 0.2,
+          "leaf.base_lightness": 0.1,
+          "leaf.apex_hue": 38,
+          "leaf.apex_lightness": 0.14,
+          "organ.show_calyx": false,
+          "organ.n_sepal": 3,
+          "organ.calyx_scale": 0.22,
+          "organ.show_stamens": true,
+          "organ.stamen_count": 6,
+          "organ.filament_length_mm": 18,
+          "organ.anther_length_mm": 2.2,
+          "organ.anther_width_mm": 0.8,
+          "organ.show_pistil": true,
+          "organ.ovary_length_mm": 5.5,
+          "organ.ovary_width_mm": 2.6,
+          "organ.style_length_mm": 26,
+          "organ.style_curve": "0.55",
+          "organ.show_pedicel": true,
+          "organ.pedicel_length_mm": 26,
+          "organ.pedicel_bend_deg": 176
+        },
+        "batch": "yijing-001",
+        "slug": "canye_yidi",
+        "concept": "夜最末的一刻，整株只剩一根细弧的杆和两片将枯的细叶，杆尾垂着一滴近乎全黑的花，蜡面反着一点冷光",
+        "seed": 20261129,
+        "generated_at": "2024-08-22T12:05:29Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "liliaceae_bulb",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "yijing-001.json",
+          "life_form": "herb"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/yijing-001.report.json"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "cn": "桃（水蜜桃）",
+  "sci": "Prunus persica (L.) Batsch",
+  "family": "Rosaceae",
+  "life_form": "落叶小乔木（树冠宽广而平展，栽培园多整成开心形）",
+  "leaf_arrangement": "互生（短枝上簇生）",
+  "leaves_per_node": 1,
+  "inflorescence": "花单生，每芽 1 花，先花后叶，无花序轴；花梗极短或几近无梗（腋生单花）",
+  "flower_hue_deg": [
+    332,
+    350
+  ],
+  "ranges": {
+    "plant_height_mm": [
+      3000,
+      4000
+    ],
+    "leaf_length_mm": [
+      70,
+      150
+    ],
+    "leaf_width_mm": [
+      20,
+      35
+    ],
+    "leaf_lw_ratio": [
+      2.6,
+      4.5
+    ],
+    "petiole_mm": [
+      10,
+      20
+    ],
+    "internode_mm": [
+      50,
+      70
+    ],
+    "flower_length_mm": [
+      10,
+      17
+    ],
+    "flowers_per_inflorescence": [
+      1,
+      1
+    ]
+  },
+  "organs": {
+    "stamens": 25,
+    "carpels": 1,
+    "sepals": 5
+  },
+  "flower_density_per_m": 320,
+  "sources": [
+    "《中国植物志》桃 Amygdalus persica L. var. persica（iPlant 植物智全文）https://www.iplant.cn/z/frps/19953 —— 乔木高 3–8 m，树冠宽广而平展；叶长圆披针形/椭圆披针形/倒卵状披针形，长 7–15 cm、宽 2–3.5 cm，先端渐尖、基部宽楔形，边缘具细锯齿或粗锯齿；叶柄长 1–2 cm 常具腺体；花单生、先于叶开放，直径 2.5–3.5 cm，花梗极短或几无梗；萼筒钟形 3–5 mm；花瓣长圆状椭圆形至宽倒卵形、粉红色（罕白色）；雄蕊约 20–30，花药绯红色；花柱几与雄蕊等长或稍短；子房被短柔毛；花期 3–4 月。",
+    "Flora of China（Rosaceae, Amygdalus persica；杭州植物园志书页转录英文原文）http://db.hzbg.cn/hzflora/scan?q=%E6%A1%83 —— Trees 3–8 m, broad horizontally spreading crown; leaf blade 7–15 × 2–3.5 cm, base broadly cuneate, margin finely to coarsely serrate, apex acuminate; petiole 1–2 cm; flowers solitary, opening before leaves, 2–3.5 cm diam., pedicel very short to subsessile; petals pink or white, 1–1.7 × 0.9–1.2 cm; stamens 20–30; ovary pubescent. Fl. Mar–Apr.",
+    "《中国农业百科全书·桃》（中国农科院农业信息研究所词条）http://agri.nais.net.cn/agriculturewiki/terminolog/19ea86d7-d539-11e9-af7d-0242ac110002.html —— 树高 3～5 m；树冠宽广或平展，枝平展有时俯垂；叶长圆披针形或倒卵披针形，叶缘细/粗/钝锯齿；花先于叶开放，每芽 1 花，雌蕊 1，雄蕊多数；自然开心形整形（干高 40 cm，主干上三主枝错落）；多自交结实，北方品种群多以短果枝结果。"
+  ],
+  "notes": "建模对象：3–4 m 栽培结果树（mid 3500 mm）。志书记 3–8 m；取园中低端尺度以压住低模面数/OBJ 体积，冠形取「宽广而平展」的开心形开张冠，up_bias 偏低、分枝角偏大。叶长取志书全幅 7–15 cm（mid 110 mm），叶宽 2–3.5 cm，lwr 2.6–4.5（披针形典型值，区间由 7/3.5=2.0 与 15/2=7.5 反解后取中段）；叶柄 1–2 cm 取 mid 15 mm。花瓣长 1–1.7 cm（FOC 原文 1–1.7 × 0.9–1.2 cm），花径 2.5–3.5 cm ≈ 2×瓣长，故 flower_length_mm 记的是瓣长（引擎 flower.length_mm 语义就是瓣长），花径见本段说明而非另立键。花单生、每芽 1 花、近无梗 ⇒ flower_mode=axillary + organ.pedicel_length_mm=0 + stem.flower_stem.enabled=false（先花后叶，无花序轴）。器官数：雄蕊 20–30 取 25（单轮），雌蕊 1（桃属单心皮、子房上位 1 室），花萼 5。花色粉红（anthocyanin）色相带 332–350°，白花变型罕发不建。叶序互生、每节 1 叶。\n\nengineering_derived 项（志书不载的建模参量）：① 节间 50–70 mm（mid 60）：真实长枝节间 2–3 cm，但引擎不变量「叶长 ≤ 节间×2.6」(plant.coef.leaf_internode_ratio_max) 要求 110 mm 叶至少 42 mm 节间 ⇒ 取 60 mm = 110 ÷ 1.83（在短枝/中庸枝真实范围内，且满足不变量）；② 节数 = 3500 ÷ 60 ≈ 58 节（internode_count × internode_length = axis_length 守恒）；③ 全株花数 = flower_density × ref_mm ÷ 1000 = 320 × 3.5 ≈ 1120 朵（桃「多花」品种的建模目标，非志书数值）；④ 叶密度期望 = 1000 ÷ 60 × 1 ≈ 16.7 片/m（由节间派生）。",
+  "cached": true,
+  "cached_at": "2026-11-10",
+  "wiring_audit": [],
+  "wiring_checked_at": "2026-11-10",
+  "wiring_note": "Rosaceae 骨架维度全部有引擎落点（tools/research_contract.py --with-dimensions 复核）"
+}

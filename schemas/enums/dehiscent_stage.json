@@ -1,0 +1,38 @@
+{
+  "enum_id": "dehiscent_stage",
+  "version": "1.0",
+  "module": "stamen",
+  "description": "开裂状态（§3.3.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "closed",
+      "label_cn": "未开裂",
+      "label_en": "closed",
+      "description": "开裂缝闭合",
+      "program_hint": "开裂缝的张开程度",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "open",
+      "label_cn": "开裂",
+      "label_en": "open",
+      "description": "开裂缝张开",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "discharged",
+      "label_cn": "已散粉",
+      "label_en": "discharged",
+      "description": "花粉已散出",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

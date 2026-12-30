@@ -1,0 +1,47 @@
+{
+  "enum_id": "petal_role",
+  "version": "1.0",
+  "module": "floral",
+  "description": "花瓣角色（§8.10，蝶形花/唇形花）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "standard",
+      "label_cn": "旗瓣",
+      "label_en": "standard",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "wing",
+      "label_cn": "翼瓣",
+      "label_en": "wing",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "keel",
+      "label_cn": "龙骨瓣",
+      "label_en": "keel",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "lip",
+      "label_cn": "唇瓣",
+      "label_en": "lip",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

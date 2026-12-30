@@ -1,0 +1,38 @@
+{
+  "enum_id": "leaf_mode",
+  "version": "1.0",
+  "module": "leaf",
+  "description": "叶的工作流模式：3D 网格叶 / 方片叶（billboard + α cutout）/ 片状低模叶（网格 + α 卡）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/159-quad-leaf-workflow.md",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "mesh",
+      "label_cn": "3D 网格叶",
+      "label_en": "mesh",
+      "description": "按 outline_shape 等参数生成实体网格（默认；PLY 顶点色管线，无贴图）",
+      "program_hint": "build_leaf_lamina",
+      "default": true,
+      "status": "confirmed"
+    },
+    {
+      "value": "quad",
+      "label_cn": "方片叶",
+      "label_en": "quad / billboard",
+      "description": "一张 α-cutout 方片（可十字交叉）+ RGBA 贴图；叶脉等细节由贴图承载，需 OBJ/GLB 导出",
+      "program_hint": "engine/leaf/quad.py::build_leaf_quad",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "blade",
+      "label_cn": "片状低模叶",
+      "label_en": "blade (grid + alpha card)",
+      "description": "极简网格（grid12=12 三角 / grid20=24 三角）承载低频形变（fold/curl/cup/twist），轮廓、锯齿、叶裂、脉纹由 α 卡承担；与高模共享装配，形变体系独立（docs/216）",
+      "program_hint": "engine/leaf/blade.py::build_blade_leaf_mesh",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "enum_id": "pericarp_layer_kind",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/50-fruit-seed.md §3 / §9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "exocarp",
+      "label_cn": "外果皮",
+      "label_en": "exocarp",
+      "description": "最外层薄壳",
+      "program_hint": "最外层颜色层",
+      "default": true
+    },
+    {
+      "value": "mesocarp",
+      "label_cn": "中果皮",
+      "label_en": "mesocarp",
+      "description": "肉质或纤维层",
+      "program_hint": "中间层，厚度影响剖面",
+      "default": false
+    },
+    {
+      "value": "endocarp",
+      "label_cn": "内果皮",
+      "label_en": "endocarp",
+      "description": "内层硬壳（核）",
+      "program_hint": "内层硬壳几何",
+      "default": false
+    }
+  ]
+}

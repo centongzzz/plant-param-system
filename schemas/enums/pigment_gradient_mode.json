@@ -1,0 +1,41 @@
+{
+  "enum_id": "pigment_gradient_mode",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/70 §11",
+  "description": "参数化视觉效果枚举。由 docs/70 §11 数据驱动原则新增。",
+  "values": [
+    {
+      "value": "base_heavy",
+      "label_cn": "基部浓",
+      "label_en": "base heavy",
+      "description": "色素在基部浓度最高，向先端衰减",
+      "program_hint": "w = (1-t)^(1/falloff)",
+      "default": true
+    },
+    {
+      "value": "apex_heavy",
+      "label_cn": "先端浓",
+      "label_en": "apex heavy",
+      "description": "色素在先端浓度最高",
+      "program_hint": "w = t^(1/falloff)",
+      "default": false
+    },
+    {
+      "value": "center_heavy",
+      "label_cn": "中部浓",
+      "label_en": "center heavy",
+      "description": "中段浓度最高",
+      "program_hint": "w = 1-|t-0.5|*2",
+      "default": false
+    },
+    {
+      "value": "uniform",
+      "label_cn": "均匀",
+      "label_en": "uniform",
+      "description": "无梯度",
+      "program_hint": "w = 1",
+      "default": false
+    }
+  ]
+}

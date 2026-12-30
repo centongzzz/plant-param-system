@@ -1,0 +1,89 @@
+{
+  "_readme": "郁金香的**颜色变体表**（几何完全相同，只改色素）。参数含义见 engine/morph/pigment.py：pigment_class 约束色相区间（anthocyanin 250-380° 跨零度 / carotenoid 18-62° / flavonoid 28-78° / betalain 315-375° / achromatic 全域），pigment_pattern 决定分布（uniform / base_heavy / tip_heavy / margin_heavy / vein_heavy / throat_distinct），pigment_concentration 决定浓度。base_color_hsl = 'h,s,l'（度,0-1,0-1）。 另：`throat_depig_strength` 是**喉部去色素**强度（默认 1）——它会把花被片基部漂白，覆盖 base_heavy 的基部色素；要「红基白尖」这类双色必须把它设为 0。 `base_heavy` 的权重下限是 0.15 ⇒ 先端是**淡粉**而非纯白；真正的白尖需要别的机制。",
+  "_base_preset": "tulip",
+  "variants": [
+    {
+      "id": "crimson",
+      "name_cn": "胭脂红（经典）",
+      "params": {
+        "pigment_class": "anthocyanin",
+        "base_color_hsl": "352,0.78,0.50",
+        "pigment_pattern": "tip_heavy",
+        "pigment_concentration": "0.72"
+      }
+    },
+    {
+      "id": "sakura",
+      "name_cn": "樱粉（你调的这套）",
+      "params": {
+        "pigment_class": "anthocyanin",
+        "base_color_hsl": "342,0.58,0.80",
+        "pigment_pattern": "tip_heavy",
+        "pigment_concentration": "0.62"
+      }
+    },
+    {
+      "id": "violet",
+      "name_cn": "紫罗兰",
+      "params": {
+        "pigment_class": "anthocyanin",
+        "base_color_hsl": "288,0.60,0.55",
+        "pigment_pattern": "tip_heavy",
+        "pigment_concentration": "0.68"
+      }
+    },
+    {
+      "id": "burgundy",
+      "name_cn": "酒红（深）",
+      "params": {
+        "pigment_class": "anthocyanin",
+        "base_color_hsl": "346,0.72,0.32",
+        "pigment_pattern": "base_heavy",
+        "pigment_concentration": "0.78"
+      }
+    },
+    {
+      "id": "flame",
+      "name_cn": "红基淡尖（双色渐变）",
+      "params": {
+        "pigment_class": "anthocyanin",
+        "base_color_hsl": "352,0.80,0.55",
+        "pigment_pattern": "base_heavy",
+        "pigment_concentration": "0.80",
+        "throat_depig_strength": "0"
+      }
+    },
+    {
+      "id": "yellow",
+      "name_cn": "明黄（类胡萝卜素）",
+      "params": {
+        "pigment_class": "carotenoid",
+        "base_color_hsl": "50,0.88,0.58",
+        "pigment_pattern": "uniform",
+        "pigment_concentration": "0.80"
+      }
+    },
+    {
+      "id": "orange",
+      "name_cn": "橙（类胡萝卜素）",
+      "params": {
+        "pigment_class": "carotenoid",
+        "base_color_hsl": "26,0.85,0.55",
+        "pigment_pattern": "uniform",
+        "pigment_concentration": "0.78"
+      }
+    },
+    {
+      "id": "cream",
+      "name_cn": "乳白",
+      "params": {
+        "pigment_class": "achromatic",
+        "base_color_hsl": "42,0.14,0.92",
+        "pigment_pattern": "uniform",
+        "pigment_concentration": "0.10"
+      }
+    }
+  ],
+  "seed": 790503,
+  "family": "Liliaceae"
+}

@@ -1,0 +1,54 @@
+{
+  "batch": "anti-houseplant",
+  "creatures": [
+    {
+      "slug": "spin_32",
+      "name_cn": "棘旋51",
+      "recipe": "liliaceae_bulb",
+      "life_form": "herb",
+      "seed": 20260831,
+      "concept": "矮壮、三轮回卷花瓣的洋红旋花，叶厚而宽，不像任何常见盆花",
+      "signature_intent": "三轮回卷 / 洋红 / 宽厚叶",
+      "signature": {
+        "stem.ref_length_mm": 260,
+        "stem.axis_length": 0.85,
+        "stem.diameter_base": 0.05,
+        "stem.diameter_tip": 0.02,
+        "stem.curvature": 0.45,
+        "stem.curvature_direction_deg": 90,
+        "flower.petal_count": 3,
+        "flower.whorls": 3,
+        "flower.whorl_scale_step": "0.55",
+        "flower.whorl_angle_step_deg": "60",
+        "flower.whorl_z_step": "0.18",
+        "flower.opening_angle_deg": 75,
+        "flower.length_mm": 70,
+        "flower.growth_anisotropy": "1.1",
+        "flower.tip_incurvature_deg": -70,
+        "flower.petal_cup_deg": 120,
+        "flower.base_color_hsl": "340,70,30",
+        "flower.pigment_class": "anthocyanin",
+        "flower.pigment_pattern": "uniform",
+        "flower.throat_sharpness": "sharp",
+        "leaf.length_width_ratio": 1.4,
+        "leaf.outline_shape": "ovate",
+        "leaf.margin_type": "undulate",
+        "leaf.margin_depth": 0.12,
+        "leaf.curvature_deg": 18,
+        "stem.internode_length": 0.1,
+        "inflorescence.flower_count": 1,
+        "inflorescence.inflorescence_type": "raceme"
+      },
+      "overrides": {
+        "leaf.count": 4,
+        "flower_scale": 1.0,
+        "flower_workflow": "mesh",
+        "whorl_auto": false,
+        "organ.filament_length_mm": 58,
+        "organ.stamen_count": 3,
+        "leaf.leaf_angle_deg": 55
+      },
+      "notes": "反盆花：三轮小→大回卷、宽叶、矮壮"
+    }
+  ]
+}

@@ -1,0 +1,2518 @@
+{
+  "version": "1.0",
+  "_method": {
+    "registered": "schemas/*.schema.json 属性块键名（flat_owner(load_blocks())）",
+    "wired": "engine/**.py（不含 engine/qa）+ tools/web_preview_server.py 里出现 .键名 或 \"键名\"",
+    "covered": "engine/qa/*.py（不含 param_gate_coverage_check.py 自己）里出现 .键名 或 \"键名\"",
+    "uncovered": "registered ∧ wired ∧ ¬covered（覆盖债）",
+    "regen": "python3 engine/qa/param_gate_coverage_check.py --regen"
+  },
+  "baseline": {
+    "uncovered": [
+      "ad_ab_color_ratio",
+      "anther_attach",
+      "anther_color_hsl",
+      "anther_length_mm",
+      "anther_width_mm",
+      "apex_arrest_length",
+      "apex_arrest_shape",
+      "appendage",
+      "arrest_indent",
+      "auxin_peak_pos",
+      "auxin_spread",
+      "axis_droop_deg",
+      "axis_length_mm",
+      "axis_radius_mm",
+      "axis_shape",
+      "bark_albedo_tex",
+      "bark_uv_map",
+      "base_arrest_shape",
+      "bear_capitulum",
+      "bearing_branch_orders",
+      "bearing_mode",
+      "bearing_nodes",
+      "bearing_ratio",
+      "bend_deg",
+      "bend_direction_deg",
+      "bloom_stage",
+      "bract_color_hsl",
+      "bract_count",
+      "branch_angle",
+      "branch_diameter_order_taper",
+      "buckle_amplitude_gain",
+      "buckle_decay_depth",
+      "buckle_wavelength_ratio",
+      "buckle_wavelength_shrink",
+      "calyx_apex_shape",
+      "calyx_base_shape",
+      "calyx_base_width",
+      "calyx_opening_deg",
+      "calyx_vein_count",
+      "calyx_width_ratio",
+      "capitulum_dome_height_frac",
+      "color_hsl",
+      "color_space",
+      "confidence_summary",
+      "count_distribution",
+      "cup_from_growth_gain",
+      "curl_gap_ratio",
+      "curl_radius_ratio",
+      "curl_start_ratio",
+      "curvature",
+      "curvature_direction_deg",
+      "curve_amplitude",
+      "cuticle_waxiness",
+      "diameter_ratio_base",
+      "diameter_ratio_tip",
+      "diameter_tip",
+      "disc_color_hsl",
+      "disc_floret_lobes",
+      "disc_floret_size_mm",
+      "filament_color_hsl",
+      "filament_curve",
+      "filament_length_mm",
+      "flower_maturity",
+      "gland_dot_count",
+      "global_seed",
+      "growth_adaxial_abaxial_diff",
+      "growth_anisotropy",
+      "growth_edge_exponent",
+      "growth_edge_strain_base",
+      "growth_edge_strain_tip",
+      "hue_jitter",
+      "insertion_radius",
+      "involucre_color_hsl",
+      "involucre_rows",
+      "lateral_growth_bias",
+      "latin",
+      "leaf_max_stations",
+      "leaflet_size",
+      "length_ratio",
+      "length_taper",
+      "longitudinal_bend_pos",
+      "longitudinal_curve",
+      "longitudinal_growth_bias",
+      "margin_activity",
+      "max_branches",
+      "midrib_groove_ratio",
+      "midrib_groove_width",
+      "midrib_pigment",
+      "min_branch_diameter_ratio",
+      "nectary_color_hsl",
+      "nectary_height_mm",
+      "nectary_radius_mm",
+      "node_ring_count",
+      "open_tip",
+      "organ_type",
+      "origin",
+      "ovary_color_hsl",
+      "ovary_length_mm",
+      "ovary_position",
+      "ovary_width_mm",
+      "ovule_count",
+      "ovule_size_mm",
+      "pedicel_color_hsl",
+      "pedicel_radius_mm",
+      "petal_cup_deg",
+      "petal_length_mm",
+      "petal_tip_inward_exp",
+      "petal_tip_inward_ratio",
+      "placentation",
+      "polarity_ad_ab",
+      "quad_cross",
+      "quad_tex",
+      "radial_start_deg",
+      "ray_color_hsl",
+      "ray_floret_count",
+      "ray_floret_length_mm",
+      "ray_floret_width_mm",
+      "ray_whorl_count",
+      "receptacle_color_hsl",
+      "receptacle_height",
+      "receptacle_height_mm",
+      "receptacle_radius_mm",
+      "receptacle_shape",
+      "relax_iters",
+      "roll_gain",
+      "schema_version",
+      "self_rotation_deg",
+      "self_rotation_mode",
+      "spiral_angle_deg",
+      "spread_deg",
+      "spur_anchor_jitter_mm",
+      "spur_anchor_radial_mm",
+      "spur_divergence_jitter_deg",
+      "spur_internode_jitter_mm",
+      "spur_jitter_enable",
+      "spur_pitch_jitter_deg",
+      "spur_scale_gradient",
+      "spur_scale_jitter",
+      "spur_twist_jitter_deg",
+      "stamen_arrangement",
+      "stamen_insertion_ratio",
+      "stamen_whorls",
+      "stem_diameter_profile",
+      "stigma_color_hsl",
+      "stigma_size_mm",
+      "stigma_type",
+      "style_color_hsl",
+      "style_curve",
+      "style_length_mm",
+      "tapered_tip",
+      "thickness_exponent",
+      "thickness_tip_decay",
+      "thickness_tip_ratio",
+      "throat_color_hsl",
+      "throat_irregularity",
+      "throat_radius",
+      "throat_sharpness",
+      "throat_wobble",
+      "tilt_jitter_deg",
+      "tilt_taper",
+      "tip_incurvature_deg",
+      "transverse_curve",
+      "trunk_axial_spacing_mm",
+      "twist_gradient",
+      "value_jitter",
+      "vein_branch_orders",
+      "vein_contrast",
+      "vein_density",
+      "vein_follows_outline",
+      "vein_groove_ratio",
+      "vein_primary_count",
+      "whorl_angle_step_deg",
+      "whorl_auto",
+      "whorl_scale_step",
+      "whorl_tilt_step_deg",
+      "whorl_z_mode",
+      "whorl_z_step",
+      "width_mm",
+      "width_ratio",
+      "wing_width",
+      "wrinkle_amount",
+      "wrinkle_frequency",
+      "zygomorphy"
+    ],
+    "registered": 714,
+    "wired": 482,
+    "uncovered_count": 183,
+    "generated_at": "2026-11-25"
+  },
+  "map": {
+    "abaxial_color": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 36
+    },
+    "aestivation": {
+      "gates": [
+        "perianth_check.py"
+      ],
+      "line": 119
+    },
+    "anisotropy": {
+      "gates": [
+        "leaf_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 49
+    },
+    "anther_color": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 37
+    },
+    "anther_dehiscence": {
+      "gates": [
+        "shape_selfcheck.py"
+      ],
+      "line": 276
+    },
+    "apex": {
+      "gates": [
+        "algo_map_check.py",
+        "assembly_coverage_check.py",
+        "frame_constraint_check.py",
+        "leaf_check.py",
+        "morph_param_check.py",
+        "param_coverage_check.py",
+        "param_effective_check.py",
+        "texture_assert.py"
+      ],
+      "line": 20
+    },
+    "apex_clearance_scale": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-13",
+      "line": 879
+    },
+    "apex_damp_scale": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-13",
+      "line": 879
+    },
+    "appendage_color": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 38
+    },
+    "areoles_present": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 45
+    },
+    "arrangement": {
+      "gates": [
+        "shape_selfcheck.py"
+      ],
+      "line": 268
+    },
+    "asymmetry_amount": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 30
+    },
+    "attachment_type": {
+      "gates": [
+        "assembly_rule_check.py"
+      ],
+      "line": 295
+    },
+    "autumn_color": {
+      "gates": [
+        "leaf_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 50
+    },
+    "axial_spacing_mm": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-10",
+      "line": 528
+    },
+    "axis_length": {
+      "gates": [
+        "shape_selfcheck.py"
+      ],
+      "line": 261
+    },
+    "bark_texture": {
+      "gates": [
+        "param_coverage_check.py",
+        "stem_check.py"
+      ],
+      "line": 57
+    },
+    "base": {
+      "gates": [
+        "algo_map_check.py",
+        "assembly_coverage_check.py",
+        "frame_constraint_check.py",
+        "leaf_check.py",
+        "morph_param_check.py",
+        "param_coverage_check.py",
+        "param_effective_check.py",
+        "shape_selfcheck.py",
+        "texture_assert.py"
+      ],
+      "line": 20
+    },
+    "base_asymmetry_deg": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 30
+    },
+    "base_blotch": {
+      "gates": [
+        "param_coverage_check.py",
+        "stem_check.py"
+      ],
+      "line": 40
+    },
+    "base_color": {
+      "gates": [
+        "param_coverage_check.py",
+        "stem_check.py",
+        "texture_assert.py"
+      ],
+      "line": 35
+    },
+    "base_color_hsl": {
+      "gates": [
+        "shape_selfcheck.py",
+        "texture_assert.py"
+      ],
+      "line": 277
+    },
+    "blend": {
+      "gates": [
+        "leaf_check.py"
+      ],
+      "rule": "G1",
+      "line": 106
+    },
+    "branch_angle_deg": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "rule": "G4b",
+      "line": 426
+    },
+    "branch_diameter_ratio": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "rule": "G17",
+      "line": 992
+    },
+    "branch_length_ratio": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "rule": "G23",
+      "line": 1225
+    },
+    "branch_order": {
+      "gates": [
+        "assembly_invariant_check.py",
+        "flower_check.py"
+      ],
+      "rule": "INV-13",
+      "line": 890
+    },
+    "branch_spacing_mm": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-10",
+      "line": 528
+    },
+    "branching_pattern": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "flower_check.py"
+      ],
+      "line": 255
+    },
+    "bud_arrangement": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "line": 72
+    },
+    "bud_count": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "stem_check.py"
+      ],
+      "line": 262
+    },
+    "bud_length": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "line": 72
+    },
+    "bud_length_mm": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-08",
+      "line": 492
+    },
+    "bud_scale_count": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "line": 71
+    },
+    "bud_shape": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "line": 71
+    },
+    "bud_width": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "line": 72
+    },
+    "bump_scale": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 54
+    },
+    "calyx_color_hsl": {
+      "gates": [
+        "preset_conflict_check.py"
+      ],
+      "line": 111
+    },
+    "calyx_scale": {
+      "gates": [
+        "shape_selfcheck.py"
+      ],
+      "line": 275
+    },
+    "capitulum_radius_mm": {
+      "gates": [
+        "cross_organ_check.py"
+      ],
+      "rule": "A-08",
+      "line": 90
+    },
+    "capitulum_shape": {
+      "gates": [
+        "algo_map_check.py"
+      ],
+      "line": 26
+    },
+    "carpel_count": {
+      "gates": [
+        "shape_selfcheck.py"
+      ],
+      "line": 273
+    },
+    "clearcoat": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "param_coverage_check.py",
+        "stem_check.py"
+      ],
+      "line": 277
+    },
+    "collar_child_scale": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-05",
+      "line": 371
+    },
+    "collar_proud": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-05",
+      "line": 364
+    },
+    "color_apex": {
+      "gates": [
+        "param_coverage_check.py",
+        "stem_check.py",
+        "texture_assert.py"
+      ],
+      "line": 35
+    },
+    "color_attenuation": {
+      "gates": [
+        "param_coverage_check.py",
+        "param_effective_check.py",
+        "texture_assert.py"
+      ],
+      "line": 60
+    },
+    "color_base": {
+      "gates": [
+        "param_coverage_check.py",
+        "texture_assert.py"
+      ],
+      "line": 35
+    },
+    "color_mix": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 40
+    },
+    "color_shift": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 40
+    },
+    "color_variation_noise": {
+      "gates": [
+        "param_coverage_check.py",
+        "stem_check.py"
+      ],
+      "line": 40
+    },
+    "count": {
+      "gates": [
+        "assembly_invariant_check.py",
+        "param_coverage_check.py",
+        "param_driven_check.py",
+        "range_consistency_check.py",
+        "shape_selfcheck.py",
+        "stem_check.py"
+      ],
+      "line": 83
+    },
+    "cross_section": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "stem_check.py"
+      ],
+      "line": 253
+    },
+    "crown_form": {
+      "gates": [
+        "assembly_invariant_check.py",
+        "stem_check.py"
+      ],
+      "line": 911
+    },
+    "crown_height_ratio": {
+      "gates": [
+        "assembly_invariant_check.py",
+        "shape_fingerprint.py",
+        "shape_selfcheck.py",
+        "stem_check.py"
+      ],
+      "line": 910
+    },
+    "crown_mode": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "line": 901
+    },
+    "crown_profile": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "line": 921
+    },
+    "culm": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "species_ranges.py",
+        "stem_check.py"
+      ],
+      "line": 259
+    },
+    "cup_depth": {
+      "gates": [
+        "morph_param_check.py",
+        "param3d_check.py"
+      ],
+      "line": 29
+    },
+    "cup_shape": {
+      "gates": [
+        "algo_map_check.py",
+        "morph_param_check.py"
+      ],
+      "line": 24
+    },
+    "curl_turns": {
+      "gates": [
+        "shape_selfcheck.py"
+      ],
+      "line": 184
+    },
+    "curvature_deg": {
+      "gates": [
+        "leaf_check.py",
+        "shape_selfcheck.py"
+      ],
+      "line": 881
+    },
+    "depth": {
+      "gates": [
+        "leaf_check.py"
+      ],
+      "line": 910
+    },
+    "diameter_base": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "cross_organ_check.py"
+      ],
+      "line": 313
+    },
+    "disable_tropism": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-12",
+      "line": 607
+    },
+    "disc_floret_style": {
+      "gates": [
+        "algo_map_check.py"
+      ],
+      "line": 26
+    },
+    "distribution": {
+      "gates": [
+        "assembly_rule_check.py",
+        "param_coverage_check.py"
+      ],
+      "rule": "A-05",
+      "line": 323
+    },
+    "droop_override_deg": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-09",
+      "line": 514
+    },
+    "edge_attenuation_width": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 61
+    },
+    "edge_band": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 40
+    },
+    "edge_wave_2d": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 32
+    },
+    "enabled": {
+      "gates": [
+        "flower_attach_check.py"
+      ],
+      "line": 103
+    },
+    "epidermal_cell": {
+      "gates": [
+        "algo_map_check.py",
+        "leaf_check.py",
+        "param_coverage_check.py",
+        "param_effective_check.py"
+      ],
+      "line": 21
+    },
+    "face": {
+      "gates": [
+        "algo_map_check.py",
+        "leaf_check.py"
+      ],
+      "line": 24
+    },
+    "family": {
+      "gates": [
+        "preset_conflict_check.py",
+        "shape_selfcheck.py",
+        "species_ranges.py"
+      ],
+      "line": 78
+    },
+    "filament_color": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 37
+    },
+    "flower_count": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "flower_attach_check.py",
+        "flower_check.py",
+        "shape_selfcheck.py"
+      ],
+      "line": 83
+    },
+    "gland_count": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 53
+    },
+    "gloss_size": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 59
+    },
+    "gloss_strength": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 59
+    },
+    "gradient_axis": {
+      "gates": [
+        "algo_map_check.py",
+        "param_coverage_check.py",
+        "texture_assert.py"
+      ],
+      "line": 23
+    },
+    "gradient_strength": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "param_coverage_check.py",
+        "preset_schema_check.py",
+        "stem_check.py",
+        "texture_assert.py"
+      ],
+      "line": 183
+    },
+    "growth_edge_weight_exponent": {
+      "gates": [
+        "morph_param_check.py"
+      ],
+      "line": 43
+    },
+    "habit": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "shape_selfcheck.py",
+        "species_ranges.py",
+        "stem_check.py"
+      ],
+      "line": 254
+    },
+    "has_lenticels": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "line": 543
+    },
+    "has_nodes": {
+      "gates": [
+        "assembly_coverage_check.py"
+      ],
+      "line": 258
+    },
+    "has_rachis": {
+      "gates": [
+        "leaf_check.py"
+      ],
+      "line": 55
+    },
+    "has_root_hairs": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 53
+    },
+    "has_stipules": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "leaf_check.py"
+      ],
+      "line": 217
+    },
+    "has_thorns": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "stem_check.py"
+      ],
+      "line": 260
+    },
+    "height_mm": {
+      "gates": [
+        "shape_fingerprint.py"
+      ],
+      "line": 58
+    },
+    "hilum_color": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 38
+    },
+    "hue_shift_range_deg": {
+      "gates": [
+        "param_coverage_check.py",
+        "param_effective_check.py"
+      ],
+      "line": 63
+    },
+    "immature_color": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 36
+    },
+    "inflorescence_type": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "preset_completeness_check.py",
+        "shape_selfcheck.py"
+      ],
+      "line": 83
+    },
+    "insertion_axis": {
+      "gates": [
+        "assembly_rule_check.py",
+        "flower_attach_check.py",
+        "flower_check.py"
+      ],
+      "rule": "A-02",
+      "line": 210
+    },
+    "insertion_point": {
+      "gates": [
+        "assembly_rule_check.py",
+        "flower_check.py",
+        "leaf_check.py"
+      ],
+      "line": 195
+    },
+    "internode_count": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "assembly_invariant_check.py",
+        "flower_check.py",
+        "shape_selfcheck.py"
+      ],
+      "line": 313
+    },
+    "internode_length": {
+      "gates": [
+        "assembly_invariant_check.py",
+        "flower_check.py",
+        "leaf_check.py",
+        "shape_selfcheck.py"
+      ],
+      "line": 154
+    },
+    "involucre_color": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 38
+    },
+    "is_pinnate_venation": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 45
+    },
+    "is_pith_solid": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "line": 68
+    },
+    "lamina_type": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "leaf_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 174
+    },
+    "leader_droop_deg": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-03",
+      "line": 295
+    },
+    "leader_ratio": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-03",
+      "line": 288
+    },
+    "leaf_angle_deg": {
+      "gates": [
+        "leaf_check.py"
+      ],
+      "line": 52
+    },
+    "leaf_arrangement": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "assembly_invariant_check.py",
+        "assembly_rule_check.py",
+        "leaf_check.py",
+        "range_consistency_check.py",
+        "shape_selfcheck.py"
+      ],
+      "line": 91
+    },
+    "leaf_end_frac": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-08",
+      "line": 475
+    },
+    "leaf_min_order": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-13",
+      "line": 888
+    },
+    "leaf_mode": {
+      "gates": [
+        "mesh_budget_check.py"
+      ],
+      "rule": "R6",
+      "line": 123
+    },
+    "leaf_spacing_mm": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-08",
+      "line": 473
+    },
+    "leaf_surface": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 274
+    },
+    "leaf_texture": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 56
+    },
+    "leaf_thickness": {
+      "gates": [
+        "leaf_check.py"
+      ],
+      "line": 57
+    },
+    "leaflet_count": {
+      "gates": [
+        "leaf_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 56
+    },
+    "length_mm": {
+      "gates": [
+        "shape_selfcheck.py",
+        "stem_check.py"
+      ],
+      "line": 240
+    },
+    "length_peak_u": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-13",
+      "line": 881
+    },
+    "length_width_ratio": {
+      "gates": [
+        "frame_constraint_check.py",
+        "morph_param_check.py",
+        "param_coverage_check.py",
+        "param_effective_check.py",
+        "shape_selfcheck.py",
+        "texture_assert.py"
+      ],
+      "line": 68
+    },
+    "lightness_noise_gain": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 65
+    },
+    "lignified": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "line": 74
+    },
+    "limb_droop_deg": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-13",
+      "line": 880
+    },
+    "limb_len_ratio": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-13",
+      "line": 880
+    },
+    "lobe_count": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "leaf_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 187
+    },
+    "lobe_depth": {
+      "gates": [
+        "leaf_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 50
+    },
+    "lobe_pattern": {
+      "gates": [
+        "leaf_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 56
+    },
+    "lobe_type": {
+      "gates": [
+        "assembly_coverage_check.py"
+      ],
+      "line": 187
+    },
+    "lowpoly": {
+      "gates": [
+        "assembly_invariant_check.py",
+        "card_param_check.py"
+      ],
+      "rule": "INV-07",
+      "line": 437
+    },
+    "margin_curl_angle_deg": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "morph_param_check.py"
+      ],
+      "line": 179
+    },
+    "margin_depth": {
+      "gates": [
+        "param_coverage_check.py",
+        "param_effective_check.py"
+      ],
+      "line": 31
+    },
+    "margin_frequency": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 31
+    },
+    "margin_irregularity": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 32
+    },
+    "margin_type": {
+      "gates": [
+        "algo_map_check.py",
+        "assembly_coverage_check.py",
+        "leaf_check.py",
+        "param_coverage_check.py",
+        "param_effective_check.py",
+        "texture_assert.py"
+      ],
+      "line": 20
+    },
+    "micro_gain": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 54
+    },
+    "micro_lacunarity": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 54
+    },
+    "micro_noise_amplitude": {
+      "gates": [
+        "param_coverage_check.py",
+        "param_effective_check.py",
+        "stem_check.py"
+      ],
+      "line": 51
+    },
+    "micro_noise_frequency": {
+      "gates": [
+        "param_coverage_check.py",
+        "stem_check.py"
+      ],
+      "line": 51
+    },
+    "micro_octaves": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 54
+    },
+    "midrib_count": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 42
+    },
+    "midrib_pigment_strength": {
+      "gates": [
+        "assembly_coverage_check.py"
+      ],
+      "line": 154
+    },
+    "min_branch_diameter_mm": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "rule": "G25",
+      "line": 1307
+    },
+    "mottle_scale_mix": {
+      "gates": [
+        "param_coverage_check.py",
+        "param_effective_check.py"
+      ],
+      "line": 63
+    },
+    "n_sepal": {
+      "gates": [
+        "shape_selfcheck.py"
+      ],
+      "line": 274
+    },
+    "no_side_branches": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-08",
+      "line": 482
+    },
+    "node_trace": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "stem_check.py"
+      ],
+      "line": 257
+    },
+    "normal_strength": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "param_coverage_check.py",
+        "stem_check.py"
+      ],
+      "line": 280
+    },
+    "opening_angle_deg": {
+      "gates": [
+        "perianth_check.py"
+      ],
+      "line": 147
+    },
+    "organ_card_height_tex": {
+      "gates": [
+        "card_param_check.py"
+      ],
+      "line": 28
+    },
+    "organ_card_planes": {
+      "gates": [
+        "card_param_check.py"
+      ],
+      "line": 27
+    },
+    "organ_card_tex": {
+      "gates": [
+        "card_param_check.py"
+      ],
+      "line": 28
+    },
+    "organ_card_width_ratio": {
+      "gates": [
+        "card_param_check.py"
+      ],
+      "line": 27
+    },
+    "organ_code": {
+      "gates": [
+        "assembly_rule_check.py",
+        "morph_param_check.py",
+        "shape_fingerprint.py",
+        "texture_assert.py"
+      ],
+      "line": 293
+    },
+    "organ_render": {
+      "gates": [
+        "card_param_check.py"
+      ],
+      "line": 27
+    },
+    "orientation": {
+      "gates": [
+        "texture_assert.py"
+      ],
+      "line": 443
+    },
+    "outline_noise": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 31
+    },
+    "outline_shape": {
+      "gates": [
+        "algo_map_check.py",
+        "assembly_coverage_check.py",
+        "frame_constraint_check.py",
+        "leaf_check.py",
+        "param_coverage_check.py",
+        "param_effective_check.py",
+        "texture_assert.py"
+      ],
+      "line": 20
+    },
+    "outline_spline": {
+      "gates": [
+        "leaf_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 46
+    },
+    "ovary_color": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 37
+    },
+    "overlap_amount": {
+      "gates": [
+        "perianth_check.py"
+      ],
+      "line": 144
+    },
+    "parent": {
+      "gates": [
+        "algo_map_check.py",
+        "distinctiveness_check.py",
+        "flower_check.py",
+        "frame_constraint_check.py",
+        "leaf_check.py",
+        "mesh_budget_check.py",
+        "param3d_check.py",
+        "param_coverage_check.py",
+        "param_driven_check.py",
+        "param_effective_check.py",
+        "perianth_check.py",
+        "shape_selfcheck.py",
+        "stem_check.py",
+        "vein_check.py"
+      ],
+      "line": 15
+    },
+    "pattern_color": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 48
+    },
+    "pattern_feather": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 48
+    },
+    "pattern_lightness_shift": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 49
+    },
+    "pattern_position": {
+      "gates": [
+        "algo_map_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 23
+    },
+    "pattern_seed": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 49
+    },
+    "pattern_type": {
+      "gates": [
+        "algo_map_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 23
+    },
+    "pedicel_bend_deg": {
+      "gates": [
+        "flower_attach_check.py"
+      ],
+      "line": 72
+    },
+    "pedicel_length_mm": {
+      "gates": [
+        "flower_attach_check.py"
+      ],
+      "line": 71
+    },
+    "peduncle_color": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 38
+    },
+    "periderm_type": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 57
+    },
+    "petal_count": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "perianth_check.py"
+      ],
+      "line": 134
+    },
+    "petal_quad_model": {
+      "gates": [
+        "card_param_check.py"
+      ],
+      "line": 29
+    },
+    "petal_quad_tex": {
+      "gates": [
+        "card_param_check.py"
+      ],
+      "line": 29
+    },
+    "petiole_diameter": {
+      "gates": [
+        "leaf_check.py"
+      ],
+      "line": 59
+    },
+    "petiole_length": {
+      "gates": [
+        "leaf_check.py",
+        "shape_selfcheck.py"
+      ],
+      "line": 58
+    },
+    "petiole_ratio": {
+      "gates": [
+        "leaf_check.py",
+        "shape_selfcheck.py"
+      ],
+      "line": 58
+    },
+    "phase": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 75
+    },
+    "phyllotaxy_angle_deg": {
+      "gates": [
+        "leaf_check.py"
+      ],
+      "line": 51
+    },
+    "pigment_class": {
+      "gates": [
+        "algo_map_check.py",
+        "assembly_coverage_check.py",
+        "morph_param_check.py",
+        "param_coverage_check.py",
+        "texture_assert.py"
+      ],
+      "line": 23
+    },
+    "pigment_concentration": {
+      "gates": [
+        "assembly_coverage_check.py"
+      ],
+      "line": 153
+    },
+    "pigment_darken_amount": {
+      "gates": [
+        "param_coverage_check.py",
+        "param_effective_check.py",
+        "texture_assert.py"
+      ],
+      "line": 64
+    },
+    "pigment_gradient_falloff": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 64
+    },
+    "pigment_gradient_mode": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 63
+    },
+    "pigment_pattern": {
+      "gates": [
+        "assembly_coverage_check.py"
+      ],
+      "line": 152
+    },
+    "pigment_saturate_amount": {
+      "gates": [
+        "param_coverage_check.py",
+        "texture_assert.py"
+      ],
+      "line": 64
+    },
+    "pollen_color": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 49
+    },
+    "pubescence_density": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "line": 558
+    },
+    "pubescence_length": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "line": 559
+    },
+    "quad_planes": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "line": 591
+    },
+    "rachis_length": {
+      "gates": [
+        "leaf_check.py"
+      ],
+      "line": 55
+    },
+    "radial_jitter_deg": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "rule": "G4a",
+      "line": 406
+    },
+    "radial_step_deg": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "rule": "G5",
+      "line": 446
+    },
+    "ref_length_mm": {
+      "gates": [
+        "assembly_invariant_check.py",
+        "assembly_rule_check.py",
+        "cross_organ_check.py",
+        "flower_attach_check.py",
+        "flower_check.py",
+        "leaf_check.py",
+        "shape_selfcheck.py",
+        "stem_check.py"
+      ],
+      "line": 155
+    },
+    "reticulation_density": {
+      "gates": [
+        "morph_param_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 56
+    },
+    "rib_count": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "stem_check.py"
+      ],
+      "line": 242
+    },
+    "rib_depth_ratio": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "rule": "G2",
+      "line": 274
+    },
+    "ribbon_axial_spacing_mm": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "rule": "G24",
+      "line": 1258
+    },
+    "ribbon_diameter_mm": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "rule": "G24",
+      "line": 1257
+    },
+    "ring_count": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "line": 70
+    },
+    "ring_width_ratio": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "line": 70
+    },
+    "ripe_color": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 36
+    },
+    "root_hair_density": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 53
+    },
+    "root_hair_length": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 53
+    },
+    "roughness": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "leaf_check.py",
+        "param_coverage_check.py",
+        "param_effective_check.py"
+      ],
+      "line": 276
+    },
+    "saturation_noise_gain": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 65
+    },
+    "scaffold_band": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-13",
+      "line": 866
+    },
+    "scale": {
+      "gates": [
+        "assembly_rule_check.py",
+        "diagnose.py",
+        "flower_attach_check.py",
+        "param_coverage_check.py",
+        "shape_selfcheck.py",
+        "stem_check.py"
+      ],
+      "rule": "A-06",
+      "line": 333
+    },
+    "scale_jitter": {
+      "gates": [
+        "assembly_rule_check.py"
+      ],
+      "rule": "A-06",
+      "line": 333
+    },
+    "secondary_vein_angle_deg": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 42
+    },
+    "secondary_vein_count": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 181
+    },
+    "secondary_vein_density": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 42
+    },
+    "seed": {
+      "gates": [
+        "flower_check.py",
+        "preset_completeness_check.py",
+        "range_consistency_check.py"
+      ],
+      "rule": "G4",
+      "line": 144
+    },
+    "sheen_distribution": {
+      "gates": [
+        "algo_map_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 22
+    },
+    "show_bract": {
+      "gates": [
+        "assembly_coverage_check.py"
+      ],
+      "line": 117
+    },
+    "show_calyx": {
+      "gates": [
+        "assembly_coverage_check.py"
+      ],
+      "line": 116
+    },
+    "show_nectary": {
+      "gates": [
+        "assembly_coverage_check.py"
+      ],
+      "line": 117
+    },
+    "show_ovules": {
+      "gates": [
+        "assembly_coverage_check.py"
+      ],
+      "line": 117
+    },
+    "show_pedicel": {
+      "gates": [
+        "assembly_coverage_check.py"
+      ],
+      "line": 117
+    },
+    "show_pistil": {
+      "gates": [
+        "assembly_coverage_check.py"
+      ],
+      "line": 116
+    },
+    "show_receptacle": {
+      "gates": [
+        "assembly_coverage_check.py"
+      ],
+      "line": 116
+    },
+    "show_stamens": {
+      "gates": [
+        "assembly_coverage_check.py"
+      ],
+      "line": 116
+    },
+    "spine_count": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "line": 73
+    },
+    "spine_length": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "line": 73
+    },
+    "spine_lignified": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "line": 69
+    },
+    "spine_position": {
+      "gates": [
+        "stem_check.py"
+      ],
+      "line": 69
+    },
+    "spot_color": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 47
+    },
+    "spot_count": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 47
+    },
+    "spot_shape": {
+      "gates": [
+        "algo_map_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 24
+    },
+    "spot_size": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 47
+    },
+    "spur_angle_deg": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "line": 340
+    },
+    "spur_diameter_ratio": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-04",
+      "line": 333
+    },
+    "spur_internode_mm": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-04",
+      "line": 320
+    },
+    "spur_leaf_per_node": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-11",
+      "line": 584
+    },
+    "spur_level": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "line": 347
+    },
+    "spur_nodes": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-04",
+      "line": 312
+    },
+    "spur_noise_mm": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-11",
+      "line": 577
+    },
+    "spur_spacing_mm": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-11",
+      "line": 563
+    },
+    "spur_stem_mesh": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-11",
+      "line": 570
+    },
+    "sss_edge_exponent": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 61
+    },
+    "sss_edge_gain": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 61
+    },
+    "sss_strength": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 278
+    },
+    "sss_tint": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 59
+    },
+    "stable_skeleton": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-09",
+      "line": 513
+    },
+    "stamen_count": {
+      "gates": [
+        "preset_deadkey_audit.py",
+        "shape_selfcheck.py"
+      ],
+      "line": 8
+    },
+    "start_ratio": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-13",
+      "line": 867
+    },
+    "stem_surface": {
+      "gates": [
+        "param_coverage_check.py",
+        "stem_check.py"
+      ],
+      "line": 57
+    },
+    "stigma_color": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 38
+    },
+    "stipule_direction": {
+      "gates": [
+        "leaf_check.py"
+      ],
+      "line": 54
+    },
+    "stipule_length": {
+      "gates": [
+        "leaf_check.py"
+      ],
+      "line": 53
+    },
+    "stipule_width": {
+      "gates": [
+        "leaf_check.py"
+      ],
+      "line": 54
+    },
+    "striation_direction": {
+      "gates": [
+        "algo_map_check.py",
+        "param_coverage_check.py",
+        "param_effective_check.py"
+      ],
+      "line": 22
+    },
+    "stripe_direction": {
+      "gates": [
+        "algo_map_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 24
+    },
+    "stripe_spacing": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 48
+    },
+    "stripe_width": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 48
+    },
+    "style_color": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 37
+    },
+    "sub_branch_length_ratio": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-10",
+      "line": 546
+    },
+    "surface_noise_on_roughness": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 56
+    },
+    "surface_quality": {
+      "gates": [
+        "algo_map_check.py",
+        "param_coverage_check.py",
+        "stem_check.py"
+      ],
+      "line": 21
+    },
+    "symmetry": {
+      "gates": [
+        "algo_map_check.py",
+        "assembly_coverage_check.py",
+        "leaf_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 20
+    },
+    "symmetry_axis_x": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 30
+    },
+    "tendril_count": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "stem_check.py"
+      ],
+      "line": 261
+    },
+    "terminal_bud": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-08",
+      "line": 490
+    },
+    "thickness": {
+      "gates": [
+        "param3d_check.py",
+        "param_coverage_check.py",
+        "stem_check.py"
+      ],
+      "line": 115
+    },
+    "thickness_center_mm": {
+      "gates": [
+        "morph_param_check.py"
+      ],
+      "line": 54
+    },
+    "tilt_deg": {
+      "gates": [
+        "perianth_check.py",
+        "shape_fingerprint.py",
+        "stem_check.py"
+      ],
+      "line": 115
+    },
+    "tint": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 40
+    },
+    "translucency": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 279
+    },
+    "translucent_tint": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 36
+    },
+    "transverse_curl": {
+      "gates": [
+        "morph_param_check.py"
+      ],
+      "line": 33
+    },
+    "trichome_density": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 52
+    },
+    "trichome_length": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 52
+    },
+    "trichome_type": {
+      "gates": [
+        "algo_map_check.py",
+        "assembly_coverage_check.py",
+        "param_coverage_check.py",
+        "stem_check.py"
+      ],
+      "line": 22
+    },
+    "twig_sides": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-10",
+      "line": 539
+    },
+    "twist": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 73
+    },
+    "up_bias": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-06",
+      "line": 394
+    },
+    "up_bias_jitter": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-06",
+      "line": 401
+    },
+    "uv_mode": {
+      "gates": [
+        "leaf_check.py"
+      ],
+      "line": 47
+    },
+    "variegation": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 49
+    },
+    "vein_angle_jitter": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 68
+    },
+    "vein_branch_count": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 44
+    },
+    "vein_branching": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 44
+    },
+    "vein_bump_strength": {
+      "gates": [
+        "param_coverage_check.py",
+        "param_effective_check.py"
+      ],
+      "line": 44
+    },
+    "vein_color": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 43
+    },
+    "vein_color_mode": {
+      "gates": [
+        "algo_map_check.py",
+        "param_coverage_check.py"
+      ],
+      "line": 21
+    },
+    "vein_count_multiplier": {
+      "gates": [
+        "morph_param_check.py",
+        "param_coverage_check.py",
+        "param_effective_check.py"
+      ],
+      "line": 56
+    },
+    "vein_curvature": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 68
+    },
+    "vein_edge_fade": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 67
+    },
+    "vein_fade_exponent": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 67
+    },
+    "vein_fade_mode": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 67
+    },
+    "vein_intensity_jitter": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 68
+    },
+    "vein_opacity": {
+      "gates": [
+        "param_coverage_check.py",
+        "param_effective_check.py"
+      ],
+      "line": 43
+    },
+    "vein_width": {
+      "gates": [
+        "param_coverage_check.py",
+        "param_effective_check.py"
+      ],
+      "line": 43
+    },
+    "velvet_sheen": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 59
+    },
+    "venation": {
+      "gates": [
+        "algo_map_check.py",
+        "assembly_coverage_check.py",
+        "leaf_check.py",
+        "morph_param_check.py",
+        "param_coverage_check.py",
+        "param_effective_check.py",
+        "stem_check.py"
+      ],
+      "line": 21
+    },
+    "version": {
+      "gates": [
+        "distinctiveness_check.py"
+      ],
+      "line": 93
+    },
+    "wart_count": {
+      "gates": [
+        "param_coverage_check.py"
+      ],
+      "line": 53
+    },
+    "whip_leaf_spacing_mm": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-02",
+      "line": 262
+    },
+    "whip_ratio": {
+      "gates": [
+        "assembly_invariant_check.py"
+      ],
+      "rule": "INV-02",
+      "line": 255
+    },
+    "whorl_arrangement": {
+      "gates": [
+        "assembly_rule_check.py"
+      ],
+      "line": 278
+    },
+    "whorls": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "assembly_rule_check.py",
+        "perianth_check.py"
+      ],
+      "line": 134
+    },
+    "widest_point": {
+      "gates": [
+        "morph_param_check.py",
+        "param3d_check.py",
+        "param_coverage_check.py",
+        "param_effective_check.py"
+      ],
+      "line": 35
+    },
+    "width_envelope": {
+      "gates": [
+        "leaf_check.py",
+        "param_coverage_check.py",
+        "texture_assert.py"
+      ],
+      "line": 46
+    },
+    "woodiness": {
+      "gates": [
+        "assembly_coverage_check.py",
+        "species_ranges.py",
+        "stem_check.py"
+      ],
+      "line": 256
+    }
+  },
+  "declared_dead": {
+    "abaxial_difference": "待接线：引擎未消费（登记于 leaf.schema.json、petal.schema.json）",
+    "anther_attachment": "未实现器官（stamen）：引擎无对应器官生成器",
+    "anther_dehiscence": "未实现器官（anther）：引擎无对应器官生成器",
+    "anther_length": "未实现器官（anther、stamen）：引擎无对应器官生成器",
+    "anther_pollen_color": "未实现器官（anther）：引擎无对应器官生成器",
+    "anther_position": "未实现器官（anther、stamen）：引擎无对应器官生成器",
+    "anther_shape": "未实现器官（anther、stamen）：引擎无对应器官生成器",
+    "anther_width": "未实现器官（anther、stamen）：引擎无对应器官生成器",
+    "apex_feature": "未实现器官（fruit）：引擎无对应器官生成器",
+    "appendage_length": "未实现器官（seed）：引擎无对应器官生成器",
+    "appendage_type": "未实现器官（fruit）：引擎无对应器官生成器",
+    "appendage_width": "未实现器官（seed）：引擎无对应器官生成器",
+    "aril_coverage": "未实现器官（seed）：引擎无对应器官生成器",
+    "aril_present": "未实现器官（seed）：引擎无对应器官生成器",
+    "attachment_angle_deg": "待接线：引擎未消费（登记于 bract.schema.json、bud.schema.json、bulb.schema.json、corm.schema.json、filament.schema.json、floret.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ligule.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、sepal.schema.json、stamen.schema.json、stem.schema.json、tendril.schema.json、tepal.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "awn_length": "未实现器官（fruit）：引擎无对应器官生成器",
+    "axis_diameter": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "axis_spline": "待接线：引擎未消费（登记于 bulb.schema.json、corm.schema.json、inflorescence.schema.json、rhizome.schema.json、root.schema.json、stem.schema.json、tendril.schema.json、thorn.schema.json、tuber.schema.json）",
+    "base_feature": "未实现器官（fruit）：引擎无对应器官生成器",
+    "beak_length": "未实现器官（fruit）：引擎无对应器官生成器",
+    "billboard_cross_count": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "branch_count_primary": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "branch_count_total": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "branch_depth": "未实现器官（root）：引擎无对应器官生成器",
+    "branch_levels": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "branching_level_count": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "bud_opening_degree": "待接线：引擎未消费（登记于 bud.schema.json）",
+    "bud_overlap": "待接线：引擎未消费（登记于 bud.schema.json）",
+    "budding": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "budding_phenology": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "bulb_shape": "未实现器官（bulb）：引擎无对应器官生成器",
+    "carpel_fusion": "未实现器官（carpel）：引擎无对应器官生成器",
+    "caruncle_size": "未实现器官（seed）：引擎无对应器官生成器",
+    "chinese": "待接线：引擎未消费（登记于 anther.schema.json、bud.schema.json、bulb.schema.json、carpel.schema.json、corm.schema.json、corolla_tube.schema.json、filament.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ovary.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、stamen.schema.json、stem.schema.json、stigma.schema.json、style.schema.json、tendril.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "cone_shape": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "corm_shape": "未实现器官（corm）：引擎无对应器官生成器",
+    "cotyledon_count": "未实现器官（seed）：引擎无对应器官生成器",
+    "created_at": "待接线：引擎未消费（登记于 anther.schema.json、bud.schema.json、bulb.schema.json、carpel.schema.json、corm.schema.json、corolla_tube.schema.json、filament.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ovary.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、stamen.schema.json、stem.schema.json、stigma.schema.json、style.schema.json、tendril.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "crown_density": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "crown_length": "未实现器官（fruit）：引擎无对应器官生成器",
+    "crown_shape": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "crown_width_ratio": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "cultivar": "待接线：引擎未消费（登记于 anther.schema.json、bud.schema.json、bulb.schema.json、carpel.schema.json、corm.schema.json、corolla_tube.schema.json、filament.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ovary.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、stamen.schema.json、stem.schema.json、stigma.schema.json、style.schema.json、tendril.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "deciduous_end_doy": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "deciduous_start_doy": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "dehiscence": "未实现器官（fruit）：引擎无对应器官生成器",
+    "dehiscence_count": "未实现器官（fruit）：引擎无对应器官生成器",
+    "dehiscence_mode": "未实现器官（stamen）：引擎无对应器官生成器",
+    "dehiscent_stage": "未实现器官（anther、stamen）：引擎无对应器官生成器",
+    "density": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "deprecated_aliases": "待接线：引擎未消费（登记于 fruit.schema.json、inflorescence.schema.json、leaf.schema.json、petal.schema.json、root.schema.json、seed.schema.json、stem.schema.json、whole_plant.schema.json）",
+    "depression_depth": "未实现器官（fruit）：引擎无对应器官生成器",
+    "detachment_notes": "待接线：引擎未消费（登记于 bract.schema.json、bud.schema.json、bulb.schema.json、corm.schema.json、filament.schema.json、floret.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ligule.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、sepal.schema.json、stamen.schema.json、stem.schema.json、tendril.schema.json、tepal.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "disc_floret_count": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "disc_floret_size": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "dormancy": "未实现器官（seed）：引擎无对应器官生成器",
+    "embryo_type": "未实现器官（seed）：引擎无对应器官生成器",
+    "endosperm_type": "未实现器官（seed）：引擎无对应器官生成器",
+    "eye_count": "未实现器官（bulb、corm、tuber）：引擎无对应器官生成器",
+    "false_septum": "未实现器官（fruit）：引擎无对应器官生成器",
+    "fiber_root_count": "未实现器官（root）：引擎无对应器官生成器",
+    "filament_curvature": "未实现器官（filament、stamen）：引擎无对应器官生成器",
+    "filament_curvature_direction_deg": "未实现器官（filament、stamen）：引擎无对应器官生成器",
+    "filament_diameter": "未实现器官（filament、stamen）：引擎无对应器官生成器",
+    "filament_length": "未实现器官（filament、stamen）：引擎无对应器官生成器",
+    "fleshy_layer_thickness": "未实现器官（fruit）：引擎无对应器官生成器",
+    "floral_formula": "待接线：引擎未消费（登记于 flower.schema.json）",
+    "floret_length": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "floret_type": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "floret_width": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "flower_density_per_length": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "flower_diameter": "待接线：引擎未消费（登记于 flower.schema.json）",
+    "flower_diameter_ratio": "待接线：引擎未消费（登记于 flower.schema.json）",
+    "flower_height": "待接线：引擎未消费（登记于 flower.schema.json）",
+    "flower_profile_ref": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "flower_size": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "flower_symmetry": "待接线：引擎未消费（登记于 flower.schema.json）",
+    "flowering": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "flowering_end_doy": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "flowering_order": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "flowering_period_days": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "flowering_phenology": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "flowering_start_doy": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "fruit_appendage": "未实现器官（fruit）：引擎无对应器官生成器",
+    "fruit_profile_ref": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "fruit_texture": "未实现器官（fruit）：引擎无对应器官生成器",
+    "fruit_type": "未实现器官（fruit）：引擎无对应器官生成器",
+    "fruiting_start_doy": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "genus": "待接线：引擎未消费（登记于 anther.schema.json、bud.schema.json、bulb.schema.json、carpel.schema.json、corm.schema.json、corolla_tube.schema.json、filament.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ovary.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、stamen.schema.json、stem.schema.json、stigma.schema.json、style.schema.json、tendril.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "growth_form_3d": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "growth_stage": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "has_bloom": "未实现器官（fruit）：引擎无对应器官生成器",
+    "has_caruncle": "未实现器官（seed）：引擎无对应器官生成器",
+    "has_false_septum": "未实现器官（fruit）：引擎无对应器官生成器",
+    "has_involucre": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "has_periderm": "未实现器官（root）：引擎无对应器官生成器",
+    "has_persistent_calyx": "未实现器官（fruit）：引擎无对应器官生成器",
+    "has_raphe": "未实现器官（seed）：引擎无对应器官生成器",
+    "has_root_cap": "未实现器官（root）：引擎无对应器官生成器",
+    "has_root_nodules": "未实现器官（root）：引擎无对应器官生成器",
+    "hilum_length_ratio": "未实现器官（seed）：引擎无对应器官生成器",
+    "hilum_position": "未实现器官（seed）：引擎无对应器官生成器",
+    "hilum_type": "未实现器官（seed）：引擎无对应器官生成器",
+    "horseshoe_shape": "未实现器官（fruit）：引擎无对应器官生成器",
+    "identification_priority": "待接线：引擎未消费（登记于 anther.schema.json、bud.schema.json、bulb.schema.json、carpel.schema.json、corm.schema.json、corolla_tube.schema.json、filament.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ovary.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、stamen.schema.json、stem.schema.json、stigma.schema.json、style.schema.json、tendril.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "imbricate_angle_deg": "待接线：引擎未消费（登记于 bud.schema.json）",
+    "imbricate_count": "待接线：引擎未消费（登记于 bud.schema.json）",
+    "inflorescence_axis_pattern": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "inflorescence_branch_levels": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "inflorescence_diameter": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "inflorescence_length": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "inflorescence_open_order": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "inflorescence_unit_count": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "inflorescence_unit_size_ratio": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "involucre_bract_count": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "is_detachable": "待接线：引擎未消费（登记于 bract.schema.json、bud.schema.json、bulb.schema.json、corm.schema.json、filament.schema.json、floret.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ligule.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、sepal.schema.json、stamen.schema.json、stem.schema.json、tendril.schema.json、tepal.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "is_free": "待接线：引擎未消费（登记于 bract.schema.json、bud.schema.json、bulb.schema.json、corm.schema.json、filament.schema.json、floret.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ligule.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、sepal.schema.json、stamen.schema.json、stem.schema.json、tendril.schema.json、tepal.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "lateral_root_angle_deg": "未实现器官（root）：引擎无对应器官生成器",
+    "lateral_root_density": "未实现器官（root）：引擎无对应器官生成器",
+    "leaf_density_per_length": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "leaf_fall_start_doy": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "leaf_persistence": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "leaf_profile_ref": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "leaf_scar_shape": "待接线：引擎未消费（登记于 stem.schema.json）",
+    "leafing": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "leafing_phenology": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "license": "待接线：引擎未消费（登记于 anther.schema.json、bud.schema.json、bulb.schema.json、carpel.schema.json、corm.schema.json、corolla_tube.schema.json、filament.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ovary.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、stamen.schema.json、stem.schema.json、stigma.schema.json、style.schema.json、tendril.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "lignification": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "lobe_attachment_count": "未实现器官（corolla_tube）：引擎无对应器官生成器",
+    "locule_count": "未实现器官（carpel、fruit、ovary）：引擎无对应器官生成器",
+    "longitudinal_curve_spec": "待接线：引擎未消费（登记于 petal.schema.json）",
+    "mass_mg": "待接线：引擎未消费（登记于 anther.schema.json、bud.schema.json、bulb.schema.json、carpel.schema.json、corm.schema.json、corolla_tube.schema.json、filament.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ovary.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、stamen.schema.json、stem.schema.json、stigma.schema.json、style.schema.json、tendril.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "micropyle_position": "未实现器官（seed）：引擎无对应器官生成器",
+    "micropyle_type": "未实现器官（seed）：引擎无对应器官生成器",
+    "nipple_length": "未实现器官（fruit）：引擎无对应器官生成器",
+    "nodule_count": "未实现器官（root）：引擎无对应器官生成器",
+    "notes": "待接线：引擎未消费（登记于 anther.schema.json、bud.schema.json、bulb.schema.json、carpel.schema.json、corm.schema.json、corolla_tube.schema.json、filament.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ovary.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、stamen.schema.json、stem.schema.json、stigma.schema.json、style.schema.json、tendril.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "opening_degree": "待接线：引擎未消费（登记于 bud.schema.json）",
+    "organ_note": "待接线：引擎未消费（登记于 anther.schema.json、bud.schema.json、bulb.schema.json、carpel.schema.json、corm.schema.json、corolla_tube.schema.json、filament.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ovary.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、stamen.schema.json、stem.schema.json、stigma.schema.json、style.schema.json、tendril.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "organ_refs": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "ovary_layers": "未实现器官（ovary）：引擎无对应器官生成器",
+    "ovary_length": "未实现器官（carpel、ovary）：引擎无对应器官生成器",
+    "ovary_shape": "未实现器官（carpel、ovary）：引擎无对应器官生成器",
+    "ovary_width": "未实现器官（carpel、ovary）：引擎无对应器官生成器",
+    "parent_organ_code": "待接线：引擎未消费（登记于 bract.schema.json、bud.schema.json、bulb.schema.json、corm.schema.json、filament.schema.json、floret.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ligule.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、sepal.schema.json、stamen.schema.json、stem.schema.json、tendril.schema.json、tepal.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "pedicel_curvature": "未实现器官（pedicel）：引擎无对应器官生成器",
+    "pedicel_diameter": "未实现器官（fruit、pedicel）：引擎无对应器官生成器",
+    "pedicel_length": "待接线：引擎未消费（登记于 fruit.schema.json、inflorescence.schema.json、pedicel.schema.json）",
+    "pedicel_orientation": "未实现器官（pedicel）：引擎无对应器官生成器",
+    "pedicel_surface_texture": "未实现器官（pedicel）：引擎无对应器官生成器",
+    "perforate": "未实现器官（fruit）：引擎无对应器官生成器",
+    "pericarp_thickness": "未实现器官（fruit）：引擎无对应器官生成器",
+    "persistent_calyx": "未实现器官（fruit）：引擎无对应器官生成器",
+    "petal_quad_model": "待接线：引擎未消费（登记于 flower.schema.json）",
+    "placenta_type": "未实现器官（carpel、ovary）：引擎无对应器官生成器",
+    "plant_habit": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "pollen_presence": "未实现器官（anther、stamen）：引擎无对应器官生成器",
+    "pollen_release_mode": "未实现器官（stamen）：引擎无对应器官生成器",
+    "pollen_texture": "未实现器官（anther、stamen）：引擎无对应器官生成器",
+    "pore_count": "未实现器官（fruit）：引擎无对应器官生成器",
+    "ray_floret_length": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "ray_floret_width": "待接线：引擎未消费（登记于 inflorescence.schema.json）",
+    "receptacle_diameter": "待接线：引擎未消费（登记于 inflorescence.schema.json、receptacle.schema.json）",
+    "receptacle_surface_texture": "未实现器官（receptacle）：引擎无对应器官生成器",
+    "rhizome_node_spacing": "未实现器官（rhizome）：引擎无对应器官生成器",
+    "rhizome_scale_count": "未实现器官（rhizome）：引擎无对应器官生成器",
+    "rhizome_shape": "未实现器官（rhizome）：引擎无对应器官生成器",
+    "rib_height_ratio": "未实现器官（fruit）：引擎无对应器官生成器",
+    "root_profile_ref": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "root_shape": "未实现器官（root）：引擎无对应器官生成器",
+    "root_surface": "未实现器官（root）：引擎无对应器官生成器",
+    "root_system_type": "未实现器官（root）：引擎无对应器官生成器",
+    "root_tip_type": "未实现器官（root）：引擎无对应器官生成器",
+    "scale_arrangement": "未实现器官（bulb）：引擎无对应器官生成器",
+    "scale_count": "未实现器官（bulb）：引擎无对应器官生成器",
+    "scaly_bark": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "seed_coat_thickness": "未实现器官（seed）：引擎无对应器官生成器",
+    "seed_count": "未实现器官（fruit）：引擎无对应器官生成器",
+    "seed_count_per_fruit": "未实现器官（seed）：引擎无对应器官生成器",
+    "seed_count_per_unit": "未实现器官（fruit）：引擎无对应器官生成器",
+    "seed_profile_ref": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "seed_shape": "未实现器官（seed）：引擎无对应器官生成器",
+    "seed_texture": "未实现器官（seed）：引擎无对应器官生成器",
+    "shape_spline": "未实现器官（seed）：引擎无对应器官生成器",
+    "spine_shape": "未实现器官（thorn）：引擎无对应器官生成器",
+    "spread_radius": "未实现器官（root）：引擎无对应器官生成器",
+    "stem_profile_ref": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "stigma_papillae": "未实现器官（carpel、stigma）：引擎无对应器官生成器",
+    "stigma_position": "未实现器官（carpel、stigma）：引擎无对应器官生成器",
+    "stigma_shape": "未实现器官（carpel、stigma）：引擎无对应器官生成器",
+    "stigma_surface": "未实现器官（stigma）：引擎无对应器官生成器",
+    "stipule_present": "待接线：引擎未消费（登记于 leaf.schema.json）",
+    "stipule_scar_present": "待接线：引擎未消费（登记于 stem.schema.json）",
+    "stipule_shape": "待接线：引擎未消费（登记于 leaf.schema.json）",
+    "stone_thickness": "未实现器官（fruit）：引擎无对应器官生成器",
+    "striated_bark": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "style_curvature": "未实现器官（style）：引擎无对应器官生成器",
+    "style_diameter": "未实现器官（carpel、style）：引擎无对应器官生成器",
+    "style_length": "未实现器官（carpel、style）：引擎无对应器官生成器",
+    "style_split_count": "未实现器官（carpel、style）：引擎无对应器官生成器",
+    "surface_spline": "未实现器官（fruit）：引擎无对应器官生成器",
+    "tags": "待接线：引擎未消费（登记于 anther.schema.json、bud.schema.json、bulb.schema.json、carpel.schema.json、corm.schema.json、corolla_tube.schema.json、filament.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ovary.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、stamen.schema.json、stem.schema.json、stigma.schema.json、style.schema.json、tendril.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "taper_ratio": "待接线：引擎未消费（登记于 bulb.schema.json、corm.schema.json、rhizome.schema.json、root.schema.json、stem.schema.json、tendril.schema.json、thorn.schema.json、tuber.schema.json）",
+    "taproot_ratio": "未实现器官（root）：引擎无对应器官生成器",
+    "taxon_code": "待接线：引擎未消费（登记于 anther.schema.json、bud.schema.json、bulb.schema.json、carpel.schema.json、corm.schema.json、corolla_tube.schema.json、filament.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ovary.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、stamen.schema.json、stem.schema.json、stigma.schema.json、style.schema.json、tendril.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "taxon_code_system": "待接线：引擎未消费（登记于 anther.schema.json、bud.schema.json、bulb.schema.json、carpel.schema.json、corm.schema.json、corolla_tube.schema.json、filament.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ovary.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、stamen.schema.json、stem.schema.json、stigma.schema.json、style.schema.json、tendril.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "tendril_branch_angle_deg": "未实现器官（tendril）：引擎无对应器官生成器",
+    "tendril_branch_count": "未实现器官（tendril）：引擎无对应器官生成器",
+    "tendril_coil_count": "未实现器官（tendril）：引擎无对应器官生成器",
+    "tendril_coil_direction": "未实现器官（tendril）：引擎无对应器官生成器",
+    "tendril_coil_radius": "未实现器官（tendril）：引擎无对应器官生成器",
+    "tendril_coil_tightness": "未实现器官（tendril）：引擎无对应器官生成器",
+    "tendril_diameter": "未实现器官（tendril）：引擎无对应器官生成器",
+    "tendril_length": "未实现器官（tendril）：引擎无对应器官生成器",
+    "transverse_curve_spec": "待接线：引擎未消费（登记于 petal.schema.json）",
+    "trunk_diameter_ratio": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "trunk_height_ratio": "待接线：引擎未消费（登记于 whole_plant.schema.json）",
+    "tube_apex_diameter": "未实现器官（corolla_tube）：引擎无对应器官生成器",
+    "tube_base_diameter": "未实现器官（corolla_tube）：引擎无对应器官生成器",
+    "tube_length": "未实现器官（corolla_tube）：引擎无对应器官生成器",
+    "tube_shape": "未实现器官（corolla_tube）：引擎无对应器官生成器",
+    "tube_spiral_angle_deg": "未实现器官（corolla_tube）：引擎无对应器官生成器",
+    "tuber_shape": "未实现器官（tuber）：引擎无对应器官生成器",
+    "umbilicus_type": "未实现器官（fruit）：引擎无对应器官生成器",
+    "unit_count": "未实现器官（fruit）：引擎无对应器官生成器",
+    "unit_fusion_type": "未实现器官（fruit）：引擎无对应器官生成器",
+    "updated_at": "待接线：引擎未消费（登记于 anther.schema.json、bud.schema.json、bulb.schema.json、carpel.schema.json、corm.schema.json、corolla_tube.schema.json、filament.schema.json、flower.schema.json、fruit.schema.json、inflorescence.schema.json、leaf.schema.json、ovary.schema.json、pedicel.schema.json、petal.schema.json、receptacle.schema.json、rhizome.schema.json、root.schema.json、seed.schema.json、stamen.schema.json、stem.schema.json、stigma.schema.json、style.schema.json、tendril.schema.json、thorn.schema.json、tuber.schema.json、whole_plant.schema.json）",
+    "vein_band": "未实现器官（fruit）：引擎无对应器官生成器",
+    "viability_months": "未实现器官（seed）：引擎无对应器官生成器",
+    "volume_ratio": "未实现器官（seed）：引擎无对应器官生成器",
+    "whorl_arrangement": "待接线：引擎未消费（登记于 flower.schema.json）",
+    "whorl_count": "待接线：引擎未消费（登记于 flower.schema.json）"
+  }
+}

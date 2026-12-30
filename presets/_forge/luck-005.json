@@ -1,0 +1,38 @@
+{
+  "batch": "luck-005",
+  "creatures": [
+    {
+      "slug": "danju_yingchun",
+      "name_cn": "丹炬迎春",
+      "recipe": "ericaceae_rhododendron",
+      "life_form": "woody",
+      "seed": 20261130,
+      "concept": "矮壮灌丛，枝臂向外撑开，顶簇朱红花团如举起的火炬，深绿厚叶托住一团正色，迎春报喜。",
+      "signature_intent": "直：短壮多枝、冠形开张 / 卷：花枝微弯向光、花瓣浅杯外翻 / 光：哑光不发光，朱红花瓣配深绿叶",
+      "signature": {
+        "stem.ref_length_mm": 1700,
+        "stem.diameter_base": 0.014,
+        "stem.curvature": 0.08,
+        "stem.curvature_direction_deg": 90,
+        "flower.petal_cup_deg": 20,
+        "flower.length_mm": 52,
+        "flower.opening_angle_deg": 58,
+        "flower.growth_anisotropy": "1.8",
+        "flower.overlap_amount": 0.3,
+        "flower.base_color_hsl": "12,72,50",
+        "flower.cuticle_waxiness": "0.2",
+        "leaf.length_width_ratio": 1.8,
+        "leaf.widest_point": 0.38,
+        "leaf.curvature_deg": 18,
+        "leaf.secondary_vein_count": 8,
+        "stem.internode_length": 0.03,
+        "leaf.count": 3,
+        "inflorescence.flower_count": 7,
+        "inflorescence.axis_length_mm": 48.5,
+        "inflorescence.spread_deg": 100
+      },
+      "overrides": { "leaf_mode": "mesh" },
+      "notes": "朱红团花迎春；茎直立微弯，花不自发光，叶圆盘网格。"
+    }
+  ]
+}

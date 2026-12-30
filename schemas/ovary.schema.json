@@ -1,0 +1,1227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plant-params.local/schemas/ovary/v1.0",
+  "title": "程序化子房参数档案 Schema v1.0",
+  "description": "程序化子房参数档案 Schema v1.0。对齐 docs/10-flower-parts.md §3.4 雌蕊群。模块适用性（01 §3.4）：必填 geometry / color / deformation；可选 surface / material；不适用 margin / venation / pattern。 01 §3.4 适用模块：不适用的模块已移除（attachment, assembly）；缺失的可选模块走 00 §4.3 回退链。",
+  "type": "object",
+  "required": [
+    "meta",
+    "species"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "pattern": "^v[0-9]+\\.[0-9]+$",
+          "default": "v1.0",
+          "description": "§7.6 Schema 版本。"
+        },
+        "global_seed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "default": 20261101,
+          "description": "§6.1 全局种子，子种子按路径派生。",
+          "normalization": "dimensionless"
+        },
+        "color_space": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "srgb",
+                "linear_srgb",
+                "hsl_srgb"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "hsl_srgb",
+          "description": "§3.7.1 色彩空间声明。"
+        },
+        "identification_priority": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "§8.2 一级辨识字段路径数组。"
+        },
+        "orientation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "apex_up",
+            "base_up",
+            "tip_down",
+            "horizontal",
+            "radial",
+            "free",
+            null
+          ],
+          "description": "§2.4.1 朝向。",
+          "default": "apex_up"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confidence_summary": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "a_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "normalization": "dimensionless"
+            },
+            "b_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "normalization": "dimensionless"
+            },
+            "c_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "normalization": "dimensionless"
+            },
+            "d_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "normalization": "dimensionless"
+            }
+          },
+          "additionalProperties": false
+        },
+        "created_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "updated_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/license"
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tags": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "global_seed",
+        "color_space"
+      ],
+      "title": "元信息 (meta)"
+    },
+    "species": {
+      "type": "object",
+      "properties": {
+        "latin": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "§5.5 学名"
+        },
+        "chinese": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "§5.5 中文名"
+        },
+        "family": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "§5.5 科名"
+        },
+        "organ_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "root",
+            "rhizome",
+            "stem",
+            "branch",
+            "thorn",
+            "tendril",
+            "bulb",
+            "corm",
+            "tuber",
+            "leaf",
+            "lamina",
+            "petiole",
+            "flower",
+            "petal",
+            "sepal",
+            "ligule",
+            "floret",
+            "tepal",
+            "corolla_tube",
+            "bract",
+            "stamen",
+            "filament",
+            "anther",
+            "carpel",
+            "ovary",
+            "style",
+            "stigma",
+            "receptacle",
+            "pedicel",
+            "fruit",
+            "seed",
+            "inflorescence",
+            "whole_plant",
+            "bud",
+            "fruit_follicle",
+            "fruit_capsule",
+            "fruit_achene",
+            "fruit_nut",
+            "fruit_drupe",
+            "fruit_berry",
+            "fruit_pepo",
+            "fruit_samara",
+            "fruit_schizocarp",
+            "fruit_pome",
+            "fruit_fig",
+            "fruit_aggregate",
+            "fruit_multiple",
+            "inflorescence_raceme",
+            "inflorescence_spike",
+            "inflorescence_panicle",
+            "inflorescence_umbel",
+            "inflorescence_capitulum",
+            "inflorescence_cyme",
+            "inflorescence_verticillaster",
+            "inflorescence_thyrse",
+            null
+          ],
+          "description": "§2.2 器官 code。"
+        },
+        "organ_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "petal",
+            "bract",
+            null
+          ],
+          "description": "§11.2 deprecated 别名。"
+        },
+        "origin": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "§5.5 原产地/分布"
+        },
+        "bloom_stage": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "bud",
+            "half_open",
+            "full_open",
+            "aging",
+            "senescent",
+            null
+          ],
+          "description": "§5.5 物候阶段。",
+          "default": "full_open"
+        },
+        "cultivar": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "organ_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "§5.5 器官来源说明（术语错位须显式记录）。"
+        },
+        "genus": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "taxon_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "taxon_code_system": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "分类编码体系。§8 未收录，自由字符串。"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "latin"
+      ],
+      "description": "§5.5 物种信息。organ_code 与 deprecated 别名 organ_type 二者必居其一。",
+      "title": "物种信息 (species)"
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "length_width_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.05,
+          "maximum": 20.0,
+          "description": "§3.1.1 长 / 宽比（T_RATIO）。",
+          "normalization": "dimensionless"
+        },
+        "outline_shape": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "ovate",
+            "obovate",
+            "lanceolate",
+            "oblanceolate",
+            "elliptic",
+            "orbicular",
+            "spatulate",
+            "ligulate",
+            "cordate",
+            "oblique",
+            "triangular",
+            "rhombic",
+            "obtriangular",
+            "flabellate",
+            "oblong",
+            "semicircular",
+            "peltate",
+            "sagittate",
+            "hastate",
+            null,
+            "spathulate",
+            "linear"
+          ],
+          "description": "§3.1.1 整体轮廓形（outline_shape 词表子集）。"
+        },
+        "widest_point": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "§3.1.1 最宽处沿长轴位置。0=基部，1=先端。",
+          "normalization": "dimensionless"
+        },
+        "apex": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "obtuse",
+            "rounded",
+            "acute",
+            "acuminate",
+            "caudate",
+            "cuspidate",
+            "mucronate",
+            "emarginate",
+            "retuse",
+            "truncate",
+            "obcordate",
+            "tridentate",
+            "bifid",
+            "fimbriate",
+            "erose",
+            null
+          ],
+          "description": "§3.1.2 先端形态（apex 词表子集）。"
+        },
+        "base": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "cuneate",
+            "rounded",
+            "cordate",
+            "truncate",
+            "oblique",
+            "attenuate",
+            "clawed",
+            "auriculate",
+            "hastate",
+            "sagittate",
+            "acuminate",
+            "peltate",
+            "cucullate",
+            null
+          ],
+          "description": "§3.1.1 基部形态（base 词表子集）。"
+        },
+        "symmetry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "symmetric",
+            "asymmetric",
+            "oblique_base",
+            "actinomorphic",
+            "zygomorphic",
+            null
+          ],
+          "description": "§3.6 对称性（symmetry_axis_code 词表 5 值）。"
+        },
+        "symmetry_axis_x": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -0.5,
+          "maximum": 0.5,
+          "description": "§2.4.3 对称轴归一化横向偏移。",
+          "normalization": "dimensionless"
+        },
+        "base_asymmetry_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -180,
+          "maximum": 180,
+          "description": "§2.4.3 基部左右角与中轴的夹角差。",
+          "unit": "deg"
+        },
+        "asymmetry_amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.0,
+          "normalization": "dimensionless"
+        },
+        "face": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "adaxial",
+            "abaxial",
+            "both",
+            "n_a",
+            null
+          ],
+          "description": "§2.4.2 正背面声明（V-27）。茎/根/花轴为 n_a。",
+          "default": "adaxial"
+        },
+        "uv_mode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "full",
+            "mirrored_half",
+            null
+          ],
+          "description": "§2.5.2 UV 模式。",
+          "default": "full"
+        },
+        "orientation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "apex_up",
+            "base_up",
+            "tip_down",
+            "horizontal",
+            "radial",
+            "free",
+            null
+          ],
+          "description": "§11.2 deprecated 别名 → meta.orientation。",
+          "default": "apex_up"
+        },
+        "outline_spline": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/splineSpec"
+        },
+        "width_envelope": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "description": "§3.5.1 宽度包络 [[t, value], ...]。花梗沿长的直径变化（基粗尖细）。"
+        },
+        "ovary_length": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "§3.4.1 子房高（相对 ref_length）。子房段高度。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "ovary_width": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "§3.4.1 子房最大宽（相对 ref_length）。子房横截面最大跨度。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "ovary_shape": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "globose",
+            "ovoid",
+            "ellipsoid",
+            "cylindrical",
+            "linear",
+            "lobed",
+            "flattened",
+            null
+          ],
+          "description": "§3.4.1 子房形状。子房外轮廓生成器。"
+        },
+        "placenta_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "marginal",
+            "axile",
+            "parietal",
+            "free",
+            "basal",
+            "superficial",
+            null
+          ],
+          "description": "§3.4.1 胎座类型。胎座在子房壁上的分布。"
+        },
+        "ovary_position": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "superior",
+            "inferior",
+            "half_inferior",
+            null
+          ],
+          "description": "§3.4.1 子房位置。上位 / 下位 / 半下位。"
+        },
+        "ovary_layers": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 20,
+          "description": "§3.4.1 子房壁层数。子房壁的层次（单心皮 / 多心皮合生的层数差异）。",
+          "normalization": "dimensionless"
+        },
+        "locule_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 50,
+          "description": "§3.4.1 子房室数。内部室数。",
+          "normalization": "dimensionless"
+        }
+      },
+      "additionalProperties": false,
+      "description": "§7.2 模块 geometry。§3.4.1 子房几何。",
+      "title": "整体几何与轮廓 (geometry)"
+    },
+    "color": {
+      "type": "object",
+      "properties": {
+        "base_color": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/hslColor"
+        },
+        "gradient_axis": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "none",
+            "base_to_apex",
+            "margin_to_center",
+            "apex_to_base",
+            null
+          ],
+          "description": "§3.1.5 渐变方向（承通用）。"
+        },
+        "gradient_strength": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "§3.1.5 渐变幅度（承通用）。",
+          "normalization": "dimensionless"
+        },
+        "color_apex": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/hslColor"
+        },
+        "color_base": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/hslColor"
+        },
+        "base_blotch": {
+          "type": "object",
+          "properties": {
+            "color": {
+              "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/hslColor"
+            },
+            "size": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1,
+              "normalization": "dimensionless"
+            },
+            "shape": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "round",
+                "triangle",
+                "cloud",
+                null
+              ],
+              "description": "色晕形状。"
+            },
+            "feather": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1,
+              "normalization": "dimensionless"
+            }
+          },
+          "additionalProperties": false,
+          "title": "基部色晕"
+        },
+        "edge_band": {
+          "type": "object",
+          "properties": {
+            "color": {
+              "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/hslColor"
+            },
+            "width": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 0.5,
+              "normalization": "dimensionless"
+            },
+            "feather": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1,
+              "normalization": "dimensionless"
+            }
+          },
+          "additionalProperties": false,
+          "title": "边缘色带"
+        },
+        "color_variation_noise": {
+          "type": "object",
+          "properties": {
+            "amplitude": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 0.3,
+              "normalization": "dimensionless"
+            },
+            "frequency": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "normalization": "dimensionless"
+            },
+            "seed": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "normalization": "dimensionless"
+            }
+          },
+          "additionalProperties": false,
+          "title": "色彩斑驳"
+        },
+        "translucent_tint": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/hslColor"
+        },
+        "pigment_class": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "anthocyanin",
+              "carotenoid",
+              "flavonoid",
+              "betalain",
+              "chlorophyll",
+              "achromatic",
+              null
+            ]
+          },
+          "description": "色素族（可多选）。"
+        },
+        "tint": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/tint"
+        },
+        "color_shift": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/colorShift"
+        },
+        "color_mix": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/colorMix"
+        },
+        "ovary_color": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/hslColor"
+        }
+      },
+      "additionalProperties": false,
+      "description": "§7.2 色彩与色素。",
+      "title": "色彩与色素 (color)"
+    },
+    "surface": {
+      "type": "object",
+      "properties": {
+        "surface_quality": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "waxy",
+            "glossy",
+            "velvety",
+            "succulent",
+            "thin_membranous",
+            "translucent",
+            "wrinkled",
+            "rough",
+            "ribbed",
+            "warty",
+            "farinose",
+            "viscid",
+            "coriaceous",
+            "membranous",
+            null,
+            "matte",
+            "hairy",
+            "glaucous",
+            "glabrous",
+            "pubescent",
+            "tomentose",
+            "scabrous",
+            "hispid",
+            "sericeous",
+            "araneous"
+          ],
+          "description": "§3.1.4 表面质感（承通用 7 值 + 扩展）。"
+        },
+        "epidermal_cell": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "conical",
+            "flat_striated",
+            "smooth",
+            "trichome",
+            null
+          ],
+          "description": "§3.1.4 表皮细胞类型。"
+        },
+        "micro_noise_frequency": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 500,
+          "description": "§3.1.4 微观频率",
+          "normalization": "dimensionless"
+        },
+        "micro_noise_amplitude": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "§3.1.4 微观幅度",
+          "normalization": "dimensionless"
+        },
+        "striation_direction": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "none",
+            "parallel",
+            "radiate",
+            "random",
+            "transverse",
+            null
+          ],
+          "description": "§3.1.4 条纹方向。"
+        },
+        "trichome_density": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "§3.1.4 毛密度（强度语义，`0` = 跳过毛层）。",
+          "normalization": "dimensionless"
+        },
+        "trichome_length": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "§3.1.4 毛长",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "trichome_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "none",
+            "glabrous",
+            "pubescent",
+            "villous",
+            "tomentose",
+            "glandular_hairy",
+            "hispid",
+            "stellate",
+            "lepidote",
+            null
+          ],
+          "description": "§3.1.4 毛型"
+        }
+      },
+      "additionalProperties": false,
+      "description": "§7.2 表面微观质感。",
+      "title": "表面微观质感 (surface)"
+    },
+    "deformation": {
+      "type": "object",
+      "properties": {
+        "cup_shape": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "flat",
+            "cup",
+            "revolute",
+            "galeate",
+            "campanulate",
+            "folded",
+            "reflexed",
+            "involute",
+            "conduplicate",
+            null
+          ],
+          "description": "§3.1.7 三维弯曲形态。"
+        },
+        "longitudinal_curve": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ],
+          "minimum": -1,
+          "maximum": 1,
+          "description": "§3.4 正 = 向 +Z（正面）拱起；负 = 向 -Z（背面）弯垂。 也接受曲线点串 't:y,t:y,…'（preset 实测写法；docs/117 P0-6）。",
+          "normalization": "dimensionless"
+        },
+        "transverse_curl": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -1,
+          "maximum": 1,
+          "description": "§3.4 正 = 向 +X 侧内卷；负 = 向 -X 侧内卷。",
+          "normalization": "dimensionless"
+        },
+        "wrinkle_amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless"
+        },
+        "wrinkle_frequency": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 40,
+          "normalization": "dimensionless"
+        },
+        "thickness": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0005,
+          "maximum": 0.1,
+          "description": "§3.2 局部厚度，归一化到 ref_length（沿法线挤壳）。",
+          "default": 0.015,
+          "normalization": "dimensionless"
+        },
+        "edge_wave_2d": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless"
+        },
+        "cup_depth": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless"
+        },
+        "twist": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -1,
+          "maximum": 1,
+          "normalization": "dimensionless"
+        }
+      },
+      "additionalProperties": false,
+      "description": "§7.2 三维形变。",
+      "title": "三维形变 (deformation)"
+    },
+    "material": {
+      "type": "object",
+      "properties": {
+        "roughness": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.02,
+          "maximum": 1.0,
+          "description": "§3.1.8 粗糙度",
+          "default": 0.5,
+          "normalization": "dimensionless"
+        },
+        "gloss_strength": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless"
+        },
+        "gloss_size": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless"
+        },
+        "clearcoat": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless"
+        },
+        "sss_strength": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "§3.3.3 散射强度",
+          "normalization": "dimensionless"
+        },
+        "sss_tint": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/hslColor"
+        },
+        "velvet_sheen": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless"
+        },
+        "color_attenuation": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless"
+        },
+        "surface_noise_on_roughness": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless"
+        },
+        "anisotropy": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless"
+        },
+        "normal_strength": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 2,
+          "normalization": "dimensionless"
+        },
+        "translucency": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "§3.3.3 整体薄透（与 sss_strength 不同）。",
+          "normalization": "dimensionless"
+        }
+      },
+      "additionalProperties": false,
+      "description": "§7.2 材质与光照。",
+      "title": "材质与光照 (material)"
+    },
+    "absolute": {
+      "type": "object",
+      "properties": {
+        "ref_length_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "§2.3 唯一顶层绝对锚点（V-30）。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "length_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "width_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "height_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "mass_mg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "unit": "mm",
+          "normalization": "absolute"
+        }
+      },
+      "additionalProperties": false,
+      "description": "§2.3 绝对尺度辅轨。绝对量只在此对象内（V-07）。",
+      "title": "绝对尺度 (absolute)"
+    },
+    "evidence": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/sourceRef"
+      },
+      "description": "§5.1 证据条目数组。"
+    }
+  }
+}

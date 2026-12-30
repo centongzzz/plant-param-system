@@ -1,0 +1,74 @@
+{
+  "enum_id": "leaf_arrangement",
+  "version": "1.0",
+  "module": "leaf",
+  "description": "叶序（着生方式）",
+  "value_case": "lower_snake_case",
+  "authority": "待 docs/01-organ-taxonomy.md §8 术语映射表确认",
+  "status": "pending_01",
+  "values": [
+    {
+      "value": "alternate",
+      "label_cn": "互生",
+      "label_en": "alternate",
+      "description": "每节一片",
+      "program_hint": "",
+      "default": true,
+      "status": "pending_01"
+    },
+    {
+      "value": "opposite",
+      "label_cn": "对生",
+      "label_en": "opposite",
+      "description": "每节两片相对",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "decussate",
+      "label_cn": "交互对生",
+      "label_en": "decussate",
+      "description": "对生且上下互错 90°",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "whorled",
+      "label_cn": "轮生",
+      "label_en": "whorled",
+      "description": "每节三片以上",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "basal",
+      "label_cn": "基生",
+      "label_en": "basal",
+      "description": "全部基部簇生",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "distichous",
+      "label_cn": "二列",
+      "label_en": "distichous",
+      "description": "排列于两个相对平面",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "rosulate",
+      "label_cn": "莲座状",
+      "label_en": "rosulate",
+      "description": "基部莲座",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    }
+  ]
+}

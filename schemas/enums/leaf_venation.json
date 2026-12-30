@@ -1,0 +1,227 @@
+{
+  "enum_id": "leaf_venation",
+  "version": "1.0",
+  "module": "leaf",
+  "description": "叶脉序类型",
+  "value_case": "lower_snake_case",
+  "authority": "待 docs/01-organ-taxonomy.md §8 术语映射表确认",
+  "status": "pending_01",
+  "values": [
+    {
+      "value": "pinnate",
+      "label_cn": "羽状脉",
+      "label_en": "pinnate",
+      "description": "一条主脉两侧生侧脉",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_field",
+        "family": "pinnate",
+        "params": {
+          "vein_angle_deg": 42.0,
+          "vein_count": 7.0,
+          "vein_curve": 0.2,
+          "vein_reach": 0.9,
+          "midrib_count": 1.0,
+          "visibility": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "一条主脉两侧生侧脉"
+      }
+    },
+    {
+      "value": "palmate",
+      "label_cn": "掌状脉",
+      "label_en": "palmate",
+      "description": "数条主脉自基部放射",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_field",
+        "family": "palmate",
+        "params": {
+          "vein_angle_deg": 58.0,
+          "vein_count": 3.0,
+          "vein_curve": 0.15,
+          "vein_reach": 0.85,
+          "midrib_count": 3.0,
+          "visibility": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "数条主脉自基部放射"
+      }
+    },
+    {
+      "value": "parallel",
+      "label_cn": "平行脉",
+      "label_en": "parallel",
+      "description": "叶脉近平行",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_field",
+        "family": "parallel",
+        "params": {
+          "vein_angle_deg": 5.0,
+          "vein_count": 5.0,
+          "vein_curve": 0.02,
+          "vein_reach": 1.0,
+          "midrib_count": 5.0,
+          "visibility": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "叶脉近平行"
+      }
+    },
+    {
+      "value": "arcuate",
+      "label_cn": "弧形脉",
+      "label_en": "arcuate",
+      "description": "侧脉弧形向前",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_field",
+        "family": "parallel",
+        "params": {
+          "vein_angle_deg": 15.0,
+          "vein_count": 5.0,
+          "vein_curve": 0.45,
+          "vein_reach": 0.95,
+          "midrib_count": 3.0,
+          "visibility": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "侧脉弧形向前"
+      }
+    },
+    {
+      "value": "brochidodromous",
+      "label_cn": "网状脉",
+      "label_en": "brochidodromous",
+      "description": "侧脉末端网状相接",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_field",
+        "family": "pinnate",
+        "params": {
+          "vein_angle_deg": 50.0,
+          "vein_count": 7.0,
+          "vein_curve": 0.55,
+          "vein_reach": 0.75,
+          "midrib_count": 1.0,
+          "visibility": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "侧脉末端网状相接"
+      }
+    },
+    {
+      "value": "craspedodromous",
+      "label_cn": "直出脉",
+      "label_en": "craspedodromous",
+      "description": "侧脉直达叶缘",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_field",
+        "family": "pinnate",
+        "params": {
+          "vein_angle_deg": 82.0,
+          "vein_count": 7.0,
+          "vein_curve": 0.05,
+          "vein_reach": 1.0,
+          "midrib_count": 1.0,
+          "visibility": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "侧脉直达叶缘"
+      }
+    },
+    {
+      "value": "campylodromous",
+      "label_cn": "弧曲脉",
+      "label_en": "campylodromous",
+      "description": "侧脉弯曲成弧",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_field",
+        "family": "pinnate",
+        "params": {
+          "vein_angle_deg": 35.0,
+          "vein_count": 7.0,
+          "vein_curve": 0.7,
+          "vein_reach": 0.6,
+          "midrib_count": 1.0,
+          "visibility": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "侧脉弯曲成弧"
+      }
+    },
+    {
+      "value": "dichotomous",
+      "label_cn": "二叉脉",
+      "label_en": "dichotomous",
+      "description": "脉序二叉分枝",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_field",
+        "family": "dichotomous",
+        "params": {
+          "vein_angle_deg": 60.0,
+          "vein_count": 6.0,
+          "vein_curve": 0.3,
+          "vein_reach": 0.8,
+          "midrib_count": 1.0,
+          "visibility": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "脉序二叉分枝"
+      }
+    },
+    {
+      "value": "invisible",
+      "label_cn": "隐脉",
+      "label_en": "invisible",
+      "description": "叶脉不明显",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_field",
+        "family": "invisible",
+        "params": {
+          "vein_angle_deg": 42.0,
+          "vein_count": 6.0,
+          "vein_curve": 0.2,
+          "vein_reach": 0.9,
+          "midrib_count": 1.0,
+          "visibility": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "叶脉不明显"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "enum_id": "carpel_fusion",
+  "version": "1.0",
+  "module": "carpel",
+  "description": "心皮合生程度（§3.4.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "free",
+      "label_cn": "离生",
+      "label_en": "free",
+      "description": "心皮彼此分离",
+      "program_hint": "心皮之间是否连合（决定子房是 1 室还是多室）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "connate",
+      "label_cn": "合生",
+      "label_en": "connate",
+      "description": "心皮连合成一体",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "apocarpous",
+      "label_cn": "离生心皮",
+      "label_en": "apocarpous",
+      "description": "组成雌蕊的心皮彼此分离",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

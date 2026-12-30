@@ -1,0 +1,33 @@
+{
+  "enum_id": "root_tip_type",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/40-root.md §3/§9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "pointed",
+      "label_cn": "尖头",
+      "label_en": "pointed",
+      "description": "根尖收缩成锥",
+      "program_hint": "半径→0",
+      "default": true
+    },
+    {
+      "value": "rounded",
+      "label_cn": "圆头",
+      "label_en": "rounded",
+      "description": "根尖钝圆",
+      "program_hint": "半球收口",
+      "default": false
+    },
+    {
+      "value": "clubbed",
+      "label_cn": "棒头",
+      "label_en": "clubbed",
+      "description": "根尖膨大",
+      "program_hint": "末端半径回增",
+      "default": false
+    }
+  ]
+}

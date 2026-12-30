@@ -1,0 +1,56 @@
+{
+  "enum_id": "bud_shape",
+  "version": "1.0",
+  "module": "bud",
+  "description": "花蕾外形（§3.5.3）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "ovoid",
+      "label_cn": "卵形",
+      "label_en": "ovoid",
+      "description": "蕾体卵形",
+      "program_hint": "蕾轮廓（卵形 / 椭圆形 / 尖卵形）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "ellipsoid",
+      "label_cn": "椭圆形",
+      "label_en": "ellipsoid",
+      "description": "蕾体椭圆形",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "acute_ovoid",
+      "label_cn": "尖卵形",
+      "label_en": "acute_ovoid",
+      "description": "蕾体尖卵形",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "globose",
+      "label_cn": "球形",
+      "label_en": "globose",
+      "description": "蕾体近球形",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fusiform",
+      "label_cn": "纺锤形",
+      "label_en": "fusiform",
+      "description": "蕾体纺锤形",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

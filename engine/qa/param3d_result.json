@@ -1,0 +1,3494 @@
+{
+  "generated_from": "data/measured/viola_petal.json",
+  "n_fields": 123,
+  "classes": {
+    "2D活 3D活": 24,
+    "2D死 3D活": 21,
+    "2D死 3D死": 47,
+    "2D活 3D死": 31
+  },
+  "declared_3d": 17,
+  "violations": [],
+  "records": [
+    {
+      "path": "geometry.length_width_ratio",
+      "type": "number",
+      "enum_id": null,
+      "current": 1.02,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.05,
+          "d2d": 0.6374178230762482,
+          "d3d": 0.2079895122269022
+        },
+        {
+          "value": 20.0,
+          "d2d": 1.4824237823486328,
+          "d3d": 0.32642549816870536
+        }
+      ],
+      "value": 20.0,
+      "d2d": 1.4824237823486328,
+      "d3d": 0.32642549816870536,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "geometry.outline_shape",
+      "type": "string",
+      "enum_id": "outline_shape",
+      "current": "obovate",
+      "error": null,
+      "tried": [
+        {
+          "value": "ovate",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "lanceolate",
+          "d2d": 1.3954488635063171,
+          "d3d": 0.3156404474249451
+        },
+        {
+          "value": "oblanceolate",
+          "d2d": 1.3954488635063171,
+          "d3d": 0.3156404474249451
+        },
+        {
+          "value": "elliptic",
+          "d2d": 1.1858515441417694,
+          "d3d": 0.3371519451957308
+        }
+      ],
+      "value": "lanceolate",
+      "d2d": 1.3954488635063171,
+      "d3d": 0.3156404474249451,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "geometry.widest_point",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.6,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 1.2428212761878967,
+          "d3d": 0.3156221295187315
+        },
+        {
+          "value": 1.0,
+          "d2d": 1.4148097038269043,
+          "d3d": 0.3033709325108047
+        }
+      ],
+      "value": 1.0,
+      "d2d": 1.4148097038269043,
+      "d3d": 0.3033709325108047,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "geometry.apex",
+      "type": "string",
+      "enum_id": "apex",
+      "current": "obtuse",
+      "error": null,
+      "tried": [
+        {
+          "value": "acute",
+          "d2d": 1.2018370032310486,
+          "d3d": 4.193045633628062,
+          "d3d_morph": 4.193045633628062
+        },
+        {
+          "value": "acuminate",
+          "d2d": 1.3727104663848877,
+          "d3d": 6.47688388300549,
+          "d3d_morph": 6.47688388300549
+        },
+        {
+          "value": "emarginate",
+          "d2d": 1.0582309663295746,
+          "d3d": 2.386665427447131,
+          "d3d_morph": 2.386665427447131
+        },
+        {
+          "value": "truncate",
+          "d2d": 1.0646466612815857,
+          "d3d": 4.775435757224702,
+          "d3d_morph": 4.775435757224702
+        }
+      ],
+      "channel": "morph",
+      "value": "acuminate",
+      "d2d": 1.3727104663848877,
+      "d3d": 6.47688388300549,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "geometry.base",
+      "type": "string",
+      "enum_id": "base",
+      "current": "attenuate",
+      "error": null,
+      "tried": [
+        {
+          "value": "cuneate",
+          "d2d": 1.2132758796215057,
+          "d3d": 4.429835348633963,
+          "d3d_morph": 4.429835348633963
+        },
+        {
+          "value": "rounded",
+          "d2d": 1.1668242812156677,
+          "d3d": 6.350982135260379,
+          "d3d_morph": 6.350982135260379
+        },
+        {
+          "value": "cordate",
+          "d2d": 1.1668242812156677,
+          "d3d": 6.350982135260379,
+          "d3d_morph": 6.350982135260379
+        },
+        {
+          "value": "truncate",
+          "d2d": 1.1668242812156677,
+          "d3d": 6.350982135260379,
+          "d3d_morph": 6.350982135260379
+        }
+      ],
+      "channel": "morph",
+      "value": "rounded",
+      "d2d": 1.1668242812156677,
+      "d3d": 6.350982135260379,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "geometry.symmetry",
+      "type": "string",
+      "enum_id": null,
+      "current": "symmetric",
+      "error": null,
+      "tried": [
+        {
+          "value": "asymmetric",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "oblique_base",
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.3308034448658317,
+      "alive2d": false,
+      "alive3d": true,
+      "probe_mode": "paired",
+      "co_perturb": "geometry.asymmetry_amount",
+      "paired_d3d": 0.3308034448658317,
+      "paired_values": [
+        "asymmetric",
+        1.0
+      ],
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "geometry.symmetry_axis_x",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": -0.5,
+          "d2d": 1.4042630195617676,
+          "d3d": 0.3332381931216417
+        },
+        {
+          "value": 0.5,
+          "d2d": 1.4001476764678955,
+          "d3d": 0.32415172600474373
+        }
+      ],
+      "value": -0.5,
+      "d2d": 1.4042630195617676,
+      "d3d": 0.3332381931216417,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "geometry.base_asymmetry_deg",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": -180.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 180.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "geometry.asymmetry_amount",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.0,
+      "error": null,
+      "tried": [
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.3308034448658317,
+      "alive2d": false,
+      "alive3d": true,
+      "probe_mode": "paired",
+      "co_perturb": "geometry.symmetry",
+      "paired_d3d": 0.3308034448658317,
+      "paired_values": [
+        1.0,
+        "asymmetric"
+      ],
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "geometry.face",
+      "type": "string",
+      "enum_id": null,
+      "current": "adaxial",
+      "error": null,
+      "tried": [
+        {
+          "value": "abaxial",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "both",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "n_a",
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/geom/lamina.py",
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "geometry.uv_mode",
+      "type": "string",
+      "enum_id": null,
+      "current": "full",
+      "error": null,
+      "tried": [
+        {
+          "value": "mirrored_half",
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/geom/lamina.py"
+      ]
+    },
+    {
+      "path": "geometry.orientation",
+      "type": "string",
+      "enum_id": null,
+      "current": "apex_up",
+      "error": null,
+      "tried": [
+        {
+          "value": "base_up",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "tip_down",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "horizontal",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "radial",
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/geom/lamina.py"
+      ]
+    },
+    {
+      "path": "margin.margin_type",
+      "type": "string",
+      "enum_id": "margin_type",
+      "current": "crisped",
+      "error": null,
+      "tried": [
+        {
+          "value": "entire",
+          "d2d": 0.8786486983299255,
+          "d3d": 0.020837270780188155
+        },
+        {
+          "value": "serrate",
+          "d2d": 0.8785983920097351,
+          "d3d": 0.020745077289602287
+        },
+        {
+          "value": "serrulate",
+          "d2d": 0.8785983920097351,
+          "d3d": 0.020745077289602287
+        },
+        {
+          "value": "crenate",
+          "d2d": 0.8786486983299255,
+          "d3d": 0.02624563850785977
+        }
+      ],
+      "value": "entire",
+      "d2d": 0.8786486983299255,
+      "d3d": 0.020837270780188155,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "margin.margin_depth",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.045,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.02945035696029663,
+          "d3d": 0.016150727332698622
+        },
+        {
+          "value": 0.4,
+          "d2d": 0.32762342784553766,
+          "d3d": 0.26740202460055584
+        }
+      ],
+      "value": 0.4,
+      "d2d": 0.32762342784553766,
+      "d3d": 0.26740202460055584,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "margin.margin_frequency",
+      "type": "number",
+      "enum_id": null,
+      "current": 13.0,
+      "error": null,
+      "tried": [
+        {
+          "value": 1.0,
+          "d2d": 0.8840231597423553,
+          "d3d": 0.017074749193201455
+        },
+        {
+          "value": 80.0,
+          "d2d": 0.04041202366352081,
+          "d3d": 0.020837270780188155
+        }
+      ],
+      "value": 1.0,
+      "d2d": 0.8840231597423553,
+      "d3d": 0.017074749193201455,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "margin.margin_curl_angle_deg",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": -180.0,
+          "d2d": 0.041906905360519886,
+          "d3d": 2.3577792807469846,
+          "d3d_morph": 2.3577792807469846
+        },
+        {
+          "value": 180.0,
+          "d2d": 0.07794228941202164,
+          "d3d": 2.3577792807469846,
+          "d3d_morph": 2.3577792807469846
+        }
+      ],
+      "channel": "morph",
+      "value": -180.0,
+      "d2d": 0.041906905360519886,
+      "d3d": 2.3577792807469846,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "margin.margin_irregularity",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.4,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.004869937896728516,
+          "d3d": 0.00026733930153000074
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.006449434906244278,
+          "d3d": 0.0004046707243112735
+        }
+      ],
+      "value": 1.0,
+      "d2d": 0.006449434906244278,
+      "d3d": 0.0004046707243112735,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "margin.seed",
+      "type": "integer",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": 0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/phase_a/intent.py",
+        "engine/phase_a/solver.py",
+        "engine/plant/autotune.py",
+        "engine/plant/seeded_defaults.py",
+        "engine/tex/extras.py",
+        "engine/tex/mask.py"
+      ]
+    },
+    {
+      "path": "venation.venation",
+      "type": "string",
+      "enum_id": "venation",
+      "current": "actinodromous",
+      "error": null,
+      "tried": [
+        {
+          "value": "parallel",
+          "d2d": 1.7903363704681396,
+          "d3d": 0.34900816178561034
+        },
+        {
+          "value": "pinnate",
+          "d2d": 1.6626781225204468,
+          "d3d": 0.35052235974675383
+        },
+        {
+          "value": "palmate",
+          "d2d": 1.7903363704681396,
+          "d3d": 0.34900816178561034
+        },
+        {
+          "value": "radiate",
+          "d2d": 1.7903363704681396,
+          "d3d": 0.34900816178561034
+        }
+      ],
+      "value": "parallel",
+      "d2d": 1.7903363704681396,
+      "d3d": 0.34900816178561034,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "venation.midrib_count",
+      "type": "integer",
+      "enum_id": null,
+      "current": 1,
+      "error": null,
+      "tried": [
+        {
+          "value": 0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 15,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/vein.py"
+      ]
+    },
+    {
+      "path": "venation.secondary_vein_angle_deg",
+      "type": "number",
+      "enum_id": null,
+      "current": 45.0,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 90.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/vein.py"
+      ]
+    },
+    {
+      "path": "venation.secondary_vein_density",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.4,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/extras.py",
+        "engine/tex/vein.py"
+      ]
+    },
+    {
+      "path": "venation.secondary_vein_count",
+      "type": "integer",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": 0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 120,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "venation.vein_color_mode",
+      "type": "string",
+      "enum_id": "vein_color_mode",
+      "current": "darker",
+      "error": null,
+      "tried": [
+        {
+          "value": "lighter",
+          "d2d": 0.5214537084102631,
+          "d3d": 0.0
+        },
+        {
+          "value": "same",
+          "d2d": 0.3125305771827698,
+          "d3d": 0.0
+        }
+      ],
+      "value": "lighter",
+      "d2d": 0.5214537084102631,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/compose.py"
+      ]
+    },
+    {
+      "path": "venation.vein_width",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.007,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0005,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 0.1,
+          "d2d": 1.3695372939109802,
+          "d3d": 0.33815700525668535
+        }
+      ],
+      "value": 0.1,
+      "d2d": 1.3695372939109802,
+      "d3d": 0.33815700525668535,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "venation.vein_opacity",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.92,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.3125305771827698,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.027176648378372192,
+          "d3d": 0.0
+        }
+      ],
+      "value": 0.0,
+      "d2d": 0.3125305771827698,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/compose.py"
+      ]
+    },
+    {
+      "path": "venation.vein_bump_strength",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.55,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 1.6726452708244324,
+          "d3d": 0.3156404474249451
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.3440598277375102,
+          "d3d": 0.2990305286974846
+        }
+      ],
+      "value": 0.0,
+      "d2d": 1.6726452708244324,
+      "d3d": 0.3156404474249451,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "venation.vein_branching",
+      "type": "boolean",
+      "enum_id": null,
+      "current": true,
+      "error": null,
+      "tried": [
+        {
+          "value": false,
+          "d2d": 1.1734485626220703,
+          "d3d": 0.2505997863495165
+        }
+      ],
+      "value": false,
+      "d2d": 1.1734485626220703,
+      "d3d": 0.2505997863495165,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "venation.vein_branch_count",
+      "type": "integer",
+      "enum_id": null,
+      "current": 3,
+      "error": null,
+      "tried": [
+        {
+          "value": 0,
+          "d2d": 1.1734485626220703,
+          "d3d": 0.2505997863495165
+        },
+        {
+          "value": 12,
+          "d2d": 1.4535051584243774,
+          "d3d": 0.25693695846367137
+        }
+      ],
+      "value": 12,
+      "d2d": 1.4535051584243774,
+      "d3d": 0.25693695846367137,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "venation.reticulation_density",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.1,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.15530331432819366,
+          "d3d": 4.5164488371440825e-08
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.776750922203064,
+          "d3d": 0.0
+        }
+      ],
+      "value": 1.0,
+      "d2d": 0.776750922203064,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/morph/sources.py",
+        "engine/tex/extras.py",
+        "engine/tex/vein.py"
+      ]
+    },
+    {
+      "path": "venation.areoles_present",
+      "type": "boolean",
+      "enum_id": null,
+      "current": false,
+      "error": null,
+      "tried": [
+        {
+          "value": true,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "venation.vein_count_multiplier",
+      "type": "number",
+      "enum_id": null,
+      "current": 1.4,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.1,
+          "d2d": 1.4454065561294556,
+          "d3d": 0.3245509437881422,
+          "d3d_morph": 0.18221760802413378
+        },
+        {
+          "value": 20.0,
+          "d2d": 1.1950580477714539,
+          "d3d": 0.3461542920563734,
+          "d3d_morph": 0.18221760802413378
+        }
+      ],
+      "value": 0.1,
+      "d2d": 1.4454065561294556,
+      "d3d": 0.3245509437881422,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "venation.vein_fade_mode",
+      "type": "string",
+      "enum_id": null,
+      "current": "none",
+      "error": null,
+      "tried": [
+        {
+          "value": "apex",
+          "d2d": 0.8433661945164204,
+          "d3d": 0.3156404474249451
+        },
+        {
+          "value": "base",
+          "d2d": 1.2889378666877747,
+          "d3d": 0.32415172600474373
+        },
+        {
+          "value": "edge",
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": "base",
+      "d2d": 1.2889378666877747,
+      "d3d": 0.32415172600474373,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "venation.vein_fade_exponent",
+      "type": "number",
+      "enum_id": null,
+      "current": 1.2,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.3,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 4.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/vein.py"
+      ]
+    },
+    {
+      "path": "venation.vein_edge_fade",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.25,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.2154712677001953,
+          "d3d": 0.202568896481635
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.7322192117571831,
+          "d3d": 0.20513323121207083
+        }
+      ],
+      "value": 1.0,
+      "d2d": 0.7322192117571831,
+      "d3d": 0.20513323121207083,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "venation.vein_angle_jitter",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.1,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 1.3523412942886353,
+          "d3d": 0.3604764031882691
+        },
+        {
+          "value": 1.0,
+          "d2d": 1.2899976968765259,
+          "d3d": 0.23531707073256714
+        }
+      ],
+      "value": 0.0,
+      "d2d": 1.3523412942886353,
+      "d3d": 0.3604764031882691,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "venation.vein_intensity_jitter",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.2,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 1.5356221199035645,
+          "d3d": 0.24979445000917622
+        },
+        {
+          "value": 1.0,
+          "d2d": 1.0144819915294647,
+          "d3d": 0.3205540458732694
+        }
+      ],
+      "value": 0.0,
+      "d2d": 1.5356221199035645,
+      "d3d": 0.24979445000917622,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "venation.vein_curvature",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.4,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 1.7030587196350098,
+          "d3d": 0.32122545462519514
+        },
+        {
+          "value": 0.5,
+          "d2d": 1.0284741520881653,
+          "d3d": 0.2847508774577583
+        }
+      ],
+      "value": 0.0,
+      "d2d": 1.7030587196350098,
+      "d3d": 0.32122545462519514,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "venation.vein_contrast",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.3,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.05500584840774536,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.4208798184990883,
+          "d3d": 0.0
+        }
+      ],
+      "value": 1.0,
+      "d2d": 0.4208798184990883,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/compose.py"
+      ]
+    },
+    {
+      "path": "venation.vein_follows_outline",
+      "type": "number",
+      "enum_id": null,
+      "current": 1.0,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/vein.py"
+      ]
+    },
+    {
+      "path": "surface.epidermal_cell",
+      "type": "string",
+      "enum_id": "epidermal_cell",
+      "current": "flat_striated",
+      "error": null,
+      "tried": [
+        {
+          "value": "conical",
+          "d2d": 0.8155486881732941,
+          "d3d": 0.0
+        },
+        {
+          "value": "smooth",
+          "d2d": 0.8342955112457275,
+          "d3d": 0.0
+        },
+        {
+          "value": "trichome",
+          "d2d": 1.0510067343711853,
+          "d3d": 0.0
+        }
+      ],
+      "value": "trichome",
+      "d2d": 1.0510067343711853,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/leaf/lamina.py",
+        "engine/tex/micro.py"
+      ]
+    },
+    {
+      "path": "surface.surface_quality",
+      "type": "string",
+      "enum_id": "surface_quality",
+      "current": "thin_membranous",
+      "error": null,
+      "tried": [
+        {
+          "value": "waxy",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "glossy",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "velvety",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "succulent",
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/leaf/lamina.py",
+        "engine/render3d.py",
+        "engine/tex/extras.py",
+        "engine/tex/micro.py"
+      ]
+    },
+    {
+      "path": "surface.micro_noise_frequency",
+      "type": "number",
+      "enum_id": null,
+      "current": 38.0,
+      "error": null,
+      "tried": [
+        {
+          "value": 1.0,
+          "d2d": 1.0913003087043762,
+          "d3d": 0.0
+        },
+        {
+          "value": 500.0,
+          "d2d": 1.1519373655319214,
+          "d3d": 0.0
+        }
+      ],
+      "value": 500.0,
+      "d2d": 1.1519373655319214,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/micro.py"
+      ]
+    },
+    {
+      "path": "surface.micro_noise_amplitude",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.22,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.8342955112457275,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 1.360637903213501,
+          "d3d": 0.0
+        }
+      ],
+      "value": 1.0,
+      "d2d": 1.360637903213501,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/micro.py"
+      ]
+    },
+    {
+      "path": "surface.striation_direction",
+      "type": "string",
+      "enum_id": "striation_direction",
+      "current": "radiate",
+      "error": null,
+      "tried": [
+        {
+          "value": "none",
+          "d2d": 0.7298152297735214,
+          "d3d": 0.0
+        },
+        {
+          "value": "parallel",
+          "d2d": 0.7298152297735214,
+          "d3d": 0.0
+        },
+        {
+          "value": "random",
+          "d2d": 0.9729011952877045,
+          "d3d": 0.0
+        }
+      ],
+      "value": "random",
+      "d2d": 0.9729011952877045,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/micro.py"
+      ]
+    },
+    {
+      "path": "surface.trichome_density",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.0,
+      "error": null,
+      "tried": [
+        {
+          "value": 1.0,
+          "d2d": 0.43677711859345436,
+          "d3d": 0.0
+        }
+      ],
+      "value": 1.0,
+      "d2d": 0.43677711859345436,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "surface.trichome_length",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "surface.sheen_distribution",
+      "type": "string",
+      "enum_id": "sheen_distribution",
+      "current": "base",
+      "error": null,
+      "tried": [
+        {
+          "value": "uniform",
+          "d2d": 0.6200000047683716,
+          "d3d": 0.0
+        },
+        {
+          "value": "margin",
+          "d2d": 0.6200000047683716,
+          "d3d": 0.0
+        }
+      ],
+      "value": "uniform",
+      "d2d": 0.6200000047683716,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/morph/sources.py",
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "surface.trichome_type",
+      "type": "string",
+      "enum_id": null,
+      "current": "none",
+      "error": null,
+      "tried": [
+        {
+          "value": "glabrous",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "pubescent",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "villous",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "tomentose",
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/leaf/lamina.py",
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "surface.abaxial_difference",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": []
+    },
+    {
+      "path": "surface.micro_octaves",
+      "type": "integer",
+      "enum_id": null,
+      "current": 4,
+      "error": null,
+      "tried": [
+        {
+          "value": 1,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/micro.py"
+      ]
+    },
+    {
+      "path": "surface.micro_lacunarity",
+      "type": "number",
+      "enum_id": null,
+      "current": 2.0,
+      "error": null,
+      "tried": [
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 4.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/micro.py"
+      ]
+    },
+    {
+      "path": "surface.micro_gain",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.55,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/micro.py"
+      ]
+    },
+    {
+      "path": "surface.bump_scale",
+      "type": "number",
+      "enum_id": null,
+      "current": 6.0,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.8787586409598589,
+          "d3d": 0.0
+        },
+        {
+          "value": 20.0,
+          "d2d": 0.45579370856285095,
+          "d3d": 0.0
+        }
+      ],
+      "value": 0.0,
+      "d2d": 0.8787586409598589,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/micro.py"
+      ]
+    },
+    {
+      "path": "color.gradient_axis",
+      "type": "string",
+      "enum_id": "gradient_axis",
+      "current": "base_to_apex",
+      "error": null,
+      "tried": [
+        {
+          "value": "none",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "margin_to_center",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "apex_to_base",
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/color.py"
+      ]
+    },
+    {
+      "path": "color.gradient_strength",
+      "type": "number",
+      "enum_id": null,
+      "current": 1.0,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.3588329553604126,
+          "d3d": 0.0
+        }
+      ],
+      "value": 0.0,
+      "d2d": 0.3588329553604126,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/color.py"
+      ]
+    },
+    {
+      "path": "color.mottle_scale_mix",
+      "type": "string",
+      "enum_id": null,
+      "current": "large_dominant",
+      "error": null,
+      "tried": [
+        {
+          "value": "medium_dominant",
+          "d2d": 0.07018792629241943,
+          "d3d": 0.0
+        },
+        {
+          "value": "fine_dominant",
+          "d2d": 0.10617128014564514,
+          "d3d": 0.0
+        },
+        {
+          "value": "balanced",
+          "d2d": 0.05203503370285034,
+          "d3d": 0.0
+        }
+      ],
+      "value": "fine_dominant",
+      "d2d": 0.10617128014564514,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/color.py"
+      ]
+    },
+    {
+      "path": "color.hue_shift_range_deg",
+      "type": "number",
+      "enum_id": null,
+      "current": 1.5,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0006719231605529785,
+          "d3d": 0.0
+        },
+        {
+          "value": 30.0,
+          "d2d": 0.012766659259796143,
+          "d3d": 0.0
+        }
+      ],
+      "value": 30.0,
+      "d2d": 0.012766659259796143,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/color.py"
+      ]
+    },
+    {
+      "path": "color.pigment_gradient_mode",
+      "type": "string",
+      "enum_id": null,
+      "current": "base_heavy",
+      "error": null,
+      "tried": [
+        {
+          "value": "apex_heavy",
+          "d2d": 0.16882413625717163,
+          "d3d": 0.0
+        },
+        {
+          "value": "center_heavy",
+          "d2d": 0.1456955075263977,
+          "d3d": 0.0
+        },
+        {
+          "value": "uniform",
+          "d2d": 0.16983425617218018,
+          "d3d": 0.0
+        }
+      ],
+      "value": "uniform",
+      "d2d": 0.16983425617218018,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/morph/sources.py",
+        "engine/tex/color.py"
+      ]
+    },
+    {
+      "path": "color.pigment_gradient_falloff",
+      "type": "number",
+      "enum_id": null,
+      "current": 1.8,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.3,
+          "d2d": 0.10710343718528748,
+          "d3d": 0.0
+        },
+        {
+          "value": 5.0,
+          "d2d": 0.06770464777946472,
+          "d3d": 0.0
+        }
+      ],
+      "value": 0.3,
+      "d2d": 0.10710343718528748,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/color.py"
+      ]
+    },
+    {
+      "path": "color.pigment_darken_amount",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.1,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.12837696075439453,
+          "d3d": 0.0
+        },
+        {
+          "value": 0.5,
+          "d2d": 0.41265320777893066,
+          "d3d": 0.0
+        }
+      ],
+      "value": 0.5,
+      "d2d": 0.41265320777893066,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/morph/sources.py",
+        "engine/tex/color.py"
+      ]
+    },
+    {
+      "path": "color.pigment_saturate_amount",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.12,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.04033786058425903,
+          "d3d": 0.0
+        },
+        {
+          "value": 0.5,
+          "d2d": 0.12773627042770386,
+          "d3d": 0.0
+        }
+      ],
+      "value": 0.5,
+      "d2d": 0.12773627042770386,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/color.py"
+      ]
+    },
+    {
+      "path": "color.saturation_noise_gain",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.8,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.02491617202758789,
+          "d3d": 0.0
+        },
+        {
+          "value": 3.0,
+          "d2d": 0.06851944327354431,
+          "d3d": 0.0
+        }
+      ],
+      "value": 3.0,
+      "d2d": 0.06851944327354431,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/color.py"
+      ]
+    },
+    {
+      "path": "color.lightness_noise_gain",
+      "type": "number",
+      "enum_id": null,
+      "current": 1.0,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.14561957120895386,
+          "d3d": 0.0
+        },
+        {
+          "value": 3.0,
+          "d2d": 0.2717093229293823,
+          "d3d": 0.0
+        }
+      ],
+      "value": 3.0,
+      "d2d": 0.2717093229293823,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/color.py"
+      ]
+    },
+    {
+      "path": "pattern.pattern_type",
+      "type": "string",
+      "enum_id": "pattern_type",
+      "current": "none",
+      "error": null,
+      "tried": [
+        {
+          "value": "spots",
+          "error": "TypeError: float() argument must be a string or a real number, not 'NoneType'"
+        },
+        {
+          "value": "stripes",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "radial_lines",
+          "d2d": 0.7301587462425232,
+          "d3d": 0.0
+        },
+        {
+          "value": "blotch",
+          "d2d": 0.9716940522193909,
+          "d3d": 0.0
+        }
+      ],
+      "value": "blotch",
+      "d2d": 0.9716940522193909,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/pattern.py"
+      ]
+    },
+    {
+      "path": "pattern.pattern_position",
+      "type": "string",
+      "enum_id": "pattern_position",
+      "current": "base",
+      "error": null,
+      "tried": [
+        {
+          "value": "middle",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "apex",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "margin",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "whole",
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/pattern.py"
+      ]
+    },
+    {
+      "path": "pattern.spot_count",
+      "type": "integer",
+      "enum_id": null,
+      "current": 0,
+      "error": null,
+      "tried": [
+        {
+          "value": 500,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/pattern.py"
+      ]
+    },
+    {
+      "path": "pattern.spot_shape",
+      "type": "string",
+      "enum_id": null,
+      "current": "round",
+      "error": null,
+      "tried": [
+        {
+          "value": "oval",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "irregular",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "elongated",
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "pattern.stripe_direction",
+      "type": "string",
+      "enum_id": null,
+      "current": "parallel",
+      "error": null,
+      "tried": [
+        {
+          "value": "radial",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "diagonal",
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/pattern.py"
+      ]
+    },
+    {
+      "path": "pattern.stripe_width",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.01,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/pattern.py"
+      ]
+    },
+    {
+      "path": "pattern.stripe_spacing",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.08,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/pattern.py"
+      ]
+    },
+    {
+      "path": "pattern.pattern_feather",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.2,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/compose.py",
+        "engine/tex/pattern.py"
+      ]
+    },
+    {
+      "path": "pattern.pattern_seed",
+      "type": "integer",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": 0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/pattern.py"
+      ]
+    },
+    {
+      "path": "pattern.pattern_lightness_shift",
+      "type": "number",
+      "enum_id": null,
+      "current": -0.15,
+      "error": null,
+      "tried": [
+        {
+          "value": -1.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/compose.py"
+      ]
+    },
+    {
+      "path": "deformation.cup_shape",
+      "type": "string",
+      "enum_id": "cup_shape",
+      "current": "flat",
+      "error": null,
+      "tried": [
+        {
+          "value": "cup",
+          "d2d": 0.0,
+          "d3d": 27.27239012211346,
+          "d3d_morph": 27.27239012211346
+        },
+        {
+          "value": "revolute",
+          "d2d": 0.0,
+          "d3d": 12.483797453781683,
+          "d3d_morph": 12.483797453781683
+        },
+        {
+          "value": "galeate",
+          "d2d": 0.0,
+          "d3d": 12.009766197914086,
+          "d3d_morph": 12.009766197914086
+        },
+        {
+          "value": "campanulate",
+          "d2d": 0.0,
+          "d3d": 7.905072722189829,
+          "d3d_morph": 7.905072722189829
+        }
+      ],
+      "channel": "morph",
+      "value": "cup",
+      "d2d": 0.0,
+      "d3d": 27.27239012211346,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.longitudinal_curve",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": -1.0,
+          "d2d": 0.0,
+          "d3d": 23.71134528085923,
+          "d3d_morph": 23.71134528085923
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 11.377306486694156,
+          "d3d_morph": 11.377306486694156
+        }
+      ],
+      "channel": "morph",
+      "value": -1.0,
+      "d2d": 0.0,
+      "d3d": 23.71134528085923,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.transverse_curl",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": -1.0,
+          "d2d": 0.0,
+          "d3d": 13.329772889449796,
+          "d3d_morph": 13.329772889449796
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 14.074343632211537,
+          "d3d_morph": 14.074343632211537
+        }
+      ],
+      "channel": "morph",
+      "value": 1.0,
+      "d2d": 0.0,
+      "d3d": 14.074343632211537,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.wrinkle_amount",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.26,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.13026732206344604,
+          "d3d": 0.27985889245348083
+        },
+        {
+          "value": 1.0,
+          "d2d": 1.0333319902420044,
+          "d3d": 0.4369154305908065
+        }
+      ],
+      "value": 1.0,
+      "d2d": 1.0333319902420044,
+      "d3d": 0.4369154305908065,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "deformation.wrinkle_frequency",
+      "type": "number",
+      "enum_id": null,
+      "current": 11.0,
+      "error": null,
+      "tried": [
+        {
+          "value": 1.0,
+          "d2d": 0.11262630671262741,
+          "d3d": 0.3578901088938865
+        },
+        {
+          "value": 40.0,
+          "d2d": 0.1371825970709324,
+          "d3d": 0.29415602636807714
+        }
+      ],
+      "value": 1.0,
+      "d2d": 0.11262630671262741,
+      "d3d": 0.3578901088938865,
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    {
+      "path": "deformation.thickness",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.015,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0005,
+          "d2d": 0.0,
+          "d3d": 0.3613984865490467
+        },
+        {
+          "value": 0.1,
+          "d2d": 0.0,
+          "d3d": 2.155710286933412
+        }
+      ],
+      "value": 0.1,
+      "d2d": 0.0,
+      "d3d": 2.155710286933412,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.edge_wave_2d",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.18,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.16801631450653076,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.5464102923870087,
+          "d3d": 0.0
+        }
+      ],
+      "value": 1.0,
+      "d2d": 0.5464102923870087,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "deformation.cup_depth",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 27.27239012211346,
+      "alive2d": false,
+      "alive3d": true,
+      "probe_mode": "paired",
+      "co_perturb": "deformation.cup_shape",
+      "paired_d3d": 27.27239012211346,
+      "paired_values": [
+        0.0,
+        "cup"
+      ],
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.twist",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": -1.0,
+          "d2d": 0.0,
+          "d3d": 19.060581351900467,
+          "d3d_morph": 19.060581351900467
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 19.060581351900467,
+          "d3d_morph": 19.060581351900467
+        }
+      ],
+      "channel": "morph",
+      "value": -1.0,
+      "d2d": 0.0,
+      "d3d": 19.060581351900467,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.growth_edge_strain_base",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.2,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.6,
+          "d2d": 0.0,
+          "d3d": 0.36624620663078516
+        }
+      ],
+      "value": 0.6,
+      "d2d": 0.0,
+      "d3d": 0.36624620663078516,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.growth_edge_strain_tip",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.5,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.2,
+          "d2d": 0.0,
+          "d3d": 0.7963119704766108,
+          "d3d_morph": 0.7963119704766108
+        },
+        {
+          "value": 0.8,
+          "d2d": 0.0,
+          "d3d": 2.3577792807469846,
+          "d3d_morph": 2.3577792807469846
+        }
+      ],
+      "channel": "morph",
+      "value": 0.8,
+      "d2d": 0.0,
+      "d3d": 2.3577792807469846,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.growth_edge_exponent",
+      "type": "number",
+      "enum_id": null,
+      "current": 1.0,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.5,
+          "d2d": 0.0,
+          "d3d": 0.11022204040476868
+        },
+        {
+          "value": 3.0,
+          "d2d": 0.0,
+          "d3d": 0.04772932555028275
+        }
+      ],
+      "value": 0.5,
+      "d2d": 0.0,
+      "d3d": 0.11022204040476868,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.growth_edge_weight_exponent",
+      "type": "number",
+      "enum_id": null,
+      "current": 1.6,
+      "error": null,
+      "tried": [
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 3.1671537802145604,
+          "d3d_morph": 3.1671537802145604
+        },
+        {
+          "value": 6.0,
+          "d2d": 0.0,
+          "d3d": 3.1796292494537335,
+          "d3d_morph": 3.1796292494537335
+        }
+      ],
+      "channel": "morph",
+      "value": 6.0,
+      "d2d": 0.0,
+      "d3d": 3.1796292494537335,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.growth_adaxial_abaxial_diff",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.12,
+      "error": null,
+      "tried": [
+        {
+          "value": -0.4,
+          "d2d": 0.0,
+          "d3d": 5.508582219580905
+        },
+        {
+          "value": 0.4,
+          "d2d": 0.0,
+          "d3d": 2.963517636726139,
+          "d3d_morph": 0.8341530229334744
+        }
+      ],
+      "value": -0.4,
+      "d2d": 0.0,
+      "d3d": 5.508582219580905,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.cup_from_growth_gain",
+      "type": "number",
+      "enum_id": null,
+      "current": 1.0,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 1.28513606701019
+        },
+        {
+          "value": 2.0,
+          "d2d": 0.0,
+          "d3d": 1.3027338652230014
+        }
+      ],
+      "value": 2.0,
+      "d2d": 0.0,
+      "d3d": 1.3027338652230014,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.buckle_wavelength_ratio",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.16,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.05,
+          "d2d": 0.0,
+          "d3d": 1.5070755972875391
+        },
+        {
+          "value": 0.35,
+          "d2d": 0.0,
+          "d3d": 2.032762037394428
+        }
+      ],
+      "value": 0.35,
+      "d2d": 0.0,
+      "d3d": 2.032762037394428,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.buckle_wavelength_shrink",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.35,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 1.8443558047298518
+        },
+        {
+          "value": 0.7,
+          "d2d": 0.0,
+          "d3d": 2.0022126880086994
+        }
+      ],
+      "value": 0.7,
+      "d2d": 0.0,
+      "d3d": 2.0022126880086994,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.buckle_amplitude_gain",
+      "type": "number",
+      "enum_id": null,
+      "current": 1.0,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 1.1385268962483268
+        },
+        {
+          "value": 2.0,
+          "d2d": 0.0,
+          "d3d": 0.4640867316819372
+        }
+      ],
+      "value": 0.0,
+      "d2d": 0.0,
+      "d3d": 1.1385268962483268,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.buckle_decay_depth",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.25,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.05,
+          "d2d": 0.0,
+          "d3d": 0.5970467492959485
+        },
+        {
+          "value": 0.8,
+          "d2d": 0.0,
+          "d3d": 0.47749774223052965
+        }
+      ],
+      "value": 0.05,
+      "d2d": 0.0,
+      "d3d": 0.5970467492959485,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.thickness_center_mm",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.35,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.05,
+          "d2d": 0.0,
+          "d3d": 55.48528692069005,
+          "d3d_morph": 55.48528692069005
+        },
+        {
+          "value": 1.5,
+          "d2d": 0.0,
+          "d3d": 9.362256758102586,
+          "d3d_morph": 9.362256758102586
+        }
+      ],
+      "channel": "morph",
+      "value": 0.05,
+      "d2d": 0.0,
+      "d3d": 55.48528692069005,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.thickness_exponent",
+      "type": "number",
+      "enum_id": null,
+      "current": 2.4,
+      "error": null,
+      "tried": [
+        {
+          "value": 1.5,
+          "d2d": 0.0,
+          "d3d": 0.05972848194578223
+        },
+        {
+          "value": 6.0,
+          "d2d": 0.0,
+          "d3d": 0.11236500287018367
+        }
+      ],
+      "value": 6.0,
+      "d2d": 0.0,
+      "d3d": 0.11236500287018367,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "deformation.thickness_tip_decay",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.3,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 1.138296436258118,
+          "d3d_morph": 1.138296436258118
+        },
+        {
+          "value": 0.8,
+          "d2d": 0.0,
+          "d3d": 0.9744602514920917,
+          "d3d_morph": 0.9744602514920917
+        }
+      ],
+      "channel": "morph",
+      "value": 0.0,
+      "d2d": 0.0,
+      "d3d": 1.138296436258118,
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    {
+      "path": "material.roughness",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.46,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.02,
+          "d2d": 0.4400000087916851,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.5399999916553497,
+          "d3d": 0.0
+        }
+      ],
+      "value": 1.0,
+      "d2d": 0.5399999916553497,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/blender_backend/scene_lamina.py",
+        "engine/geom/lamina.py",
+        "engine/geom/primitives.py",
+        "engine/io/writer.py",
+        "engine/leaf/lamina.py",
+        "engine/render3d.py",
+        "engine/tex/compose.py",
+        "engine/tex/extras.py",
+        "engine/tex/micro.py"
+      ]
+    },
+    {
+      "path": "material.gloss_strength",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "material.gloss_size",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "material.clearcoat",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.08,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/blender_backend/scene_lamina.py",
+        "engine/geom/lamina.py",
+        "engine/geom/primitives.py",
+        "engine/leaf/lamina.py",
+        "engine/render3d.py",
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "material.sss_strength",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.62,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.6200000047683716,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.3799999952316284,
+          "d3d": 0.0
+        }
+      ],
+      "value": 0.0,
+      "d2d": 0.6200000047683716,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/blender_backend/scene_lamina.py",
+        "engine/geom/lamina.py",
+        "engine/render3d.py",
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "material.velvet_sheen",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.4,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/blender_backend/scene_lamina.py",
+        "engine/geom/lamina.py",
+        "engine/render3d.py",
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "material.color_attenuation",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.04,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.03581434488296509,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.8595448226358258,
+          "d3d": 0.0
+        }
+      ],
+      "value": 1.0,
+      "d2d": 0.8595448226358258,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/color.py"
+      ]
+    },
+    {
+      "path": "material.surface_noise_on_roughness",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.0,
+      "error": null,
+      "tried": [
+        {
+          "value": 1.0,
+          "d2d": 0.5000000298023224,
+          "d3d": 0.0
+        }
+      ],
+      "value": 1.0,
+      "d2d": 0.5000000298023224,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/micro.py"
+      ]
+    },
+    {
+      "path": "material.anisotropy",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/geom/lamina.py",
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "material.normal_strength",
+      "type": "number",
+      "enum_id": null,
+      "current": 1.0,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.8787586409598589,
+          "d3d": 0.0
+        },
+        {
+          "value": 2.0,
+          "d2d": 0.2741129696369171,
+          "d3d": 0.0
+        }
+      ],
+      "value": 0.0,
+      "d2d": 0.8787586409598589,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/blender_backend/scene_lamina.py",
+        "engine/tex/micro.py"
+      ]
+    },
+    {
+      "path": "material.translucency",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.55,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.2706349492073059,
+          "d3d": 0.0
+        },
+        {
+          "value": 1.0,
+          "d2d": 0.22142860293388367,
+          "d3d": 0.0
+        }
+      ],
+      "value": 0.0,
+      "d2d": 0.2706349492073059,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/blender_backend/scene_lamina.py",
+        "engine/geom/lamina.py",
+        "engine/render3d.py",
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "material.edge_attenuation_width",
+      "type": "number",
+      "enum_id": null,
+      "current": 0.1,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.035593509674072266,
+          "d3d": 0.0
+        },
+        {
+          "value": 0.5,
+          "d2d": 0.03138667345046997,
+          "d3d": 0.0
+        }
+      ],
+      "value": 0.0,
+      "d2d": 0.035593509674072266,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/color.py"
+      ]
+    },
+    {
+      "path": "material.sss_edge_gain",
+      "type": "number",
+      "enum_id": null,
+      "current": 1.6,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.6200000047683716,
+          "d3d": 0.0
+        },
+        {
+          "value": 4.0,
+          "d2d": 0.35314518213272095,
+          "d3d": 0.0
+        }
+      ],
+      "value": 0.0,
+      "d2d": 0.6200000047683716,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "material.sss_edge_exponent",
+      "type": "number",
+      "enum_id": null,
+      "current": 1.4,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.3,
+          "d2d": 0.48506245017051697,
+          "d3d": 0.0
+        },
+        {
+          "value": 4.0,
+          "d2d": 0.3660491853952408,
+          "d3d": 0.0
+        }
+      ],
+      "value": 0.3,
+      "d2d": 0.48506245017051697,
+      "d3d": 0.0,
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死",
+      "consumers": [
+        "engine/tex/extras.py"
+      ]
+    },
+    {
+      "path": "attachment.attachment_type",
+      "type": "string",
+      "enum_id": null,
+      "current": "radial_ring",
+      "error": null,
+      "tried": [
+        {
+          "value": "whorl",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "alternate",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "opposite",
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": "decussate",
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/flower/placement.py",
+        "engine/leaf/phyllotaxy.py"
+      ]
+    },
+    {
+      "path": "attachment.attachment_angle_deg",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": -180.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 180.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": []
+    },
+    {
+      "path": "attachment.is_free",
+      "type": "boolean",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": true,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": []
+    },
+    {
+      "path": "attachment.is_detachable",
+      "type": "boolean",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": true,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": []
+    },
+    {
+      "path": "assembly.count",
+      "type": "integer",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": 0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 100000,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/flower/capitulum.py",
+        "engine/flower/inflorescence.py",
+        "engine/leaf/lamina.py",
+        "engine/leaf/params.py",
+        "engine/leaf/phyllotaxy.py",
+        "engine/phase_a/relations.py",
+        "engine/phase_a/solver.py"
+      ]
+    },
+    {
+      "path": "assembly.radial_start_deg",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": -180.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 180.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/stem/stem.py"
+      ]
+    },
+    {
+      "path": "assembly.radial_step_deg",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": -180.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 180.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/leaf/phyllotaxy.py",
+        "engine/stem/stem.py"
+      ]
+    },
+    {
+      "path": "assembly.radial_jitter_deg",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 180.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": []
+    },
+    {
+      "path": "assembly.tilt_deg",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": -180.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 180.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/flower/assemble.py",
+        "engine/flower/build_flower.py",
+        "engine/flower/capitulum.py",
+        "engine/flower/full.py",
+        "engine/flower/placement.py",
+        "engine/flower/whorl_rules.py",
+        "engine/leaf/phyllotaxy.py",
+        "engine/stem/stem.py"
+      ]
+    },
+    {
+      "path": "assembly.tilt_jitter_deg",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        },
+        {
+          "value": 180.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/flower/assemble.py"
+      ]
+    },
+    {
+      "path": "assembly.scale",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": 1.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": [
+        "engine/flower/assemble.py",
+        "engine/flower/placement.py",
+        "engine/flower/solver.py",
+        "engine/flower/whorl_rules.py",
+        "engine/leaf/lamina.py",
+        "engine/leaf/phyllotaxy.py",
+        "engine/stem/stem.py"
+      ]
+    },
+    {
+      "path": "assembly.scale_jitter",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": []
+    },
+    {
+      "path": "assembly.phase",
+      "type": "number",
+      "enum_id": null,
+      "current": null,
+      "error": null,
+      "tried": [
+        {
+          "value": 0.0,
+          "d2d": 0.0,
+          "d3d": 0.0
+        }
+      ],
+      "value": null,
+      "d2d": 0.0,
+      "d3d": 0.0,
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死",
+      "consumers": []
+    }
+  ]
+}

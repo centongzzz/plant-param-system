@@ -1,0 +1,29 @@
+{
+  "enum_id": "blade_surface",
+  "version": "1.0",
+  "module": "leaf",
+  "description": "blade 薄网格的材质口径：color=网格+顶点色（现状低模冻结）/ card=网格+真 α 卡（轮廓、锯齿、脉纹归贴图，几何只表达中段曲面弯曲）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/216-blade-lowpoly-mode.md",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "color",
+      "label_cn": "薄网格 + 顶点色",
+      "label_en": "blade + vertex color",
+      "description": "现行低模口径：薄网格承载四参数形变，颜色走顶点色，无 α 卡；端部行允许全形变",
+      "program_hint": "engine/leaf/blade.py::blade_surface",
+      "default": true,
+      "status": "confirmed"
+    },
+    {
+      "value": "card",
+      "label_cn": "薄网格 + 真 α 卡",
+      "label_en": "blade + alpha card",
+      "description": "轮廓/锯齿/脉纹/斑点归 α 贴图；网格只表达中段曲面弯曲，基部 v=0 与顶部 v=1 两行位移锁死，形变按 sin(πv) 包络并经 restore_weight 部分还原",
+      "program_hint": "engine/leaf/blade.py::blade_surface",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

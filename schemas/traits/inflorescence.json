@@ -1,0 +1,57 @@
+{
+  "trait": "inflorescence",
+  "organ": "inflorescence",
+  "source": "docs/60；docs/171 §2.5 B；schemas/enums",
+  "_comment": "声明式性状：enums 从 schemas/enums 复制，逐项透传到引擎参数。",
+  "inputs": {
+    "inflorescence_type": {
+      "type": "enum",
+      "values": [
+        "inflorescence_raceme",
+        "inflorescence_spike",
+        "inflorescence_panicle",
+        "inflorescence_umbel",
+        "inflorescence_capitulum",
+        "inflorescence_cyme",
+        "inflorescence_verticillaster",
+        "inflorescence_thyrse",
+        "capitulum",
+        "umbel",
+        "cyme",
+        "raceme",
+        "spike",
+        "panicle",
+        "corymb",
+        "spadix"
+      ]
+    },
+    "attachment_type": {
+      "type": "enum",
+      "values": [
+        "radial_ring",
+        "whorl",
+        "alternate",
+        "opposite",
+        "decussate",
+        "basal",
+        "terminal",
+        "axillary",
+        "pedicel_cluster",
+        "capitulum",
+        "sheathing",
+        "adnate",
+        "connate",
+        "superposed"
+      ]
+    }
+  },
+  "outputs": {
+    "inflorescence.inflorescence_type": {
+      "from": "inflorescence_type"
+    },
+    "assembly.attachment_type": {
+      "from": "attachment_type"
+    }
+  },
+  "rules": {}
+}

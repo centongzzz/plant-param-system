@@ -1,0 +1,92 @@
+{
+  "enum_id": "license",
+  "version": "1.0",
+  "module": "meta",
+  "description": "许可",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §5.3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "public_domain",
+      "label_cn": "公有领域",
+      "label_en": "public_domain",
+      "description": "自由使用",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "cc0",
+      "label_cn": "CC0",
+      "label_en": "cc0",
+      "description": "自由使用",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "cc_by",
+      "label_cn": "CC BY（署名）",
+      "label_en": "cc_by",
+      "description": "需署名，可商用",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "cc_by_sa",
+      "label_cn": "CC BY-SA",
+      "label_en": "cc_by_sa",
+      "description": "署名 + 相同方式共享",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "cc_by_nc",
+      "label_cn": "CC BY-NC",
+      "label_en": "cc_by_nc",
+      "description": "禁止商用，仅内部研究",
+      "program_hint": false,
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "cc_by_nd",
+      "label_cn": "CC BY-ND",
+      "label_en": "cc_by_nd",
+      "description": "禁止演绎，仅参考",
+      "program_hint": false,
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "all_rights_reserved",
+      "label_cn": "保留所有权利",
+      "label_en": "all_rights_reserved",
+      "description": "需授权方可使用",
+      "program_hint": false,
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "citation_only",
+      "label_cn": "仅引用",
+      "label_en": "citation_only",
+      "description": "只登记出处，志书转写默认用此项",
+      "program_hint": true,
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "internal",
+      "label_cn": "内部自有",
+      "label_en": "internal",
+      "description": "项目自建采集台/团队原创",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

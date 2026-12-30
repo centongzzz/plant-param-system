@@ -1,0 +1,156 @@
+{
+  "sci": "Salvia miltiorrhiza Bunge",
+  "cn": "丹参（赤参、紫丹参、血参根）",
+  "family": "Lamiaceae 唇形科",
+  "wiring_audit": [
+    {
+      "param": "leaf.leaf_arrangement",
+      "verdict": "not_applicable",
+      "reason": "对生（opposite）为唇形科/鼠尾草属固定性状，引擎 leaf_arrangement 已接线取 opposite",
+      "ref": "https://www.iplant.cn/info/%E4%B8%B9%E5%8F%82?t=focn"
+    },
+    {
+      "param": "leaf.margin_type",
+      "verdict": "not_applicable",
+      "reason": "叶缘圆齿（crenate），引擎 margin_type 词表以锯齿/全缘为主；按圆齿近锯齿取 serrate，齿深偏浅",
+      "ref": "https://www.iplant.cn/info/%E4%B8%B9%E5%8F%82?t=focn"
+    },
+    {
+      "param": "flower.symmetry",
+      "verdict": "not_applicable",
+      "reason": "唇形花两侧对称 zygomorphic，引擎 flower.symmetry 已接线",
+      "ref": "https://wdbcy.hbmu.edu.cn/2026/0630/c2244a170629/page.htm"
+    },
+    {
+      "param": "flower.petal_count",
+      "verdict": "not_applicable",
+      "reason": "花冠合瓣 5 裂（上唇 2 裂、下唇 3 裂），petal_count=5 取裂片数",
+      "ref": "https://wdbcy.hbmu.edu.cn/2026/0630/c2244a170629/page.htm"
+    },
+    {
+      "param": "plant.ovary_position",
+      "verdict": "not_applicable",
+      "reason": "子房上位（superior），4 深裂，引擎 organ.ovary_position 已接线",
+      "ref": "https://www.iplant.cn/info/%E4%B8%B9%E5%8F%82?t=focn"
+    }
+  ],
+  "wiring_checked_at": "2026-11-25",
+  "card_contract_version": 2,
+  "fetches": 3,
+  "life_form": "herb",
+  "leaf_arrangement": "opposite",
+  "leaves_per_node": 2,
+  "inflorescence": "轮伞花序 6 至多花，下部疏离、上部密集，组成顶生或腋生总状花序，长 4.5-17cm；苞片披针形；花梗长 3-4mm；花萼钟形带紫色长约 11mm，二唇形；花冠紫蓝色长 20-27mm，冠檐二唇形，上唇 12-15mm 镰刀状上竖、下唇 3 裂较短；能育雄蕊 2，花丝 3.5-4mm、药隔 17-20mm；花柱显著外伸；小坚果椭圆形长约 3.2mm 黑色。",
+  "ranges": {
+    "plant_height_mm": [
+      400,
+      800
+    ],
+    "leaf_length_mm": [
+      15,
+      80
+    ],
+    "leaf_width_mm": [
+      10,
+      40
+    ],
+    "leaf_lw_ratio": [
+      1.8,
+      2.2
+    ],
+    "petiole_mm": [
+      13,
+      75
+    ],
+    "flower_length_mm": [
+      20,
+      27
+    ],
+    "flower_width_mm": [
+      8,
+      12
+    ],
+    "flowers_per_inflorescence": [
+      12,
+      24
+    ],
+    "flower_hue_deg": [
+      250,
+      275
+    ],
+    "internode_mm": [
+      25,
+      40
+    ]
+  },
+  "organs": {
+    "pedicel_length_mm": 3.5,
+    "filament_length_mm": 3.8,
+    "anther_length_mm": 2.0,
+    "style_length_mm": 20.0,
+    "ovary_length_mm": 1.5,
+    "ovary_width_mm": 1.5,
+    "stamens": 2,
+    "carpels": 2,
+    "sepals": 5,
+    "tepals": 5
+  },
+  "sources": [
+    "iPlant 植物智（FOC 中国植物志条目）Salvia miltiorrhiza Bunge：多年生草本，茎直立高 40-80cm，被长柔毛，多分枝；叶奇数羽状复叶，小叶 3-5(-7)，长 1.5-8cm，宽 1-4cm，先端急尖至渐尖，基部圆或偏斜，具圆齿；叶柄长 1.3-7.5cm，小叶柄 2-14mm；轮伞花序 6 至多花，组成长 4.5-17cm 总状花序；花梗 3-4mm；花萼钟形带紫色长约 1.1cm；花冠紫蓝色长 2-2.7cm，上唇长 1.2-1.5cm 镰形，下唇中裂片宽达 1cm；花丝 3.5-4mm，药隔 1.7-2cm；花柱伸出；小坚果椭圆形长约 3.2mm。URL: https://www.iplant.cn/info/%E4%B8%B9%E5%8F%82?t=focn",
+    "武当百草园数字标本馆：茎四棱形具槽密被长柔毛多分枝；小叶 3-5(7) 长 1.5-8cm 宽 1-4cm 边缘圆齿；轮伞花序下部疏离上部密集；花冠紫蓝色喉部宽达 8mm，上唇镰刀状先端微缺，下唇 3 裂中裂片长 5mm 宽 10mm，侧裂片圆形宽约 3mm；能育雄蕊 2 伸至上唇片，退化雄蕊 2 线形。URL: https://wdbcy.hbmu.edu.cn/2026/0630/c2244a170629/page.htm",
+    "南京中医药大学药用植物园：多年生草本高 30-100cm，全株密被淡黄色柔毛及腺毛；叶柄长 1-7cm，小叶通常 5；每轮有花 3-10 朵；花冠蓝紫色长 2-2.7cm；发育雄蕊 2，退化雄蕊 2；子房上位 4 深裂，花柱细长柱头 2 裂。URL: http://zwy.njucm.edu.cn/2019/0418/c5052a72811/pagem.htm"
+  ],
+  "architecture": {
+    "life_form": "多年生直立草本，茎上部多分枝（非单一花葶）",
+    "habit": "茎直立四棱形，株高 40-80cm，冠幅较开张",
+    "leaf": "奇数羽状复叶对生，小叶 3-5 枚卵形至宽披针形、皱面圆齿；基部叶较大，茎生叶向上渐小",
+    "inflorescence": "多数顶生/腋生总状花序从茎上部分枝抽出，穗状直立，花轮下部疏离上部密集",
+    "flower": "花朝两侧/斜下疏生，紫蓝色唇形，上唇镰刀上竖，下唇开展；花萼带紫褐色宿存",
+    "ref_image": "salvia_miltiorrhiza_ref.png",
+    "ref_source": "agent",
+    "ref_url": "https://aka.doubaocdn.com/l/FdmWHdhnjN",
+    "ref_note": "田间整株侧视：直立多分枝茎、对生皱叶、顶生直立紫蓝花序；可与株高 40-80cm 交叉印证。"
+  },
+  "notes": "志书直接给出：多年生草本高 40-80cm（另载 30-100cm）；茎四棱具槽被长柔毛、多分枝；奇数羽状复叶小叶 3-5(-7)，长 1.5-8cm 宽 1-4cm，圆齿缘，两面被柔毛；叶柄 13-75mm，小叶柄 2-14mm；轮伞 6 至多花（每轮 3-10 朵）组成顶生/腋生总状花序长 4.5-17cm；花梗 3-4mm；花萼紫色长约 11mm；花冠紫蓝 20-27mm，上唇 12-15mm 镰形、下唇 3 裂；花丝 3.5-4mm，药隔 17-20mm；花柱外伸；小坚果 3.2mm。\nengineering_derived 建模参量推导：① internode_mm 取 32mm（志书不载节间，按小叶长 30mm×1.07，区间 25-40mm）；② leaf_lw_ratio=2.0（长 30mm/宽 15mm，区间 1.8-2.2，卵形小叶）；③ 单枚瓣片长 length_mm=9mm（花冠长 23.5mm×0.38，合瓣花按裂片长取）；④ 每序朵数 flowers_per_inflorescence 取 18（每轮 6 花×约 3 轮开放，区间 12-24）；⑤ anther_length_mm 2.0=药隔上臂 15mm×0.13（单室线形花药）；⑥ style_length_mm 20≈花冠长 23.5mm×0.85（花柱显著外伸）；⑦ ovary 1.5mm=花径 10mm÷7；⑧ pedicel 3.5mm 取志书花梗 3-4mm 中值；⑨ 展示株高取 600mm（志书 40-80cm 中值偏小展示株）。\n与同属一串红 S. splendens 区分：丹参多年生草本多分枝、叶为羽状复叶小叶圆齿、花紫蓝色（vs 鲜红）、花冠更长 20-27mm、上唇镰刀状；一串红单一直立穗、花萼与花冠均鲜红。",
+  "value_sources": {
+    "plant_height_mm": 0,
+    "leaf_length_mm": 0,
+    "leaf_width_mm": 0,
+    "leaf_lw_ratio": [
+      0,
+      "engineering_derived 推导：小叶长 30mm÷宽 15mm=2.0，底数来自 iPlant 长 1.5-8cm/宽 1-4cm 区间中值，结果 2.0 落 [1.8,2.2]"
+    ],
+    "petiole_mm": 0,
+    "flower_length_mm": 0,
+    "flower_width_mm": 1,
+    "flowers_per_inflorescence": [
+      0,
+      "engineering_derived 推导：每轮 6 花（iPlant 轮伞 6 至多花）×约 3 轮开放=18 朵，底数 6×3=18，落 [12,24]；南中医每轮 3-10 朵"
+    ],
+    "flower_hue_deg": [
+      0,
+      "iPlant/武当百草园：花冠紫蓝色；紫蓝色相取样 250-275°（蓝紫 anthocyanin 带）"
+    ],
+    "internode_mm": [
+      0,
+      "engineering_derived 推导：节间 32mm=小叶长 30mm×1.07，底数 30mm 取 iPlant 小叶长区间中值，结果 32mm 落 [25,40]"
+    ],
+    "filament_length_mm": 0,
+    "anther_length_mm": [
+      1,
+      "engineering_derived 推导：花药 2.0mm=药隔上臂 15mm×0.13，底数药隔长 1.7-2cm 上臂 14-17mm（武当百草园），结果 2.0mm"
+    ],
+    "style_length_mm": [
+      0,
+      "engineering_derived 推导：花柱 20mm=花冠长 23.5mm×0.85，底数花冠 2-2.7cm 中值 23.5mm（iPlant），花柱显著外伸"
+    ],
+    "ovary_length_mm": [
+      1,
+      "engineering_derived 推导：子房 1.5mm=花径 10mm÷7，底数花径 8-12mm（武当百草园喉部 8mm）"
+    ],
+    "pedicel_length_mm": 0
+  },
+  "internode_count": 12,
+  "internode_length": 0.083,
+  "axis_length": 1.0
+}

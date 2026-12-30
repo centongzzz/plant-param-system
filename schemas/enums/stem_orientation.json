@@ -1,0 +1,65 @@
+{
+  "enum_id": "stem_orientation",
+  "version": "1.0",
+  "module": "stem",
+  "description": "茎姿态（§8.11）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "erect",
+      "label_cn": "直立",
+      "label_en": "erect",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "ascending",
+      "label_cn": "斜升",
+      "label_en": "ascending",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "prostrate",
+      "label_cn": "平卧",
+      "label_en": "prostrate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "creeping",
+      "label_cn": "匍匐",
+      "label_en": "creeping",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "climbing",
+      "label_cn": "攀援",
+      "label_en": "climbing",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "twining",
+      "label_cn": "缠绕",
+      "label_en": "twining",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

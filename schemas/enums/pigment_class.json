@@ -1,0 +1,126 @@
+{
+  "enum_id": "pigment_class",
+  "version": "1.0",
+  "module": "color",
+  "description": "色素族（可多选）",
+  "value_case": "lower_snake_case",
+  "authority": "petal v0.4 模块 E（§11.1 沿用，值不变）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "anthocyanin",
+      "label_cn": "花青素",
+      "label_en": "anthocyanin",
+      "description": "红/紫/蓝/粉，pH 影响红蓝偏移",
+      "program_hint": "限定色相 280-380 区间映射",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "hue_constraint",
+        "params": {
+          "h_min": 300,
+          "h_max": 360
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "花青素：红紫蓝粉"
+      }
+    },
+    {
+      "value": "carotenoid",
+      "label_cn": "类胡萝卜素",
+      "label_en": "carotenoid",
+      "description": "黄/橙/橙红/暖红，不产生蓝",
+      "program_hint": "限定色相 0-60",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "hue_constraint",
+        "params": {
+          "h_min": 20,
+          "h_max": 60
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "类胡萝卜素：黄橙，不产生蓝"
+      }
+    },
+    {
+      "value": "flavonoid",
+      "label_cn": "黄酮/黄酮醇/查耳酮",
+      "label_en": "flavonoid",
+      "description": "浅黄/奶油/白色基底",
+      "program_hint": "限定低饱和高明度",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "hue_constraint",
+        "params": {
+          "h_min": 40,
+          "h_max": 70
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "黄酮：浅黄奶油白"
+      }
+    },
+    {
+      "value": "betalain",
+      "label_cn": "甜菜色素",
+      "label_en": "betalain",
+      "description": "红/紫红/黄，仅石竹目",
+      "program_hint": "限定色相 320-30",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "hue_constraint",
+        "params": {
+          "h_min": 320,
+          "h_max": 360
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "甜菜色素：红紫红黄"
+      }
+    },
+    {
+      "value": "chlorophyll",
+      "label_cn": "叶绿素",
+      "label_en": "chlorophyll",
+      "description": "绿，花瓣多为基部残留",
+      "program_hint": "限定色相 80-160",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "hue_constraint",
+        "params": {
+          "h_min": 90,
+          "h_max": 150
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "叶绿素：绿"
+      }
+    },
+    {
+      "value": "achromatic",
+      "label_cn": "无色素",
+      "label_en": "achromatic",
+      "description": "白，来自表皮反光而非色素",
+      "program_hint": "s→0，靠材质层出白",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "hue_constraint",
+        "params": {
+          "h_min": 0,
+          "h_max": 360,
+          "force_desaturate": true
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "无色素：白，靠细胞间隙反光"
+      }
+    }
+  ]
+}

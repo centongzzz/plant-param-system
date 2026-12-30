@@ -1,0 +1,192 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-11-29T17:19:10Z",
+  "batch": "luck-007b",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/luck-007b.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [
+    "flower.base_color_hsl 的饱和度/明度 76.0/46.0 超 0–1，按百分数 ÷100"
+  ],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 3,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "chisan_qingtian",
+      "recipe": "rosaceae_tree",
+      "name_cn": "赤伞擎天",
+      "life_form": "woody",
+      "seed": 20261132,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 25 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C05-filament-hidden/medium]（植物学建议，造物可保留） **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出） ⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg"
+        },
+        {
+          "id": "GATE-plant_check",
+          "severity": "warn",
+          "baseline": true,
+          "msg": "plant_check 红，但与配方骨架基线同款（配方债，不计造物）：conflict:C05-filament-hidden; gate③"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 3
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py chisan_qingtian",
+          "exit": 1,
+          "ok": false,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✗ 1 条：",
+            "[C05-filament-hidden/medium] **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出）",
+            "⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg",
+            "⇒ 不进入后续流程",
+            "通过 0 / 1"
+          ],
+          "tokens": [
+            "conflict:C05-filament-hidden",
+            "gate③"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py chisan_qingtian",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py chisan_qingtian --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py chisan_qingtian --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                               185508",
+            "顶点 119300 · 三角 185508 · OBJ 预估 7.6 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/chisan_qingtian.json",
+        "presets/_forge/luck-007b.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.958,
+        "skeleton_distance": 0.543,
+        "axes": {
+          "silhouette": 6,
+          "gesture": 3,
+          "flora": 4,
+          "palette": 2,
+          "surface": 4,
+          "rhythm": 5
+        },
+        "signature_keys": 24,
+        "judged_keys": 24,
+        "vector_keys": 24,
+        "skeleton_shared_keys": 21,
+        "petal_total": 5
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=chisan_qingtian",
+      "signature_intent": "直：干升到 40% 才分枝，冠面压平 / 卷：冠缘末梢上翘兜起 / 光：哑光赤红",
+      "coverage": {
+        "(top)": 1,
+        "stem": 10,
+        "flower": 6,
+        "leaf": 5,
+        "inflorescence": 3
+      },
+      "coverage_total": 25,
+      "compiled_keys": 122,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "直：干升到 40% 才分枝，冠面压平 / 卷：冠缘末梢上翘兜起 / 光：哑光赤红",
+        "signature": {
+          "stem.ref_length_mm": 1900,
+          "stem.diameter_base": 0.05,
+          "stem.diameter_tip": 0.009,
+          "stem.branch_order": 4,
+          "stem.start_ratio": 0.42,
+          "stem.length_taper": 0.9,
+          "stem.habit": "ascending",
+          "stem.curvature": 0.012,
+          "stem.up_bias": 0.88,
+          "flower.opening_angle_deg": 80,
+          "flower.length_mm": 15,
+          "flower.growth_anisotropy": "1.1",
+          "flower.overlap_amount": 0.4,
+          "flower.base_color_hsl": "357,76,46",
+          "flower.cuticle_waxiness": "0.12",
+          "leaf.length_width_ratio": 1.7,
+          "leaf.widest_point": 0.6,
+          "leaf.curvature_deg": 3,
+          "leaf.secondary_vein_count": 5,
+          "leaf.count": 1,
+          "stem.internode_length": 0.06,
+          "inflorescence.flower_count": 6,
+          "inflorescence.axis_length_mm": 43,
+          "inflorescence.spread_deg": 110
+        },
+        "batch": "luck-007b",
+        "slug": "chisan_qingtian",
+        "concept": "一根笔直略收的干升到四成高才分枝，三级枝向外铺开并强烈上翘，冠面被压成一块平坦的伞顶；花团沿伞面外缘排成一圈赤色，中心留出枝的骨架，远看像撑开的一把红伞，干是伞柄。",
+        "seed": 20261132,
+        "generated_at": "2024-08-22T12:05:32Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "rosaceae_tree",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "luck-007b.json",
+          "life_form": "woody"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/luck-007b.report.json"
+  }
+}

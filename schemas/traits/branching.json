@@ -1,0 +1,50 @@
+{
+  "trait": "branching",
+  "organ": "stem",
+  "source": "docs/30；docs/171 §2.5 A/B；docs/177 枝径",
+  "_comment": "枝条形态：分枝方式、枝径锥度、短枝级、细长枝比。taper=ratio^exp 是逐级经验衰减，**不是严格 pipe model**（面积不守恒，见 docs/184 §8）。",
+  "inputs": {
+    "branching_pattern": {
+      "type": "enum",
+      "values": [
+        "monopodial",
+        "sympodial",
+        "dichotomous",
+        "false_dichotomous"
+      ],
+      "default": "monopodial"
+    },
+    "diameter_ratio": {
+      "type": "number",
+      "default": 0.42
+    },
+    "pipe_exponent": {
+      "type": "number",
+      "default": 1.2
+    },
+    "spur_switch_m": {
+      "type": "number",
+      "default": 0.7
+    },
+    "spur_level_high": {
+      "type": "int",
+      "default": 3
+    }
+  },
+  "outputs": {
+    "stem.branching_pattern": {
+      "from": "branching_pattern"
+    },
+    "stem.branch_diameter_ratio": {
+      "from": "diameter_ratio"
+    },
+    "stem.branch_diameter_order_taper": {
+      "rule": "taper"
+    }
+  },
+  "rules": {
+    "taper": {
+      "expr": "diameter_ratio ** pipe_exponent"
+    }
+  }
+}

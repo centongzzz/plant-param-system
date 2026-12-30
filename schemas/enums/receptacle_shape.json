@@ -1,0 +1,86 @@
+{
+  "enum_id": "receptacle_shape",
+  "version": "1.0",
+  "module": "receptacle",
+  "description": "花托形状（§3.5.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "flat",
+      "label_cn": "平盘状",
+      "label_en": "flat",
+      "description": "花托顶面平坦",
+      "program_hint": "花托顶面轮廓（圆盘 / 半球 / 锥形等）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "convex",
+      "label_cn": "凸",
+      "label_en": "convex",
+      "description": "花托顶面凸起",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "concave",
+      "label_cn": "凹",
+      "label_en": "concave",
+      "description": "花托顶面凹陷",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "columnar",
+      "label_cn": "柱状",
+      "label_en": "columnar",
+      "description": "花托延伸成柱",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "domed",
+      "label_cn": "穹顶状",
+      "label_en": "domed",
+      "description": "花托隆起成穹面（菊科花盘）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_inflorescence",
+        "source": "engine_alias",
+        "ref": "docs/117-parameter-audit.md",
+        "note": "引擎现用名（与 schema 旧名并存，append-only）"
+      }
+    },
+    {
+      "value": "cup",
+      "label_cn": "杯状",
+      "label_en": "cup",
+      "description": "花托凹陷成杯（蔷薇科海棠/桃）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_receptacle"
+      }
+    },
+    {
+      "value": "conical",
+      "label_cn": "圆锥状",
+      "label_en": "conical",
+      "description": "花托隆起成锥（草莓/木兰）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_receptacle"
+      }
+    }
+  ]
+}

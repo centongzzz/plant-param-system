@@ -1,0 +1,356 @@
+{
+  "enum_id": "margin_type",
+  "version": "1.0",
+  "module": "margin",
+  "description": "边缘类型（§8.4）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "entire",
+      "label_cn": "全缘",
+      "label_en": "entire",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "none",
+          "amplitude": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "全缘，无齿无波"
+      }
+    },
+    {
+      "value": "serrate",
+      "label_cn": "锯齿",
+      "label_en": "serrate",
+      "description": "齿尖朝向先端",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "triangle",
+          "amplitude": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "尖锯齿，三角波"
+      }
+    },
+    {
+      "value": "serrulate",
+      "label_cn": "细锯齿",
+      "label_en": "serrulate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "triangle",
+          "amplitude": 0.6
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "细锯齿，振幅较小"
+      }
+    },
+    {
+      "value": "crenate",
+      "label_cn": "圆齿",
+      "label_en": "crenate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "sine",
+          "amplitude": 0.8
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "圆齿，正弦波"
+      }
+    },
+    {
+      "value": "crenulate",
+      "label_cn": "钝齿",
+      "label_en": "crenulate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "sine",
+          "amplitude": 0.5
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "细圆齿"
+      }
+    },
+    {
+      "value": "dentate",
+      "label_cn": "牙齿状",
+      "label_en": "dentate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "triangle",
+          "amplitude": 1.2
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "齿状，齿尖朝外"
+      }
+    },
+    {
+      "value": "undulate",
+      "label_cn": "波形",
+      "label_en": "undulate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "low_sine",
+          "amplitude": 0.5
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "波浪，低频正弦"
+      }
+    },
+    {
+      "value": "crisped",
+      "label_cn": "皱波",
+      "label_en": "crisped",
+      "description": "深皱",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "low_sine",
+          "amplitude": 0.9
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "皱波，振幅更大"
+      }
+    },
+    {
+      "value": "sinuolate",
+      "label_cn": "微波",
+      "label_en": "sinuolate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "low_sine",
+          "amplitude": 0.3
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "细波状"
+      }
+    },
+    {
+      "value": "involute",
+      "label_cn": "内卷",
+      "label_en": "involute",
+      "description": "边缘向背面卷（角度为负）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "none",
+          "amplitude": 0.0,
+          "degrade": "edge_band"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "内卷，3D 主作用，2D 降级为边缘暗带"
+      }
+    },
+    {
+      "value": "revolute",
+      "label_cn": "反卷",
+      "label_en": "revolute",
+      "description": "边缘向正面卷（角度为正）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "none",
+          "amplitude": 0.0,
+          "degrade": "edge_band"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "反卷，同上"
+      }
+    },
+    {
+      "value": "lobed",
+      "label_cn": "浅裂",
+      "label_en": "lobed",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "mid_sine",
+          "amplitude": 2.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "浅裂"
+      }
+    },
+    {
+      "value": "cleft",
+      "label_cn": "深裂",
+      "label_en": "cleft",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "mid_sine",
+          "amplitude": 3.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "中裂"
+      }
+    },
+    {
+      "value": "parted",
+      "label_cn": "全裂",
+      "label_en": "parted",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "mid_sine",
+          "amplitude": 4.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "深裂"
+      }
+    },
+    {
+      "value": "lacerate",
+      "label_cn": "撕裂状",
+      "label_en": "lacerate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "high_sine",
+          "amplitude": 1.5
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "撕裂状，高频"
+      }
+    },
+    {
+      "value": "fimbriate",
+      "label_cn": "流苏",
+      "label_en": "fimbriate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "high_sine",
+          "amplitude": 2.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "流苏状，高频细丝"
+      }
+    },
+    {
+      "value": "ruffled",
+      "label_cn": "微皱",
+      "label_en": "ruffled",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "low_sine",
+          "amplitude": 1.2
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "微皱波浪"
+      }
+    },
+    {
+      "value": "glandular",
+      "label_cn": "具腺毛",
+      "label_en": "glandular",
+      "description": "边缘有腺毛",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_wave",
+        "params": {
+          "family": "none",
+          "amplitude": 0.0,
+          "surface": true
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "腺体，属表面特征非轮廓"
+      }
+    }
+  ]
+}

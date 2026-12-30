@@ -1,0 +1,56 @@
+{
+  "enum_id": "growth_form_3d",
+  "version": "1.0",
+  "module": "whole_plant",
+  "description": "三维建模方式",
+  "value_case": "lower_snake_case",
+  "authority": "待 docs/01-organ-taxonomy.md §8 术语映射表确认",
+  "status": "pending_01",
+  "values": [
+    {
+      "value": "billboard",
+      "label_cn": "公告板",
+      "label_en": "billboard",
+      "description": "十字交叉面片",
+      "program_hint": "",
+      "default": true,
+      "status": "pending_01"
+    },
+    {
+      "value": "single_mesh",
+      "label_cn": "单网格",
+      "label_en": "single_mesh",
+      "description": "整株合并为一个网格",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "skeletal",
+      "label_cn": "骨架驱动",
+      "label_en": "skeletal",
+      "description": "带骨架蒙皮",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "instanced",
+      "label_cn": "实例化",
+      "label_en": "instanced",
+      "description": "叶片/花朵实例化散布",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "lods",
+      "label_cn": "多级 LOD",
+      "label_en": "lods",
+      "description": "多细节层级",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    }
+  ]
+}

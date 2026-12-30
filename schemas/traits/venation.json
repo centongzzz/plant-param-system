@@ -1,0 +1,28 @@
+{
+  "trait": "venation",
+  "organ": "leaf",
+  "source": "docs/01 §8 脉序；schemas/enums/leaf_venation",
+  "_comment": "声明式性状：enums 从 schemas/enums 复制，逐项透传到引擎参数。",
+  "inputs": {
+    "venation": {
+      "type": "enum",
+      "values": [
+        "pinnate",
+        "palmate",
+        "parallel",
+        "arcuate",
+        "brochidodromous",
+        "craspedodromous",
+        "campylodromous",
+        "dichotomous",
+        "invisible"
+      ]
+    }
+  },
+  "outputs": {
+    "leaf.venation": {
+      "from": "venation"
+    }
+  },
+  "rules": {}
+}

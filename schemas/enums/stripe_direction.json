@@ -1,0 +1,65 @@
+{
+  "enum_id": "stripe_direction",
+  "version": "1.0",
+  "module": "pattern",
+  "description": "条纹走向",
+  "value_case": "lower_snake_case",
+  "authority": "petal v0.4 模块 F（§11.1 沿用，值不变）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "parallel",
+      "label_cn": "平行长轴",
+      "label_en": "parallel",
+      "description": "与长轴平行",
+      "program_hint": "沿 y 的周期条纹",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "stripe_field",
+        "params": {
+          "angle_deg": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "沿长轴"
+      }
+    },
+    {
+      "value": "radial",
+      "label_cn": "放射",
+      "label_en": "radial",
+      "description": "自基部放射",
+      "program_hint": "极角条纹",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "stripe_field",
+        "params": {
+          "angle_deg": -1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "自基部放射（特殊值）"
+      }
+    },
+    {
+      "value": "diagonal",
+      "label_cn": "斜向",
+      "label_en": "diagonal",
+      "description": "斜向条纹",
+      "program_hint": "旋转坐标系条纹",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "stripe_field",
+        "params": {
+          "angle_deg": 45.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "斜向"
+      }
+    }
+  ]
+}

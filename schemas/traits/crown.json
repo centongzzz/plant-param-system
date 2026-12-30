@@ -1,0 +1,17 @@
+{
+  "trait": "crown",
+  "organ": "stem",
+  "source": "docs/171 §2.5 树冠形态；docs/30 crown_form 词表",
+  "_comment": "冠形 → 目标冠高比（物种级 target_by_form，冠形随年龄变）。",
+  "inputs": {
+    "crown_form": {"type": "enum", "values": ["conical","columnar","ovoid","round","rounded","vase","weeping"]},
+    "target_by_form": {"type": "object", "default": {"conical":0.42,"ovoid":0.68,"round":0.9,"rounded":0.9}}
+  },
+  "outputs": {
+    "stem.crown_form": {"from": "crown_form"},
+    "stem.crown_height_ratio": {"rule": "ratio"}
+  },
+  "rules": {
+    "ratio": {"lookup": "target_by_form:by_key:crown_form"}
+  }
+}

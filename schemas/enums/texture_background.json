@@ -1,0 +1,38 @@
+{
+  "enum_id": "texture_background",
+  "version": "1.0",
+  "module": "texture",
+  "description": "贴图背景（§9.2）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §9.2 + 既有 petal-texture-production-standard.md §1",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "black",
+      "label_cn": "纯黑 #000000",
+      "label_en": "black",
+      "description": "单片器官贴图标准背景",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "neutral_gray",
+      "label_cn": "中性灰 #ececec",
+      "label_en": "neutral_gray",
+      "description": "整株/整朵/花簇背景",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "transparent",
+      "label_cn": "透明",
+      "label_en": "transparent",
+      "description": "带 alpha 通道",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

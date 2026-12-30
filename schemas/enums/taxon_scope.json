@@ -1,0 +1,56 @@
+{
+  "enum_id": "taxon_scope",
+  "version": "1.0",
+  "module": "modeling",
+  "description": "分类限定层级",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §2.2（分类层级）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "all",
+      "label_cn": "全部",
+      "label_en": "all",
+      "description": "不限定",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "clade",
+      "label_cn": "演化支",
+      "label_en": "clade",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "family",
+      "label_cn": "科",
+      "label_en": "family",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "genus",
+      "label_cn": "属",
+      "label_en": "genus",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "species",
+      "label_cn": "种",
+      "label_en": "species",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

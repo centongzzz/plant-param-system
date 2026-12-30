@@ -1,0 +1,83 @@
+{
+  "id": "fill_me",
+  "latin": "__FILL__",
+  "chinese": "__FILL__",
+  "family": "__FILL__",
+  "family_cn": "__FILL__",
+  "genus": "__FILL__",
+  "genus_cn": "__FILL__",
+  "order": "__FILL__",
+  "class_": "__FILL__",
+  "clade": "__FILL__",
+  "rank": "__FILL__",
+  "taxon_code": "__FILL__",
+  "taxon_code_system": "__FILL__",
+  "organ_code": "root",
+  "origin": "__FILL__",
+  "native_range": "__FILL__",
+  "habitat": "__FILL__",
+  "climate": "__FILL__",
+  "altitude_range_m": [
+    null
+  ],
+  "habit": "tree",
+  "height": null,
+  "synonyms": [
+    {
+      "name": "__FILL__",
+      "name_cn": "__FILL__",
+      "kind": null,
+      "authority": "__FILL__",
+      "note": "__FILL__"
+    }
+  ],
+  "available_organs": [
+    "root"
+  ],
+  "organ_profiles": [
+    {
+      "organ_code": "root",
+      "profile_ref": "__FILL__",
+      "stage": "bud",
+      "confidence": "A",
+      "is_default": false,
+      "note": "__FILL__"
+    }
+  ],
+  "evidence": [
+    {
+      "source_type": "capture_rig",
+      "citation": "__FILL__",
+      "url": "__FILL__",
+      "access_date": "__FILL__",
+      "license": "public_domain",
+      "field": "__FILL__",
+      "locator": "__FILL__",
+      "confidence": "A",
+      "evidence_id": "__FILL__",
+      "note": "__FILL__"
+    }
+  ],
+  "source": {
+    "source_type": "capture_rig",
+    "citation": "__FILL__",
+    "url": "__FILL__",
+    "access_date": "__FILL__",
+    "license": "public_domain",
+    "field": "__FILL__",
+    "locator": "__FILL__",
+    "confidence": "A",
+    "evidence_id": "__FILL__",
+    "note": "__FILL__"
+  },
+  "license": "public_domain",
+  "confidence": "A",
+  "schema_version": "v1.0",
+  "version": "__FILL__",
+  "created_at": "__FILL__",
+  "updated_at": "__FILL__",
+  "notes": "__FILL__",
+  "tags": [
+    "__FILL__"
+  ]
+}

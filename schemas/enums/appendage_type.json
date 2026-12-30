@@ -1,0 +1,81 @@
+{
+  "enum_id": "appendage_type",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/50-fruit-seed.md §3 / §9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "none",
+      "label_cn": "无附属物",
+      "label_en": "none",
+      "description": "果体无附属结构",
+      "program_hint": "跳过附属物生成器",
+      "default": true
+    },
+    {
+      "value": "wing",
+      "label_cn": "翅",
+      "label_en": "wing",
+      "description": "沿果体纵向/横向延展的膜质翅",
+      "program_hint": "沿轮廓法向挤出膜片",
+      "default": false
+    },
+    {
+      "value": "awn",
+      "label_cn": "芒",
+      "label_en": "awn",
+      "description": "先端延伸出的细硬尖",
+      "program_hint": "先端尖锥延伸",
+      "default": false
+    },
+    {
+      "value": "persistent_calyx",
+      "label_cn": "宿存萼",
+      "label_en": "persistent_calyx",
+      "description": "果顶保留花萼残余",
+      "program_hint": "花萼样条叠加到果顶",
+      "default": false
+    },
+    {
+      "value": "aril",
+      "label_cn": "假种皮",
+      "label_en": "aril",
+      "description": "种子外被的肉质层",
+      "program_hint": "外层球壳 + SSS",
+      "default": false
+    },
+    {
+      "value": "hair",
+      "label_cn": "毛",
+      "label_en": "hair",
+      "description": "果皮被柔毛",
+      "program_hint": "按 trichome 规则撒点",
+      "default": false
+    },
+    {
+      "value": "spine",
+      "label_cn": "刺",
+      "label_en": "spine",
+      "description": "果皮具硬刺",
+      "program_hint": "锥体阵列",
+      "default": false
+    },
+    {
+      "value": "hooked",
+      "label_cn": "钩",
+      "label_en": "hooked",
+      "description": "附属物末端成钩",
+      "program_hint": "锥体末端弯折",
+      "default": false
+    },
+    {
+      "value": "tail",
+      "label_cn": "尾",
+      "label_en": "tail",
+      "description": "带细长尾状延伸",
+      "program_hint": "长锥延伸",
+      "default": false
+    }
+  ]
+}

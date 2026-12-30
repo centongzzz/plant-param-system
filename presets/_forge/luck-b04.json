@@ -1,0 +1,37 @@
+{
+  "batch": "luck-b04",
+  "creatures": [
+    {
+      "slug": "xuedian_qingzhi",
+      "name_cn": "雪点青枝",
+      "recipe": "myrtaceae_myrtle",
+      "life_form": "woody",
+      "seed": 20261204,
+      "concept": "直立细枝成丛，小叶密贴青翠，白花小点散在枝间，像青枝上落的细雪。",
+      "signature_intent": "直：主干直立、近零曲率 / 姿：冠形收拢不铺张 / 光：哑光不发光",
+      "signature": {
+        "stem.ref_length_mm": 3325.0,
+        "flower.length_mm": 48.8,
+        "flower.base_color_hsl": "40,0.06,0.94",
+        "flower.opening_angle_deg": 66.0,
+        "stem.habit": "erect",
+        "stem.curvature": 0.006,
+        "leaf.length_width_ratio": 1.55,
+        "inflorescence.flower_count": 1,
+        "inflorescence.axis_length_mm": 15.5,
+        "leaf.ref_length_mm": 52.5,
+        "leaf.count": 1,
+        "stem.internode_length": 0.019,
+        "stem.diameter_base": 0.0079,
+        "leaf.widest_point": 0.5,
+        "flower.cuticle_waxiness": "0.2",
+        "flower.growth_anisotropy": "1.6",
+        "leaf.curvature_deg": 4.0
+      },
+      "overrides": {
+        "leaf_mode": "mesh"
+      },
+      "notes": "默认直立姿态，只做花色与花形差量。"
+    }
+  ]
+}

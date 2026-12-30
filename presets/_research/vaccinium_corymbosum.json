@@ -1,0 +1,100 @@
+{
+ "cn": "高丛蓝莓",
+ "sci": "Vaccinium corymbosum L.",
+ "family": "Ericaceae",
+ "life_form": "落叶多茎灌木（高丛蓝莓；野生可达 1.8-3.7 m，商业化果园重剪后 1.0-1.5 m）",
+ "leaf_arrangement": "互生",
+ "leaves_per_node": 1,
+ "inflorescence": "总状花序（腋生，下垂，每序 5-10 朵；园艺志书常描述为「簇生/伞房状」，实为总状）",
+ "flower_hue_deg": [
+  340,
+  355
+ ],
+ "ranges": {
+  "plant_height_mm": [
+   1200,
+   1500
+  ],
+  "leaf_length_mm": [
+   25,
+   76
+  ],
+  "leaf_width_mm": [
+   15,
+   25
+  ],
+  "leaf_lw_ratio": [
+   2.0,
+   2.6
+  ],
+  "petiole_mm": [
+   1,
+   3
+  ],
+  "internode_mm": [
+   18,
+   50
+  ],
+  "flower_length_mm": [
+   6,
+   12
+  ],
+  "flowers_per_inflorescence": [
+   5,
+   10
+  ]
+ },
+ "organs": {
+  "stamens": 10,
+  "carpels": 5,
+  "sepals": 5
+ },
+ "flower_density_per_m": 10.6,
+ "sources": [
+  "NC State Extension Plant Toolbox：Vaccinium corymbosum（Highbush Blueberry）https://plants.ces.ncsu.edu/plants/vaccinium-corymbosum/ —— 直立多茎落叶灌木 6-12 ft（1.83-3.66 m），冠幅 6-10 ft；叶互生、单叶、椭圆至卵形，长 1-3 in（25-76 mm）、宽 <1 in（<25 mm），全缘至锯齿、叶背较浅、被毛、有光泽；花白至粉、钟形/坛形、**合瓣（fused petals）**、径 <1 in，3-5 月成簇开放；浆果蓝紫 <1 in；株形 erect / multi-stemmed / rounded。",
+  "Plants For A Future：Vaccinium corymbosum L. https://pfaf.org/user/Plant.aspx?LatinName=Vaccinium+corymbosum —— deciduous shrub growing to 2 m×2 m；花白色，英国花期 5-6 月；果径约 15 mm；multistemmed，multiple stems from the crown；两性花、部分自交不亲和。",
+  "《中国植物志》57(3):75 越橘属 Vaccinium —— 灌木或小乔木；叶互生，全缘或具锯齿；花冠筒状/坛状/钟状，4-5 裂；雄蕊 8-10，花药孔裂、背部有芒；子房下位或半下位，4-5 室；浆果（属级共性，用于属节点 traits）",
+  "engineering_derived（本仓库派生，非志书，底数→结果逐条写明）：株高建模区间 1800-2500 mm —— 取 NCSU 6-12 ft（1829-3658 mm）下段并以栽培重剪株 2 m 为中心；叶宽 15-25 mm —— 上限取 NCSU「<1 in = 25 mm」，下限由叶长 25 mm ÷ 叶长宽比 1.67 反解得 15 mm；叶长宽比 2.0-2.6 —— 由 25/15=1.67 与 76/25=3.04 反解取中段；节间 18-50 mm —— 公式 (叶长 50 + 叶柄 2) ÷ 2.6 ≈ 20 mm（引擎不变量 A-08-3 反推，构造上不夹叶），低模档取上限 50 mm（internode_length 0.025 × ref 2000 = 50 mm）。"
+ ],
+ "notes": "建模对象：**栽培重剪后的高丛蓝莓**，株高 1400 mm（实测 1467）、冠幅 1368 mm、冠/高 0.93（PFAF 2 m×2 m、NCSU 高 6-12 ft / 宽 6-10 ft ⇒ 冠/高 ≈ 0.8-1.0）。⚠ 尺度说明：蓝莓分两类——矮丛蓝莓 V. angustifolium 仅 0.2-0.6 m，贴地成片（东北/加拿大常见，用户日常见到的大概率是这类或重剪株）；高丛 V. corymbosum 野生/苗圃 1.8-3.7 m。本 preset 做高丛，取商业化果园尺度，不取野生上限。（第一版按 NCSU 6-12 ft 取 2000 mm，引擎再上顶 48% 出 2962 mm，属荒废未剪野生株尺度，已纠正。）\n\n叶长取志书全幅 25-76 mm（mid 50），宽 15-25 mm，lwr 2.0-2.6（75/25=3.0 与 25/15=1.67 反解取中段）。叶柄 1-3 mm（近无柄，园艺志书常记 subsessile；取 mid 0.002 m）。花长 6-12 mm 取 mid 9；每序 5-10 朵取 7（总状、下垂、腋生）。器官数：雄蕊 10（越橘属 8-10，2 轮）、心皮 5、萼片 5；子房**下位**（越橘属特征，与杜鹃属的上位相反，故在属/种级覆盖 family 的 superior）。花色：白至粉白，饱和度低（0.25），色相带 340-355°（花瓣尖端带粉）。\n\nengineering_derived 项（志书不载的建模参量）：① 节间 18-50 mm：真实枝节间 15-25 mm，但引擎不变量「叶长 ≤ 节间×2.6」要求 50 mm 叶至少 19.2 mm 节间，低模档取 50 mm（internode_length=0.025 × ref 2000 = 50 mm，节数 40，count×len=1.0 守恒）；② 花序数 = 100（当年生枝 30-40 条 × 每枝 2-3 序：NCBI/PFAF 的 multistemmed 描述 + 园艺栽培口径），即全株 100 序 × 7 朵 ≈ 700 朵；引擎落位公式实测为「位置数 = flower_density × ref_m ÷ 1000 × flower_count」，且 quad 线一卡 = 一头花序 ⇒ 取 flower_density=7.2（7.2×2.0×7≈98 卡 = 98 序 = 686 朵）。第一版误取 400（把它当朵/m），实测出 5600 朵/株（≈5-8 株的量），已纠正；③ 叶密度期望 = 1000 ÷ 50 × 1 = 20 片/m（由节间派生）。\n\n引擎缺口（不改判据、不静默）：花冠为**坛状合瓣**（5 枚裂片沿下部连成壶形筒，口部收缩、裂片仅占上部 1/4），引擎无 corolla_fusion / 筒长 / 筒径参数（docs/152 E01）。本次交付用 flower.petal_cup_deg 深杯 + petal_tip_inward_ratio 内折近似「口部收缩」，观感仍偏 5 片离瓣，属已知降级，须在 preset _readme 标注。\n\n【叶色修正 2026-11-13】原 preset 取 base_hue=150/深蓝绿、leaf_surface=glossy，无任何出处（魔法值，用户质疑后复核）。",
+ "cached": true,
+ "cached_at": "2026-11-13",
+ "wiring_audit": [],
+ "wiring_checked_at": "2026-11-13",
+ "wiring_note": "Ericaceae 契约内 9 项骨架维度全部有引擎落点（research_contract --with-dimensions 实测）；crown_form / petal_fusion 为描述性性状（不在 preset 契约）：crown_form 本次由 stem.crown_form 承载（docs/176 T1 已注册），petal_fusion=sympetalous 归 E01 缺口，见 notes。",
+ "copy_check_notes": {
+  "hard_violations": 0,
+  "policy": "192 §4：① 卡有值但 preset 不一致 = 硬错（本卡 0 项）；②③ 为跨科/跨段同值嫌疑，逐条交代。下表每项都给出底数→结果的派生根，不是从别的物种抄的。",
+  "items": {
+   "stem.diameter_base 0.012": "配方骨架值（杜鹃花科配方），细枝灌木通用量级；蓝莓单茎基径 ~10-14 mm，未按其他物种改。属结构键，非物种特征键。",
+   "stem.diameter_tip 0.0045": "同上，梢/基比 0.375，处于 0.25-0.6 合法带中段；结构键。",
+   "stem.twig_sides 5": "低模杠杆 1（截面边数），全库低模统一取 5，不是形态特征。",
+   "leaf.secondary_vein_count": "已从配方残留 10 改为 6（越橘属侧脉 5-7 对），改后此项不再命中。",
+   "organ.filament_length_mm 4.0": "花长 9 mm 派生：花丝 ≈ 半花长 = 4.5，取 4.0 落在越橘属花丝 3-5 mm 区间。与枇杷同值属巧合（两者花都在 8-12 mm 量级）。",
+   "organ.anther_length_mm 2.5": "越橘属花药连芒 2.5-3 mm（FRPS 57(3):75 花药孔裂、背部有芒），取 2.5；与山茶/杜鹃同值是因同科属尺度相近。",
+   "organ.ovary_length_mm 2.0": "子房下位，花长 9 mm 的 1/4.5；越橘属子房 4-5 室、长约 1.5-2 mm。",
+   "inflorescence.axis_length_mm 30.0": "7 朵 × 节距 4 mm ≈ 28-30 mm（每序 5-10 朵沿短轴排列）；由本物种 flowers_per_inflorescence=7 派生。",
+   "inflorescence.branch_angle_deg 30.0": "梗自花序轴的张开角，蓝莓为收拢下垂总状，取 30°；由「下垂成簇」定，不是抄。",
+   "inflorescence.color_hsl": "已从配方残留 105,0.35,0.28 改为 110,0.28,0.33（花序轴绿，贴近叶基色 150,0.30,0.32 的明度/饱和度，色相取枝条绿），改后此项不再命中。",
+   "stem.internode_length 0.025": "比例值 = 50 mm ÷ 2000 mm 的旧基准；ref 改为 946 后节间 = 0.025×946 = 23.7 mm，正好落在真实枝节间 15-25 mm 内，且满足叶长 50 ≤ 23.7×2.6=61.6。",
+   "organ.ovary_width_mm 1.5": "子房横径 ≈ 纵径 2.0 的 0.75，越橘属 4-5 室合生心皮口径。",
+   "organ.style_length_mm 7.0": "花柱略短于花冠 9 mm（越橘属花柱伸出至冠口，约 0.7-0.8 倍花长）。",
+   "organ.pedicel_length_mm 3.0": "蓝莓花梗 2-4 mm（近无柄感，靠总状轴拉开间距），取 3。",
+   "inflorescence.flower_count 7": "唯一来自志书的本项：每序 5-10 朵取中值 7（NCSU「clusters」+ FRPS 越橘属总状），已在 ranges 记 [5,10]。"
+  }
+ },
+ "leaf_color": {
+  "adaxial": "中绿至深绿（medium to dark green）",
+  "abaxial": "灰白粉绿（glaucous，蜡被反光）",
+  "cause": "蓝灰调 = 表面蜡被 epicuticular wax / glaucous bloom，非色素；故用 leaf_surface=glaucous 表达，底色不上蓝",
+  "autumn": "秋叶转红、紫、橙（品种差异大）",
+  "hsl": {
+   "base_hue": 116,
+   "base_saturation": 0.34,
+   "base_lightness": 0.3,
+   "apex_hue": 104,
+   "apex_lightness": 0.36
+  },
+  "source": "NCSU Plant Toolbox（叶 green）；PFAF（叶 green，glaucous beneath）；叶背粉绿为杜鹃花科越橘属共性"
+ }
+}

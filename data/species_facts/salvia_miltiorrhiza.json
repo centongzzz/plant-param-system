@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "species": "salvia_miltiorrhiza",
+    "family": "Lamiaceae 唇形科",
+    "species_hint": "Salvia miltiorrhiza Bunge",
+    "display_name_cn": "丹参",
+    "default_age_years": 2.0,
+    "default_age_class": "mature",
+    "default_seed": 20261125,
+    "age_class_years": {
+      "sapling": 1.0,
+      "mature": 2.0,
+      "ancient": 3.0
+    },
+    "life_form": "herb"
+  },
+  "anchors": [
+    {
+      "age_years": 2.0,
+      "height_mm": 600.0,
+      "base_diameter_mm": 6.0,
+      "tip_diameter_mm": 3.0
+    }
+  ],
+  "growth": {
+    "height": {
+      "model": "monomolecular",
+      "Hmax_mm": 800.0,
+      "k": 0.6931,
+      "t0_years": 0.0
+    },
+    "base_diameter": {
+      "model": "power_on_height",
+      "a": 0.01,
+      "b": 1.0
+    },
+    "tip_diameter": {
+      "model": "power_on_height",
+      "a": 0.005,
+      "b": 1.0
+    }
+  },
+  "fit_residual": {
+    "height_pct": [
+      0.0
+    ],
+    "base_diameter_pct": [
+      0.0
+    ],
+    "tip_diameter_pct": [
+      0.0
+    ]
+  },
+  "tolerance": {
+    "height": 0.05,
+    "base_diameter": 0.05,
+    "tip_diameter": 0.05
+  },
+  "constants": {},
+  "policies": {
+    "ref_length_mm": {
+      "rule": "macro",
+      "value": "H"
+    },
+    "diameter_base": {
+      "rule": "ratio",
+      "numerator": "D_base",
+      "denominator": "H"
+    },
+    "diameter_tip": {
+      "rule": "ratio",
+      "numerator": "D_tip",
+      "denominator": "H"
+    }
+  },
+  "top_level": {
+    "family": "Lamiaceae",
+    "seed": 20261125,
+    "flower_mode": "terminal",
+    "flower_maturity": 1.0,
+    "flower_density": 18.0,
+    "flower_scale": 1.0,
+    "flower_tilt_deg": 20.0,
+    "flower_tilt_jitter_deg": 12.0,
+    "flower_peduncle_mm": 3.5,
+    "petal_length_width_ratio": 0.0,
+    "capitulum_radius_mm": 0.0,
+    "pedicel_bend_deg": 8.0,
+    "separate_sepals": false,
+    "flower_workflow": "lowpoly"
+  },
+  "relations": {
+    "phyllotaxy": {
+      "arrangement": "opposite",
+      "leaves_per_node": 2
+    }
+  },
+  "traits": {
+    "leaf_shape": {
+      "lamina_type": "simple",
+      "outline_shape": "ovate",
+      "base": "rounded",
+      "margin_type": "crenate",
+      "apex": "acuminate"
+    },
+    "phyllotaxy": {
+      "arrangement": "opposite",
+      "leaves_per_node": 2
+    }
+  },
+  "sources": [
+    "iPlant FOC Salvia miltiorrhiza Bunge：多年生草本高40-80cm；茎四棱被长柔毛多分枝；奇数羽状复叶小叶3-5(-7)长1.5-8cm宽1-4cm圆齿；轮伞6至多花组成总状花序长4.5-17cm；花冠紫蓝20-27mm；能育雄蕊2；花柱外伸；小坚果3.2mm。URL https://www.iplant.cn/info/%E4%B8%B9%E5%8F%82?t=focn",
+    "engineering_derived：草本细干基径=H×0.010，梢径=基径×0.5；多年生展示株取 2 年生 600mm，Hmax 取志书上沿 800mm，锚点单档。"
+  ],
+  "_generated": "手写简化草本事实卡（多年生，单锚点；系数为比例推导，非最小二乘拟合）"
+}

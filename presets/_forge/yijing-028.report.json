@@ -1,0 +1,210 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "580e4c4fc948",
+  "generated_at": "2026-12-08T08:32:47Z",
+  "batch": "yijing-028",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/yijing-028.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 1,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "bi_wei_liu_xia",
+      "recipe": "malvaceae_hibiscus",
+      "name_cn": "碧帷流霞",
+      "life_form": "tree",
+      "seed": 20261208,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "30 个签名键不在任何签名轴里（可能拼错）：leaf.ref_length_mm, leaf.margin_curl_angle_deg, leaf.venation, leaf.petiole_length, leaf.leaf_angle_deg, leaf.translucency"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 1
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py bi_wei_liu_xia",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✓（无植物学矛盾）",
+            "⇒ 通过，可生成：tools/plant_build.py bi_wei_liu_xia",
+            "通过 1 / 1"
+          ],
+          "tokens": []
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py bi_wei_liu_xia",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 6 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py bi_wei_liu_xia --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py bi_wei_liu_xia --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                65284",
+            "顶点 39900 · 三角 65284 · OBJ 预估 2.6 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/bi_wei_liu_xia.json",
+        "presets/_forge/yijing-028.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.95,
+        "skeleton_distance": 0.705,
+        "axes": {
+          "silhouette": 5,
+          "gesture": 3,
+          "flora": 5,
+          "palette": 2,
+          "surface": 9,
+          "rhythm": 5
+        },
+        "signature_keys": 59,
+        "judged_keys": 40,
+        "vector_keys": 46,
+        "skeleton_shared_keys": 37,
+        "petal_total": 24
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=bi_wei_liu_xia",
+      "signature_intent": "垂：巨叶长柄外翻下垂，成帷不成球 / 波：叶缘与瓣缘都起高波，边缘发亮 / 大：叶近半米、花径压过叶宽的三分之一 / 烧：花从深紫瓣根烧到金橙瓣尖，中间一道电青喉 / 少：全株只三朵花，留空给叶子翻",
+      "coverage": {
+        "(top)": 5,
+        "stem": 8,
+        "leaf": 23,
+        "flower": 11,
+        "petal": 15,
+        "inflorescence": 3
+      },
+      "coverage_total": 65,
+      "compiled_keys": 233,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "垂：巨叶长柄外翻下垂，成帷不成球 / 波：叶缘与瓣缘都起高波，边缘发亮 / 大：叶近半米、花径压过叶宽的三分之一 / 烧：花从深紫瓣根烧到金橙瓣尖，中间一道电青喉 / 少：全株只三朵花，留空给叶子翻",
+        "signature": {
+          "stem.ref_length_mm": 1650.0,
+          "stem.crown_form": "vase",
+          "stem.branch_order": 2,
+          "stem.length_taper": 0.35,
+          "stem.curvature": 0.006,
+          "stem.up_bias": 0.55,
+          "stem.diameter_base": 0.028,
+          "leaf.ref_length_mm": 480.0,
+          "leaf.length_width_ratio": 1.25,
+          "leaf.outline_shape": "cordate",
+          "leaf.widest_point": 0.3,
+          "leaf.apex": "caudate",
+          "leaf.base": "cordate",
+          "leaf.margin_type": "undulate",
+          "leaf.margin_depth": 0.28,
+          "leaf.margin_frequency": 4.0,
+          "leaf.margin_curl_angle_deg": 110.0,
+          "leaf.venation": "actinodromous",
+          "leaf.secondary_vein_count": 9,
+          "leaf.petiole_length": 0.8,
+          "leaf.leaf_angle_deg": 88.0,
+          "leaf.count": 9,
+          "leaf.translucency": 0.75,
+          "leaf.sss_strength": 0.78,
+          "leaf.base_hue": 168,
+          "leaf.base_saturation": 0.85,
+          "leaf.base_lightness": 0.22,
+          "leaf.roughness": 0.22,
+          "leaf.gloss_strength": 0.72,
+          "flower.petal_count": 8,
+          "flower.whorls": 3,
+          "flower.opening_angle_deg": 78.0,
+          "flower.petal_cup_deg": 34.0,
+          "flower.length_mm": 120.0,
+          "flower.overlap_amount": 0.32,
+          "flower.base_color_hsl": "318,0.62,0.28",
+          "flower.throat_color_hsl": "186,0.9,0.52",
+          "flower.pigment_pattern": "throat_distinct",
+          "flower.gradient_axis": "base_to_apex",
+          "flower.gradient_strength": 0.92,
+          "petal.outline_shape": "obovate",
+          "petal.length_width_ratio": 1.6,
+          "petal.widest_point": 0.75,
+          "petal.apex": "emarginate",
+          "petal.base": "clawed",
+          "petal.margin_type": "crisped",
+          "petal.margin_depth": 0.24,
+          "petal.margin_frequency": 12.0,
+          "petal.margin_curl_angle_deg": 55.0,
+          "petal.edge_wave_2d": 0.8,
+          "petal.twist": 0.45,
+          "petal.roughness": 0.35,
+          "petal.clearcoat": 0.55,
+          "petal.translucency": 0.8,
+          "petal.sss_strength": 0.8,
+          "inflorescence.flower_count": 3,
+          "inflorescence.spread_deg": 96.0,
+          "inflorescence.axis_length_mm": 34.0,
+          "flower_density": 3.0
+        },
+        "batch": "yijing-028",
+        "slug": "bi_wei_liu_xia",
+        "concept": "矮壮小乔木，九片近半米长的心形巨叶从短枝上层层垂挂，叶柄长、叶身向外翻，叶缘波状上卷，风一过整片像帷幔翻亮。花只开三朵，一朵就有小脸盆大：三层重瓣，瓣形倒卵带爪，瓣尖缺刻、瓣缘起密波，瓣根沉到深紫，往瓣尖烧成金橙，喉心一点电青。",
+        "seed": 20261208,
+        "generated_at": "2024-08-22T12:06:48Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "malvaceae_hibiscus",
+          "contract": "sha256:580e4c4fc948",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "yijing-028.json",
+          "life_form": "tree"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/yijing-028.report.json"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "batch": "luck-006",
+  "creatures": [
+    {
+      "slug": "jiecai_xuandeng",
+      "name_cn": "结彩悬灯",
+      "recipe": "ericaceae_rhododendron",
+      "life_form": "woody",
+      "seed": 20261131,
+      "concept": "整体像一具倒挂的灯架：主干极矮、几乎贴地就裂成四级分枝，每级枝条向下加重倾斜，最后一层枝臂像伞骨四面张开又垂落；枝端各坠一团碗状橙红花，远看是一丛悬在空中的灯笼。矮、张、垂三个动作同时成立，不做直立单干。",
+      "signature_intent": "直：干短粗、零级起分枝、四级伞骨张垂 / 卷：枝臂向下大曲率同向垂，花瓣深碗承接下坠 / 光：哑光，橙红大花在枝端成坠，不发光",
+      "signature": {
+        "stem.ref_length_mm": 980,
+        "stem.diameter_base": 0.032,
+        "stem.diameter_tip": 0.006,
+        "stem.branch_order": 4,
+        "stem.start_ratio": 0.05,
+        "stem.length_taper": 0.95,
+        "stem.habit": "ascending",
+        "stem.curvature": 0.22,
+        "stem.curvature_direction_deg": 180,
+        "stem.tilt_taper": 0.55,
+        "stem.up_bias": 0.15,
+        "flower.petal_cup_deg": 62,
+        "flower.tip_incurvature_deg": 30,
+        "flower.length_mm": 58,
+        "flower.opening_angle_deg": 74,
+        "flower.growth_anisotropy": "2.2",
+        "flower.overlap_amount": 0.42,
+        "flower.lateral_growth_bias": 0.3,
+        "flower.base_color_hsl": "16,78,52",
+        "flower.cuticle_waxiness": "0.55",
+        "flower.pigment_pattern": "tip_heavy",
+        "leaf.length_width_ratio": 1.3,
+        "leaf.widest_point": 0.62,
+        "leaf.curvature_deg": 2,
+        "leaf.secondary_vein_count": 4,
+        "leaf.count": 1,
+        "stem.internode_length": 0.018,
+        "inflorescence.flower_count": 9,
+        "inflorescence.axis_length_mm": 62,
+        "inflorescence.spread_deg": 128
+      },
+      "overrides": { "leaf_mode": "mesh" },
+      "notes": "伞骨垂枝 + 枝端悬花，靠 silhouette/gesture 拉开，不靠换色。"
+    }
+  ]
+}

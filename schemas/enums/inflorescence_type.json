@@ -1,0 +1,371 @@
+{
+  "enum_id": "inflorescence_type",
+  "version": "1.0",
+  "module": "inflorescence",
+  "description": "花序类型（§8.12，I1–I8 code）。structure 块（docs/232 §3）：把 type 名字拆成四个正交结构变量——分枝式 branching / 每节花数 per_node / 花梗 pedicel / 轴体 axis_body；轴要不要存在、多粗、什么材质由 structure 决定，不再是独立美术参数。",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表 + docs/232-inflorescence-axis-refactor.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "inflorescence_raceme",
+      "label_cn": "总状花序",
+      "label_en": "inflorescence_raceme",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "structure": {
+        "branching": "racemose",
+        "per_node": 1,
+        "pedicel": "pedicellate",
+        "axis_body": "continuum",
+        "axis_pattern": "alternate",
+        "open_order": "acropetal",
+        "unit": "flower"
+      }
+    },
+    {
+      "value": "inflorescence_spike",
+      "label_cn": "穗状花序",
+      "label_en": "inflorescence_spike",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "structure": {
+        "branching": "racemose",
+        "per_node": 1,
+        "pedicel": "sessile",
+        "axis_body": "continuum",
+        "axis_pattern": "alternate",
+        "open_order": "acropetal",
+        "unit": "flower"
+      }
+    },
+    {
+      "value": "inflorescence_panicle",
+      "label_cn": "圆锥花序",
+      "label_en": "inflorescence_panicle",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "structure": {
+        "branching": "racemose_compound",
+        "per_node": 1,
+        "pedicel": "pedicellate",
+        "axis_body": "continuum",
+        "axis_pattern": "alternate",
+        "open_order": "acropetal",
+        "unit": "flower",
+        "child_axis": true
+      }
+    },
+    {
+      "value": "inflorescence_umbel",
+      "label_cn": "伞形花序",
+      "label_en": "inflorescence_umbel",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "structure": {
+        "branching": "racemose",
+        "per_node": 1,
+        "pedicel": "pedicellate_equal",
+        "axis_body": "compressed",
+        "axis_pattern": "whorled",
+        "open_order": "centripetal",
+        "unit": "flower"
+      }
+    },
+    {
+      "value": "inflorescence_capitulum",
+      "label_cn": "头状花序",
+      "label_en": "inflorescence_capitulum",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "structure": {
+        "branching": "racemose",
+        "per_node": "all",
+        "pedicel": "sessile",
+        "axis_body": "receptacle",
+        "axis_pattern": "whorled",
+        "open_order": "centripetal",
+        "unit": "head"
+      }
+    },
+    {
+      "value": "inflorescence_cyme",
+      "label_cn": "聚伞花序",
+      "label_en": "inflorescence_cyme",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "structure": {
+        "branching": "cymose",
+        "per_node": 1,
+        "pedicel": "pedicellate_unequal",
+        "axis_body": "continuum",
+        "axis_pattern": "spiral",
+        "open_order": "basipetal",
+        "unit": "flower"
+      }
+    },
+    {
+      "value": "inflorescence_verticillaster",
+      "label_cn": "轮伞花序",
+      "label_en": "inflorescence_verticillaster",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "structure": {
+        "branching": "mixed",
+        "per_node": [
+          2,
+          6
+        ],
+        "pedicel": "short",
+        "axis_body": "continuum",
+        "axis_pattern": "opposite",
+        "open_order": "acropetal",
+        "unit": "flower"
+      }
+    },
+    {
+      "value": "inflorescence_thyrse",
+      "label_cn": "圆锥聚伞花序",
+      "label_en": "inflorescence_thyrse",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "structure": {
+        "branching": "mixed",
+        "per_node": 1,
+        "pedicel": "pedicellate",
+        "axis_body": "continuum",
+        "axis_pattern": "spiral",
+        "open_order": "acropetal",
+        "unit": "flower",
+        "child_axis": true
+      }
+    },
+    {
+      "value": "capitulum",
+      "label_cn": "头状花序",
+      "label_en": "capitulum",
+      "description": "引擎现用名（schema 旧名 inflorescence_capitulum）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_inflorescence",
+        "source": "engine_alias",
+        "ref": "docs/117-parameter-audit.md",
+        "note": "引擎现用名（与 schema 旧名并存，append-only）"
+      },
+      "structure": {
+        "branching": "racemose",
+        "per_node": "all",
+        "pedicel": "sessile",
+        "axis_body": "receptacle",
+        "axis_pattern": "whorled",
+        "open_order": "centripetal",
+        "unit": "head"
+      }
+    },
+    {
+      "value": "umbel",
+      "label_cn": "伞形花序",
+      "label_en": "umbel",
+      "description": "引擎现用名",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_inflorescence",
+        "source": "engine_alias",
+        "ref": "docs/117-parameter-audit.md",
+        "note": "引擎现用名（与 schema 旧名并存，append-only）"
+      },
+      "structure": {
+        "branching": "racemose",
+        "per_node": 1,
+        "pedicel": "pedicellate_equal",
+        "axis_body": "compressed",
+        "axis_pattern": "whorled",
+        "open_order": "centripetal",
+        "unit": "flower"
+      }
+    },
+    {
+      "value": "cyme",
+      "label_cn": "聚伞花序",
+      "label_en": "cyme",
+      "description": "引擎现用名",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_inflorescence",
+        "source": "engine_alias",
+        "ref": "docs/117-parameter-audit.md",
+        "note": "引擎现用名（与 schema 旧名并存，append-only）"
+      },
+      "structure": {
+        "branching": "cymose",
+        "per_node": 1,
+        "pedicel": "pedicellate_unequal",
+        "axis_body": "continuum",
+        "axis_pattern": "spiral",
+        "open_order": "basipetal",
+        "unit": "flower"
+      }
+    },
+    {
+      "value": "raceme",
+      "label_cn": "总状花序",
+      "label_en": "raceme",
+      "description": "引擎现用名",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_inflorescence",
+        "source": "engine_alias",
+        "ref": "docs/117-parameter-audit.md",
+        "note": "引擎现用名（与 schema 旧名并存，append-only）"
+      },
+      "structure": {
+        "branching": "racemose",
+        "per_node": 1,
+        "pedicel": "pedicellate",
+        "axis_body": "continuum",
+        "axis_pattern": "alternate",
+        "open_order": "acropetal",
+        "unit": "flower"
+      }
+    },
+    {
+      "value": "spike",
+      "label_cn": "穗状花序",
+      "label_en": "spike",
+      "description": "引擎现用名",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_inflorescence",
+        "source": "engine_alias",
+        "ref": "docs/117-parameter-audit.md",
+        "note": "引擎现用名（与 schema 旧名并存，append-only）"
+      },
+      "structure": {
+        "branching": "racemose",
+        "per_node": 1,
+        "pedicel": "sessile",
+        "axis_body": "continuum",
+        "axis_pattern": "alternate",
+        "open_order": "acropetal",
+        "unit": "flower"
+      }
+    },
+    {
+      "value": "panicle",
+      "label_cn": "圆锥花序",
+      "label_en": "panicle",
+      "description": "引擎现用名",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_inflorescence",
+        "source": "engine_alias",
+        "ref": "docs/117-parameter-audit.md",
+        "note": "引擎现用名（与 schema 旧名并存，append-only）"
+      },
+      "structure": {
+        "branching": "racemose_compound",
+        "per_node": 1,
+        "pedicel": "pedicellate",
+        "axis_body": "continuum",
+        "axis_pattern": "alternate",
+        "open_order": "acropetal",
+        "unit": "flower",
+        "child_axis": true
+      }
+    },
+    {
+      "value": "corymb",
+      "label_cn": "伞房花序",
+      "label_en": "corymb",
+      "description": "引擎现用名",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_inflorescence",
+        "source": "engine_alias",
+        "ref": "docs/117-parameter-audit.md",
+        "note": "引擎现用名（与 schema 旧名并存，append-only）"
+      },
+      "structure": {
+        "branching": "racemose",
+        "per_node": 1,
+        "pedicel": "pedicellate_unequal",
+        "axis_body": "continuum",
+        "axis_pattern": "alternate",
+        "open_order": "acropetal",
+        "unit": "flower"
+      }
+    },
+    {
+      "value": "spadix",
+      "label_cn": "肉穗花序",
+      "label_en": "spadix",
+      "description": "肉穗花序：肉质轴（fleshy）+ 埋生小花（floret），苞片成佛焰苞",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_inflorescence",
+        "source": "engine_alias",
+        "ref": "docs/117-parameter-audit.md",
+        "note": "引擎现用名（与 schema 旧名并存，append-only）"
+      },
+      "structure": {
+        "branching": "racemose",
+        "per_node": 1,
+        "pedicel": "immersed",
+        "axis_body": "fleshy",
+        "axis_pattern": "spiral",
+        "open_order": "acropetal",
+        "unit": "floret"
+      }
+    },
+    {
+      "value": "inflorescence_solitary",
+      "label_cn": "单生花",
+      "label_en": "inflorescence_solitary",
+      "description": "单花顶生或腋生：不成花序，全部花器官参数直接作用于主茎顶端。",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "structure": {
+        "branching": "racemose",
+        "per_node": 1,
+        "pedicel": "pedicellate",
+        "axis_body": "none",
+        "axis_pattern": "spiral",
+        "open_order": "acropetal",
+        "unit": "flower"
+      }
+    }
+  ]
+}

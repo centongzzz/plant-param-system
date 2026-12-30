@@ -1,0 +1,2230 @@
+{
+  "Malus halliana": {
+    "traits": {
+      "flower_color": [
+        340,
+        0.6,
+        0.85
+      ],
+      "special": "long_drooping_pedicel",
+      "leaf_color": [
+        110,
+        0.45,
+        0.32
+      ]
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 4000,
+        "override": "default"
+      },
+      "stem.branch_order": {
+        "value": 3,
+        "override": "default"
+      },
+      "stem.twig_sides": {
+        "value": 5,
+        "override": "default"
+      },
+      "stem.whip_ratio": {
+        "value": 1.0,
+        "override": "default"
+      },
+      "stem.whip_leaf_spacing_mm": {
+        "value": 3.5,
+        "override": "default"
+      },
+      "stem.leader_droop_deg": {
+        "value": 70,
+        "override": "default"
+      },
+      "flower_density": {
+        "value": 28,
+        "override": "default"
+      },
+      "flower_peduncle_mm": {
+        "value": 24,
+        "override": "default"
+      },
+      "organ.pedicel_bend_deg": {
+        "value": 70,
+        "override": "default"
+      },
+      "flower.base_color_hsl": {
+        "from": "flower_color",
+        "override": "default"
+      },
+      "leaf.base_hue": {
+        "value": 110,
+        "override": "default"
+      },
+      "leaf.base_saturation": {
+        "value": 0.45,
+        "override": "default"
+      },
+      "leaf.base_lightness": {
+        "value": 0.32,
+        "override": "default"
+      },
+      "seed": {
+        "value": 111111,
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Acer pictum": {
+    "traits": {
+      "flower_color": [
+        65,
+        0.12,
+        0.85
+      ],
+      "special": "opposite_palmate",
+      "leaf_color": [
+        95,
+        0.4,
+        0.35
+      ]
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 1600,
+        "override": "default"
+      },
+      "stem.branch_order": {
+        "value": 3,
+        "override": "default"
+      },
+      "stem.twig_sides": {
+        "value": 5,
+        "override": "default"
+      },
+      "stem.axial_spacing_mm": {
+        "value": 200,
+        "override": "default"
+      },
+      "flower_density": {
+        "value": 24,
+        "override": "default"
+      },
+      "flower.base_color_hsl": {
+        "from": "flower_color",
+        "override": "default"
+      },
+      "leaf.base_hue": {
+        "value": 95,
+        "override": "default"
+      },
+      "leaf.base_saturation": {
+        "value": 0.4,
+        "override": "default"
+      },
+      "leaf.base_lightness": {
+        "value": 0.35,
+        "override": "default"
+      },
+      "seed": {
+        "value": 222222,
+        "override": "default"
+      },
+      "stem.geometry.crown_height_ratio": {
+        "value": 0.95,
+        "override": "fixed",
+        "note": "圆头冠：冠/高≈0.95（docs/176 T4 实测 0.946）"
+      },
+      "stem.assembly.spur_level": {
+        "value": 3,
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Ginkgo biloba": {
+    "traits": {
+      "flower_color": null,
+      "special": "dichotomous_fan_autumn_gold",
+      "leaf_color_summer": [
+        70,
+        0.5,
+        0.4
+      ],
+      "leaf_color_autumn": [
+        45,
+        0.75,
+        0.55
+      ]
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 3000,
+        "override": "default",
+        "note": "四亿年古树 12000 见 presets/ginkgo_ancient；本值用于 quad 版"
+      },
+      "stem.branch_order": {
+        "value": 2,
+        "override": "default"
+      },
+      "stem.leader_ratio": {
+        "value": 0.6,
+        "override": "default"
+      },
+      "leaf.base_hue": {
+        "value": 70,
+        "override": "default"
+      },
+      "leaf.base_saturation": {
+        "value": 0.5,
+        "override": "default"
+      },
+      "leaf.base_lightness": {
+        "value": 0.4,
+        "override": "default"
+      },
+      "plant.autumn_color_hsl": {
+        "from": "leaf_color_autumn",
+        "override": "default",
+        "note": "秋色，未注册"
+      },
+      "seed": {
+        "value": 333333,
+        "override": "default"
+      },
+      "stem.geometry.crown_height_ratio": {
+        "value": 0.345,
+        "override": "fixed",
+        "note": "塔形冠：冠/高≈0.345（docs/176 T4 实测 0.345）"
+      },
+      "stem.assembly.spur_level": {
+        "value": 2,
+        "override": "default",
+        "note": "长短枝两型：短枝承载叶/孢子叶（Flora of China Ginkgoaceae）"
+      },
+      "stem.assembly.spur_spacing_mm": {
+        "value": 60,
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Prunus persica": {
+    "traits": {
+      "flower_color": [
+        340,
+        0.6,
+        0.85
+      ],
+      "special": "sympodial_vase",
+      "leaf_color": [
+        122,
+        0.45,
+        0.33
+      ],
+      "crown_ratio_target": 0.95
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 3500,
+        "override": "default"
+      },
+      "stem.branch_order": {
+        "value": 3,
+        "override": "default"
+      },
+      "stem.geometry.crown_height_ratio": {
+        "value": 0.95,
+        "override": "fixed",
+        "note": "桃园开心形：冠/高≈0.95（docs/176 T4 实测 0.905，收敛目标 0.95）"
+      },
+      "leaf.ref_length_mm": {
+        "value": 110,
+        "override": "default"
+      },
+      "leaf.length_width_ratio": {
+        "value": 3.55,
+        "override": "default"
+      },
+      "leaf.leaf_arrangement": {
+        "value": "alternate",
+        "override": "default"
+      },
+      "seed": {
+        "value": 20261110,
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Pyrus bretschneideri": {
+    "traits": {},
+    "param_map": {},
+    "constraints": []
+  },
+  "Mangifera indica": {
+    "traits": {},
+    "param_map": {},
+    "constraints": []
+  },
+  "Rhododendron simsii": {
+    "traits": {
+      "flower_color": [
+        352,
+        0.72,
+        0.55
+      ],
+      "leaf_color": [
+        115,
+        0.42,
+        0.3
+      ],
+      "leaf_fall": "deciduous",
+      "crown_ratio_target": 0.9,
+      "special": "terminal_umbel_10stamens_deciduous",
+      "value_source": "FRPS 57(2):386 — 落叶灌木高 2(-5)m；分枝多而纤细；叶革质常集生枝端，卵形/椭圆状卵形/倒卵形至倒披针形 1.5-5×0.5-3cm，先端短渐尖，基部楔形，边缘微反卷具细齿；叶柄 2-6mm；花 2-3(-6) 朵簇生枝顶；花梗 8mm；花萼 5 深裂裂片长 5mm；花冠阔漏斗形玫瑰色/鲜红色/暗红色长 3.5-4cm 宽 1.5-2cm 裂片 5 倒卵形长 2.5-3cm 上部裂片具深红斑点；雄蕊 10 长约与花冠相等，花丝中部以下被微柔毛；子房卵球形 10 室；花柱伸出花冠外；蒴果卵球形长达 1cm；花期 4-5 月；产华东至西南，海拔 500-1200 米山地疏灌丛，酸性土指示植物"
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 2000,
+        "override": "default",
+        "note": "原文高 2(-5) 米，取 2m 栽培灌木"
+      },
+      "stem.branch_order": {
+        "value": 3,
+        "override": "default",
+        "note": "分枝多而纤细"
+      },
+      "stem.twig_sides": {
+        "value": 5,
+        "override": "default"
+      },
+      "stem.axial_spacing_mm": {
+        "value": 180,
+        "override": "default"
+      },
+      "leaf.ref_length_mm": {
+        "value": 35,
+        "override": "default",
+        "note": "原文叶长 1.5-5cm，取 35mm 中值"
+      },
+      "leaf.length_width_ratio": {
+        "value": 2.5,
+        "override": "default",
+        "note": "原文 15-50×5-30mm ⇒ 长宽比 1.7-3.0，取 2.5"
+      },
+      "leaf.petiole_length": {
+        "value": 0.14,
+        "override": "default",
+        "note": "原文叶柄 2-6mm/叶长35mm≈0.11-0.17，取 0.14（引擎语义=占叶长比例）"
+      },
+      "flower.petal_count": {
+        "value": 5,
+        "override": "default"
+      },
+      "flower.length_mm": {
+        "value": 38,
+        "override": "default",
+        "note": "原文花冠长 3.5-4cm，取 38mm"
+      },
+      "flower.base_color_hsl": {
+        "from": "flower_color",
+        "override": "default"
+      },
+      "organ.stamen_count": {
+        "value": 10,
+        "override": "default"
+      },
+      "organ.stamen_whorls": {
+        "value": 1,
+        "override": "default"
+      },
+      "organ.filament_length_mm": {
+        "value": 30,
+        "override": "default",
+        "note": "雄蕊长约与花冠相等(38) ⇒ 花丝 30 + 药 2.5"
+      },
+      "organ.anther_length_mm": {
+        "value": 2.5,
+        "override": "default"
+      },
+      "organ.pedicel_length_mm": {
+        "value": 8,
+        "override": "default",
+        "note": "原文花梗长 8mm"
+      },
+      "organ.carpel_count": {
+        "value": 5,
+        "override": "default",
+        "note": "属级子房通常 5 室（种级记 10 室，取属级通用值）"
+      },
+      "organ.ovary_length_mm": {
+        "value": 5,
+        "override": "default"
+      },
+      "inflorescence.inflorescence_type": {
+        "value": "umbel",
+        "override": "default",
+        "note": "2-6 朵簇生枝顶 ⇒ 假伞形"
+      },
+      "inflorescence.flower_count": {
+        "value": 3,
+        "override": "default",
+        "note": "原文 2-3(-6)，取 3"
+      },
+      "inflorescence.axis_length_mm": {
+        "value": 20,
+        "override": "default",
+        "note": "簇生，无明显总花梗，轴取 20mm"
+      },
+      "flower_density": {
+        "value": 6,
+        "override": "default"
+      },
+      "seed": {
+        "value": 20261111,
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Hibiscus syriacus": {
+    "traits": {
+      "flower_color": [
+        278,
+        0.38,
+        0.62
+      ],
+      "leaf_color": [
+        128,
+        0.42,
+        0.26
+      ],
+      "leaf_fall": "deciduous",
+      "crown_ratio_target": 0.95,
+      "special": "solitary_axillary_5petal_5carpel_staminal_column_deciduous_7to10月花",
+      "value_source": "FRPS 49(2):075 木槿原变种 var. syriacus（1984）— 落叶灌木高3–4m；小枝密被黄色星状绒毛；叶菱形至三角状卵形3–10×2–4cm，3裂或不裂，先端钝、基部楔形、边缘具不整齐齿缺，坚纸质；叶柄5–25mm；托叶线形约6mm；花单生于枝端叶腋间；花梗4–14mm；小苞片6–8线形长6–15mm；花萼钟形长14–20mm裂片5三角形；花钟形淡紫色径5–6cm，花瓣倒卵形长3.5–4.5cm，外面疏被纤毛、内面基部洋红色；雄蕊柱长约3cm；花柱枝无毛；蒴果卵圆形径约12mm；花期7–10月"
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 3500,
+        "override": "default",
+        "note": "原文高3–4m，取3.5m中值"
+      },
+      "stem.diameter_base": {
+        "value": 0.00857,
+        "override": "default",
+        "note": "基径30mm ÷ 株高3500mm"
+      },
+      "stem.diameter_tip": {
+        "value": 0.00286,
+        "override": "default",
+        "note": "梢径10mm ÷ 3500mm"
+      },
+      "stem.internode_count": {
+        "value": 58,
+        "override": "default",
+        "note": "节间60mm（区间40–75mm内）"
+      },
+      "stem.node_ring_count": {
+        "value": 0,
+        "override": "default",
+        "note": "木槿无显著节环；低模管面连续光滑"
+      },
+      "leaf.ref_length_mm": {
+        "value": 70,
+        "override": "default",
+        "note": "原文叶长3–10cm，取70mm中值（资产可调到10cm上限，见 preset）"
+      },
+      "leaf.length_width_ratio": {
+        "value": 2.33,
+        "override": "default",
+        "note": "70/30，宽取2–4cm中值30mm"
+      },
+      "leaf.outline_shape": {
+        "value": "rhombic",
+        "override": "default",
+        "note": "原文「菱形至三角状卵形」"
+      },
+      "leaf.apex": {
+        "value": "obtuse",
+        "override": "default",
+        "note": "原文「先端钝」"
+      },
+      "leaf.base": {
+        "value": "cuneate",
+        "override": "default",
+        "note": "原文「基部楔形」"
+      },
+      "leaf.margin_type": {
+        "value": "dentate",
+        "override": "default",
+        "note": "原文「边缘具不整齐齿缺」"
+      },
+      "leaf.secondary_vein_count": {
+        "value": 5,
+        "override": "default",
+        "note": "检索表「有3–5脉」"
+      },
+      "leaf.petiole_length": {
+        "value": 0.214,
+        "override": "default",
+        "note": "15mm ÷ 70mm"
+      },
+      "leaf.leaf_thickness": {
+        "value": 0.01,
+        "override": "default",
+        "note": "原文「坚纸质」"
+      },
+      "flower.petal_count": {
+        "value": 5,
+        "override": "fixed"
+      },
+      "flower.length_mm": {
+        "value": 40,
+        "override": "default",
+        "note": "花瓣倒卵形长3.5–4.5cm ⇒ 40mm中值"
+      },
+      "flower.base_color_hsl": {
+        "value": "278,0.38,0.62",
+        "override": "default",
+        "note": "原文「淡紫色」"
+      },
+      "flower.pigment_pattern": {
+        "value": "throat_distinct",
+        "override": "default",
+        "note": "原文「内面基部洋红色」"
+      },
+      "organ.filament_length_mm": {
+        "value": 30,
+        "override": "default",
+        "note": "原文「雄蕊柱长约3厘米」"
+      },
+      "organ.stamen_count": {
+        "value": 40,
+        "override": "default",
+        "note": "属级「花药多数」derived 上限"
+      },
+      "organ.carpel_count": {
+        "value": 5,
+        "override": "fixed",
+        "note": "「子房5室」"
+      },
+      "organ.n_sepal": {
+        "value": 5,
+        "override": "default",
+        "note": "「裂片5三角形」"
+      },
+      "organ.pedicel_length_mm": {
+        "value": 10,
+        "override": "default",
+        "note": "花梗4–14mm ⇒ 10mm中值"
+      },
+      "plant.flower_mode": {
+        "value": "axillary",
+        "override": "default",
+        "note": "「花单生于枝端叶腋间」"
+      }
+    },
+    "constraints": [
+      {
+        "path": "flower.petal_count",
+        "op": "eq",
+        "value": 5
+      },
+      {
+        "path": "organ.carpel_count",
+        "op": "eq",
+        "value": 5
+      },
+      {
+        "path": "organ.n_sepal",
+        "op": "eq",
+        "value": 5
+      }
+    ],
+    "engine_gaps": [
+      "anthocyanin 色相约束 300–360°：本种志书淡紫 278° 落区间外，引擎会吸附到 ~300° ⇒ 出图偏粉紫；判据不改迁就数据"
+    ]
+  },
+  "Cornus florida": {
+    "traits": {
+      "flower_color": [
+        68,
+        0.35,
+        0.62
+      ],
+      "leaf_color": [
+        118,
+        0.6,
+        0.28
+      ],
+      "leaf_fall": "deciduous",
+      "crown_ratio_target": 0.9,
+      "special": "flat_topped_capitulum_4petaloid_bracts_yellowgreen_flower_inferior_ovary_drupe",
+      "value_source": "FNA Vol.12 Cornus florida（efloras 242412743）：落叶小乔木至 20m、2m 开花；叶 50–120 × 20–70mm、卵形/椭圆/倒卵、基楔形至圆、先端短渐尖、全缘、侧脉 5–7、柄 3–20mm；头状平顶 10–20mm、15–30 花、总梗 10–20mm；4 枚白色/微红苞片 20–60 × 10–45mm、倒卵形至倒心形先端凹缺；花瓣 4 奶油/黄绿 3–3.5mm；萼 0.5–0.8mm；雄蕊 4；子房下位；柱头头状；核果 13–18 × 6–9mm。TSO(RHS) / VNPS 同述。建模对象取栽培小乔木 3.0m 档。"
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 3000,
+        "override": "default",
+        "note": "原文成体至 20m、2m 开花；建模取栽培小乔木 3.0m 档"
+      },
+      "stem.diameter_base": {
+        "value": 0.016,
+        "override": "default",
+        "note": "基径按小乔木量级（48mm ÷ 3000mm）"
+      },
+      "stem.diameter_tip": {
+        "value": 0.006,
+        "override": "default",
+        "note": "梢径 18mm ÷ 3000mm"
+      },
+      "stem.internode_count": {
+        "value": 58,
+        "override": "default",
+        "note": "工程派生：节间区间 30–70mm，取 51.7mm"
+      },
+      "stem.internode_length": {
+        "value": 0.01724,
+        "override": "default",
+        "note": "51.7mm ÷ 3000mm；count×length≈axis_length 守恒"
+      },
+      "stem.branch_order": {
+        "value": 3,
+        "override": "default"
+      },
+      "stem.branch_angle_deg": {
+        "value": 45.0,
+        "override": "default"
+      },
+      "leaf.ref_length_mm": {
+        "value": 85,
+        "override": "default",
+        "note": "叶长 50–120mm 取中值 85mm"
+      },
+      "leaf.length_width_ratio": {
+        "value": 2.15,
+        "override": "default",
+        "note": "L/W 区间 1.7–2.6 取中值；叶宽 ≈39.5mm"
+      },
+      "leaf.outline_shape": {
+        "value": "ovate",
+        "override": "default",
+        "note": "卵形/椭圆/倒卵，取 ovate"
+      },
+      "leaf.apex": {
+        "value": "acuminate",
+        "override": "default",
+        "note": "先端短渐尖"
+      },
+      "leaf.base": {
+        "value": "cuneate",
+        "override": "default",
+        "note": "基部楔形至圆形，取 cuneate"
+      },
+      "leaf.secondary_vein_count": {
+        "value": 6,
+        "override": "default",
+        "note": "侧脉每边 5–7，取 6"
+      },
+      "leaf.petiole_length": {
+        "value": 0.12,
+        "override": "default",
+        "note": "柄 3–20mm 取 10mm ÷ 叶长 85mm"
+      },
+      "flower.petal_count": {
+        "value": 4,
+        "override": "fixed"
+      },
+      "flower.length_mm": {
+        "value": 3.2,
+        "override": "default",
+        "note": "花瓣 3–3.5mm 取 3.2mm"
+      },
+      "flower.base_color_hsl": {
+        "from": "flower_color",
+        "override": "default",
+        "note": "真花黄绿，色相 60–75° 低饱和"
+      },
+      "organ.stamen_count": {
+        "value": 4,
+        "override": "default",
+        "note": "雄蕊 4，与花瓣互生"
+      },
+      "organ.carpel_count": {
+        "value": 1,
+        "override": "fixed",
+        "note": "子房 1 心皮（2 室）；引擎心皮数取 1"
+      },
+      "organ.n_sepal": {
+        "value": 4,
+        "override": "default",
+        "note": "萼片 4"
+      },
+      "organ.ovary_position": {
+        "value": "inferior",
+        "override": "fixed"
+      },
+      "organ.stigma_type": {
+        "value": "capitate",
+        "override": "default"
+      },
+      "inflorescence.flower_count": {
+        "value": 22,
+        "override": "default",
+        "note": "每序 15–30 取 22"
+      },
+      "inflorescence.capitulum_radius_mm": {
+        "value": 7.5,
+        "override": "default",
+        "note": "头径 10–20mm，半径取 7.5mm"
+      },
+      "flower_density": {
+        "value": 40,
+        "override": "default",
+        "note": "工程派生：全株约 120–160 序 ÷ 3.0m ⇒ 40 序/m"
+      },
+      "flower_peduncle_mm": {
+        "value": 15.0,
+        "override": "default",
+        "note": "总花梗 10–20mm 取 15mm"
+      },
+      "seed": {
+        "value": 20261112,
+        "override": "default"
+      }
+    },
+    "constraints": [
+      {
+        "path": "flower.petal_count",
+        "op": "eq",
+        "value": 4
+      },
+      {
+        "path": "organ.stamen_count",
+        "op": "eq",
+        "value": 4
+      },
+      {
+        "path": "organ.n_sepal",
+        "op": "eq",
+        "value": 4
+      },
+      {
+        "path": "organ.ovary_position",
+        "op": "eq",
+        "value": "inferior"
+      }
+    ],
+    "engine_gaps": [
+      "4 枚大型花瓣状苞片（倒心形先端凹缺）：引擎仅接 show_bract/bract_count，片形与大小/色走数据层系数",
+      "下位子房 2 室胚珠未建模；核果本管线不出果",
+      "花部小器官种级实测长度志书未载，取数据层默认量级"
+    ]
+  },
+  "Prunus mume": {
+    "traits": {
+      "flower_color": [
+        345,
+        0.5,
+        0.78
+      ],
+      "leaf_color": [
+        105,
+        0.35,
+        0.3
+      ],
+      "leaf_fall": "deciduous",
+      "crown_ratio_target": 0.9,
+      "special": "solitary_axillary_5petal_1carpel_stamens15_45_before_leaves_deciduous",
+      "value_source": "FRPS 38:282 梅（原变种）：小乔木稀灌木高4-10m；叶卵形/椭圆形4-8×2.5-5cm，小锐锯齿；花单生或2朵同芽，径2-2.5cm，先叶开放，花梗1-3mm；花瓣倒卵形白至粉红；雄蕊15-45（属级 FRPS 38:24）；心皮1。"
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 3750,
+        "override": "default"
+      },
+      "stem.branch_order": {
+        "value": 3,
+        "override": "default"
+      },
+      "stem.geometry.crown_height_ratio": {
+        "value": 0.9,
+        "override": "fixed",
+        "note": "梅开张小乔木冠，冠/高≈0.9"
+      },
+      "leaf.ref_length_mm": {
+        "value": 60,
+        "override": "default"
+      },
+      "leaf.length_width_ratio": {
+        "value": 1.9,
+        "override": "default"
+      },
+      "leaf.leaf_arrangement": {
+        "value": "alternate",
+        "override": "default"
+      },
+      "seed": {
+        "value": 20261112,
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Eriobotrya japonica": {
+    "traits": {
+      "flower_color": [
+        50,
+        0.12,
+        0.92
+      ],
+      "leaf_color": [
+        105,
+        0.52,
+        0.2
+      ],
+      "leaf_fall": "evergreen",
+      "crown_ratio_target": 0.78,
+      "special": "evergreen_large_leathery_leaves_terminal_panicle_5petal_20stamens_5carpels_winter_flowering",
+      "value_source": "FRPS 36:262 枇杷 Eriobotrya japonica (Thunb.) Lindl.：常绿小乔木，高可达10米；小枝粗壮黄褐色密生锈色绒毛。叶片革质，披针形/倒披针形/倒卵形/椭圆长圆形，长12-30厘米，宽3-9厘米，先端急尖或渐尖，基部楔形或渐狭成叶柄，上部边缘有疏锯齿，基部全缘，上面光亮多皱，下面密生灰棕色绒毛，侧脉11-21对；叶柄短或几无柄，长6-10毫米。圆锥花序顶生，长10-19厘米，具多花；花梗长2-8毫米；花直径12-20毫米；萼筒浅杯状，萼片三角卵形5；花瓣白色，长圆形或卵形，长5-9毫米宽4-6毫米，基部具爪；雄蕊20，远短于花瓣，花丝基部扩展；花柱5，离生，柱头头状，子房5室，每室2胚珠。花期10-12月。"
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 3700,
+        "override": "default"
+      },
+      "stem.branch_order": {
+        "value": 3,
+        "override": "default"
+      },
+      "stem.geometry.crown_height_ratio": {
+        "value": 0.78,
+        "override": "fixed",
+        "note": "枇杷冠幅大于冠高，圆头形广展，冠/高≈0.78"
+      },
+      "leaf.ref_length_mm": {
+        "value": 210,
+        "override": "default"
+      },
+      "leaf.length_width_ratio": {
+        "value": 2.6,
+        "override": "default"
+      },
+      "leaf.leaf_arrangement": {
+        "value": "alternate",
+        "override": "default"
+      },
+      "seed": {
+        "value": 20261112,
+        "override": "default"
+      },
+      "stem.geometry.crown_form": {
+        "value": "rounded",
+        "override": "fixed",
+        "note": "枇杷圆头形广展，非蔷薇科骨架的杯状/花瓶形"
+      },
+      "stem.geometry.branching_pattern": {
+        "value": "monopodial",
+        "override": "fixed",
+        "note": "枇杷由顶芽延伸、侧芽成枝，按单轴处理"
+      },
+      "stem.assembly.spur_level": {
+        "value": 0,
+        "override": "fixed",
+        "note": "枇杷花序顶生/近顶腋生，不建蔷薇科式短枝簇"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": [
+      "花冠筒：花瓣基具爪并与萼筒口贴合，引擎只出分离花瓣（用 flower.insertion_radius 近似）",
+      "雄蕊柱/花丝基部扩展未建模（organ.stamen_arrangement 只有 whorl）",
+      "叶背灰棕色绒毛（tomentum）无落点：leaf.leaf_surface 单值，只表示正面；本种按正面 glabrous/高光泽建模"
+    ]
+  },
+  "Hibiscus rosa-sinensis": {
+    "traits": {
+      "flower_color": [
+        345,
+        0.72,
+        0.52
+      ],
+      "leaf_color": [
+        128,
+        0.45,
+        0.3
+      ],
+      "leaf_fall": "evergreen",
+      "crown_ratio_target": 0.85,
+      "special": "evergreen_shrub_solitary_axillary_5petal_5carpel_staminal_column_40to80mm_funnel_corolla_year_round_bloom",
+      "value_source": "FRPS 49(2):069 朱槿原变种 var. rosa-sinensis（1984）— 常绿灌木高1-3m；小枝圆柱形疏被星状柔毛；叶阔卵形或狭卵形4-9×2-5cm，先端渐尖、基部圆形或楔形、边缘具粗齿或缺刻，背面沿脉少许疏毛；叶柄5-20mm；花单生上部叶腋间常下垂；花梗3-7cm近端有节；小苞片6-7线形8-15mm；萼钟形约2cm裂片5；花冠漏斗形径6-10cm玫瑰红色；花瓣5倒卵形先端圆、外面疏被柔毛；雄蕊柱4-8cm平滑无毛；花柱枝5；蒴果卵形约2.5cm；花期全年"
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 2500,
+        "override": "default",
+        "note": "原文高1–3m，取2.5m中值（园林灌木尺度）"
+      },
+      "stem.diameter_base": {
+        "value": 0.014,
+        "override": "default",
+        "note": "基径35mm ÷ 株高2500mm"
+      },
+      "stem.diameter_tip": {
+        "value": 0.0048,
+        "override": "default",
+        "note": "梢径12mm ÷ 2500mm"
+      },
+      "stem.internode_count": {
+        "value": 50,
+        "override": "default",
+        "note": "节间50mm（engineering_derived 区间40–60mm内）"
+      },
+      "stem.node_ring_count": {
+        "value": 0,
+        "override": "default",
+        "note": "朱槿无显著节环"
+      },
+      "leaf.ref_length_mm": {
+        "value": 65,
+        "override": "default",
+        "note": "原文叶长4–9cm，取65mm中值"
+      },
+      "leaf.length_width_ratio": {
+        "value": 2.0,
+        "override": "default",
+        "note": "65/32.5，宽取2–5cm中值32.5mm；阔卵形"
+      },
+      "leaf.outline_shape": {
+        "value": "ovate",
+        "override": "default",
+        "note": "原文「阔卵形或狭卵形」"
+      },
+      "leaf.apex": {
+        "value": "acuminate",
+        "override": "default",
+        "note": "原文「先端渐尖」"
+      },
+      "leaf.base": {
+        "value": "rounded",
+        "override": "default",
+        "note": "原文「基部圆形或楔形」取圆形"
+      },
+      "leaf.margin_type": {
+        "value": "dentate",
+        "override": "default",
+        "note": "原文「边缘具粗齿或缺刻」"
+      },
+      "leaf.secondary_vein_count": {
+        "value": 6,
+        "override": "default",
+        "note": "属级「掌状叶脉」；检索表 3–5 脉，朱槿叶大取 6 对上界"
+      },
+      "leaf.petiole_length": {
+        "value": 0.185,
+        "override": "default",
+        "note": "12mm ÷ 65mm"
+      },
+      "leaf.leaf_thickness": {
+        "value": 0.012,
+        "override": "default",
+        "note": "常绿革质偏薄，无志书厚度记载，取锦葵科常绿种中值"
+      },
+      "flower.petal_count": {
+        "value": 5,
+        "override": "fixed"
+      },
+      "flower.length_mm": {
+        "value": 60,
+        "override": "default",
+        "note": "瓣长 engineering_derived 50–70mm 中值"
+      },
+      "flower.base_color_hsl": {
+        "value": "345,0.72,0.52",
+        "override": "default",
+        "note": "原文「玫瑰红色」"
+      },
+      "organ.filament_length_mm": {
+        "value": 60,
+        "override": "default",
+        "note": "原文「雄蕊柱长4-8厘米」取中值60mm"
+      },
+      "organ.style_length_mm": {
+        "value": 68,
+        "override": "default",
+        "note": "雄蕊柱60mm + 柱头外露8mm"
+      },
+      "organ.stamen_count": {
+        "value": 40,
+        "override": "default",
+        "note": "属级「花药多数」derived 上限"
+      },
+      "organ.carpel_count": {
+        "value": 5,
+        "override": "fixed",
+        "note": "「子房5室」"
+      },
+      "organ.n_sepal": {
+        "value": 5,
+        "override": "default",
+        "note": "「萼裂片5」"
+      },
+      "organ.stigma_type": {
+        "value": "capitate",
+        "override": "default",
+        "note": "属级「柱头头状」，花柱枝5"
+      },
+      "organ.pedicel_length_mm": {
+        "value": 50,
+        "override": "default",
+        "note": "花梗3–7cm ⇒ 50mm中值（与木槿4–14mm的关键区分）"
+      },
+      "plant.flower_mode": {
+        "value": "axillary",
+        "override": "default",
+        "note": "「花单生于上部叶腋间」"
+      }
+    },
+    "constraints": [
+      {
+        "path": "flower.petal_count",
+        "op": "eq",
+        "value": 5
+      },
+      {
+        "path": "organ.carpel_count",
+        "op": "eq",
+        "value": 5
+      },
+      {
+        "path": "organ.n_sepal",
+        "op": "eq",
+        "value": 5
+      }
+    ],
+    "engine_gaps": [
+      "雄蕊柱（staminal column 40–80mm）：organ.stamen_arrangement 只有 whorl，无 column；用 filament_length 60mm + 3 轮近似",
+      "花冠漏斗形/花瓣基部与雄蕊柱合生：引擎只出分离花瓣（flower.insertion_radius 近似）",
+      "花瓣外面星状柔毛：无绒毛通道，由花卡贴图承担",
+      "花常下垂：无重力朝向开关，用 flower_tilt_deg 近似",
+      "蒴果（卵形 2.5cm）：无果实器官落点，不建模"
+    ]
+  },
+  "Ipomoea quamoclit": {
+    "traits": {
+      "flower_color": [
+        355,
+        0.88,
+        0.42
+      ],
+      "leaf_color": [
+        118,
+        0.55,
+        0.24
+      ],
+      "leaf_fall": "annual",
+      "crown_ratio_target": 0.5,
+      "special": "annual_twining_herb_pinnatisect_10to18pairs_threadlike_lobes_salverform_deepred_corolla_tube_25mm_limb_17to20mm_5lobed_stamens_exserted",
+      "value_source": "FRPS 64(1):110 茑萝松（1979）— 一年生柔弱缠绕草本无毛；叶卵形或长圆形2-10×1-6cm，羽状深裂至中脉，具10-18对线形至丝状平展细裂片，裂片先端锐尖；叶柄8-40mm，基部常具假托叶；花序腋生由少数花组成聚伞花序；总花梗1.5-10cm；花直立，花柄9-20mm；萼片5椭圆形至长圆状匙形长约5mm先端钝具小凸尖；花冠高脚碟状长约2.5cm以上深红色无毛，管柔弱上部稍膨大，冠檐开展直径约1.7-2cm，5浅裂；雄蕊及花柱伸出，花丝基部具毛；子房无毛；蒴果卵形7-8mm4室4瓣裂；种子4枚5-6mm黑褐色"
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 1500,
+        "override": "default",
+        "note": "志书未记蔓长；园林栽培常见1-3m，取1.5m"
+      },
+      "stem.habit": {
+        "value": "twining",
+        "override": "fixed",
+        "note": "原文「柔弱缠绕草本」"
+      },
+      "stem.internode_length": {
+        "value": 0.08,
+        "override": "default",
+        "note": "叶长2-10cm×约0.8⇒80mm（engineering_derived）"
+      },
+      "stem.internode_count": {
+        "value": 19,
+        "override": "default",
+        "note": "1500/80∈19 节"
+      },
+      "stem.node_ring_count": {
+        "value": 1,
+        "override": "default",
+        "note": "缠绕茎有明显节"
+      },
+      "leaf.ref_length_mm": {
+        "value": 60,
+        "override": "default",
+        "note": "原文叶长2-10cm，取60mm中值"
+      },
+      "leaf.length_width_ratio": {
+        "value": 1.7,
+        "override": "default",
+        "note": "60/35；原文宽1-6cm取35mm"
+      },
+      "leaf.outline_shape": {
+        "value": "ovate",
+        "override": "default",
+        "note": "原文「卵形或长圆形」"
+      },
+      "leaf.margin_type": {
+        "value": "incised",
+        "override": "default",
+        "note": "原文「羽状深裂至中脉」⇒ 深裂刻（几何为边缘细裂，细丝裂片由叶卡承载）"
+      },
+      "leaf.margin_depth": {
+        "value": 0.86,
+        "override": "default",
+        "note": "10-18对裂片几乎裂至中脉"
+      },
+      "leaf.venation": {
+        "value": "pinnate",
+        "override": "default",
+        "note": "羽状深裂⇒羽状脉"
+      },
+      "leaf.secondary_vein_count": {
+        "value": 10,
+        "override": "default",
+        "note": "原文10-18对裂片，取10"
+      },
+      "leaf.petiole_length": {
+        "value": 0.4,
+        "override": "default",
+        "note": "叶柄8-40mm，取0.4（相对叶长60mm）"
+      },
+      "leaf.count": {
+        "value": 1,
+        "override": "fixed",
+        "note": "互生"
+      },
+      "flower.petal_count": {
+        "value": 5,
+        "override": "fixed",
+        "note": "冠檐5浅裂"
+      },
+      "flower.length_mm": {
+        "value": 25,
+        "override": "default",
+        "note": "原文花冠长约2.5cm以上"
+      },
+      "flower.opening_angle_deg": {
+        "value": 18,
+        "override": "default",
+        "note": "冠檐开展径1.7-2cm，瓣裂浅⇒近盘状小张角"
+      },
+      "flower.throat_radius": {
+        "value": "0.12",
+        "override": "default",
+        "note": "高脚碟状细管；管柔弱上部稍膨大"
+      },
+      "flower.base_color_hsl": {
+        "value": "355,0.88,0.42",
+        "override": "default",
+        "note": "原文「深红色」"
+      },
+      "flower.insertion_radius": {
+        "value": 0.06,
+        "override": "default",
+        "note": "合瓣花冠基部收拢成管"
+      },
+      "organ.stamen_count": {
+        "value": 5,
+        "override": "fixed"
+      },
+      "organ.filament_length_mm": {
+        "value": 22,
+        "override": "default",
+        "note": "原文「雄蕊伸出」⇒ 略长于冠檐"
+      },
+      "organ.pedicel_length_mm": {
+        "value": 15,
+        "override": "default",
+        "note": "原文花柄9-20mm取15"
+      },
+      "organ.n_sepal": {
+        "value": 5,
+        "override": "fixed",
+        "note": "萼片5"
+      },
+      "organ.calyx_scale": {
+        "value": 0.2,
+        "override": "default",
+        "note": "萼长5mm÷花冠25mm"
+      },
+      "organ.carpel_count": {
+        "value": 2,
+        "override": "fixed",
+        "note": "子房4室=2心皮"
+      },
+      "organ.ovary_position": {
+        "value": "superior",
+        "override": "fixed"
+      },
+      "organ.stigma_type": {
+        "value": "cleft",
+        "override": "default",
+        "note": "旋花科柱头2裂（科级）"
+      },
+      "organ.ovule_count": {
+        "value": "4",
+        "override": "default",
+        "note": "原文种子4枚⇒每室4胚珠"
+      },
+      "inflorescence.inflorescence_type": {
+        "value": "cyme",
+        "override": "default",
+        "note": "原文「少数花组成聚伞花序」"
+      },
+      "inflorescence.flower_count": {
+        "value": 3,
+        "override": "default",
+        "note": "「少数花」取3"
+      },
+      "inflorescence.axis_length_mm": {
+        "value": 50,
+        "override": "default",
+        "note": "总花梗1.5-10cm取50mm"
+      }
+    },
+    "constraints": [
+      {
+        "path": "flower.petal_count",
+        "op": "eq",
+        "value": 5
+      },
+      {
+        "path": "organ.carpel_count",
+        "op": "eq",
+        "value": 2
+      },
+      {
+        "path": "stem.habit",
+        "op": "eq",
+        "value": "twining"
+      }
+    ],
+    "engine_gaps": []
+  },
+  "Lycoris radiata": {
+    "traits": {
+      "flower_color": [
+        357,
+        0.85,
+        0.5
+      ],
+      "leaf_color": [
+        110,
+        0.45,
+        0.22
+      ],
+      "leaf_fall": "deciduous",
+      "crown_ratio_target": 0.25,
+      "special": "bulbous_scape_30cm_umbel_4to7_scarlet_perianth_segments_3x0.5cm_strongly_reflexed_tube_0.5cm_stamens_exserted_1x_leaves_15x0.5cm_absent_at_anthesis",
+      "value_source": "FRPS 16(1):018 石蒜 Lycoris radiata（1985）图版4:1-3 — 鳞茎近球形1-3cm；花葶高约30cm；伞形花序有花4-7朵；花鲜红色；花被裂片狭倒披针形长约3cm宽约0.5cm、强度反卷皱缩；花被筒长约0.5cm；雄蕊6枚显著伸出花被外、约与花被等长；子房下位3室；叶带状长约15cm宽约0.5cm，花期无叶（花后抽出）；花期8-9月"
+    },
+    "param_map": {
+      "stem.woodiness": {
+        "value": "herbaceous",
+        "override": "fixed",
+        "note": "草质花葶"
+      },
+      "stem.ref_length_mm": {
+        "value": 300,
+        "override": "fixed",
+        "note": "志书「花葶高约30cm」"
+      },
+      "stem.internode_count": {
+        "value": 1,
+        "override": "default",
+        "note": "花葶单节，无分枝"
+      },
+      "stem.node_ring_count": {
+        "value": 0,
+        "override": "default",
+        "note": "花葶光滑无节环"
+      },
+      "inflorescence.type": {
+        "value": "umbel",
+        "override": "fixed"
+      },
+      "inflorescence.flower_count": {
+        "value": 5,
+        "override": "default",
+        "note": "志书4-7朵，取中值5"
+      },
+      "flower.petal_count": {
+        "value": 6,
+        "override": "fixed"
+      },
+      "flower.petal_length_mm": {
+        "value": 30,
+        "override": "fixed",
+        "note": "裂片长约3cm"
+      },
+      "flower.base_color_hsl": {
+        "value": "357,0.85,0.50",
+        "override": "fixed",
+        "note": "花鲜红色"
+      },
+      "flower.opening_angle_deg": {
+        "value": 35,
+        "override": "default"
+      },
+      "flower.petal_tip_inward_ratio": {
+        "value": -0.45,
+        "override": "default",
+        "note": "负值=强反卷（docs/00 §3.4 符号）"
+      },
+      "flower.throat_radius": {
+        "value": "0.05",
+        "override": "default",
+        "note": "花被筒极短，取引擎下限0.05"
+      },
+      "leaf.ref_length_mm": {
+        "value": 150,
+        "override": "fixed",
+        "note": "叶长约15cm"
+      },
+      "leaf.leaf_arrangement": {
+        "value": "basal",
+        "override": "fixed"
+      },
+      "leaf.venation": {
+        "value": "parallel",
+        "override": "fixed"
+      },
+      "leaf.lamina_type": {
+        "value": "simple",
+        "override": "fixed"
+      },
+      "leaf.margin_type": {
+        "value": "entire",
+        "override": "fixed"
+      },
+      "leaf.count": {
+        "value": 2,
+        "override": "default",
+        "note": "花后叶2-4枚，花期无叶；低模取2枚基生叶"
+      },
+      "leaf.length_width_ratio": {
+        "value": 30,
+        "override": "default",
+        "note": "15:0.5=30（若被 schema 上限拒绝则回落卡面比）"
+      }
+    },
+    "constraints": [
+      {
+        "path": "flower.petal_count",
+        "op": "eq",
+        "value": 6
+      },
+      {
+        "path": "leaf.leaf_arrangement",
+        "op": "eq",
+        "value": "basal"
+      }
+    ],
+    "engine_gaps": [
+      "E23 花叶不相见：单一静态 preset 只能取一个物候状态（本轮取花期无叶）"
+    ]
+  },
+  "Ficus carica": {
+    "traits": {},
+    "param_map": {},
+    "constraints": []
+  },
+  "Vaccinium corymbosum": {
+    "traits": {
+      "plant_height_mm": [
+        1800,
+        2500
+      ],
+      "life_form": "shrub",
+      "leaf_arrangement": "alternate",
+      "leaf_margin": "entire",
+      "leaf_length_mm": [
+        25,
+        76
+      ],
+      "leaf_width_mm": [
+        15,
+        25
+      ],
+      "leaf_lw_ratio": [
+        2.0,
+        2.6
+      ],
+      "inflorescence": "raceme",
+      "flowers_per_inflorescence": [
+        5,
+        10
+      ],
+      "flower_length_mm": [
+        6,
+        12
+      ],
+      "flower_color": [
+        345,
+        0.25,
+        0.92
+      ],
+      "leaf_color": [
+        150,
+        0.25,
+        0.3
+      ],
+      "petal_count": 5,
+      "petal_fusion": "sympetalous",
+      "corolla_shape": "urceolate",
+      "stamen_count": 10,
+      "ovary": "inferior",
+      "carpel_count": 5,
+      "fruit": "berry",
+      "bud_arrangement": "alternate",
+      "spur_ratio": 0.0,
+      "value_source": "NC State Extension Plant Toolbox：Vaccinium corymbosum —— 直立多茎落叶灌木 6-12 ft（1.8-3.7 m），宽 6-10 ft；叶互生、单叶、椭圆/卵形，长 1-3 in（25-76 mm）、宽 <1 in，全缘至锯齿，叶背较浅、有毛；花白至粉、钟形/坛形、合瓣、径 <1 in，3-5 月成簇开放；浆果蓝紫 <1 in。PFAF：deciduous shrub to 2 m×2 m, flowers white, fruit 15 mm, multistemmed"
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 2000,
+        "override": "default"
+      },
+      "stem.branch_order": {
+        "value": 3,
+        "override": "default"
+      },
+      "stem.twig_sides": {
+        "value": 5,
+        "override": "default"
+      },
+      "stem.multistem": {
+        "value": 1,
+        "override": "default",
+        "note": "未注册：多茎丛生"
+      },
+      "plant.crown_height_ratio": {
+        "value": 1.15,
+        "override": "default"
+      },
+      "leaf.ref_length_mm": {
+        "value": 50,
+        "override": "default"
+      },
+      "leaf.length_width_ratio": {
+        "value": 2.3,
+        "override": "default"
+      },
+      "leaf.petiole_length": {
+        "value": 2,
+        "override": "default"
+      },
+      "inflorescence.inflorescence_type": {
+        "value": "raceme",
+        "override": "default"
+      },
+      "inflorescence.flower_count": {
+        "value": 7,
+        "override": "default"
+      },
+      "flower.length_mm": {
+        "value": 9,
+        "override": "default"
+      },
+      "flower.petal_count": {
+        "value": 5,
+        "override": "default"
+      },
+      "flower.base_color_hsl": {
+        "from": "flower_color",
+        "override": "default"
+      },
+      "organ.stamen_count": {
+        "value": 10,
+        "override": "default"
+      },
+      "organ.ovary_position": {
+        "value": "inferior",
+        "override": "default"
+      },
+      "leaf.base_hue": {
+        "value": 150,
+        "override": "default"
+      },
+      "leaf.base_saturation": {
+        "value": 0.25,
+        "override": "default"
+      },
+      "leaf.base_lightness": {
+        "value": 0.3,
+        "override": "default"
+      },
+      "seed": {
+        "value": 220317,
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Rhodomyrtus tomentosa": {
+    "traits": {
+      "flower_color": [
+        315,
+        0.7,
+        0.5
+      ],
+      "leaf_color": [
+        120,
+        0.32,
+        0.36
+      ],
+      "leaf_fall": "evergreen",
+      "crown_ratio_target": 0.8,
+      "special": "evergreen_shrub_opposite_elliptic_3-veined_solitary_axillary_5petal_numerous_red_stamens_inferior_3locule_berry",
+      "value_source": "FRPS 53(1):121 桃金娘 Rhodomyrtus tomentosa (Ait.) Hassk.：灌木高1-2m，嫩枝有灰白色柔毛；叶对生革质，椭圆形或倒卵形长3-8cm宽1-4cm，先端圆或钝常微凹入有时稍尖，基部阔楔形，上面初有毛后变无毛发亮，下面有灰色茸毛，离基三出脉直达先端且相结合，边脉离边缘3-4mm，中脉有侧脉4-6对，网脉明显；叶柄长4-7mm；花有长梗常单生，紫红色直径2-4cm；萼管倒卵形长6mm有灰茸毛，萼裂片5近圆形长4-5mm宿存；花瓣5倒卵形长1.3-2cm；雄蕊红色长7-8mm；子房下位3室，花柱长1cm；浆果卵状壶形长1.5-2cm宽1-1.5cm熟紫黑色；花期4-5月"
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 600,
+        "override": "default",
+        "note": "志书高1-2m；本次按参考图带花小丛取小株展示尺度600mm（engineering_derived）"
+      },
+      "stem.diameter_base": {
+        "value": 0.013,
+        "override": "default",
+        "note": "基径约8mm ÷ 株高600mm"
+      },
+      "stem.diameter_tip": {
+        "value": 0.005,
+        "override": "default",
+        "note": "梢径约3mm ÷ 600mm"
+      },
+      "stem.internode_count": {
+        "value": 21,
+        "override": "default",
+        "note": "节间约28mm（叶长50mm×0.55，derived）；600/28≈21"
+      },
+      "stem.node_ring_count": {
+        "value": 0,
+        "override": "default",
+        "note": "桃金娘无显著节环"
+      },
+      "leaf.ref_length_mm": {
+        "value": 50,
+        "override": "default",
+        "note": "原文叶长3-8cm，取50mm中值"
+      },
+      "leaf.length_width_ratio": {
+        "value": 2.3,
+        "override": "default",
+        "note": "50/22，宽取1-4cm中值22mm；椭圆/倒卵形"
+      },
+      "leaf.outline_shape": {
+        "value": "elliptic",
+        "override": "default",
+        "note": "原文椭圆形或倒卵形，取椭圆形"
+      },
+      "leaf.apex": {
+        "value": "retuse",
+        "override": "default",
+        "note": "原文先端圆或钝、常微凹入"
+      },
+      "leaf.base": {
+        "value": "cuneate",
+        "override": "default",
+        "note": "原文基部阔楔形"
+      },
+      "leaf.margin_type": {
+        "value": "entire",
+        "override": "default",
+        "note": "原文革质全缘"
+      },
+      "leaf.venation": {
+        "value": "palmate",
+        "override": "default",
+        "note": "离基三出脉直达先端"
+      },
+      "leaf.secondary_vein_count": {
+        "value": 5,
+        "override": "default",
+        "note": "中脉侧脉4-6对，取5"
+      },
+      "leaf.petiole_length": {
+        "value": 0.11,
+        "override": "default",
+        "note": "叶柄5.5mm ÷ 叶长50mm（原文4-7mm）"
+      },
+      "flower.length_mm": {
+        "value": 16,
+        "override": "default",
+        "note": "原文瓣长1.3-2cm，取16mm"
+      },
+      "flower.base_color_hsl": {
+        "value": "315,0.70,0.50",
+        "override": "default",
+        "note": "原文紫红色；雄蕊红色"
+      },
+      "organ.stamen_count": {
+        "value": 30,
+        "override": "default",
+        "note": "原文雄蕊多数；取显示上限30，3轮近似"
+      },
+      "organ.filament_length_mm": {
+        "value": 7.5,
+        "override": "default",
+        "note": "原文雄蕊长7-8mm"
+      },
+      "organ.carpel_count": {
+        "value": 3,
+        "override": "fixed",
+        "note": "子房下位3室"
+      },
+      "organ.style_length_mm": {
+        "value": 10,
+        "override": "default",
+        "note": "原文花柱长1cm"
+      },
+      "organ.pedicel_length_mm": {
+        "value": 12,
+        "override": "default",
+        "note": "原文有长梗未给数；derived 取12mm"
+      },
+      "flowers_per_inflorescence": {
+        "value": 1,
+        "override": "fixed",
+        "note": "花常单生叶腋"
+      }
+    },
+    "constraints": [
+      {
+        "path": "flower.petal_count",
+        "op": "eq",
+        "value": 5
+      },
+      {
+        "path": "organ.carpel_count",
+        "op": "eq",
+        "value": 3
+      },
+      {
+        "path": "leaf.leaf_arrangement",
+        "op": "eq",
+        "value": "opposite"
+      }
+    ],
+    "engine_gaps": [
+      "浆果（卵状壶形1.5-2cm，熟紫黑）本阶段无果实器官落点，不建模",
+      "嫩枝灰白柔毛、叶背灰色茸毛：无绒毛标量通道，由茎/叶色与粗糙度近似",
+      "叶离基三出脉边脉离缘3-4mm：引擎脉序以掌状脉近似，边脉距离无独立参数"
+    ]
+  },
+  "Salvia splendens": {
+    "traits": {
+      "flower_color": [
+        355,
+        0.85,
+        0.45
+      ],
+      "leaf_color": [
+        120,
+        0.3,
+        0.36
+      ],
+      "leaf_fall": "annual",
+      "crown_ratio_target": 0.7,
+      "special": "erect_herb_quadrangular_stem_opposite_ovate_serrate_terminal_spike_bilabiate_bright_red_2_stamens_nutlet",
+      "value_source": "训练数据（常见园艺/志书描述）：一串红 Salvia splendens，唇形科鼠尾草属，一年生栽培草本，株高30-90cm；茎四棱直立；叶对生卵形至卵圆形，边缘锯齿，亮绿；轮伞花序2-6花组成顶生穗状花序；花萼钟形红色宿存；花冠唇形鲜红，上唇直伸下唇3裂；能育雄蕊2；小坚果卵形褐色"
+    },
+    "param_map": {},
+    "constraints": []
+  },
+  "Salix babylonica": {
+    "traits": {
+      "life_form": "tree",
+      "crown_form": "weeping",
+      "leaf_outline": "linear_lanceolate",
+      "leaf_margin": "serrulate",
+      "leaf_color": [
+        110,
+        0.46,
+        0.32
+      ],
+      "special": "pendulous_shoots",
+      "value_source": "《中国植物志》20(2):138 垂柳：乔木高达12-18m，树冠开展而疏散；枝细下垂；叶狭披针形或线状披针形长9-16cm宽0.5-1.5cm，先端长渐尖基部楔形，锯齿缘，叶柄3-10mm"
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 3000,
+        "override": "default"
+      },
+      "stem.branch_order": {
+        "value": 3,
+        "override": "default"
+      },
+      "stem.geometry.crown_form": {
+        "from": "crown_form",
+        "override": "fixed"
+      },
+      "leaf.base_hue": {
+        "value": 110,
+        "override": "default"
+      },
+      "leaf.base_saturation": {
+        "value": 0.46,
+        "override": "default"
+      },
+      "leaf.base_lightness": {
+        "value": 0.32,
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": [
+      "下垂枝（weeping shoot）靠 whip_ratio+leader_droop_deg 近似，无独立枝叶重力下垂模型"
+    ]
+  },
+  "Diospyros kaki": {
+    "traits": {},
+    "param_map": {},
+    "constraints": []
+  },
+  "Portulaca oleracea": {
+    "traits": {
+      "life_form": "herb",
+      "stem_habit": "prostrate",
+      "leaf_outline": "obovate",
+      "leaf_margin": "entire",
+      "leaf_texture": "succulent",
+      "leaf_surface": "glabrous",
+      "leaf_arrangement": "alternate",
+      "inflorescence": "inflorescence_cyme",
+      "petal_count": 5,
+      "sepal_count": 2,
+      "stamen_count": 8,
+      "ovary": "half_inferior",
+      "fruit": "fruit_capsule",
+      "flower_color": [
+        50,
+        0.9,
+        0.55
+      ],
+      "leaf_color": [
+        120,
+        0.35,
+        0.32
+      ],
+      "leaf_fall": "annual",
+      "crown_ratio_target": 1.8,
+      "special": "annual_succulent_prostrate_obovate_entire_yellow_5petal_8stamen_capsule",
+      "value_source": "FRPS 26:38 Portulaca oleracea L.：一年生草本全株无毛；茎平卧或斜倚、伏地铺散、多分枝、圆柱形，长 10–15 cm，淡绿或带暗红；叶互生、有时近对生，扁平肥厚倒卵形似马齿状，长 1–3 cm、宽 0.6–1.5 cm，顶端圆钝或平截、有时微凹，基部楔形，全缘，上面暗绿、下面淡绿或带暗红；叶柄粗短；花无梗、直径 4–5 mm，常 3–5 朵簇生枝端，午时盛开；苞片 2–6；萼片 2、盔形、长约 4 mm；花瓣 5（稀 4）黄色倒卵形、长 3–5 mm、顶端微凹、基部合生；雄蕊通常 8 或更多、花药黄色；子房无毛、花柱稍长于雄蕊、柱头 4–6 裂；蒴果卵球形约 5 mm、盖裂；花期 5–8 月"
+    },
+    "param_map": {},
+    "constraints": []
+  },
+  "Iris japonica": {
+    "traits": {
+      "flower_color": [
+        268,
+        0.42,
+        0.56
+      ],
+      "leaf_color": [
+        112,
+        0.42,
+        0.2
+      ],
+      "leaf_fall": "evergreen",
+      "crown_ratio_target": 0.45,
+      "special": "rhizomatous_evergreen_fan_leaves_terminal_cyme_3falls_3standards_3stamens_yellow_crest",
+      "value_source": "FRPS 16(1) 蝴蝶花 Iris japonica Thunb.：根状茎二型；叶基生二列套叠、剑形 25-60×1.5-3cm、暗绿有光泽、无明显中脉；花茎直立高于叶、上部5-12分枝，顶生疏总状聚伞花序，苞片3-5枚内含2-4朵；花淡蓝/蓝紫/紫，径4.5-5.5cm，花梗1.5-2.5cm伸出苞片；花被管1.1-1.5cm；外花被倒卵形2.5-3×1.4-2cm、先端微凹、边缘波状细齿裂、中脉具黄色鸡冠状附属物；内花被椭圆/狭倒卵形2.8-3×1.5-2.1cm、盛开时向外展开；雄蕊0.8-1.2cm花药白色；花柱分枝较内花被略短、顶端繸状丝裂；子房纺锤形0.7-1cm"
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 500,
+        "override": "default",
+        "note": "花茎25-80cm，取50cm中位"
+      },
+      "stem.branch_order": {
+        "value": 1,
+        "override": "default",
+        "note": "花茎上部5-12分枝"
+      },
+      "leaf.ref_length_mm": {
+        "value": 420,
+        "override": "default",
+        "note": "叶25-60cm，取42cm"
+      },
+      "leaf.length_width_ratio": {
+        "value": 18.0,
+        "override": "default",
+        "note": "420mm/23mm≈18"
+      },
+      "flower.length_mm": {
+        "value": 30,
+        "override": "default",
+        "note": "外花被2.5-3cm"
+      },
+      "seed": {
+        "value": 20261114,
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Magnolia liliiflora": {
+    "traits": {
+      "plant_height_mm": [
+        2000,
+        3000
+      ],
+      "life_form": "shrub",
+      "multistem": true,
+      "leaf_arrangement": "alternate",
+      "leaf_margin": "entire",
+      "leaf_apex": "acute_or_acuminate",
+      "leaf_base": "cuneate_decurrent",
+      "leaf_length_mm": [
+        80,
+        180
+      ],
+      "leaf_width_mm": [
+        30,
+        100
+      ],
+      "leaf_lw_ratio": [
+        1.8,
+        2.7
+      ],
+      "petiole_mm": [
+        8,
+        20
+      ],
+      "leaf_vein_pairs": [
+        8,
+        10
+      ],
+      "inflorescence": "solitary_terminal",
+      "flowers_per_inflorescence": [
+        1,
+        1
+      ],
+      "flower_length_mm": [
+        80,
+        100
+      ],
+      "flower_width_mm": [
+        90,
+        130
+      ],
+      "flower_color": [
+        325,
+        0.55,
+        0.45
+      ],
+      "petal_count": 9,
+      "whorls": 3,
+      "outer_3_sepaloid": true,
+      "petal_fusion": "apopetalous",
+      "stamen_count": 36,
+      "ovary": "superior",
+      "carpel_count": 12,
+      "fruit": "aggregate_follicle",
+      "bud_arrangement": "terminal",
+      "spur_ratio": 0.0,
+      "value_source": "FRPS《中国植物志》30(1):140 紫玉兰 Magnolia liliiflora —— 落叶灌木，高达 3 米，常丛生；叶椭圆状倒卵形或倒卵形，长 8-18 厘米，宽 3-10 厘米，先端急尖或渐尖，基部渐狭沿叶柄下延至托叶痕，侧脉每边 8-10 条，叶柄长 8-20 毫米；花叶同时开放，瓶形，直立，花被片 9-12，外轮 3 片萼片状紫绿色披针形长 2-3.5 厘米常早落，内两轮肉质，外面紫色或紫红色、内面带白色，椭圆状倒卵形，长 8-10 厘米、宽 3-4.5 厘米；雄蕊紫红色长 8-10 毫米，花药长约 7 毫米，侧向开裂；雌蕊群长约 1.5 厘米；聚合果圆柱形长 7-10 厘米。HK Flora v1 同值核对一致"
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 2500,
+        "override": "default"
+      },
+      "stem.branch_order": {
+        "value": 3,
+        "override": "default"
+      },
+      "stem.multistem": {
+        "value": 1,
+        "override": "default",
+        "note": "志书『常丛生』"
+      },
+      "plant.crown_height_ratio": {
+        "value": 1.0,
+        "override": "default"
+      },
+      "leaf.ref_length_mm": {
+        "value": 130,
+        "override": "default",
+        "note": "8-18cm 中值"
+      },
+      "leaf.length_width_ratio": {
+        "value": 2.1,
+        "override": "default"
+      },
+      "leaf.petiole_mm": {
+        "value": 14,
+        "override": "default"
+      },
+      "flower.petal_count": {
+        "value": 3,
+        "override": "default",
+        "note": "每轮 3 片"
+      },
+      "flower.whorls": {
+        "value": 3,
+        "override": "default"
+      },
+      "flower.petal_length_mm": {
+        "value": 90,
+        "override": "default"
+      },
+      "flower.show_calyx": {
+        "value": true,
+        "override": "default",
+        "note": "外轮 3 片萼片状 2-3.5cm 以萼片近似"
+      },
+      "organ.n_sepal": {
+        "value": 3,
+        "override": "default"
+      },
+      "organ.calyx_scale": {
+        "value": 0.32,
+        "override": "default",
+        "note": "30mm / 90mm ≈ 0.33"
+      },
+      "organ.stamen_count": {
+        "value": 36,
+        "override": "default"
+      },
+      "organ.carpel_count": {
+        "value": 12,
+        "override": "default"
+      },
+      "organ.ovary_position": {
+        "value": "superior",
+        "override": "default"
+      },
+      "flower.flower_mode": {
+        "value": "terminal",
+        "override": "default",
+        "note": "单生枝顶"
+      },
+      "stem.crown_form": {
+        "value": "rounded",
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": [
+      "tepal_undifferentiated: 外轮 3 片萼状（紫绿色、披针形、常早落）用 calyx 近似 ⇒ 颜色会随萼片统一，不是紫绿色小瓣"
+    ]
+  },
+  "Davidia involucrata": {
+    "traits": {
+      "life_form": "deciduous tree",
+      "height_wild_m": [
+        15,
+        25
+      ],
+      "trunk_dbh_cm": 100,
+      "bark": "gray-brown, exfoliating in irregular thin plates",
+      "leaf_arrangement": "alternate",
+      "leaf_blade_mm": {
+        "length": [
+          90,
+          150
+        ],
+        "width": [
+          70,
+          120
+        ]
+      },
+      "leaf_base": "cordate to deeply cordate",
+      "leaf_apex": "acuminate with a bent drip tip",
+      "leaf_margin": "dentate-serrate, teeth triangular and sharp-tipped",
+      "leaf_pubescence": "abaxially densely pale-yellow silky pubescence; adaxially bright green, glabrescent",
+      "lateral_veins_pairs": [
+        8,
+        9
+      ],
+      "petiole_mm": [
+        36,
+        70
+      ],
+      "inflorescence": "capitulum",
+      "capitulum_diam_mm": 20,
+      "peduncle_mm": 70,
+      "bracts": {
+        "count": [
+          2,
+          3
+        ],
+        "length_mm": [
+          70,
+          200
+        ],
+        "width_mm": [
+          30,
+          100
+        ],
+        "inequality": "one bract ca. 1/2 the length of the other",
+        "color": "pale green -> milky white -> brown-yellow"
+      },
+      "stamens_per_flower": [
+        1,
+        7
+      ],
+      "stamen_mm": [
+        6,
+        8
+      ],
+      "anther_color": "purple",
+      "ovary_position": "inferior",
+      "ovary_locules": [
+        6,
+        10
+      ],
+      "style_branches": [
+        6,
+        10
+      ],
+      "fruit_mm": {
+        "length": [
+          30,
+          40
+        ],
+        "width": [
+          15,
+          20
+        ]
+      },
+      "flowering": "Apr",
+      "fruiting": "Oct",
+      "habitat": "montane mixed forests, 1100-2600 m"
+    },
+    "param_map": {},
+    "constraints": {},
+    "engine_gaps": []
+  },
+  "Cercis chinensis": {
+    "traits": {
+      "flower_color": [
+        330,
+        0.55,
+        0.62
+      ],
+      "leaf_color": [
+        115,
+        0.5,
+        0.32
+      ],
+      "special": "cauliflorous_early_flowering",
+      "value_source": "FRPS 39(1):136 紫荆 Cercis chinensis Bunge；花紫红 15-17mm，2-10 余朵簇生老枝，先花后叶"
+    },
+    "param_map": {},
+    "constraints": []
+  },
+  "Wisteria sinensis": {
+    "traits": {
+      "flower_color": [
+        268,
+        0.58,
+        0.62
+      ],
+      "leaf_color": [
+        115,
+        0.45,
+        0.3
+      ],
+      "leaflet_length_mm": [
+        50,
+        80
+      ],
+      "leaflet_width_mm": [
+        20,
+        40
+      ],
+      "inflorescence_length_mm": [
+        150,
+        300
+      ],
+      "flower_length_mm": [
+        20,
+        25
+      ],
+      "pedicel_length_mm": [
+        20,
+        30
+      ],
+      "fruit_length_mm": [
+        100,
+        150
+      ],
+      "special": "twining_stem_left, flowering_before_leaf_expansion",
+      "value_source": "FRPS 40(1):184 紫藤 Wisteria sinensis (Sims) Sweet；花冠紫色，小叶长5-8cm宽2-4cm，总状长15-30cm径8-10cm，花长2-2.5cm，花梗2-3cm，荚果倒披针形10-15cm宽1.5-2cm"
+    },
+    "param_map": {},
+    "constraints": []
+  },
+  "Fragaria × ananassa": {
+    "traits": {},
+    "param_map": {},
+    "constraints": []
+  },
+  "Magnolia denudata": {
+    "traits": {
+      "plant_height_mm": [
+        5000,
+        6500
+      ],
+      "life_form": "tree",
+      "multistem": false,
+      "leaf_arrangement": "alternate",
+      "leaf_margin": "entire",
+      "leaf_apex": "emarginate",
+      "leaf_base": "cuneate",
+      "leaf_length_mm": [
+        100,
+        150
+      ],
+      "leaf_width_mm": [
+        60,
+        100
+      ],
+      "leaf_lw_ratio": [
+        1.3,
+        1.9
+      ],
+      "petiole_mm": [
+        10,
+        25
+      ],
+      "leaf_vein_pairs": [
+        8,
+        10
+      ],
+      "inflorescence": "solitary_terminal",
+      "flowers_per_inflorescence": [
+        1,
+        1
+      ],
+      "flower_length_mm": [
+        60,
+        80
+      ],
+      "flower_width_mm": [
+        100,
+        160
+      ],
+      "flower_color": [
+        350,
+        0.1,
+        0.93
+      ],
+      "petal_count": 9,
+      "whorls": 3,
+      "outer_3_sepaloid": false,
+      "petal_fusion": "apopetalous",
+      "stamen_count": 36,
+      "ovary": "superior",
+      "carpel_count": 12,
+      "fruit": "aggregate_follicle",
+      "bud_arrangement": "terminal",
+      "spur_ratio": 0.0,
+      "value_source": "FRPS《中国植物志》30(1):140 紫玉兰 Magnolia liliiflora —— 落叶灌木，高达 3 米，常丛生；叶椭圆状倒卵形或倒卵形，长 8-18 厘米，宽 3-10 厘米，先端急尖或渐尖，基部渐狭沿叶柄下延至托叶痕，侧脉每边 8-10 条，叶柄长 8-20 毫米；花叶同时开放，瓶形，直立，花被片 9-12，外轮 3 片萼片状紫绿色披针形长 2-3.5 厘米常早落，内两轮肉质，外面紫色或紫红色、内面带白色，椭圆状倒卵形，长 8-10 厘米、宽 3-4.5 厘米；雄蕊紫红色长 8-10 毫米，花药长约 7 毫米，侧向开裂；雌蕊群长约 1.5 厘米；聚合果圆柱形长 7-10 厘米。HK Flora v1 同值核对一致"
+    },
+    "param_map": {
+      "stem.ref_length_mm": {
+        "value": 5500,
+        "override": "default",
+        "note": "建模园林中青年树5.5m（志书成体25m）"
+      },
+      "stem.branch_order": {
+        "value": 3,
+        "override": "default"
+      },
+      "stem.multistem": {
+        "value": 0,
+        "override": "default",
+        "note": "志书单干乔木"
+      },
+      "plant.crown_height_ratio": {
+        "value": 1.0,
+        "override": "default"
+      },
+      "leaf.ref_length_mm": {
+        "value": 125,
+        "override": "default",
+        "note": "10-15cm 中值"
+      },
+      "leaf.length_width_ratio": {
+        "value": 1.55,
+        "override": "default"
+      },
+      "leaf.petiole_mm": {
+        "value": 17,
+        "override": "default"
+      },
+      "flower.petal_count": {
+        "value": 9,
+        "override": "default",
+        "note": "每轮 3 片"
+      },
+      "flower.whorls": {
+        "value": 3,
+        "override": "default"
+      },
+      "flower.petal_length_mm": {
+        "value": 70,
+        "override": "default"
+      },
+      "flower.show_calyx": {
+        "value": false,
+        "override": "default",
+        "note": "外轮 3 片萼片状 2-3.5cm 以萼片近似"
+      },
+      "organ.n_sepal": {
+        "value": 0,
+        "override": "default"
+      },
+      "organ.calyx_scale": {
+        "value": 0.32,
+        "override": "default",
+        "note": "30mm / 90mm ≈ 0.33"
+      },
+      "organ.stamen_count": {
+        "value": 36,
+        "override": "default"
+      },
+      "organ.carpel_count": {
+        "value": 12,
+        "override": "default"
+      },
+      "organ.ovary_position": {
+        "value": "superior",
+        "override": "default"
+      },
+      "flower.flower_mode": {
+        "value": "both",
+        "override": "default",
+        "note": "单生枝顶"
+      },
+      "stem.crown_form": {
+        "value": "rounded",
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": [
+      "雄蕊螺旋状着生 ⇒ 引擎环列近似",
+      "聚合蓇葖果不建模",
+      "先花后叶物候 ⇒ 盛花变体 leaf.count=0 表现无叶"
+    ]
+  }
+}

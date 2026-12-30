@@ -1,0 +1,123 @@
+{
+  "trait": "leaf_shape",
+  "organ": "leaf",
+  "source": "docs/01 §8 叶形/叶缘/叶尖/叶基；schemas/enums",
+  "_comment": "声明式性状：enums 从 schemas/enums 复制，逐项透传到引擎参数。",
+  "inputs": {
+    "outline_shape": {
+      "type": "enum",
+      "values": [
+        "ovate",
+        "obovate",
+        "elliptic",
+        "lanceolate",
+        "oblanceolate",
+        "oblong",
+        "orbicular",
+        "spathulate",
+        "linear",
+        "reniform",
+        "cordate",
+        "sagittate",
+        "hastate",
+        "peltate",
+        "pinnatifid",
+        "palmatifid",
+        "palmatipartite",
+        "pinnatipartite",
+        "dissected",
+        "linear_lanceolate",
+        "trilobed",
+        "acuminate_lanceolate",
+        "flabellate"
+      ]
+    },
+    "margin_type": {
+      "type": "enum",
+      "values": [
+        "entire",
+        "serrate",
+        "serrulate",
+        "crenate",
+        "crenulate",
+        "dentate",
+        "doubly_serrate",
+        "undulate",
+        "sinuate",
+        "lobed",
+        "incised",
+        "revolute",
+        "involute",
+        "ciliate",
+        "spinose",
+        "crisped"
+      ]
+    },
+    "apex": {
+      "type": "enum",
+      "values": [
+        "obtuse",
+        "rounded",
+        "acute",
+        "acuminate",
+        "caudate",
+        "cuspidate",
+        "mucronate",
+        "emarginate",
+        "retuse",
+        "truncate",
+        "obcordate",
+        "tridentate",
+        "bifid",
+        "fimbriate",
+        "erose"
+      ]
+    },
+    "base": {
+      "type": "enum",
+      "values": [
+        "cuneate",
+        "rounded",
+        "cordate",
+        "truncate",
+        "oblique",
+        "attenuate",
+        "clawed",
+        "auriculate",
+        "hastate",
+        "sagittate",
+        "acuminate",
+        "peltate",
+        "cucullate"
+      ]
+    },
+    "lamina_type": {
+      "type": "enum",
+      "values": [
+        "simple",
+        "compound",
+        "pinnately_compound",
+        "palmately_compound",
+        "trifoliate"
+      ]
+    }
+  },
+  "outputs": {
+    "leaf.outline_shape": {
+      "from": "outline_shape"
+    },
+    "leaf.margin_type": {
+      "from": "margin_type"
+    },
+    "leaf.apex": {
+      "from": "apex"
+    },
+    "leaf.base": {
+      "from": "base"
+    },
+    "leaf.lamina_type": {
+      "from": "lamina_type"
+    }
+  },
+  "rules": {}
+}

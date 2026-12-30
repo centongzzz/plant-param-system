@@ -1,0 +1,557 @@
+{
+  "enum_id": "leaf_outline",
+  "version": "1.0",
+  "module": "leaf",
+  "description": "叶片轮廓形状",
+  "value_case": "lower_snake_case",
+  "authority": "待 docs/01-organ-taxonomy.md §8 术语映射表确认",
+  "status": "pending_01",
+  "values": [
+    {
+      "value": "ovate",
+      "label_cn": "卵形",
+      "label_en": "ovate",
+      "description": "最宽处中部偏基部",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "envelope",
+      "algorithm": {
+        "primitive": "leaf_envelope",
+        "family": "envelope",
+        "params": {
+          "widest_point": 0.35,
+          "lw_ratio": 1.8,
+          "exp_base": 2.4,
+          "exp_tip": 0.85,
+          "claw_ratio": 0.0
+        },
+        "character_apex": "acuminate",
+        "character_base": "cuneate",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "超椭圆 (1-|d|^k)^(1/k)：k_base=2.40、k_tip=0.85（k 大=钝+平行，k=2 椭圆，k<1 针尖）。最宽处中部偏基部"
+      }
+    },
+    {
+      "value": "obovate",
+      "label_cn": "倒卵形",
+      "label_en": "obovate",
+      "description": "最宽处中部偏先端",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "envelope",
+      "algorithm": {
+        "primitive": "leaf_envelope",
+        "family": "envelope",
+        "params": {
+          "widest_point": 0.65,
+          "lw_ratio": 1.8,
+          "exp_base": 0.85,
+          "exp_tip": 2.4,
+          "claw_ratio": 0.0
+        },
+        "character_apex": "acute",
+        "character_base": "cuneate",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "超椭圆 (1-|d|^k)^(1/k)：k_base=0.85、k_tip=2.40（k 大=钝+平行，k=2 椭圆，k<1 针尖）。最宽处中部偏先端（卵形镜像）"
+      }
+    },
+    {
+      "value": "elliptic",
+      "label_cn": "椭圆形",
+      "label_en": "elliptic",
+      "description": "最宽处居中",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "envelope",
+      "algorithm": {
+        "primitive": "leaf_envelope",
+        "family": "envelope",
+        "params": {
+          "widest_point": 0.5,
+          "lw_ratio": 2.4,
+          "exp_base": 2.0,
+          "exp_tip": 2.0,
+          "claw_ratio": 0.0
+        },
+        "character_apex": "obtuse",
+        "character_base": "cuneate",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "超椭圆 (1-|d|^k)^(1/k)：k_base=2.00、k_tip=2.00（k 大=钝+平行，k=2 椭圆，k<1 针尖）。最宽处居中"
+      }
+    },
+    {
+      "value": "lanceolate",
+      "label_cn": "披针形",
+      "label_en": "lanceolate",
+      "description": "狭长，下部最宽",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "envelope",
+      "algorithm": {
+        "primitive": "leaf_envelope",
+        "family": "envelope",
+        "params": {
+          "widest_point": 0.3,
+          "lw_ratio": 4.0,
+          "exp_base": 1.1,
+          "exp_tip": 0.7,
+          "claw_ratio": 0.0
+        },
+        "character_apex": "acuminate",
+        "character_base": "attenuate",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "超椭圆 (1-|d|^k)^(1/k)：k_base=1.10、k_tip=0.70（k 大=钝+平行，k=2 椭圆，k<1 针尖）。狭长，下部最宽"
+      }
+    },
+    {
+      "value": "oblanceolate",
+      "label_cn": "倒披针形",
+      "label_en": "oblanceolate",
+      "description": "狭长，上部最宽",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "envelope",
+      "algorithm": {
+        "primitive": "leaf_envelope",
+        "family": "envelope",
+        "params": {
+          "widest_point": 0.7,
+          "lw_ratio": 4.0,
+          "exp_base": 0.7,
+          "exp_tip": 1.1,
+          "claw_ratio": 0.0
+        },
+        "character_apex": "acute",
+        "character_base": "attenuate",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "超椭圆 (1-|d|^k)^(1/k)：k_base=0.70、k_tip=1.10（k 大=钝+平行，k=2 椭圆，k<1 针尖）。狭长，上部最宽（披针形镜像）"
+      }
+    },
+    {
+      "value": "oblong",
+      "label_cn": "长圆形",
+      "label_en": "oblong",
+      "description": "两侧近平行",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "envelope",
+      "algorithm": {
+        "primitive": "leaf_envelope",
+        "family": "envelope",
+        "params": {
+          "widest_point": 0.5,
+          "lw_ratio": 3.0,
+          "exp_base": 4.0,
+          "exp_tip": 4.0,
+          "claw_ratio": 0.0
+        },
+        "character_apex": "rounded",
+        "character_base": "rounded",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "超椭圆 (1-|d|^k)^(1/k)：k_base=4.00、k_tip=4.00（k 大=钝+平行，k=2 椭圆，k<1 针尖）。两侧近平行"
+      }
+    },
+    {
+      "value": "orbicular",
+      "label_cn": "圆形",
+      "label_en": "orbicular",
+      "description": "近圆",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "envelope",
+      "algorithm": {
+        "primitive": "leaf_envelope",
+        "family": "envelope",
+        "params": {
+          "widest_point": 0.5,
+          "lw_ratio": 1.05,
+          "exp_base": 2.0,
+          "exp_tip": 2.0,
+          "claw_ratio": 0.0
+        },
+        "character_apex": "rounded",
+        "character_base": "rounded",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "超椭圆 (1-|d|^k)^(1/k)：k_base=2.00、k_tip=2.00（k 大=钝+平行，k=2 椭圆，k<1 针尖）。近圆"
+      }
+    },
+    {
+      "value": "spathulate",
+      "label_cn": "匙形",
+      "label_en": "spathulate",
+      "description": "上部圆阔基部收窄",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "envelope",
+      "algorithm": {
+        "primitive": "leaf_envelope",
+        "family": "envelope",
+        "params": {
+          "widest_point": 0.75,
+          "lw_ratio": 2.6,
+          "exp_base": 1.8,
+          "exp_tip": 0.55,
+          "claw_ratio": 0.3
+        },
+        "character_apex": "rounded",
+        "character_base": "clawed",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "超椭圆 (1-|d|^k)^(1/k)：k_base=1.80、k_tip=0.55（k 大=钝+平行，k=2 椭圆，k<1 针尖）。上部圆阔、基部收窄成爪"
+      }
+    },
+    {
+      "value": "linear",
+      "label_cn": "线形",
+      "label_en": "linear",
+      "description": "极狭长，宽度近等",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "envelope",
+      "algorithm": {
+        "primitive": "leaf_envelope",
+        "family": "envelope",
+        "params": {
+          "widest_point": 0.5,
+          "lw_ratio": 8.0,
+          "exp_base": 6.0,
+          "exp_tip": 6.0,
+          "claw_ratio": 0.0
+        },
+        "character_apex": "acute",
+        "character_base": "attenuate",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "超椭圆 (1-|d|^k)^(1/k)：k_base=6.00、k_tip=6.00（k 大=钝+平行，k=2 椭圆，k<1 针尖）。极狭长，宽度近等"
+      }
+    },
+    {
+      "value": "reniform",
+      "label_cn": "肾形",
+      "label_en": "reniform",
+      "description": "肾状凹入基部",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "envelope",
+      "algorithm": {
+        "primitive": "leaf_envelope",
+        "family": "envelope",
+        "params": {
+          "widest_point": 0.5,
+          "lw_ratio": 0.75,
+          "exp_base": 2.0,
+          "exp_tip": 2.0,
+          "claw_ratio": 0.0
+        },
+        "character_apex": "emarginate",
+        "character_base": "cordate",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "超椭圆 (1-|d|^k)^(1/k)：k_base=2.00、k_tip=2.00（k 大=钝+平行，k=2 椭圆，k<1 针尖）。肾状：宽>长、基部心形凹、先端凹缺"
+      }
+    },
+    {
+      "value": "cordate",
+      "label_cn": "心形",
+      "label_en": "cordate",
+      "description": "基部心形凹",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "base",
+      "algorithm": {
+        "primitive": "leaf_base_axis",
+        "family": "base",
+        "envelope_default": "ovate",
+        "base_value": "cordate",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "基部心形凹；叶形取卵形包络。本值属「叶基」性状轴，选择时应只改叶基、不另造包络"
+      }
+    },
+    {
+      "value": "sagittate",
+      "label_cn": "箭形",
+      "label_en": "sagittate",
+      "description": "基部箭头状",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "base",
+      "algorithm": {
+        "primitive": "leaf_base_axis",
+        "family": "base",
+        "envelope_default": "ovate",
+        "base_value": "sagittate",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "基部箭头状裂片向下；叶形取卵形包络。本值属「叶基」性状轴，选择时应只改叶基、不另造包络"
+      }
+    },
+    {
+      "value": "hastate",
+      "label_cn": "戟形",
+      "label_en": "hastate",
+      "description": "戟状基部",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "base",
+      "algorithm": {
+        "primitive": "leaf_base_axis",
+        "family": "base",
+        "envelope_default": "ovate",
+        "base_value": "hastate",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "基部戟状裂片向外；叶形取卵形包络。本值属「叶基」性状轴，选择时应只改叶基、不另造包络"
+      }
+    },
+    {
+      "value": "peltate",
+      "label_cn": "盾形",
+      "label_en": "peltate",
+      "description": "叶柄着生于叶面内",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "base",
+      "algorithm": {
+        "primitive": "leaf_base_axis",
+        "family": "base",
+        "envelope_default": "orbicular",
+        "base_value": "peltate",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "叶柄着生于叶面中心（盾形）；叶形取圆形包络。本值属「叶基」性状轴，选择时应只改叶基、不另造包络"
+      }
+    },
+    {
+      "value": "pinnatifid",
+      "label_cn": "羽状深裂",
+      "label_en": "pinnatifid",
+      "description": "羽状裂达近中脉",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "division",
+      "algorithm": {
+        "primitive": "leaf_division_axis",
+        "family": "division",
+        "envelope_default": "ovate",
+        "lobe_type": "pinnate",
+        "lobe_depth": 0.5,
+        "lobe_count": 5,
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture（叶裂深度分级 entire→lobed→cleft→parted→divided）",
+        "note": "羽状深裂（裂入约 1/2）。本值属「裂深」性状轴，应映射为 lobe_depth 的刻度而非独立外形",
+        "lobe_order": 1
+      }
+    },
+    {
+      "value": "palmatifid",
+      "label_cn": "掌状深裂",
+      "label_en": "palmatifid",
+      "description": "掌状裂",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "division",
+      "algorithm": {
+        "primitive": "leaf_division_axis",
+        "family": "division",
+        "envelope_default": "orbicular",
+        "lobe_type": "palmate",
+        "lobe_depth": 0.5,
+        "lobe_count": 5,
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture（叶裂深度分级 entire→lobed→cleft→parted→divided）",
+        "note": "掌状深裂（裂入约 1/2）。本值属「裂深」性状轴，应映射为 lobe_depth 的刻度而非独立外形",
+        "lobe_order": 1
+      }
+    },
+    {
+      "value": "palmatipartite",
+      "label_cn": "掌状全裂",
+      "label_en": "palmatipartite",
+      "description": "掌状裂至基部",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "division",
+      "algorithm": {
+        "primitive": "leaf_division_axis",
+        "family": "division",
+        "envelope_default": "orbicular",
+        "lobe_type": "palmate",
+        "lobe_depth": 0.8,
+        "lobe_count": 5,
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture（叶裂深度分级 entire→lobed→cleft→parted→divided）",
+        "note": "掌状全裂（裂入约 3/4）。本值属「裂深」性状轴，应映射为 lobe_depth 的刻度而非独立外形",
+        "lobe_order": 1
+      }
+    },
+    {
+      "value": "pinnatipartite",
+      "label_cn": "羽状全裂",
+      "label_en": "pinnatipartite",
+      "description": "羽状裂至中脉",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "division",
+      "algorithm": {
+        "primitive": "leaf_division_axis",
+        "family": "division",
+        "envelope_default": "ovate",
+        "lobe_type": "pinnate",
+        "lobe_depth": 0.8,
+        "lobe_count": 5,
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture（叶裂深度分级 entire→lobed→cleft→parted→divided）",
+        "note": "羽状全裂（裂入约 3/4）。本值属「裂深」性状轴，应映射为 lobe_depth 的刻度而非独立外形",
+        "lobe_order": 1
+      }
+    },
+    {
+      "value": "dissected",
+      "label_cn": "全裂",
+      "label_en": "dissected",
+      "description": "多回深裂",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "division",
+      "algorithm": {
+        "primitive": "leaf_division_axis",
+        "family": "division",
+        "envelope_default": "ovate",
+        "lobe_type": "pinnate",
+        "lobe_depth": 0.85,
+        "lobe_count": 8,
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture（叶裂深度分级 entire→lobed→cleft→parted→divided）",
+        "note": "多回深裂（近裂至中脉）。本值属「裂深」性状轴，应映射为 lobe_depth 的刻度而非独立外形；多回分裂（lobe_order=2）：全裂的界定是「裂片再裂」，不是单纯更深（LAWG 1999）",
+        "lobe_order": 2
+      }
+    },
+    {
+      "value": "linear_lanceolate",
+      "label_cn": "线披针形",
+      "label_en": "linear_lanceolate",
+      "description": "狭长渐尖",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "envelope",
+      "algorithm": {
+        "primitive": "leaf_envelope",
+        "family": "envelope",
+        "params": {
+          "widest_point": 0.35,
+          "lw_ratio": 6.0,
+          "exp_base": 2.2,
+          "exp_tip": 0.75,
+          "claw_ratio": 0.0
+        },
+        "character_apex": "acuminate",
+        "character_base": "attenuate",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "超椭圆 (1-|d|^k)^(1/k)：k_base=2.20、k_tip=0.75（k 大=钝+平行，k=2 椭圆，k<1 针尖）。狭长渐尖"
+      }
+    },
+    {
+      "value": "trilobed",
+      "label_cn": "三裂",
+      "label_en": "trilobed",
+      "description": "叶片分三裂",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "division",
+      "algorithm": {
+        "primitive": "leaf_division_axis",
+        "family": "division",
+        "envelope_default": "orbicular",
+        "lobe_type": "palmate",
+        "lobe_depth": 0.35,
+        "lobe_count": 3,
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture（叶裂深度分级 entire→lobed→cleft→parted→divided）",
+        "note": "叶片分三裂（浅裂）。本值属「裂深」性状轴，应映射为 lobe_depth 的刻度而非独立外形",
+        "lobe_order": 1
+      }
+    },
+    {
+      "value": "acuminate_lanceolate",
+      "label_cn": "渐尖披针形",
+      "label_en": "acuminate_lanceolate",
+      "description": "披针形且先端渐尖",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "envelope",
+      "algorithm": {
+        "primitive": "leaf_envelope",
+        "family": "envelope",
+        "params": {
+          "widest_point": 0.3,
+          "lw_ratio": 5.0,
+          "exp_base": 1.1,
+          "exp_tip": 0.5,
+          "claw_ratio": 0.0
+        },
+        "character_apex": "acuminate",
+        "character_base": "attenuate",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "超椭圆 (1-|d|^k)^(1/k)：k_base=1.10、k_tip=0.50（k 大=钝+平行，k=2 椭圆，k<1 针尖）。披针形且先端长渐尖"
+      }
+    },
+    {
+      "value": "flabellate",
+      "label_cn": "扇形",
+      "label_en": "flabellate",
+      "description": "扇形：基部楔形收窄、向先端近线性增宽、顶端宽弧（银杏）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "axis": "envelope",
+      "algorithm": {
+        "primitive": "leaf_envelope",
+        "family": "envelope",
+        "params": {
+          "widest_point": 0.9,
+          "lw_ratio": 0.95,
+          "exp_base": 1.0,
+          "exp_tip": 2.2,
+          "claw_ratio": 0.0
+        },
+        "character_apex": "truncate",
+        "character_base": "cuneate",
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + 中国植物志 Ginkgo biloba（叶扇形、基部楔形、顶端宽 5–8 cm 有波状缺刻）",
+        "note": "楔形基部（exp_base=1 ⇒ 超椭圆 k=1 线性增宽）+ 先端不收口（character_apex=truncate, flat_top）+ lw_ratio<1（宽≥长）＝银杏扇形叶"
+      }
+    }
+  ]
+}

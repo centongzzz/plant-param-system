@@ -1,0 +1,169 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-12-01T01:06:27Z",
+  "batch": "softline-01",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/softline-01.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 0,
+    "ok_total": "0/1",
+    "fail": 1,
+    "errors": 4,
+    "warns": 2,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "soft_line_tree_01",
+      "recipe": "rosaceae_tree",
+      "name_cn": "流苏枝",
+      "life_form": "tree",
+      "seed": 774130,
+      "ok": false,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 43 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R3",
+          "severity": "error",
+          "msg": "枚举非法 flower_workflow='none'：合法值 ['mesh', 'quad', 'lowpoly', 'blade']"
+        },
+        {
+          "id": "R10",
+          "severity": "error",
+          "msg": "flower_mode=none 但仍有 flower, organ, inflorescence 段（46 键）⇒ 换无花配方或删段"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "23 个签名键不在任何签名轴里（可能拼错）：stem.stem_diameter_profile, stem.cross_section, stem.internode_count, stem.branching_pattern, stem.count, stem.scale"
+        },
+        {
+          "id": "R13",
+          "severity": "error",
+          "msg": "非默认率 0.63 < 0.78（14/38 键仍落在默认/区间中位）：stem.habit, stem.cross_section, stem.branching_pattern, stem.tilt_deg, stem.apex_lightness, leaf.curvature_deg"
+        },
+        {
+          "id": "R7-infl",
+          "severity": "error",
+          "msg": "花序花数=5 但 inflorescence.axis_length_mm 缺失/为 0 ⇒ 花全堆在一点（紫团）；要么补 axis_length_mm（flowers×5.5+10 起步），要么把 flower_count 改成 1"
+        }
+      ],
+      "counts": {
+        "error": 4,
+        "warn": 2
+      },
+      "gates": {},
+      "files": [
+        "presets/_forge/softline-01.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 4,
+        "non_default_rate": 0.632,
+        "skeleton_distance": 0.363,
+        "axes": {
+          "silhouette": 5,
+          "gesture": 3,
+          "surface": 5,
+          "rhythm": 3
+        },
+        "signature_keys": 39,
+        "judged_keys": 38,
+        "vector_keys": 39,
+        "skeleton_shared_keys": 33,
+        "petal_total": 5
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=soft_line_tree_01",
+      "signature_intent": "线：主干单弧曲率 0.09，枝序 2 级、枝端回垂 / 疏：叶长 62mm、叶角 66°、每节一叶，叶间留空 / 柔：叶薄 2mm、叶面微弯 18°、浅青灰绿，无花",
+      "coverage": {
+        "(top)": 4,
+        "stem": 22,
+        "leaf": 17
+      },
+      "coverage_total": 43,
+      "compiled_keys": 128,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "线：主干单弧曲率 0.09，枝序 2 级、枝端回垂 / 疏：叶长 62mm、叶角 66°、每节一叶，叶间留空 / 柔：叶薄 2mm、叶面微弯 18°、浅青灰绿，无花",
+        "signature": {
+          "stem.ref_length_mm": 1680,
+          "stem.axis_length": 0.92,
+          "stem.habit": "erect",
+          "stem.curvature": 0.09,
+          "stem.curvature_direction_deg": 12,
+          "stem.diameter_base": 0.032,
+          "stem.diameter_tip": 0.007,
+          "stem.stem_diameter_profile": -0.55,
+          "stem.cross_section": "terete",
+          "stem.internode_count": 13,
+          "stem.internode_length": 0.11,
+          "stem.branch_order": 2,
+          "stem.branching_pattern": "monopodial",
+          "stem.count": 2,
+          "stem.scale": 0.98,
+          "stem.tilt_deg": 3,
+          "stem.base_hue": 26,
+          "stem.base_saturation": 0.17,
+          "stem.base_lightness": 0.21,
+          "stem.apex_hue": 88,
+          "stem.apex_lightness": 0.4,
+          "stem.roughness": 0.63,
+          "leaf.ref_length_mm": 62,
+          "leaf.outline_shape": "lanceolate",
+          "leaf.length_width_ratio": 4.6,
+          "leaf.leaf_angle_deg": 66,
+          "leaf.curvature_deg": 18,
+          "leaf.leaf_thickness": 0.0021,
+          "leaf.count": 1,
+          "leaf.scale": 0.94,
+          "leaf.tilt_deg": 31,
+          "leaf.base_hue": 141,
+          "leaf.base_saturation": 0.31,
+          "leaf.base_lightness": 0.32,
+          "leaf.apex_hue": 118,
+          "leaf.apex_lightness": 0.44,
+          "leaf.secondary_vein_count": 6,
+          "leaf.margin_type": "entire",
+          "leaf.leaf_arrangement": "alternate"
+        },
+        "batch": "softline-01",
+        "slug": "soft_line_tree_01",
+        "concept": "一株细干小树，主干轻轻划一道弧，二级枝向上斜生、末梢自然回垂，整树轮廓是柔和的漏斗；叶小而薄，沿枝疏落，风一过整枝是线，不是团。无花。",
+        "seed": 774130,
+        "generated_at": "2024-01-09T23:02:10Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "rosaceae_tree",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "softline-01.json",
+          "life_form": "tree"
+        }
+      },
+      "reason": "规则不过（4 条 error）⇒ 不落盘、不跑闸"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/softline-01.report.json"
+  }
+}

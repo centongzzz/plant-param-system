@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "note": "科/属级**不变式**：器官数、着生式、生活型与冠高带；同科新种只需“量尺寸”。出处见 sources。",
+  "families": {
+    "Convolvulaceae": {
+      "cn": "旋花科",
+      "genus_default": "Calystegia（打碗花属）",
+      "invariants": {
+        "inflorescence": "腋生聚伞花序，**每序 1 朵**（1-flowered axillary cyme）",
+        "per_inflorescence": 1,
+        "corolla": "合瓣 5，具 5 条瓣中带（5 midpetaline bands）；漏斗/钟状",
+        "stamen_count": 5,
+        "stamens": "内藏于花冠筒内",
+        "carpel_count": 2,
+        "stigma": "2 裂",
+        "ovary": "上位，1 室，4 胚珠",
+        "bracts": "2 枚，苞片包萼",
+        "leaf_arrangement": "互生",
+        "habit": "twining（缠绕）或 prostrate",
+        "attachment_mode": "axillary（绝不 terminal：terminal 只出 1 朵）"
+      },
+      "crown_height_ratio_band": [
+        0.15,
+        0.55
+      ],
+      "crown_band_note": "缠绕藤本的冠/高比单给带（草本带 [0.6,1.2] 必挂）",
+      "engine_gaps": [
+        "E01 花冠筒（合瓣漏斗花冠未建模）"
+      ],
+      "sources": [
+        "Flora of China Vol.16: 286–288（Convolvulaceae 科/属描述与检索表）http://www.efloras.org",
+        "中国植物志 64(1) 旋花科 https://www.iplant.cn/z/frps/18805",
+        "Flora of Pakistan, Convolvulaceae（花腋生单生）"
+      ]
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-11-30T03:33:15Z",
+  "batch": "luck-015",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/luck-015.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 0,
+    "ok_total": "0/1",
+    "fail": 1,
+    "errors": 1,
+    "warns": 2,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "cuisi_tingyu",
+      "recipe": "fabaceae_wisteria",
+      "name_cn": "垂丝听雨",
+      "life_form": "tree",
+      "seed": 20270112,
+      "ok": false,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 43 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R3",
+          "severity": "error",
+          "msg": "越界 inflorescence.spread_deg=14 < 下限 30.0"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "20 个签名键不在任何签名轴里（可能拼错）：stem.branch_angle_deg, leaf.base_hue, leaf.base_saturation, leaf.base_lightness, leaf.apex_hue, leaf.apex_lightness"
+        }
+      ],
+      "counts": {
+        "error": 1,
+        "warn": 2
+      },
+      "gates": {},
+      "files": [
+        "presets/_forge/luck-015.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.865,
+        "skeleton_distance": 0.263,
+        "axes": {
+          "silhouette": 6,
+          "gesture": 3,
+          "flora": 2,
+          "palette": 2,
+          "surface": 4,
+          "rhythm": 5
+        },
+        "signature_keys": 42,
+        "judged_keys": 37,
+        "vector_keys": 37,
+        "skeleton_shared_keys": 29,
+        "petal_total": 5
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=cuisi_tingyu",
+      "signature_intent": "净干：下段全裸、干直 / 垂串：花序极长极窄、几乎竖直下垂、串内小花密排 / 衬：叶只在外圈、色压暗",
+      "coverage": {
+        "(top)": 1,
+        "stem": 17,
+        "leaf": 13,
+        "flower": 5,
+        "inflorescence": 3,
+        "petal": 4
+      },
+      "coverage_total": 43,
+      "compiled_keys": 229,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "净干：下段全裸、干直 / 垂串：花序极长极窄、几乎竖直下垂、串内小花密排 / 衬：叶只在外圈、色压暗",
+        "signature": {
+          "stem.ref_length_mm": 2600,
+          "stem.diameter_base": 0.092,
+          "stem.diameter_tip": 0.021,
+          "stem.branch_order": 2,
+          "stem.curvature": 0.02,
+          "stem.start_ratio": 0.42,
+          "stem.branch_angle_deg": 54,
+          "stem.up_bias": 0.12,
+          "stem.crown_form": "vase",
+          "stem.internode_length": 0.05,
+          "leaf.length_width_ratio": 2.4,
+          "leaf.widest_point": 0.3,
+          "leaf.curvature_deg": 4,
+          "leaf.secondary_vein_count": 6,
+          "leaf.count": 2,
+          "leaf.base_hue": 104,
+          "leaf.base_saturation": 0.4,
+          "leaf.base_lightness": 0.22,
+          "leaf.apex_hue": 96,
+          "leaf.apex_lightness": 0.34,
+          "stem.base_hue": 20,
+          "stem.base_saturation": 0.09,
+          "stem.base_lightness": 0.24,
+          "stem.apex_hue": 30,
+          "stem.apex_lightness": 0.34,
+          "leaf.apex_saturation": 0.46,
+          "leaf.petiole_ratio": 0.09,
+          "stem.branch_spacing_mm": 52,
+          "flower.length_mm": 13,
+          "flower.petal_cup_deg": 6,
+          "flower.opening_angle_deg": 66,
+          "flower.base_color_hsl": "282,0.26,0.82",
+          "flower.cuticle_waxiness": "0.42",
+          "inflorescence.flower_count": 16,
+          "inflorescence.axis_length_mm": 240,
+          "inflorescence.spread_deg": 14,
+          "leaf.length_mm": 46,
+          "petal.ref_length_mm": 6,
+          "petal.length_mm": 6,
+          "petal.width_mm": 3.2,
+          "petal.count": 5,
+          "stem.crown_height_ratio": 1.0
+        },
+        "batch": "luck-015",
+        "slug": "cuisi_tingyu",
+        "concept": "净干直起，四成二分枝；冠上不生花球，只从枝端垂下几十串细长花序，串串齐落，长短不齐地交错在干前；叶退到最外圈做衬。整棵树像把雨一根一根挂起来。",
+        "seed": 20270112,
+        "generated_at": "2024-08-22T14:35:12Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "fabaceae_wisteria",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "luck-015.json",
+          "life_form": "tree"
+        }
+      },
+      "reason": "规则不过（1 条 error）⇒ 不落盘、不跑闸"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/luck-015.report.json"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "enum_id": "count_distribution_shape",
+  "version": "1.0",
+  "module": "cross_organ",
+  "description": "计数分布形状",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §3.6.3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "fixed",
+      "label_cn": "固定",
+      "label_en": "fixed",
+      "description": "恒定数量",
+      "program_hint": true,
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "uniform",
+      "label_cn": "均匀",
+      "label_en": "uniform",
+      "description": "等概率区间",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "normal",
+      "label_cn": "正态",
+      "label_en": "normal",
+      "description": "钟形",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "binomial",
+      "label_cn": "二项",
+      "label_en": "binomial",
+      "description": "成功/失败计数",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "poisson",
+      "label_cn": "泊松",
+      "label_en": "poisson",
+      "description": "计数分布",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "weighted",
+      "label_cn": "加权",
+      "label_en": "weighted",
+      "description": "自定义权重表",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "triangular",
+      "label_cn": "三角分布",
+      "label_en": "triangular",
+      "description": "众数偏向一端，需 mode 字段指定众数",
+      "program_hint": "采样用三角分布；mode 指定众数位置",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "enum_id": "vein_fade_mode",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/70 §11",
+  "description": "参数化视觉效果枚举。由 docs/70 §11 数据驱动原则新增。",
+  "values": [
+    {
+      "value": "apex",
+      "label_cn": "向先端衰减",
+      "label_en": "fade to apex",
+      "description": "脉沿长轴向先端变淡消散",
+      "program_hint": "strength *= (1-t)^e",
+      "default": true
+    },
+    {
+      "value": "base",
+      "label_cn": "向基部衰减",
+      "label_en": "fade to base",
+      "description": "脉向基部变淡",
+      "program_hint": "strength *= t^e",
+      "default": false
+    },
+    {
+      "value": "edge",
+      "label_cn": "向边缘衰减",
+      "label_en": "fade to edge",
+      "description": "脉向两侧边缘变淡",
+      "program_hint": "strength *= 1-k*|x|/half",
+      "default": false
+    },
+    {
+      "value": "none",
+      "label_cn": "不衰减",
+      "label_en": "no fade",
+      "description": "全程等强",
+      "program_hint": "strength 恒定",
+      "default": false
+    }
+  ]
+}

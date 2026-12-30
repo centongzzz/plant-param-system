@@ -1,0 +1,68 @@
+{
+ "Angiospermae": {
+  "traits": {
+   "vascular": true,
+   "true_flower": true,
+   "ovule": "enclosed",
+   "fruit": "pericarp",
+   "wood": "porous"
+  },
+  "param_map": {
+   "flower_workflow": {
+    "value": "lowpoly",
+    "override": "default",
+    "note": "整株默认实体低模花；花卡需显式选择 quad"
+   },
+   "flower_mode": {
+    "value": "both",
+    "override": "default"
+   },
+   "plant.ovule_enclosure": {
+    "from": "ovule",
+    "override": "fixed",
+    "note": "概念参数，未注册"
+   },
+   "plant.wood_pore": {
+    "from": "wood",
+    "override": "fixed",
+    "note": "解剖特征，未注册"
+   }
+  },
+  "constraints": [],
+  "engine_gaps": []
+ },
+ "Ginkgophyta": {
+  "traits": {
+   "vascular": true,
+   "true_flower": false,
+   "ovule": "exposed",
+   "fruit": "none",
+   "wood": "nonporous"
+  },
+  "param_map": {
+   "flower_mode": {
+    "value": "none",
+    "override": "fixed",
+    "note": "裸子无花，强制无花"
+   },
+   "plant.ovule_enclosure": {
+    "from": "ovule",
+    "override": "fixed",
+    "note": "概念参数，未注册"
+   },
+   "plant.wood_pore": {
+    "from": "wood",
+    "override": "fixed",
+    "note": "无孔材，未注册"
+   }
+  },
+  "constraints": [
+   {
+    "path": "flower_mode",
+    "op": "eq",
+    "value": "none"
+   }
+  ],
+  "engine_gaps": []
+ }
+}

@@ -1,0 +1,47 @@
+{
+  "enum_id": "leaf_persistence",
+  "version": "1.0",
+  "module": "whole_plant",
+  "description": "叶的存续性",
+  "value_case": "lower_snake_case",
+  "authority": "待 docs/01-organ-taxonomy.md §8 术语映射表确认",
+  "status": "pending_01",
+  "values": [
+    {
+      "value": "deciduous",
+      "label_cn": "落叶",
+      "label_en": "deciduous",
+      "description": "季节性脱落",
+      "program_hint": "",
+      "default": true,
+      "status": "pending_01"
+    },
+    {
+      "value": "evergreen",
+      "label_cn": "常绿",
+      "label_en": "evergreen",
+      "description": "常年保持",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "semi_evergreen",
+      "label_cn": "半常绿",
+      "label_en": "semi_evergreen",
+      "description": "部分脱落",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "caducous",
+      "label_cn": "早落",
+      "label_en": "caducous",
+      "description": "生长期初即脱落",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    }
+  ]
+}

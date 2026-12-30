@@ -1,0 +1,192 @@
+{
+ "_comment": "顶层标量键契约（plant-level flat keys）。历史缺陷：preset_schema_check 只遍历 dict 型分区，顶层**标量**键永不被校验（flower_mesh_nu / flower_workflow 等 4 个未登记键因此过了闸）。本文件是顶层标量键的唯一契约来源；键不在此且不在 schema 属性表 ⇒ 判「未知顶层键」。",
+ "version": "1.0",
+ "keys": {
+  "flower_mode": {
+   "type": "string",
+   "enum": [
+    "none",
+    "terminal",
+    "axillary",
+    "both"
+   ],
+   "description": "花着生模式（none=无花）"
+  },
+  "flower_density": {
+   "type": "number",
+   "minimum": 0.0,
+   "maximum": 1000.0,
+   "description": "腋生簇密度（簇数=round(density×ref_mm/1000)）"
+  },
+  "flower_scale": {
+   "type": "number",
+   "minimum": 0.0,
+   "maximum": 10.0,
+   "description": "花朵缩放"
+  },
+  "flower_peduncle_mm": {
+   "type": "number",
+   "minimum": 0.0,
+   "maximum": 5000.0,
+   "description": "植株级花柄长度 mm（0=不长柄）"
+  },
+  "flower_tilt_deg": {
+   "type": "number",
+   "minimum": 0.0,
+   "maximum": 180.0,
+   "description": "花朵相对柄末端切线的倾角"
+  },
+  "flower_tilt_jitter_deg": {
+   "type": "number",
+   "minimum": 0.0,
+   "maximum": 90.0,
+   "description": "花朵倾角抖动幅度"
+  },
+  "flower_workflow": {
+   "type": "string",
+   "enum": [
+    "mesh",
+    "quad",
+    "lowpoly",
+    "blade"
+   ],
+   "default": "lowpoly",
+   "description": "花几何工作流：mesh=高模实体 / quad=alpha 方片 / lowpoly=旧低模盘(49v/80f) / blade=低模片状(12v/12f 或 20v/24f，docs/216)"
+  },
+  "flower_lowpoly": {
+   "type": "boolean",
+   "default": true,
+   "description": "网页与旧配置兼容别名：true 等价于 flower_workflow=lowpoly 并优先于 quad；新 preset 应直接写 flower_workflow=lowpoly"
+  },
+  "flower_quad_tex": {
+   "type": "string",
+   "minLength": 1,
+   "description": "quad 花贴图路径（RGBA PNG）"
+  },
+  "flower_quad_size_mm": {
+   "type": "number",
+   "minimum": 0.1,
+   "maximum": 2000.0,
+   "description": "quad 花方片边长 mm"
+  },
+  "flower_mesh_nu": {
+   "type": "integer",
+   "minimum": 2,
+   "maximum": 256,
+   "description": "单瓣网格 u 向分段（默认取数据层 plant.flower.mesh_nu）"
+  },
+  "flower_mesh_nv": {
+   "type": "integer",
+   "minimum": 2,
+   "maximum": 256,
+   "description": "单瓣网格 v 向分段（默认取数据层 plant.flower.mesh_nv）"
+  },
+  "leaves_mode": {
+   "type": "string",
+   "enum": [
+    "on",
+    "off"
+   ],
+   "description": "整株是否装叶（off=只出花/只出茎）"
+  },
+  "petal_length_width_ratio": {
+   "type": "number",
+   "minimum": 0.0,
+   "maximum": 20.0,
+   "description": "花瓣长/宽比"
+  },
+  "separate_sepals": {
+   "type": "boolean",
+   "description": "萼片是否与花瓣分离建模"
+  },
+  "throat_depig_strength": {
+   "type": "number",
+   "minimum": 0.0,
+   "maximum": 1.0,
+   "description": "花喉褪色强度"
+  },
+  "age_class": {
+   "type": "string",
+   "enum": [
+    "sapling",
+    "young",
+    "mature",
+    "middle",
+    "ancient",
+    "old"
+   ],
+   "description": "树龄档（Phase A 求解输入）：决定 growth 方程取哪档锚点；非空即走 solver 产物路径"
+  },
+  "growth_stage": {
+   "type": "string",
+   "enum": [
+    "seedling",
+    "sapling",
+    "adult"
+   ],
+   "description": "生长阶段（分枝级数豁免判据）：seedling=<3年幼苗单干一级枝；sapling=3–10年幼树二级；adult=≥10年成年三级骨架"
+  },
+  "card_prompts": {
+   "type": "string",
+   "description": "叶/花 α 卡实际提示词的 sidecar 路径（assets/leaf_tex/<slug>_card_prompts.json）；导出时复制进交付目录（docs/195 §2）"
+  },
+  "card_prompts_model": {
+   "type": "string",
+   "description": "生成 α 卡所用的图像模型与出图尺寸（如 seedream_5.5，实际 1536×1536）"
+  },
+  "flower_leaf_clearance_mm": {
+   "type": "number",
+   "minimum": 0.0,
+   "maximum": 200.0,
+   "description": "花周叶净距 mm（0=自动=flower_leaf_clear_ratio×节间；>0 显式覆盖）。花/叶同节对生物种应收紧，避免花周叶被整簇排挤"
+  },
+  "flower_quad_cross": {
+   "type": "boolean",
+   "description": "花 quad 卡是否十字插片（两片正交 X 形）；false=单片。仅 flower_workflow=quad 生效"
+  },
+  "flower_axillary_per_branch": {
+   "type": "string",
+   "enum": [
+    "off",
+    "on"
+   ],
+   "description": "腋生逐枝成簇（on=每根当年生枝梢各克隆一簇花序；off=只有顶端一簇）"
+  },
+  "leaf_lowpoly": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1,
+   "description": "历史低模叶开关（0/1）。web「存为变体」会带出来；引擎按 leaf_mode/lowpoly 口径解读，保留以兼容 10 张老卡"
+  },
+  "flower_to_plant_ratio": {
+   "type": "number",
+   "minimum": 0.0,
+   "maximum": 100.0,
+   "description": "花占株比例（植株级花量微调）"
+  },
+  "head_droop_deg": {
+   "type": "number",
+   "minimum": -180.0,
+   "maximum": 180.0,
+   "description": "花头下垂角 (°)"
+  },
+  "head_droop_auto": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 2,
+   "description": "花头下垂是否自动（0/1/2）"
+  },
+  "flower_scale_jitter": {
+   "type": "number",
+   "minimum": 0.0,
+   "maximum": 1.0,
+   "description": "逐朵花缩放抖动 σ（0=所有花一样大）"
+  },
+  "flower_roll_jitter_deg": {
+   "type": "number",
+   "minimum": 0.0,
+   "maximum": 360.0,
+   "description": "逐朵花绕花轴自转抖动 (°)"
+  }
+ }
+}

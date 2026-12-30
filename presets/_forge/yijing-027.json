@@ -1,0 +1,52 @@
+{
+  "batch": "yijing-027",
+  "creatures": [
+    {
+      "slug": "jin_shao_han_xiao",
+      "name_cn": "金梢含笑",
+      "recipe": "rosaceae_tree",
+      "life_form": "tree",
+      "seed": 20261207,
+      "concept": "直立小乔木，主干笔直，越往上枝梢越往上挑，冠形收成一个上开口的杯。枝梢密挂小朵金铃：花瓣先半含、外层再向上反卷，像一道眉梢挑起来。叶窄长、暗绿打底，只做陪衬，让金色只出现在梢头这一层。",
+      "signature_intent": "直：主干直立不弯，梢部反向上挑 / 收：冠形上开口成杯，不铺成圆球 / 金：花色走暖金高饱和，全株唯一亮色 / 含：花初开只开到三成，外瓣再向上反卷成眉梢 / 疏：叶少而窄，金处留空不成堆",
+      "signature": {
+        "stem.ref_length_mm": 1750.0,
+        "stem.crown_form": "vase",
+        "stem.branch_order": 3,
+        "stem.length_taper": 0.42,
+        "stem.curvature": 0.006,
+        "stem.up_bias": 0.88,
+        "flower.petal_cup_deg": 62.0,
+        "flower.length_mm": 11.0,
+        "flower.petal_count": 5,
+        "flower.whorls": 2,
+        "flower.opening_angle_deg": 34.0,
+        "flower.base_color_hsl": "42,0.92,0.56",
+        "flower.pigment_pattern": "throat_distinct",
+        "leaf.outline_shape": "lanceolate",
+        "leaf.length_width_ratio": 4.6,
+        "leaf.margin_type": "entire",
+        "leaf.apex": "acuminate",
+        "inflorescence.flower_count": 3,
+        "inflorescence.spread_deg": 30.0,
+        "inflorescence.axis_length_mm": 22.0,
+        "flower_density": 26.0,
+        "leaf.count": 1
+      },
+      "overrides": {
+        "flower_mode": "both",
+        "leaves_mode": "on",
+        "flower_workflow": "blade",
+        "flower_scale": 1.1,
+        "stem.habit": "erect",
+        "leaf.leaf_mode": "blade",
+        "leaf.translucency": 0.18,
+        "leaf.sss_strength": 0.12,
+        "leaf.base_hue": 124,
+        "leaf.base_saturation": 0.55,
+        "leaf.base_lightness": 0.24
+      },
+      "notes": "金只在梢头一层：花色 42°暖金 + 高饱和 0.92，叶压到暗绿低明度 0.24 且低透光 0.18 做衬底；眉梢感来自 petal_cup_deg 62 的杯状反卷 + opening_angle 34 的半含；冠形 vase + up_bias 0.88 让枝梢整层往上挑。"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "enum_id": "whorl_z_mode",
+  "version": "1.0",
+  "module": "geometry",
+  "description": "花被轮间着生高度分布（多轮花的「内轮是否抬高」）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3.1.9",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "flat",
+      "label_cn": "平花托",
+      "label_en": "flat receptacle",
+      "description": "各轮着生同高（无台阶）",
+      "program_hint": "零高度差",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "whorl_z_profile",
+        "params": {
+          "mode": "flat"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.9",
+        "note": "花托平展，花被片着生在同一平面（如平花托的多数单轮花）"
+      }
+    },
+    {
+      "value": "dome",
+      "label_cn": "隆起花托",
+      "label_en": "domed receptacle",
+      "description": "内轮渐高（smoothstep 分布，总升高≤0.14×瓣长）",
+      "program_hint": "高度随轮序平滑上升",
+      "default": true,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "whorl_z_profile",
+        "params": {
+          "mode": "dome"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.9",
+        "note": "花托隆起（domed/convex），内轮着生点略高 —— 被子植物最常见"
+      }
+    },
+    {
+      "value": "cup",
+      "label_cn": "杯状花托",
+      "label_en": "cup receptacle",
+      "description": "外轮低、内轮升上杯壁（前段陡后段缓）",
+      "program_hint": "高度前段快速上升",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "whorl_z_profile",
+        "params": {
+          "mode": "cup"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.9",
+        "note": "杯状/壶状花托（cup/hypanthium），外轮近杯口、内轮在杯壁上部"
+      }
+    },
+    {
+      "value": "staggered",
+      "label_cn": "交错着生",
+      "label_en": "staggered insertion",
+      "description": "奇偶轮错落半步（相邻轮一高一低）",
+      "program_hint": "奇偶轮高度交错",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "whorl_z_profile",
+        "params": {
+          "mode": "staggered"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.9",
+        "note": "轮序沿花托螺旋线排列（spirocyclic），相邻轮高度交错"
+      }
+    }
+  ]
+}

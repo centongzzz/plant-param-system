@@ -1,0 +1,56 @@
+{
+  "enum_id": "flower_symmetry",
+  "version": "1.0",
+  "module": "flower",
+  "description": "整花对称性（§3.6）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "symmetric",
+      "label_cn": "两侧对称",
+      "label_en": "symmetric",
+      "description": "左右对称",
+      "program_hint": "actinomorphic = 辐射对称（绕轴等角重复）；zygomorphic = 两侧对称（沿一中面镜像）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "asymmetric",
+      "label_cn": "不对称",
+      "label_en": "asymmetric",
+      "description": "不对称",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "oblique_base",
+      "label_cn": "仅基部偏斜",
+      "label_en": "oblique_base",
+      "description": "仅基部偏斜",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "actinomorphic",
+      "label_cn": "辐射对称",
+      "label_en": "actinomorphic",
+      "description": "绕轴等角重复",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "zygomorphic",
+      "label_cn": "两侧对称",
+      "label_en": "zygomorphic",
+      "description": "沿一中面镜像",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

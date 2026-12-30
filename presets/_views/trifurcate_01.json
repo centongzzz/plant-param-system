@@ -1,0 +1,30 @@
+{
+ "slug": "trifurcate_01",
+ "note": "振东调的夜景：压曝光、只留一盏弱主光、花自发光 0.35 + 泛光 0.45",
+ "scene": {
+  "key": 0.65,
+  "fill": 0.05,
+  "up": 0.2,
+  "rim": 0.2,
+  "env": 0.4,
+  "hemi": 1,
+  "amb": 0.22,
+  "exposure": 0.44,
+  "shadow": true,
+  "shadowOpacity": 0.6,
+  "shadowMap": 4096,
+  "shadowPad": 15,
+  "ground": true,
+  "grid": true,
+  "gridMm": 500,
+  "gridOpacity": 0.9,
+  "bg": "solid",
+  "bgColor": "#232323",
+  "flowerGlow": 0.35,
+  "bloom": 0.7,
+  "bloomRadius": 1.5,
+  "bloomThreshold": 0.34,
+  "flowerLight": 4,
+  "flowerLights": 2
+ }
+}

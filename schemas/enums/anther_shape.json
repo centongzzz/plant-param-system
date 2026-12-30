@@ -1,0 +1,65 @@
+{
+  "enum_id": "anther_shape",
+  "version": "1.0",
+  "module": "stamen",
+  "description": "花药形状（§3.3.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "globose",
+      "label_cn": "球形",
+      "label_en": "globose",
+      "description": "药囊近球形",
+      "program_hint": "药囊的截面与轮廓生成器",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "ovoid",
+      "label_cn": "卵形",
+      "label_en": "ovoid",
+      "description": "药囊卵形",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "elongate",
+      "label_cn": "长形",
+      "label_en": "elongate",
+      "description": "药囊长形",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "sagittate",
+      "label_cn": "箭形",
+      "label_en": "sagittate",
+      "description": "药囊基部具箭头状两耳",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "reniform",
+      "label_cn": "肾形",
+      "label_en": "reniform",
+      "description": "药囊肾形",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "bilobed",
+      "label_cn": "二裂",
+      "label_en": "bilobed",
+      "description": "药囊二裂",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "sci": "Salvia splendens Ker-Gawler",
+  "cn": "一串红（爆仗红、象牙红）",
+  "family": "Lamiaceae 唇形科",
+  "wiring_audit": [],
+  "wiring_checked_at": "2026-11-13",
+  "card_contract_version": 2,
+  "fetches": 0,
+  "life_form": "herb",
+  "leaf_arrangement": "opposite",
+  "leaves_per_node": 2,
+  "inflorescence": "spike（轮伞花序2-6花组成顶生穗状花序，长20-30cm；花萼钟形红色宿存；花冠唇形鲜红，上唇直伸下唇3裂；能育雄蕊2；小坚果褐色卵形）",
+  "ranges": {
+    "plant_height_mm": [
+      300,
+      900
+    ],
+    "leaf_length_mm": [
+      50,
+      80
+    ],
+    "leaf_width_mm": [
+      25,
+      50
+    ],
+    "leaf_lw_ratio": [
+      1.6,
+      2.4
+    ],
+    "petiole_mm": [
+      10,
+      20
+    ],
+    "flower_length_mm": [
+      30,
+      40
+    ],
+    "flower_width_mm": [
+      10,
+      15
+    ],
+    "flowers_per_inflorescence": [
+      10,
+      20
+    ],
+    "flower_hue_deg": [
+      350,
+      360
+    ],
+    "internode_mm": [
+      25,
+      40
+    ]
+  },
+  "organs": {
+    "pedicel_length_mm": 0,
+    "filament_length_mm": 7.0,
+    "anther_length_mm": 1.2,
+    "style_length_mm": 8.0,
+    "ovary_length_mm": 1.5,
+    "ovary_width_mm": 1.5,
+    "stamens": 2,
+    "carpels": 2,
+    "sepals": 5,
+    "tepals": 5
+  },
+  "flower_density_per_m": 14,
+  "sources": [
+    "training_data（训练数据，未联网检索）· 一串红 Salvia splendens Ker-Gawler，唇形科 Lamiaceae 鼠尾草属 Salvia，一年生栽培草本，高30-90cm；茎直立，四棱形，被微柔毛。叶对生，叶片卵形或卵圆形，长5-8cm，宽2.5-5cm，先端渐尖，基部圆形或截形，边缘具锯齿，亮绿色，两面无毛；叶柄长10-20mm。轮伞花序2-6花，组成顶生穗状花序，长20-30cm；苞片卵形红色早落。花萼钟形，红色，长15-20mm，宿存，上唇全缘，下唇2齿裂。花冠唇形，鲜红色，长30-40mm，上唇直伸长圆形，下唇3裂；冠筒内藏或微伸出。能育雄蕊2（前对），花丝伸出；花柱丝状，顶端2裂；小坚果卵形，褐色，长3-4mm。",
+    "engineering_derived 建模参量推导：internode_mm 取32mm（志书不载节间，按叶长50mm×0.64，区间25-40mm）；leaf_lw_ratio=长50/宽22≈2.3（宽取2.5-5cm中值22mm，区间1.6-2.4）；petiole_mm 10-20mm 直接取志书；flower_length_mm 30-40mm 为花冠总长，preset 花瓣 length_mm 14mm 为单枚瓣片长（花冠长×0.35）；flower_width_mm 10-15mm 为花冠展开宽；flowers_per_inflorescence 10-20 取穗上开放花数，preset flower_count=14；flower_hue_deg 350-360 为「鲜红色」取样（anthocyanin 色相带内）；filament_length_mm 7=花冠长35mm×0.2；anther_length_mm 1.2=花丝长×0.17；style_length_mm 8≈花冠长×0.23；ovary_length/width_mm 1.5=花径12mm÷8；stamens 2=属级能育雄蕊2（鼠尾草属前对能育，后对退化）；carpels 2=唇形科2心皮4小坚果；sepals 5=花萼5齿；pedicel_length_mm 0=穗状花近无梗，花直接着生花序轴；展示株高取450mm（志书成株30-90cm，取偏小展示株）。"
+  ],
+  "notes": "出处：训练数据植物志条目（未联网检索）。\n志书直接给出：一年生草本高30-90cm；茎四棱直立被微柔毛；叶对生卵形/卵圆形5-8×2.5-5cm，先端渐尖基部圆/截形，锯齿缘，亮绿无毛；叶柄10-20mm；轮伞2-6花组成顶生穗状20-30cm；花萼钟形红色15-20mm宿存；花冠唇形鲜红30-40mm，上唇直伸下唇3裂；能育雄蕊2；花柱2裂；小坚果3-4mm褐色。\n工程派生（标 engineering_derived）：节间32mm、叶长宽比2.3、花瓣长14mm、穗上14朵、花药1.2mm、子房1.5mm、展示株高450mm。\n与同科薰衣草的区分：叶卵形锯齿（vs 线形全缘）、花鲜红唇形（vs 紫蓝轮伞）、能育雄蕊2、穗状直立顶生。",
+  "value_sources": {
+    "leaf_lw_ratio": "engineering_derived 建模参量推导：internode_mm 取32mm（志书不载节间，按叶长50mm×0.64，区间25-40mm）；leaf_lw_ratio=长50/宽22≈2.3（宽取2.5-5cm中值22mm，区间1.6-2.4）；petiole_mm 10-20mm 直接取志书；flower_length_mm 30-40mm 为花冠总长，preset 花瓣 length_mm 14mm 为单枚瓣片长（花冠长×0.35）；flower_width_mm 10-15mm 为花冠展开宽；flowers_per_inflorescence 10-20 取穗上开放花数，preset flower_count=14；flower_hue_deg 350-360 为「鲜红色」取样（anthocyanin 色相带内）；filament_length_mm 7=花冠长35mm×0.2；anther_length_mm 1.2=花丝长×0.17；style_length_mm 8≈花冠长×0.23；ovary_length/width_mm 1.5=花径12mm÷8；stamens 2=属级能育雄蕊2（鼠尾草属前对能育，后对退化）；carpels 2=唇形科2心皮4小坚果；sepals 5=花萼5齿；pedicel_length_mm 0=穗状花近无梗，花直接着生花序轴；展示株高取450mm（志书成株30-90cm，取偏小展示株）。",
+    "internode_mm": "engineering_derived 建模参量推导：internode_mm 取32mm（志书不载节间，按叶长50mm×0.64，区间25-40mm）；leaf_lw_ratio=长50/宽22≈2.3（宽取2.5-5cm中值22mm，区间1.6-2.4）；petiole_mm 10-20mm 直接取志书；flower_length_mm 30-40mm 为花冠总长，preset 花瓣 length_mm 14mm 为单枚瓣片长（花冠长×0.35）；flower_width_mm 10-15mm 为花冠展开宽；flowers_per_inflorescence 10-20 取穗上开放花数，preset flower_count=14；flower_hue_deg 350-360 为「鲜红色」取样（anthocyanin 色相带内）；filament_length_mm 7=花冠长35mm×0.2；anther_length_mm 1.2=花丝长×0.17；style_length_mm 8≈花冠长×0.23；ovary_length/width_mm 1.5=花径12mm÷8；stamens 2=属级能育雄蕊2（鼠尾草属前对能育，后对退化）；carpels 2=唇形科2心皮4小坚果；sepals 5=花萼5齿；pedicel_length_mm 0=穗状花近无梗，花直接着生花序轴；展示株高取450mm（志书成株30-90cm，取偏小展示株）。",
+    "flower_length_mm": "engineering_derived 建模参量推导：internode_mm 取32mm（志书不载节间，按叶长50mm×0.64，区间25-40mm）；leaf_lw_ratio=长50/宽22≈2.3（宽取2.5-5cm中值22mm，区间1.6-2.4）；petiole_mm 10-20mm 直接取志书；flower_length_mm 30-40mm 为花冠总长，preset 花瓣 length_mm 14mm 为单枚瓣片长（花冠长×0.35）；flower_width_mm 10-15mm 为花冠展开宽；flowers_per_inflorescence 10-20 取穗上开放花数，preset flower_count=14；flower_hue_deg 350-360 为「鲜红色」取样（anthocyanin 色相带内）；filament_length_mm 7=花冠长35mm×0.2；anther_length_mm 1.2=花丝长×0.17；style_length_mm 8≈花冠长×0.23；ovary_length/width_mm 1.5=花径12mm÷8；stamens 2=属级能育雄蕊2（鼠尾草属前对能育，后对退化）；carpels 2=唇形科2心皮4小坚果；sepals 5=花萼5齿；pedicel_length_mm 0=穗状花近无梗，花直接着生花序轴；展示株高取450mm（志书成株30-90cm，取偏小展示株）。",
+    "flower_width_mm": "engineering_derived 建模参量推导：internode_mm 取32mm（志书不载节间，按叶长50mm×0.64，区间25-40mm）；leaf_lw_ratio=长50/宽22≈2.3（宽取2.5-5cm中值22mm，区间1.6-2.4）；petiole_mm 10-20mm 直接取志书；flower_length_mm 30-40mm 为花冠总长，preset 花瓣 length_mm 14mm 为单枚瓣片长（花冠长×0.35）；flower_width_mm 10-15mm 为花冠展开宽；flowers_per_inflorescence 10-20 取穗上开放花数，preset flower_count=14；flower_hue_deg 350-360 为「鲜红色」取样（anthocyanin 色相带内）；filament_length_mm 7=花冠长35mm×0.2；anther_length_mm 1.2=花丝长×0.17；style_length_mm 8≈花冠长×0.23；ovary_length/width_mm 1.5=花径12mm÷8；stamens 2=属级能育雄蕊2（鼠尾草属前对能育，后对退化）；carpels 2=唇形科2心皮4小坚果；sepals 5=花萼5齿；pedicel_length_mm 0=穗状花近无梗，花直接着生花序轴；展示株高取450mm（志书成株30-90cm，取偏小展示株）。",
+    "flowers_per_inflorescence": "engineering_derived 建模参量推导：internode_mm 取32mm（志书不载节间，按叶长50mm×0.64，区间25-40mm）；leaf_lw_ratio=长50/宽22≈2.3（宽取2.5-5cm中值22mm，区间1.6-2.4）；petiole_mm 10-20mm 直接取志书；flower_length_mm 30-40mm 为花冠总长，preset 花瓣 length_mm 14mm 为单枚瓣片长（花冠长×0.35）；flower_width_mm 10-15mm 为花冠展开宽；flowers_per_inflorescence 10-20 取穗上开放花数，preset flower_count=14；flower_hue_deg 350-360 为「鲜红色」取样（anthocyanin 色相带内）；filament_length_mm 7=花冠长35mm×0.2；anther_length_mm 1.2=花丝长×0.17；style_length_mm 8≈花冠长×0.23；ovary_length/width_mm 1.5=花径12mm÷8；stamens 2=属级能育雄蕊2（鼠尾草属前对能育，后对退化）；carpels 2=唇形科2心皮4小坚果；sepals 5=花萼5齿；pedicel_length_mm 0=穗状花近无梗，花直接着生花序轴；展示株高取450mm（志书成株30-90cm，取偏小展示株）。",
+    "flower_hue_deg": "engineering_derived 建模参量推导：internode_mm 取32mm（志书不载节间，按叶长50mm×0.64，区间25-40mm）；leaf_lw_ratio=长50/宽22≈2.3（宽取2.5-5cm中值22mm，区间1.6-2.4）；petiole_mm 10-20mm 直接取志书；flower_length_mm 30-40mm 为花冠总长，preset 花瓣 length_mm 14mm 为单枚瓣片长（花冠长×0.35）；flower_width_mm 10-15mm 为花冠展开宽；flowers_per_inflorescence 10-20 取穗上开放花数，preset flower_count=14；flower_hue_deg 350-360 为「鲜红色」取样（anthocyanin 色相带内）；filament_length_mm 7=花冠长35mm×0.2；anther_length_mm 1.2=花丝长×0.17；style_length_mm 8≈花冠长×0.23；ovary_length/width_mm 1.5=花径12mm÷8；stamens 2=属级能育雄蕊2（鼠尾草属前对能育，后对退化）；carpels 2=唇形科2心皮4小坚果；sepals 5=花萼5齿；pedicel_length_mm 0=穗状花近无梗，花直接着生花序轴；展示株高取450mm（志书成株30-90cm，取偏小展示株）。",
+    "filament_length_mm": "engineering_derived 建模参量推导：internode_mm 取32mm（志书不载节间，按叶长50mm×0.64，区间25-40mm）；leaf_lw_ratio=长50/宽22≈2.3（宽取2.5-5cm中值22mm，区间1.6-2.4）；petiole_mm 10-20mm 直接取志书；flower_length_mm 30-40mm 为花冠总长，preset 花瓣 length_mm 14mm 为单枚瓣片长（花冠长×0.35）；flower_width_mm 10-15mm 为花冠展开宽；flowers_per_inflorescence 10-20 取穗上开放花数，preset flower_count=14；flower_hue_deg 350-360 为「鲜红色」取样（anthocyanin 色相带内）；filament_length_mm 7=花冠长35mm×0.2；anther_length_mm 1.2=花丝长×0.17；style_length_mm 8≈花冠长×0.23；ovary_length/width_mm 1.5=花径12mm÷8；stamens 2=属级能育雄蕊2（鼠尾草属前对能育，后对退化）；carpels 2=唇形科2心皮4小坚果；sepals 5=花萼5齿；pedicel_length_mm 0=穗状花近无梗，花直接着生花序轴；展示株高取450mm（志书成株30-90cm，取偏小展示株）。",
+    "anther_length_mm": "engineering_derived 建模参量推导：internode_mm 取32mm（志书不载节间，按叶长50mm×0.64，区间25-40mm）；leaf_lw_ratio=长50/宽22≈2.3（宽取2.5-5cm中值22mm，区间1.6-2.4）；petiole_mm 10-20mm 直接取志书；flower_length_mm 30-40mm 为花冠总长，preset 花瓣 length_mm 14mm 为单枚瓣片长（花冠长×0.35）；flower_width_mm 10-15mm 为花冠展开宽；flowers_per_inflorescence 10-20 取穗上开放花数，preset flower_count=14；flower_hue_deg 350-360 为「鲜红色」取样（anthocyanin 色相带内）；filament_length_mm 7=花冠长35mm×0.2；anther_length_mm 1.2=花丝长×0.17；style_length_mm 8≈花冠长×0.23；ovary_length/width_mm 1.5=花径12mm÷8；stamens 2=属级能育雄蕊2（鼠尾草属前对能育，后对退化）；carpels 2=唇形科2心皮4小坚果；sepals 5=花萼5齿；pedicel_length_mm 0=穗状花近无梗，花直接着生花序轴；展示株高取450mm（志书成株30-90cm，取偏小展示株）。",
+    "style_length_mm": "engineering_derived 建模参量推导：internode_mm 取32mm（志书不载节间，按叶长50mm×0.64，区间25-40mm）；leaf_lw_ratio=长50/宽22≈2.3（宽取2.5-5cm中值22mm，区间1.6-2.4）；petiole_mm 10-20mm 直接取志书；flower_length_mm 30-40mm 为花冠总长，preset 花瓣 length_mm 14mm 为单枚瓣片长（花冠长×0.35）；flower_width_mm 10-15mm 为花冠展开宽；flowers_per_inflorescence 10-20 取穗上开放花数，preset flower_count=14；flower_hue_deg 350-360 为「鲜红色」取样（anthocyanin 色相带内）；filament_length_mm 7=花冠长35mm×0.2；anther_length_mm 1.2=花丝长×0.17；style_length_mm 8≈花冠长×0.23；ovary_length/width_mm 1.5=花径12mm÷8；stamens 2=属级能育雄蕊2（鼠尾草属前对能育，后对退化）；carpels 2=唇形科2心皮4小坚果；sepals 5=花萼5齿；pedicel_length_mm 0=穗状花近无梗，花直接着生花序轴；展示株高取450mm（志书成株30-90cm，取偏小展示株）。",
+    "ovary_length_mm": "engineering_derived 建模参量推导：internode_mm 取32mm（志书不载节间，按叶长50mm×0.64，区间25-40mm）；leaf_lw_ratio=长50/宽22≈2.3（宽取2.5-5cm中值22mm，区间1.6-2.4）；petiole_mm 10-20mm 直接取志书；flower_length_mm 30-40mm 为花冠总长，preset 花瓣 length_mm 14mm 为单枚瓣片长（花冠长×0.35）；flower_width_mm 10-15mm 为花冠展开宽；flowers_per_inflorescence 10-20 取穗上开放花数，preset flower_count=14；flower_hue_deg 350-360 为「鲜红色」取样（anthocyanin 色相带内）；filament_length_mm 7=花冠长35mm×0.2；anther_length_mm 1.2=花丝长×0.17；style_length_mm 8≈花冠长×0.23；ovary_length/width_mm 1.5=花径12mm÷8；stamens 2=属级能育雄蕊2（鼠尾草属前对能育，后对退化）；carpels 2=唇形科2心皮4小坚果；sepals 5=花萼5齿；pedicel_length_mm 0=穗状花近无梗，花直接着生花序轴；展示株高取450mm（志书成株30-90cm，取偏小展示株）。",
+    "ovary_width_mm": "engineering_derived 建模参量推导：internode_mm 取32mm（志书不载节间，按叶长50mm×0.64，区间25-40mm）；leaf_lw_ratio=长50/宽22≈2.3（宽取2.5-5cm中值22mm，区间1.6-2.4）；petiole_mm 10-20mm 直接取志书；flower_length_mm 30-40mm 为花冠总长，preset 花瓣 length_mm 14mm 为单枚瓣片长（花冠长×0.35）；flower_width_mm 10-15mm 为花冠展开宽；flowers_per_inflorescence 10-20 取穗上开放花数，preset flower_count=14；flower_hue_deg 350-360 为「鲜红色」取样（anthocyanin 色相带内）；filament_length_mm 7=花冠长35mm×0.2；anther_length_mm 1.2=花丝长×0.17；style_length_mm 8≈花冠长×0.23；ovary_length/width_mm 1.5=花径12mm÷8；stamens 2=属级能育雄蕊2（鼠尾草属前对能育，后对退化）；carpels 2=唇形科2心皮4小坚果；sepals 5=花萼5齿；pedicel_length_mm 0=穗状花近无梗，花直接着生花序轴；展示株高取450mm（志书成株30-90cm，取偏小展示株）。",
+    "stamens": "engineering_derived 建模参量推导：internode_mm 取32mm（志书不载节间，按叶长50mm×0.64，区间25-40mm）；leaf_lw_ratio=长50/宽22≈2.3（宽取2.5-5cm中值22mm，区间1.6-2.4）；petiole_mm 10-20mm 直接取志书；flower_length_mm 30-40mm 为花冠总长，preset 花瓣 length_mm 14mm 为单枚瓣片长（花冠长×0.35）；flower_width_mm 10-15mm 为花冠展开宽；flowers_per_inflorescence 10-20 取穗上开放花数，preset flower_count=14；flower_hue_deg 350-360 为「鲜红色」取样（anthocyanin 色相带内）；filament_length_mm 7=花冠长35mm×0.2；anther_length_mm 1.2=花丝长×0.17；style_length_mm 8≈花冠长×0.23；ovary_length/width_mm 1.5=花径12mm÷8；stamens 2=属级能育雄蕊2（鼠尾草属前对能育，后对退化）；carpels 2=唇形科2心皮4小坚果；sepals 5=花萼5齿；pedicel_length_mm 0=穗状花近无梗，花直接着生花序轴；展示株高取450mm（志书成株30-90cm，取偏小展示株）。",
+    "carpels": "engineering_derived 建模参量推导：internode_mm 取32mm（志书不载节间，按叶长50mm×0.64，区间25-40mm）；leaf_lw_ratio=长50/宽22≈2.3（宽取2.5-5cm中值22mm，区间1.6-2.4）；petiole_mm 10-20mm 直接取志书；flower_length_mm 30-40mm 为花冠总长，preset 花瓣 length_mm 14mm 为单枚瓣片长（花冠长×0.35）；flower_width_mm 10-15mm 为花冠展开宽；flowers_per_inflorescence 10-20 取穗上开放花数，preset flower_count=14；flower_hue_deg 350-360 为「鲜红色」取样（anthocyanin 色相带内）；filament_length_mm 7=花冠长35mm×0.2；anther_length_mm 1.2=花丝长×0.17；style_length_mm 8≈花冠长×0.23；ovary_length/width_mm 1.5=花径12mm÷8；stamens 2=属级能育雄蕊2（鼠尾草属前对能育，后对退化）；carpels 2=唇形科2心皮4小坚果；sepals 5=花萼5齿；pedicel_length_mm 0=穗状花近无梗，花直接着生花序轴；展示株高取450mm（志书成株30-90cm，取偏小展示株）。",
+    "pedicel_length_mm": "engineering_derived 建模参量推导：internode_mm 取32mm（志书不载节间，按叶长50mm×0.64，区间25-40mm）；leaf_lw_ratio=长50/宽22≈2.3（宽取2.5-5cm中值22mm，区间1.6-2.4）；petiole_mm 10-20mm 直接取志书；flower_length_mm 30-40mm 为花冠总长，preset 花瓣 length_mm 14mm 为单枚瓣片长（花冠长×0.35）；flower_width_mm 10-15mm 为花冠展开宽；flowers_per_inflorescence 10-20 取穗上开放花数，preset flower_count=14；flower_hue_deg 350-360 为「鲜红色」取样（anthocyanin 色相带内）；filament_length_mm 7=花冠长35mm×0.2；anther_length_mm 1.2=花丝长×0.17；style_length_mm 8≈花冠长×0.23；ovary_length/width_mm 1.5=花径12mm÷8；stamens 2=属级能育雄蕊2（鼠尾草属前对能育，后对退化）；carpels 2=唇形科2心皮4小坚果；sepals 5=花萼5齿；pedicel_length_mm 0=穗状花近无梗，花直接着生花序轴；展示株高取450mm（志书成株30-90cm，取偏小展示株）。",
+    "plant_height_mm": "training_data（训练数据，未联网检索）· 一串红 Salvia splendens Ker-Gawler，唇形科 Lamiaceae 鼠尾草属 Salvia，一年生栽培草本，高30-90cm；茎直立，四棱形，被微柔毛。叶对生，叶片卵形或卵圆形，长5-8cm，宽2.5-5cm，先端渐尖，基部圆形或截形，边缘具锯齿，亮绿色，两面无毛；叶柄长10-20mm。轮伞花序2-6花，组成顶生穗状花序，长20-30cm；苞片卵形红色早落。花萼钟形，红色，长15-20mm，宿存，上唇全缘，下唇2齿裂。花冠唇形，鲜红色，长30-40mm，上唇直伸长圆形，下唇3裂；冠筒内藏或微伸出。能育雄蕊2（前对），花丝伸出；花柱丝状，顶端2裂；小坚果卵形，褐色，长3-4mm。",
+    "leaf_length_mm": "training_data（训练数据，未联网检索）· 一串红 Salvia splendens Ker-Gawler，唇形科 Lamiaceae 鼠尾草属 Salvia，一年生栽培草本，高30-90cm；茎直立，四棱形，被微柔毛。叶对生，叶片卵形或卵圆形，长5-8cm，宽2.5-5cm，先端渐尖，基部圆形或截形，边缘具锯齿，亮绿色，两面无毛；叶柄长10-20mm。轮伞花序2-6花，组成顶生穗状花序，长20-30cm；苞片卵形红色早落。花萼钟形，红色，长15-20mm，宿存，上唇全缘，下唇2齿裂。花冠唇形，鲜红色，长30-40mm，上唇直伸长圆形，下唇3裂；冠筒内藏或微伸出。能育雄蕊2（前对），花丝伸出；花柱丝状，顶端2裂；小坚果卵形，褐色，长3-4mm。",
+    "leaf_width_mm": "training_data（训练数据，未联网检索）· 一串红 Salvia splendens Ker-Gawler，唇形科 Lamiaceae 鼠尾草属 Salvia，一年生栽培草本，高30-90cm；茎直立，四棱形，被微柔毛。叶对生，叶片卵形或卵圆形，长5-8cm，宽2.5-5cm，先端渐尖，基部圆形或截形，边缘具锯齿，亮绿色，两面无毛；叶柄长10-20mm。轮伞花序2-6花，组成顶生穗状花序，长20-30cm；苞片卵形红色早落。花萼钟形，红色，长15-20mm，宿存，上唇全缘，下唇2齿裂。花冠唇形，鲜红色，长30-40mm，上唇直伸长圆形，下唇3裂；冠筒内藏或微伸出。能育雄蕊2（前对），花丝伸出；花柱丝状，顶端2裂；小坚果卵形，褐色，长3-4mm。",
+    "petiole_mm": "training_data（训练数据，未联网检索）· 一串红 Salvia splendens Ker-Gawler，唇形科 Lamiaceae 鼠尾草属 Salvia，一年生栽培草本，高30-90cm；茎直立，四棱形，被微柔毛。叶对生，叶片卵形或卵圆形，长5-8cm，宽2.5-5cm，先端渐尖，基部圆形或截形，边缘具锯齿，亮绿色，两面无毛；叶柄长10-20mm。轮伞花序2-6花，组成顶生穗状花序，长20-30cm；苞片卵形红色早落。花萼钟形，红色，长15-20mm，宿存，上唇全缘，下唇2齿裂。花冠唇形，鲜红色，长30-40mm，上唇直伸长圆形，下唇3裂；冠筒内藏或微伸出。能育雄蕊2（前对），花丝伸出；花柱丝状，顶端2裂；小坚果卵形，褐色，长3-4mm。",
+    "sepals": "training_data（训练数据，未联网检索）· 一串红 Salvia splendens Ker-Gawler，唇形科 Lamiaceae 鼠尾草属 Salvia，一年生栽培草本，高30-90cm；茎直立，四棱形，被微柔毛。叶对生，叶片卵形或卵圆形，长5-8cm，宽2.5-5cm，先端渐尖，基部圆形或截形，边缘具锯齿，亮绿色，两面无毛；叶柄长10-20mm。轮伞花序2-6花，组成顶生穗状花序，长20-30cm；苞片卵形红色早落。花萼钟形，红色，长15-20mm，宿存，上唇全缘，下唇2齿裂。花冠唇形，鲜红色，长30-40mm，上唇直伸长圆形，下唇3裂；冠筒内藏或微伸出。能育雄蕊2（前对），花丝伸出；花柱丝状，顶端2裂；小坚果卵形，褐色，长3-4mm。",
+    "tepals": "training_data（训练数据，未联网检索）· 一串红 Salvia splendens Ker-Gawler，唇形科 Lamiaceae 鼠尾草属 Salvia，一年生栽培草本，高30-90cm；茎直立，四棱形，被微柔毛。叶对生，叶片卵形或卵圆形，长5-8cm，宽2.5-5cm，先端渐尖，基部圆形或截形，边缘具锯齿，亮绿色，两面无毛；叶柄长10-20mm。轮伞花序2-6花，组成顶生穗状花序，长20-30cm；苞片卵形红色早落。花萼钟形，红色，长15-20mm，宿存，上唇全缘，下唇2齿裂。花冠唇形，鲜红色，长30-40mm，上唇直伸长圆形，下唇3裂；冠筒内藏或微伸出。能育雄蕊2（前对），花丝伸出；花柱丝状，顶端2裂；小坚果卵形，褐色，长3-4mm。"
+  }
+}

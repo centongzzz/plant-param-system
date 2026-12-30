@@ -1,0 +1,71 @@
+{
+  "enum_id": "branching_pattern",
+  "version": "1.0",
+  "module": "stem",
+  "description": "分枝方式（§8.11）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "monopodial",
+      "label_cn": "单轴分枝",
+      "label_en": "monopodial",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "sympodial",
+      "label_cn": "合轴分枝",
+      "label_en": "sympodial",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "dichotomous",
+      "label_cn": "二叉分枝",
+      "label_en": "dichotomous",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "whorled",
+      "label_cn": "轮生分枝",
+      "label_en": "whorled",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fastigiate",
+      "label_cn": "塔形",
+      "label_en": "fastigiate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "none",
+      "label_cn": "无分枝（单轴不分枝）",
+      "label_en": "unbranched",
+      "description": "单轴不分枝：主轴一路到底、顶生花序，无侧枝。依据顶端优势/腋芽休眠（Cline 1991, Bot. Rev. 57:318）；向日葵、雏菊、蒲公英等单轴顶生种。",
+      "program_hint": "branch_order 应为 0；assembly.count 无意义",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_branch_system",
+        "source": "botanical_standard",
+        "ref": "docs/117-parameter-audit.md",
+        "note": "无侧枝"
+      }
+    }
+  ]
+}

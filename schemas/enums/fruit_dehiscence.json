@@ -1,0 +1,56 @@
+{
+  "enum_id": "fruit_dehiscence",
+  "version": "1.0",
+  "module": "fruit",
+  "description": "开裂方式（§8.7）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "none",
+      "label_cn": "不开裂",
+      "label_en": "none",
+      "description": "indehiscent",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "poricidal",
+      "label_cn": "蒴果·孔裂",
+      "label_en": "poricidal",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "transverse",
+      "label_cn": "蒴果·横裂",
+      "label_en": "transverse",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "longitudinal",
+      "label_cn": "蒴果·纵裂",
+      "label_en": "longitudinal",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "circumscissile",
+      "label_cn": "环裂",
+      "label_en": "circumscissile",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

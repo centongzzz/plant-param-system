@@ -1,0 +1,65 @@
+{
+  "enum_id": "spline_interpolation",
+  "version": "1.0",
+  "module": "cross_organ",
+  "description": "样条插值方式",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §3.8（splines）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "linear",
+      "label_cn": "线性",
+      "label_en": "linear",
+      "description": "直线连接",
+      "program_hint": false,
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "catmull_rom",
+      "label_cn": "Catmull-Rom",
+      "label_en": "catmull_rom",
+      "description": "过控制点的平滑样条",
+      "program_hint": true,
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "bezier",
+      "label_cn": "贝塞尔",
+      "label_en": "bezier",
+      "description": "贝塞尔曲线",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "cubic",
+      "label_cn": "三次",
+      "label_en": "cubic",
+      "description": "三次样条",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "bspline",
+      "label_cn": "B 样条",
+      "label_en": "bspline",
+      "description": "B 样条基",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "chordal",
+      "label_cn": "弦长",
+      "label_en": "chordal",
+      "description": "弦长参数化",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

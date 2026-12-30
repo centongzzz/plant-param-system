@@ -1,0 +1,38 @@
+{
+  "enum_id": "ovary_position",
+  "version": "1.0",
+  "module": "carpel",
+  "description": "子房位置（§3.4.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "superior",
+      "label_cn": "上位子房",
+      "label_en": "superior",
+      "description": "子房在其它花部之上",
+      "program_hint": "上位 / 下位 / 半下位（决定子房在整朵花中的上下关系）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "inferior",
+      "label_cn": "下位子房",
+      "label_en": "inferior",
+      "description": "子房在其它花部之下",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "half_inferior",
+      "label_cn": "半下位子房",
+      "label_en": "half_inferior",
+      "description": "子房半包于其它花部内",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "enum_id": "bulb_shape",
+  "version": "1.0",
+  "module": "bulb",
+  "description": "鳞茎形状（§30 §3.8）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/30-stem-branch.md §3.8",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "ovoid",
+      "label_cn": "卵形",
+      "label_en": "ovoid",
+      "description": "鳞茎卵形",
+      "program_hint": "鳞茎的外形生成器",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "globose",
+      "label_cn": "球形",
+      "label_en": "globose",
+      "description": "鳞茎球形",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "elongate",
+      "label_cn": "长形",
+      "label_en": "elongate",
+      "description": "鳞茎长形",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "compressed",
+      "label_cn": "扁球",
+      "label_en": "compressed",
+      "description": "鳞茎压扁",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

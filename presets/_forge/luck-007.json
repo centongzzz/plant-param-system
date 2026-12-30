@@ -1,0 +1,45 @@
+{
+  "batch": "luck-007",
+  "creatures": [
+    {
+      "slug": "chisan_qingtian",
+      "name_cn": "赤伞擎天",
+      "recipe": "sapindaceae_maple",
+      "life_form": "woody",
+      "seed": 20261132,
+      "concept": "一根笔直的短干升到三分之一处才分枝，第一级枝几乎水平地向四面铺开成伞骨，二三级枝在臂端再分叉并微微上翘，整体收成一个平顶伞冠；冠面平整如撑开的红伞，花团压在伞面上连成一片赤色顶盖。干直、伞平、梢翘三个动作同时成立，轮廓是横向展开而非竖向堆叠。",
+      "signature_intent": "直：短直单干升到 35% 才分枝，冠面横向铺平 / 卷：末梢上翘，冠缘微卷兜起 / 光：哑光赤红，冠面无高光",
+      "signature": {
+        "stem.ref_length_mm": 1900,
+        "stem.diameter_base": 0.05,
+        "stem.diameter_tip": 0.008,
+        "stem.branch_order": 2,
+        "stem.start_ratio": 0.35,
+        "stem.length_taper": 0.62,
+        "stem.habit": "ascending",
+        "stem.curvature": 0.015,
+        "stem.curvature_direction_deg": 0,
+        "stem.tilt_taper": 0.15,
+        "stem.up_bias": 0.82,
+        "flower.opening_angle_deg": 78,
+        "flower.petal_cup_deg": 12,
+        "flower.length_mm": 22,
+        "flower.growth_anisotropy": "1.15",
+        "flower.overlap_amount": 0.38,
+        "flower.base_color_hsl": "355,74,48",
+        "flower.cuticle_waxiness": "0.15",
+        "leaf.length_width_ratio": 1.55,
+        "leaf.widest_point": 0.55,
+        "leaf.curvature_deg": 5,
+        "leaf.secondary_vein_count": 6,
+        "leaf.count": 2,
+        "stem.internode_length": 0.05,
+        "inflorescence.flower_count": 7,
+        "inflorescence.axis_length_mm": 48.5,
+        "inflorescence.spread_deg": 96
+      },
+      "overrides": { "leaf_mode": "mesh" },
+      "notes": "横展伞冠，靠 start_ratio + up_bias + length_taper 拉出平顶轮廓。"
+    }
+  ]
+}

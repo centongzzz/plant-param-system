@@ -1,0 +1,189 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "580e4c4fc948",
+  "generated_at": "2026-12-02T14:36:12Z",
+  "batch": "yijing-026",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/yijing-026.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 3,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "fenyun_guan",
+      "recipe": "rosaceae_tree",
+      "name_cn": "粉云冠树",
+      "life_form": "tree",
+      "seed": 20261202,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 33 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C05-filament-hidden/medium]（植物学建议，造物可保留） **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出） ⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "baseline": true,
+          "msg": "[C08-leaf-curvature/medium] 配方骨架自带红灯（基线同 (rule_id, 键, 值)，不计造物）：**自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 3
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py fenyun_guan",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "② 合法性  ✓",
+            "③ 冲突    ⚠ 2 条自洽提醒（medium/low，不拦）：",
+            "[C05-filament-hidden/medium] **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出）",
+            "⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg",
+            "[C08-leaf-curvature/medium] **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展",
+            "⇒ leaf.curvature_deg 取 0–6",
+            "⇒ 通过，可生成：tools/plant_build.py fenyun_guan",
+            "通过 1 / 1"
+          ],
+          "tokens": [
+            "conflict:C05-filament-hidden",
+            "conflict:C08-leaf-curvature"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py fenyun_guan",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py fenyun_guan --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py fenyun_guan --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                29056",
+            "顶点 18600 · 三角 29056 · OBJ 预估 1.2 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/fenyun_guan.json",
+        "presets/_forge/yijing-026.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 1.0,
+        "skeleton_distance": 0.536,
+        "axes": {
+          "silhouette": 4,
+          "gesture": 3,
+          "flora": 4,
+          "palette": 2,
+          "surface": 4,
+          "rhythm": 5
+        },
+        "signature_keys": 22,
+        "judged_keys": 20,
+        "vector_keys": 21,
+        "skeleton_shared_keys": 17,
+        "petal_total": 12
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=fenyun_guan",
+      "signature_intent": "直：主干直立几乎不弯 / 圆：冠头饱满圆润 / 密：花铺满整冠面 / 透：叶薄透光、亮绿不发闷 / 低：花叶都走最简低模",
+      "coverage": {
+        "(top)": 5,
+        "stem": 7,
+        "leaf": 11,
+        "flower": 7,
+        "inflorescence": 3
+      },
+      "coverage_total": 33,
+      "compiled_keys": 126,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "直：主干直立几乎不弯 / 圆：冠头饱满圆润 / 密：花铺满整冠面 / 透：叶薄透光、亮绿不发闷 / 低：花叶都走最简低模",
+        "signature": {
+          "stem.ref_length_mm": 2600.0,
+          "stem.crown_form": "rounded",
+          "stem.branch_order": 4,
+          "stem.length_taper": 0.6,
+          "stem.curvature": 0.006,
+          "stem.up_bias": 0.4,
+          "flower.petal_cup_deg": 18.0,
+          "flower.length_mm": 22.0,
+          "flower.petal_count": 6,
+          "flower.whorls": 2,
+          "flower.opening_angle_deg": 75.0,
+          "flower.base_color_hsl": "328,0.72,0.70",
+          "flower.pigment_pattern": "throat_distinct",
+          "leaf.outline_shape": "elliptic",
+          "leaf.length_width_ratio": 1.8,
+          "leaf.margin_type": "crenate",
+          "leaf.apex": "acute",
+          "inflorescence.flower_count": 7,
+          "inflorescence.spread_deg": 78.0,
+          "inflorescence.axis_length_mm": 48.5,
+          "flower_density": 18.0,
+          "leaf.count": 1
+        },
+        "batch": "yijing-026",
+        "slug": "fenyun_guan",
+        "concept": "直立圆头小乔木，繁花密被冠面如一片压在绿顶上的粉云；小叶椭圆、薄而亮绿透光。全株压到最低模块面，辨识度靠饱满圆冠、花量和叶的通透感，不靠细模细节。",
+        "seed": 20261202,
+        "generated_at": "2024-08-22T12:06:42Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "rosaceae_tree",
+          "contract": "sha256:580e4c4fc948",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "yijing-026.json",
+          "life_form": "tree"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/yijing-026.report.json"
+  }
+}

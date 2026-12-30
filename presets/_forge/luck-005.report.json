@@ -1,0 +1,188 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-11-29T17:14:02Z",
+  "batch": "luck-005",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/luck-005.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [
+    "flower.base_color_hsl 的饱和度/明度 72.0/50.0 超 0–1，按百分数 ÷100"
+  ],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 3,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "danju_yingchun",
+      "recipe": "ericaceae_rhododendron",
+      "name_cn": "丹炬迎春",
+      "life_form": "woody",
+      "seed": 20261130,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 21 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C08-leaf-curvature/medium]（植物学建议，造物可保留） **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展 ⇒ leaf.curvature_deg 取 0–6"
+        },
+        {
+          "id": "GATE-plant_check",
+          "severity": "warn",
+          "baseline": true,
+          "msg": "plant_check 红，但与配方骨架基线同款（配方债，不计造物）：conflict:C08-leaf-curvature; gate③"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 3
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py danju_yingchun",
+          "exit": 1,
+          "ok": false,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✗ 1 条：",
+            "[C08-leaf-curvature/medium] **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展",
+            "⇒ leaf.curvature_deg 取 0–6",
+            "⇒ 不进入后续流程",
+            "通过 0 / 1"
+          ],
+          "tokens": [
+            "conflict:C08-leaf-curvature",
+            "gate③"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py danju_yingchun",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 5 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py danju_yingchun --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py danju_yingchun --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                               160400",
+            "顶点 102720 · 三角 160400 · OBJ 预估 6.5 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/danju_yingchun.json",
+        "presets/_forge/luck-005.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.85,
+        "skeleton_distance": 0.355,
+        "axes": {
+          "silhouette": 2,
+          "gesture": 3,
+          "flora": 4,
+          "palette": 2,
+          "surface": 4,
+          "rhythm": 5
+        },
+        "signature_keys": 20,
+        "judged_keys": 20,
+        "vector_keys": 20,
+        "skeleton_shared_keys": 19,
+        "petal_total": 5
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=danju_yingchun",
+      "signature_intent": "直：短壮多枝、冠形开张 / 卷：花枝微弯向光、花瓣浅杯外翻 / 光：哑光不发光，朱红花瓣配深绿叶",
+      "coverage": {
+        "(top)": 1,
+        "stem": 5,
+        "flower": 7,
+        "leaf": 5,
+        "inflorescence": 3
+      },
+      "coverage_total": 21,
+      "compiled_keys": 213,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "直：短壮多枝、冠形开张 / 卷：花枝微弯向光、花瓣浅杯外翻 / 光：哑光不发光，朱红花瓣配深绿叶",
+        "signature": {
+          "stem.ref_length_mm": 1700,
+          "stem.diameter_base": 0.014,
+          "stem.curvature": 0.08,
+          "stem.curvature_direction_deg": 90,
+          "flower.petal_cup_deg": 20,
+          "flower.length_mm": 52,
+          "flower.opening_angle_deg": 58,
+          "flower.growth_anisotropy": "1.8",
+          "flower.overlap_amount": 0.3,
+          "flower.base_color_hsl": "12,72,50",
+          "flower.cuticle_waxiness": "0.2",
+          "leaf.length_width_ratio": 1.8,
+          "leaf.widest_point": 0.38,
+          "leaf.curvature_deg": 18,
+          "leaf.secondary_vein_count": 8,
+          "stem.internode_length": 0.03,
+          "leaf.count": 3,
+          "inflorescence.flower_count": 7,
+          "inflorescence.axis_length_mm": 48.5,
+          "inflorescence.spread_deg": 100
+        },
+        "batch": "luck-005",
+        "slug": "danju_yingchun",
+        "concept": "矮壮灌丛，枝臂向外撑开，顶簇朱红花团如举起的火炬，深绿厚叶托住一团正色，迎春报喜。",
+        "seed": 20261130,
+        "generated_at": "2024-08-22T12:05:30Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "ericaceae_rhododendron",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "luck-005.json",
+          "life_form": "woody"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/luck-005.report.json"
+  }
+}

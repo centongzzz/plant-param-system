@@ -1,0 +1,137 @@
+{
+  "enum_id": "source_type",
+  "version": "1.0",
+  "module": "meta",
+  "description": "证据来源类型。ai_generated / artist_reference / community / photo / engineering_estimate / template 六类永远不能支撑 A 或 B 级（防循环论证）。",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §5.2 + architect 补充（2026-11-01）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "capture_rig",
+      "label_cn": "采集台实拍",
+      "label_en": "capture_rig",
+      "description": "自建标准采集台拍摄并标定",
+      "program_hint": "可支撑 A 级",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "measurement",
+      "label_cn": "仪器实测",
+      "label_en": "measurement",
+      "description": "卡尺/显微镜/扫描仪测量",
+      "program_hint": "可支撑 A 级",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "herbarium_specimen",
+      "label_cn": "标本馆标本",
+      "label_en": "herbarium_specimen",
+      "description": "腊叶标本扫描/馆藏标本",
+      "program_hint": "可支撑 A 级（限轮廓与脉序）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "flora",
+      "label_cn": "志书",
+      "label_en": "flora",
+      "description": "植物志/Flora/地方志",
+      "program_hint": "→ B 级",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "monograph",
+      "label_cn": "专著",
+      "label_en": "monograph",
+      "description": "分类学专著/修订版",
+      "program_hint": "→ B 级",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "database",
+      "label_cn": "形态数据库",
+      "label_en": "database",
+      "description": "POWO/eFloras/FloraBase",
+      "program_hint": "→ B 级",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "literature",
+      "label_cn": "文献",
+      "label_en": "literature",
+      "description": "论文中的形态量化数据",
+      "program_hint": "视原始性而定",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "ai_generated",
+      "label_cn": "AI 生图",
+      "label_en": "ai_generated",
+      "description": "AI 生成图像的视觉参考",
+      "program_hint": "最高 C 级",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "artist_reference",
+      "label_cn": "美术参考",
+      "label_en": "artist_reference",
+      "description": "商业图库/3D 资产库",
+      "program_hint": "最高 C 级",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "community",
+      "label_cn": "社区来源",
+      "label_en": "community",
+      "description": "园艺社区/论坛观察",
+      "program_hint": "最高 C 级",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "derived",
+      "label_cn": "派生",
+      "label_en": "derived",
+      "description": "由同档案其它字段推导",
+      "program_hint": "跟随被推导项",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "photo",
+      "label_cn": "照片",
+      "label_en": "photo",
+      "description": "野外/受控环境照片，非采集台流程",
+      "program_hint": "默认只能支撑 C 级；若有独立测量佐证可支撑 A 级（与 capture_rig 的区别：走不走 §9 标准采集台流程）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "engineering_estimate",
+      "label_cn": "工程估计",
+      "label_en": "engineering_estimate",
+      "description": "无外部来源，依据类群典型值/程序需要估计",
+      "program_hint": "最高 C 级",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "template",
+      "label_cn": "模板预设",
+      "label_en": "template",
+      "description": "由本体系模板/类群典型值库填充",
+      "program_hint": "最高 C 级",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

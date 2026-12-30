@@ -1,0 +1,619 @@
+{
+  "fields": {
+    "geometry.length_width_ratio": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "geometry.outline_shape": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "geometry.widest_point": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "geometry.apex": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "geometry.base": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "geometry.symmetry": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "geometry.symmetry_axis_x": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "geometry.base_asymmetry_deg": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "geometry.asymmetry_amount": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "geometry.face": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "geometry.uv_mode": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "geometry.orientation": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "margin.margin_type": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "margin.margin_depth": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "margin.margin_frequency": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "margin.margin_curl_angle_deg": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "margin.margin_irregularity": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "margin.seed": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "venation.venation": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "venation.midrib_count": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "venation.secondary_vein_angle_deg": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "venation.secondary_vein_density": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "venation.secondary_vein_count": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "venation.vein_color_mode": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "venation.vein_width": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "venation.vein_opacity": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "venation.vein_bump_strength": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "venation.vein_branching": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "venation.vein_branch_count": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "venation.reticulation_density": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "venation.areoles_present": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "venation.vein_count_multiplier": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "venation.vein_fade_mode": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "venation.vein_fade_exponent": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "venation.vein_edge_fade": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "venation.vein_angle_jitter": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "venation.vein_intensity_jitter": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "venation.vein_curvature": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "venation.vein_contrast": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "venation.vein_follows_outline": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "surface.epidermal_cell": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "surface.surface_quality": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "surface.micro_noise_frequency": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "surface.micro_noise_amplitude": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "surface.striation_direction": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "surface.trichome_density": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "surface.trichome_length": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "surface.sheen_distribution": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "surface.trichome_type": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "surface.abaxial_difference": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "surface.micro_octaves": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "surface.micro_lacunarity": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "surface.micro_gain": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "surface.bump_scale": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "color.gradient_axis": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "color.gradient_strength": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "color.mottle_scale_mix": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "color.hue_shift_range_deg": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "color.pigment_gradient_mode": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "color.pigment_gradient_falloff": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "color.pigment_darken_amount": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "color.pigment_saturate_amount": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "color.saturation_noise_gain": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "color.lightness_noise_gain": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "pattern.pattern_type": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "pattern.pattern_position": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "pattern.spot_count": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "pattern.spot_shape": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "pattern.stripe_direction": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "pattern.stripe_width": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "pattern.stripe_spacing": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "pattern.pattern_feather": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "pattern.pattern_seed": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "pattern.pattern_lightness_shift": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "deformation.cup_shape": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "deformation.longitudinal_curve": {
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    "deformation.transverse_curl": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "deformation.wrinkle_amount": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "deformation.wrinkle_frequency": {
+      "alive2d": true,
+      "alive3d": true,
+      "class": "2D活 3D活"
+    },
+    "deformation.thickness": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "deformation.edge_wave_2d": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "deformation.cup_depth": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "deformation.twist": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "deformation.growth_edge_strain_base": {
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    "deformation.growth_edge_strain_tip": {
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    "deformation.growth_edge_exponent": {
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    "deformation.growth_edge_weight_exponent": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "deformation.growth_adaxial_abaxial_diff": {
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    "deformation.cup_from_growth_gain": {
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    "deformation.buckle_wavelength_ratio": {
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    "deformation.buckle_wavelength_shrink": {
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    "deformation.buckle_amplitude_gain": {
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    "deformation.buckle_decay_depth": {
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    "deformation.thickness_center_mm": {
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    "deformation.thickness_exponent": {
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    "deformation.thickness_tip_decay": {
+      "alive2d": false,
+      "alive3d": true,
+      "class": "2D死 3D活"
+    },
+    "material.roughness": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "material.gloss_strength": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "material.gloss_size": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "material.clearcoat": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "material.sss_strength": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "material.velvet_sheen": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "material.color_attenuation": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "material.surface_noise_on_roughness": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "material.anisotropy": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "material.normal_strength": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "material.translucency": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "material.edge_attenuation_width": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "material.sss_edge_gain": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "material.sss_edge_exponent": {
+      "alive2d": true,
+      "alive3d": false,
+      "class": "2D活 3D死"
+    },
+    "attachment.attachment_type": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "attachment.attachment_angle_deg": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "attachment.is_free": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "attachment.is_detachable": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "assembly.count": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "assembly.radial_start_deg": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "assembly.radial_step_deg": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "assembly.radial_jitter_deg": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "assembly.tilt_deg": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "assembly.tilt_jitter_deg": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "assembly.scale": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "assembly.scale_jitter": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    },
+    "assembly.phase": {
+      "alive2d": false,
+      "alive3d": false,
+      "class": "2D死 3D死"
+    }
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "Rosales": {
+    "traits": {
+      "symmetry": "actinomorphic",
+      "stamens": "numerous",
+      "carpel_fusion": "free_to_fused",
+      "placentation": "axile_marginal"
+    },
+    "param_map": {
+      "flower.symmetry": {
+        "from": "symmetry",
+        "override": "default"
+      },
+      "plant.carpel_fusion": {
+        "from": "carpel_fusion",
+        "override": "default",
+        "note": "未注册"
+      },
+      "plant.placentation": {
+        "from": "placentation",
+        "override": "default",
+        "note": "未注册"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Sapindales": {
+    "traits": {
+      "symmetry": "actinomorphic",
+      "stamens": "disc_borne",
+      "carpel_fusion": "fused",
+      "placentation": "axile"
+    },
+    "param_map": {
+      "flower.symmetry": {
+        "from": "symmetry",
+        "override": "default"
+      },
+      "plant.carpel_fusion": {
+        "from": "carpel_fusion",
+        "override": "default",
+        "note": "未注册"
+      },
+      "plant.placentation": {
+        "from": "placentation",
+        "override": "default",
+        "note": "未注册"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Ginkgoales": {
+    "traits": {
+      "symmetry": null,
+      "stamens": null,
+      "carpel_fusion": null,
+      "placentation": null
+    },
+    "param_map": {},
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Ericales": {
+    "traits": {
+      "symmetry": "actinomorphic",
+      "stamens": "obdiplostemonous_or_numerous",
+      "carpel_fusion": "fused",
+      "placentation": "axile",
+      "value_source": "FRPS 57(1):13（杜鹃属花基数与子房室数）+ APG IV 杜鹃花目共性"
+    },
+    "param_map": {
+      "flower.symmetry": {
+        "from": "symmetry",
+        "override": "default"
+      },
+      "plant.carpel_fusion": {
+        "from": "carpel_fusion",
+        "override": "default",
+        "note": "未注册"
+      },
+      "plant.placentation": {
+        "from": "placentation",
+        "override": "default",
+        "note": "未注册"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Malvales": {
+    "traits": {
+      "symmetry": "actinomorphic",
+      "stamens": "numerous",
+      "carpel_fusion": "fused",
+      "placentation": "axile",
+      "value_source": "锦葵目 Malvales 通性：花两性、辐射对称；雄蕊常多（常 2 轮，外轮雄蕊化）；心皮合生；中轴或室中胎座。木槿属 FRPS 49(2):061「子房5室」与「雄蕊柱顶端花药多数」为本目典型表达"
+    },
+    "param_map": {
+      "flower.symmetry": {
+        "from": "symmetry",
+        "override": "default"
+      },
+      "plant.carpel_fusion": {
+        "from": "carpel_fusion",
+        "override": "default",
+        "note": "未注册"
+      },
+      "plant.placentation": {
+        "from": "placentation",
+        "override": "default",
+        "note": "未注册"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Cornales": {
+    "traits": {
+      "symmetry": "actinomorphic",
+      "stamens": "alternate_with_petals",
+      "carpel_fusion": "fused",
+      "placentation": "axile",
+      "value_source": "APG IV 山茱萸目通性：花两性、辐射对称；雄蕊与花瓣互生；心皮合生；中轴胎座。本种具体花基数/子房室数见 Cornaceae 科级节点（FNA Vol.12 / TSO RHS / VNPS）"
+    },
+    "param_map": {
+      "flower.symmetry": {
+        "from": "symmetry",
+        "override": "default"
+      },
+      "plant.carpel_fusion": {
+        "from": "carpel_fusion",
+        "override": "default",
+        "note": "未注册"
+      },
+      "plant.placentation": {
+        "from": "placentation",
+        "override": "default",
+        "note": "未注册"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Solanales": {
+    "traits": {
+      "symmetry": "actinomorphic",
+      "stamen_count": 5,
+      "carpel_fusion": "fused",
+      "placentation": "axile",
+      "value_source": "茄目 Solanales 通性：花两性、辐射对称；花冠合瓣；雄蕊与花瓣同数互生（5）；心皮合生；中轴胎座。旋花科的具体表达见科级（FRPS 64(1)）"
+    },
+    "param_map": {
+      "flower.symmetry": {
+        "from": "symmetry",
+        "override": "fixed"
+      },
+      "organ.stamen_count": {
+        "from": "stamen_count",
+        "override": "fixed"
+      },
+      "organ.placentation": {
+        "from": "placentation",
+        "override": "fixed"
+      }
+    }
+  },
+  "Asparagales": {
+    "traits": {
+      "symmetry": "actinomorphic",
+      "perianth_whorls": 2,
+      "perianth_parts": 6,
+      "stamen_count": 6,
+      "ovary": "inferior_to_superior",
+      "placentation": "axile",
+      "value_source": "天门冬目 Asparagales 通性（APG IV；FOC 24）：花两性、辐射对称；花被片6、2轮；雄蕊6；子房上位至下位；中轴胎座。石蒜科的具体表达见科级（FRPS 16(1)）",
+      "perianth_parts_per_whorl": 3,
+      "petal_count_note": "花被片总数 perianth_parts=6；引擎 flower.petal_count 是每轮枚数=3（6/2轮）"
+    },
+    "param_map": {
+      "flower.symmetry": {
+        "from": "symmetry",
+        "override": "fixed"
+      },
+      "flower.perianth_whorls": {
+        "from": "perianth_whorls",
+        "override": "fixed"
+      },
+      "flower.petal_count": {
+        "from": "perianth_parts_per_whorl",
+        "override": "fixed",
+        "note": "口径修正 2026-11-14：原 from=perianth_parts(6) 是总枚数，引擎按每轮存值，会导致 petal_count=6 变成 6 枚/轮=12 枚"
+      },
+      "organ.stamen_count": {
+        "from": "stamen_count",
+        "override": "fixed"
+      },
+      "organ.placentation": {
+        "from": "placentation",
+        "override": "fixed"
+      }
+    },
+    "constraints": [
+      {
+        "path": "flower.petal_count",
+        "op": "eq",
+        "value": 3,
+        "note": "每轮 3 枚（总 6 枚 = 2 轮）"
+      }
+    ],
+    "engine_gaps": []
+  },
+  "Myrtales": {
+    "traits": {
+      "symmetry": "actinomorphic",
+      "stamens": "numerous",
+      "ovary": "inferior",
+      "placentation": "axile",
+      "value_source": "桃金娘目 Myrtales 通性（APG IV；FRPS 53(1) 桃金娘族 Trib. Myrteae）：花两性、辐射对称；雄蕊多数；子房下位与萼管合生；中轴胎座，胚珠2列"
+    },
+    "param_map": {
+      "flower.symmetry": {
+        "from": "symmetry",
+        "override": "fixed"
+      },
+      "plant.ovary_position": {
+        "from": "ovary",
+        "override": "default",
+        "note": "未注册；桃金娘科子房下位"
+      },
+      "plant.placentation": {
+        "from": "placentation",
+        "override": "default",
+        "note": "未注册"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Lamiales": {
+    "traits": {
+      "symmetry": "zygomorphic"
+    },
+    "param_map": {
+      "flower.symmetry": {
+        "from": "symmetry",
+        "override": "default"
+      }
+    },
+    "constraints": []
+  },
+  "Malpighiales": {
+    "traits": {
+      "value_source": "APG IV (2016)；Flora of China vol 4/11/13 目级归并（杨柳科归金虎尾目）"
+    },
+    "param_map": {},
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Caryophyllales": {
+    "traits": {
+      "symmetry": "actinomorphic",
+      "petal_fusion": "apopetalous",
+      "value_source": "石竹目 Caryophyllales 通性（APG IV）：花两性、辐射对称；花瓣分离（离瓣）；子房上位至半下位；胚珠多数。马齿苋科的具体表达见科级（FRPS 26:36）"
+    },
+    "param_map": {
+      "flower.symmetry": {
+        "from": "symmetry",
+        "override": "fixed"
+      }
+    },
+    "constraints": []
+  },
+  "Magnoliales": {
+    "traits": {
+      "life_form": "woody",
+      "leaf_arrangement": "alternate",
+      "leaf_margin": "entire",
+      "inflorescence": "solitary",
+      "petal_fusion": "apopetalous",
+      "petal_count": 9,
+      "stamen_count": 36,
+      "ovary": "superior",
+      "carpel_count": 12,
+      "branching_pattern": "sympodial",
+      "crown_form": "rounded",
+      "bud_arrangement": "terminal",
+      "spur_ratio": 0.0,
+      "value_source": "FRPS 30(1):1 木兰目 Magnoliales — 木本，单叶互生，全缘，羽状脉；花两性，单生枝顶，花被片离生、常 3 基数多轮，无明显萼瓣分化；雄蕊多数、离生、螺旋状着生；心皮多数、离生；聚合蓇葖果"
+    },
+    "param_map": {
+      "leaf.leaf_arrangement": {
+        "from": "leaf_arrangement",
+        "override": "default"
+      },
+      "leaf.margin_type": {
+        "from": "leaf_margin",
+        "override": "default"
+      },
+      "stem.branching_pattern": {
+        "from": "branching_pattern",
+        "override": "default"
+      },
+      "stem.crown_form": {
+        "from": "crown_form",
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": [
+      "tepal_undifferentiated: 木兰目花被片同型（无萼/瓣分化），引擎只有 show_calyx + n_sepal 的萼片模型，只能用『外轮萼片状 + calyx_scale』近似"
+    ]
+  },
+  "Fabales": {
+    "traits": {
+      "value_source": "APG IV (2016) 豆目"
+    },
+    "param_map": {},
+    "constraints": []
+  }
+}

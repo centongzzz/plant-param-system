@@ -1,0 +1,74 @@
+{
+  "enum_id": "estimate_basis",
+  "version": "1.0",
+  "module": "meta",
+  "description": "推断依据（C 级必填）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §4.2",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "family_typical",
+      "label_cn": "同科典型值",
+      "label_en": "family_typical",
+      "description": "按科级类群典型值估计",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "congeneric",
+      "label_cn": "同属推断",
+      "label_en": "congeneric",
+      "description": "按同属近缘种推断",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "congeneric_morph",
+      "label_cn": "同属形态类",
+      "label_en": "congeneric_morph",
+      "description": "按同属形态组推断",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "aesthetic_default",
+      "label_cn": "美学缺省",
+      "label_en": "aesthetic_default",
+      "description": "为程序美学需要设定",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "derived",
+      "label_cn": "派生",
+      "label_en": "derived",
+      "description": "由同档案其它字段推导",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "measured",
+      "label_cn": "实测",
+      "label_en": "measured",
+      "description": "直接测量",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "flora_transcription",
+      "label_cn": "志书转写",
+      "label_en": "flora_transcription",
+      "description": "由志书描述转写",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

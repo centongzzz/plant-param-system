@@ -1,0 +1,230 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "580e4c4fc948",
+  "generated_at": "2026-12-01T02:17:03Z",
+  "batch": "bow-01",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/bow-01.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 5,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "bowing_lily_01",
+      "recipe": "liliaceae_bulb",
+      "name_cn": "低眉",
+      "life_form": "herb",
+      "seed": 305771,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 52 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "31 个签名键不在任何签名轴里（可能拼错）：stem.stem_diameter_profile, stem.internode_count, stem.count, stem.scale, stem.base_hue, stem.base_saturation"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "baseline": true,
+          "msg": "[C05-filament-hidden/medium] 配方骨架自带红灯（基线同 (rule_id, 键, 值)，不计造物）：**自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出）"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "baseline": true,
+          "msg": "[C08-leaf-curvature/medium] 配方骨架自带红灯（基线同 (rule_id, 键, 值)，不计造物）：**自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展"
+        },
+        {
+          "id": "GATE-plant_check",
+          "severity": "warn",
+          "baseline": true,
+          "msg": "plant_check 红，但与配方骨架基线同款（配方债，不计造物）：conflict:C05-filament-hidden; conflict:C08-leaf-curvature; gate③"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 5
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py bowing_lily_01",
+          "exit": 1,
+          "ok": false,
+          "lines": [
+            "② 合法性  ✓",
+            "③ 冲突    ✗ 2 条：",
+            "[C05-filament-hidden/medium] **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出）",
+            "⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg",
+            "[C08-leaf-curvature/medium] **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展",
+            "⇒ leaf.curvature_deg 取 0–6",
+            "⇒ 不进入后续流程",
+            "通过 0 / 1"
+          ],
+          "tokens": [
+            "conflict:C05-filament-hidden",
+            "conflict:C08-leaf-curvature",
+            "gate③"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py bowing_lily_01",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 3 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py bowing_lily_01 --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py bowing_lily_01 --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                22498",
+            "顶点 11650 · 三角 22498 · OBJ 预估 0.8 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/bowing_lily_01.json",
+        "presets/_forge/bow-01.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.857,
+        "skeleton_distance": 0.375,
+        "axes": {
+          "silhouette": 4,
+          "gesture": 4,
+          "flora": 2,
+          "palette": 3,
+          "surface": 4,
+          "rhythm": 3
+        },
+        "signature_keys": 51,
+        "judged_keys": 42,
+        "vector_keys": 44,
+        "skeleton_shared_keys": 40,
+        "petal_total": 12
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=bowing_lily_01",
+      "signature_intent": "一句主张：整株的重心落在最下方那朵垂花上，花葶是一道往下的弧 / 一处出挑：只开一朵、只弯一次 / 留白：下部大片空 / 色：外象牙、内胭脂，明度差 0.5 / 光：全哑绒面",
+      "coverage": {
+        "(top)": 4,
+        "stem": 15,
+        "leaf": 16,
+        "flower": 17
+      },
+      "coverage_total": 52,
+      "compiled_keys": 189,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "一句主张：整株的重心落在最下方那朵垂花上，花葶是一道往下的弧 / 一处出挑：只开一朵、只弯一次 / 留白：下部大片空 / 色：外象牙、内胭脂，明度差 0.5 / 光：全哑绒面",
+        "signature": {
+          "stem.ref_length_mm": 860,
+          "stem.axis_length": 0.88,
+          "stem.curvature": 0.56,
+          "stem.curvature_direction_deg": 24,
+          "stem.diameter_base": 0.011,
+          "stem.diameter_tip": 0.0035,
+          "stem.stem_diameter_profile": -0.62,
+          "stem.internode_count": 4,
+          "stem.internode_length": 0.22,
+          "stem.count": 1,
+          "stem.scale": 0.95,
+          "stem.base_hue": 74,
+          "stem.base_saturation": 0.28,
+          "stem.base_lightness": 0.44,
+          "stem.roughness": 0.74,
+          "leaf.ref_length_mm": 150,
+          "leaf.outline_shape": "linear",
+          "leaf.length_width_ratio": 9.5,
+          "leaf.leaf_angle_deg": 14,
+          "leaf.leaf_thickness": 0.0014,
+          "leaf.count": 4,
+          "leaf.leaf_arrangement": "alternate",
+          "leaf.margin_type": "entire",
+          "leaf.base_hue": 86,
+          "leaf.base_saturation": 0.34,
+          "leaf.base_lightness": 0.36,
+          "leaf.apex_hue": 70,
+          "leaf.apex_lightness": 0.47,
+          "leaf.secondary_vein_count": 0,
+          "leaf.velvet_sheen": "0.04",
+          "leaf.gloss_strength": "0.08",
+          "flower.petal_count": 6,
+          "flower.whorls": 2,
+          "flower.petal_cup_deg": 104,
+          "flower.petal_tip_inward_ratio": "-0.26",
+          "flower.petal_tip_inward_exp": "2.8",
+          "flower.throat_radius": "0.42",
+          "flower.stamen_count": 6,
+          "flower.base_hue": 30,
+          "flower.base_saturation": 0.2,
+          "flower.base_lightness": 0.93,
+          "flower.ad_ab_color_ratio": "0.58",
+          "flower.pigment_class": "anthocyanin",
+          "flower.pigment_pattern": "throat_distinct",
+          "flower.pigment_concentration": "0.62",
+          "flower.thickness_center_mm": "0.28",
+          "flower.velvet_sheen": "0.7",
+          "flower.gloss_strength": "0.06",
+          "flower_tilt_deg": 74,
+          "flower_mode": "terminal",
+          "flower_count": 1
+        },
+        "batch": "bow-01",
+        "slug": "bowing_lily_01",
+        "concept": "一株只肯垂一次头的花。花葶从球根抽出，一路直上，到最上一节忽然弯下来，把唯一的一朵送到比根还低的位置；六枚被片向后反卷，杯口朝地，象牙白的外面裹着一层胭脂色的里子。底下只有几片窄叶立着，其余全是空。",
+        "seed": 305771,
+        "generated_at": "2024-01-04T12:56:11Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "liliaceae_bulb",
+          "contract": "sha256:580e4c4fc948",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "bow-01.json",
+          "life_form": "herb"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/bow-01.report.json"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "enum_id": "pedicel_surface_texture",
+  "version": "1.0",
+  "module": "receptacle",
+  "description": "花梗表面纹理（§3.5.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "smooth",
+      "label_cn": "平滑",
+      "label_en": "smooth",
+      "description": "花梗表面平滑",
+      "program_hint": "花梗表皮质感",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "striate",
+      "label_cn": "具纵纹",
+      "label_en": "striate",
+      "description": "花梗表面纵向浅纹",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "ribbed",
+      "label_cn": "具棱",
+      "label_en": "ribbed",
+      "description": "花梗表面纵向棱",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "pubescent",
+      "label_cn": "被毛",
+      "label_en": "pubescent",
+      "description": "花梗被毛",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "glandular",
+      "label_cn": "具腺体",
+      "label_en": "glandular",
+      "description": "花梗具腺体",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "farinose",
+      "label_cn": "粉被",
+      "label_en": "farinose",
+      "description": "花梗覆白粉",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

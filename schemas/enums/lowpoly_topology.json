@@ -1,0 +1,38 @@
+{
+  "enum_id": "lowpoly_topology",
+  "version": "1.0",
+  "module": "leaf",
+  "description": "片状低模拓扑档位（顶点网格密度）；三角数 = 2·(nu−1)·(nv−1)",
+  "value_case": "lower_snake_case",
+  "authority": "docs/216-blade-lowpoly-mode.md",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "grid12",
+      "label_cn": "3×4 网格（12 三角）",
+      "label_en": "grid 3x4",
+      "description": "整株默认档：12 顶点 / 12 三角，低频形变足够，整树 2587 叶 ≈ 3.1 万三角",
+      "program_hint": "engine/leaf/blade.py::BLADE_GRID",
+      "default": true,
+      "status": "confirmed"
+    },
+    {
+      "value": "grid20",
+      "label_cn": "4×5 网格（24 三角）",
+      "label_en": "grid 4x5",
+      "description": "大特写档：20 顶点 / 24 三角，形变曲率更连续，代价是 2 倍三角",
+      "program_hint": "engine/leaf/blade.py::BLADE_GRID",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "disk",
+      "label_cn": "旧圆盘（49 顶点 / 80 三角）",
+      "label_en": "legacy disk",
+      "description": "2026-11-14 之前的圆盘低模，仅用于复现旧产物；四参数中 fold/cup 结构性失效",
+      "program_hint": "engine/flower/lowpoly.py",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

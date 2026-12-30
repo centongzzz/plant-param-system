@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "species": "salvia_splendens",
+    "family": "Lamiaceae 唇形科",
+    "species_hint": "Salvia splendens Ker-Gawler",
+    "display_name_cn": "一串红",
+    "default_age_years": 1.0,
+    "default_age_class": "mature",
+    "default_seed": 20261113,
+    "age_class_years": {
+      "sapling": 0.5,
+      "mature": 1.0,
+      "ancient": 1.0
+    },
+    "life_form": "herb"
+  },
+  "anchors": [
+    {
+      "age_years": 1.0,
+      "height_mm": 450.0,
+      "base_diameter_mm": 4.5,
+      "tip_diameter_mm": 2.25
+    }
+  ],
+  "growth": {
+    "height": {
+      "model": "monomolecular",
+      "Hmax_mm": 900.0,
+      "k": 0.05,
+      "t0_years": 0.0
+    },
+    "base_diameter": {
+      "model": "power_on_height",
+      "a": 0.01,
+      "b": 1.0
+    },
+    "tip_diameter": {
+      "model": "power_on_height",
+      "a": 0.005,
+      "b": 1.0
+    }
+  },
+  "fit_residual": {
+    "height_pct": [
+      0.0
+    ],
+    "base_diameter_pct": [
+      0.0
+    ],
+    "tip_diameter_pct": [
+      0.0
+    ]
+  },
+  "tolerance": {
+    "height": 0.05,
+    "base_diameter": 0.05,
+    "tip_diameter": 0.05
+  },
+  "constants": {},
+  "policies": {
+    "ref_length_mm": {
+      "rule": "macro",
+      "value": "H"
+    },
+    "diameter_base": {
+      "rule": "ratio",
+      "numerator": "D_base",
+      "denominator": "H"
+    },
+    "diameter_tip": {
+      "rule": "ratio",
+      "numerator": "D_tip",
+      "denominator": "H"
+    }
+  },
+  "top_level": {
+    "family": "Lamiaceae",
+    "seed": 20261113,
+    "flower_mode": "terminal",
+    "flower_maturity": 1.0,
+    "flower_density": 0.0,
+    "flower_scale": 1.0,
+    "flower_tilt_deg": 0.0,
+    "flower_tilt_jitter_deg": 0.0,
+    "flower_peduncle_mm": 0.0,
+    "petal_length_width_ratio": 0.0,
+    "capitulum_radius_mm": 0.0,
+    "pedicel_bend_deg": 0.0,
+    "separate_sepals": false,
+    "flower_workflow": "lowpoly"
+  },
+  "relations": {
+    "phyllotaxy": {
+      "arrangement": "opposite",
+      "leaves_per_node": 2
+    }
+  },
+  "traits": {
+    "leaf_shape": {
+      "lamina_type": "simple",
+      "outline_shape": "ovate",
+      "base": "rounded",
+      "margin_type": "serrate",
+      "apex": "acuminate"
+    },
+    "phyllotaxy": {
+      "arrangement": "opposite",
+      "leaves_per_node": 2
+    }
+  },
+  "sources": [
+    "training_data（训练数据，未联网检索）· 一串红 Salvia splendens：一年生草本高30-90cm；茎四棱直立；叶对生卵形5-8×2.5-5cm锯齿缘；顶生穗状花序；花冠唇形鲜红30-40mm；能育雄蕊2；小坚果褐色。",
+    "engineering_derived：草本细干基径=H×0.010，梢径=基径×0.5；一年生无多年生长曲线，锚点单档取展示株450mm。"
+  ],
+  "_generated": "手写简化草本事实卡（一年生，单锚点；系数为比例推导，非最小二乘拟合）"
+}

@@ -1,0 +1,181 @@
+{
+  "enum_id": "pattern_type",
+  "version": "1.0",
+  "module": "pattern",
+  "description": "斑纹图案类型",
+  "value_case": "lower_snake_case",
+  "authority": "petal v0.4 模块 F（§11.1 沿用，值不变）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "none",
+      "label_cn": "无",
+      "label_en": "none",
+      "description": "无图案",
+      "program_hint": "不生成图案层",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "pattern_generator",
+        "params": {
+          "kind": "none"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "无图案"
+      }
+    },
+    {
+      "value": "spots",
+      "label_cn": "斑点",
+      "label_en": "spots",
+      "description": "离散圆斑",
+      "program_hint": "泊松盘随机点",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "pattern_generator",
+        "params": {
+          "kind": "spots",
+          "spacing_field": "poisson"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "斑点"
+      }
+    },
+    {
+      "value": "stripes",
+      "label_cn": "条纹",
+      "label_en": "stripes",
+      "description": "平行/放射条纹",
+      "program_hint": "周期条纹遮罩",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "pattern_generator",
+        "params": {
+          "kind": "stripes",
+          "spacing_field": "periodic"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "条纹"
+      }
+    },
+    {
+      "value": "radial_lines",
+      "label_cn": "放射纹",
+      "label_en": "radial_lines",
+      "description": "自基部放射线",
+      "program_hint": "极角条纹遮罩",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "pattern_generator",
+        "params": {
+          "kind": "radial_lines",
+          "spacing_field": "angular"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "放射纹"
+      }
+    },
+    {
+      "value": "blotch",
+      "label_cn": "基部斑块",
+      "label_en": "blotch",
+      "description": "基部大块色晕",
+      "program_hint": "fbm 遮罩",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "pattern_generator",
+        "params": {
+          "kind": "blotch",
+          "spacing_field": "centered"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "基部斑块"
+      }
+    },
+    {
+      "value": "bullseye",
+      "label_cn": "靶心环",
+      "label_en": "bullseye",
+      "description": "同心环带",
+      "program_hint": "同心圆环遮罩",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "pattern_generator",
+        "params": {
+          "kind": "bullseye",
+          "spacing_field": "concentric"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "靶心环"
+      }
+    },
+    {
+      "value": "band",
+      "label_cn": "边缘色带",
+      "label_en": "band",
+      "description": "边缘环带",
+      "program_hint": "边缘距离遮罩",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "pattern_generator",
+        "params": {
+          "kind": "band",
+          "spacing_field": "edge"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "边缘色带"
+      }
+    },
+    {
+      "value": "speckle",
+      "label_cn": "溅射细点",
+      "label_en": "speckle",
+      "description": "密集细小斑点",
+      "program_hint": "白噪声阈值",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "pattern_generator",
+        "params": {
+          "kind": "speckle",
+          "spacing_field": "dense_random"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "溅射细点"
+      }
+    },
+    {
+      "value": "cluster",
+      "label_cn": "斑点簇",
+      "label_en": "cluster",
+      "description": "斑点成簇分布",
+      "program_hint": "聚类噪声",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "pattern_generator",
+        "params": {
+          "kind": "cluster",
+          "spacing_field": "clustered"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "斑点簇"
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+ "cn": "垂柳（垂杨柳、水柳、垂丝柳）",
+ "sci": "Salix babylonica L.",
+ "family": "Salicaceae",
+ "life_form": "落叶乔木（树冠开展而疏散，小枝细长下垂）",
+ "leaf_arrangement": "互生（一年生长枝上螺旋状散生，每节 1 叶）",
+ "leaves_per_node": 1,
+ "inflorescence": "葇荑花序（ament），雌雄异株、先叶开放或与叶同时开放：雄花序长 1.5–2(3) cm、雄蕊 2、花药红黄色；雌花序长 2–3(5) cm、子房无柄、柱头 2–4 深裂 —— 本次交付要求「不带花朵」，花序不建模（flower_mode=none）",
+ "flower_hue_deg": [
+  35,
+  55
+ ],
+ "ranges": {
+  "plant_height_mm": [
+   2800,
+   3200
+  ],
+  "leaf_length_mm": [
+   90,
+   160
+  ],
+  "leaf_width_mm": [
+   5,
+   15
+  ],
+  "leaf_lw_ratio": [
+   6.0,
+   32.0
+  ],
+  "petiole_mm": [
+   3,
+   12
+  ],
+  "internode_mm": [
+   45,
+   65
+  ],
+  "flower_length_mm": [
+   0,
+   0
+  ],
+  "flowers_per_inflorescence": [
+   0,
+   0
+  ]
+ },
+ "organs": {},
+ "flower_density_per_m": 0,
+ "sources": [
+  "《中国植物志》第20(2)卷:138 垂柳 Salix babylonica f. babylonica（iPlant 植物智全文）https://www.iplant.cn/z/frps/11079 —— 乔木高达 12–18 m，树冠开展而疏散；树皮灰黑色不规则开裂；枝细、下垂，淡褐黄色、淡褐色或带紫色，无毛；芽线形先端急尖；叶狭披针形或线状披针形，长 9–16 cm、宽 0.5–1.5 cm，先端长渐尖、基部楔形，两面无毛，锯齿缘；叶柄长 (3)5–10 mm 有短柔毛；雄花序长 1.5–2(3) cm 有短梗、雄蕊 2；雌花序长达 2–3(5) cm，子房椭圆形无柄或近无柄、花柱短、柱头 2–4 深裂；蒴果长 3–4 mm；花期 3–4 月。",
+  "Flora of China 4: 186 (1999) Salix babylonica L.（上海数字植物志转录）http://shflora.ibiodiversity.net/pages/Salix_babylonica.html —— 小枝细长下垂、无毛有光泽、褐色或带紫色；叶矩圆形、狭披针形或条状披针形，长 9–16 cm、宽 5–15 mm，先端渐尖或长渐尖，基部楔形有时歪斜，边缘有细锯齿，侧脉 15–30 对；叶柄长 6–12 mm 有短柔毛；雄花序长 1.5–2 cm、雄蕊 2 离生；雌花序长达 5 cm；花期 3–4 月。",
+  "南京林业大学植物网 垂柳 Salix babylonica http://plants.njfu.edu.cn/c188/20161119/i347.html —— 落叶乔木高达 18 m，**树冠倒广卵形，小枝细长下垂**；叶狭披针形至线状披针形，长 8–16 cm，先端渐长尖，缘有细锯齿，表面绿色、背面蓝灰绿色；花期 3–4 月；喜光、较耐寒、特耐水湿。",
+  "《中国植物志》第20(2)卷 杨柳科/柳属总述（湖南师大植物学讲义转录 PDF）https://wcmfileapi.zznu.edu.cn:8002/shengmingkexuexueyuan/file/2018/8/24/131795425821616273.pdf —— 杨柳科：落叶乔木或灌木，单叶互生，锯齿缘或全缘，羽状脉；花单性雌雄异株，葇荑花序，无花被，雄蕊 2 至多数，子房 1 室侧膜胎座，蒴果 2–4 瓣裂。柳属：乔木或灌木，枝圆柱形，无顶芽、侧芽贴枝、芽鳞单一，叶多为披针形。"
+ ],
+ "notes": "建模对象：**5 年生栽培幼树、株高 3 m**（用户指定尺度；志书成树 12–18 m，属成体真值，见 ranges 说明外段）。取 3 m 是为了贴片叶在整株尺度上仍能看清叶形与锯齿，同时压住 OBJ 体积。\n\n【叶】志书 9–16 cm × 0.5–1.5 cm ⇒ ref_length 取中段 125 mm、lwr 12.5 ⇒ 叶宽 10 mm；先端长渐尖、基部楔形、锯齿（细锯齿 serrulate）、羽状脉（侧脉 15–30 对）、互生每节 1 叶。贴片（quad）模式下叶形/锯齿/脉理由 α 卡承载，几何只有方片，故以上只决定方片尺寸与朝向。\n【枝】垂柳的识别特征是「小枝细长下垂」：引擎无 weeping habit 词表（crown_form 有 weeping，stem_habit 无），下垂由 `stem.whip_ratio`（每短枝点额外长出的细长下垂枝/父枝长度比）+ `stem.leader_drop_deg`（世界空间重力拱形下垂总弯角）+ 大 tilt_deg 三条一起给，属表现层近似（登记为 engine_gap）。\n【无花】用户明确要求「不带花朵」；垂柳本身是葇荑花序（无花被、雄蕊 2），引擎未建模 ament ⇒ flower_mode=none，只交付营养体（干+枝+叶）。卡里 flower_length_mm / flowers_per_inflorescence 写 [0,0] 是「本模型无花」的契约写法，不是缺数据；flower_hue_deg 35–55° 记录的是雄花序花药红黄色，非花被色。\n\nengineering_derived（志书不载的建模参量）：\n① 节间 45–65 mm（mid 50）：真实柳长枝节间仅 10–30 mm，但引擎不变量「叶总长 ≤ 节间 × 2.6」要求 125 mm 叶至少 48 mm 节间 ⇒ 取 50 mm = 125 ÷ 2.5（在 5 年生徒长枝的真实上限内，且满足不变量）；\n② 节数 = 3000 ÷ 50 = 60 节（internode_count × internode_length = axis_length 守恒）；\n③ 叶密度期望 = 1000 ÷ 50 × 1 = 20 片/m（由节间派生，非志书数值）；\n④ 5 年生 3 m 的生长速率（0.6 m/年）符合垂柳插条苗速生口径，志书不载年龄-高度曲线。\n\n【口径】本 preset 任何实测数字须标「入口 + leaf_lod + seed」。",
+ "cached": true,
+ "cached_at": "2026-11-13",
+ "wiring_audit": [],
+ "wiring_checked_at": "2026-11-13",
+ "wiring_note": "Salicaceae 骨架维度：叶序互生/叶形披针形/锯齿缘/羽状脉/单轴分枝均有引擎落点（taxonomy Salicaceae.param_map）；葇荑花序与 apetalous 花被登记为 engine_gaps，本模型无花故 not_applicable。",
+ "value_sources": {
+  "plant_height_mm": "engineering_derived：用户指定建模对象为「5 年生栽培幼树、株高 3 m」（notes ④）；志书成树 12–18 m 为成体真值，不作建模尺度",
+  "leaf_lw_ratio": "由 sources[0]/[1] 的叶长 9–16 cm 与叶宽 0.5（5 mm）–1.5（15 mm）反解：90/15=6、160/5=32",
+  "internode_mm": "engineering_derived：由不变量「叶总长 ≤ 节间×2.6」与 3 m 幼树 50 节联立解出 50 mm（=110÷2.2，notes ①）",
+  "flower_length_mm": "本模型无花（flower_mode=none）的契约写法 [0,0]，非缺数据（notes【无花】）",
+  "flowers_per_inflorescence": "同上：无花模型契约写法 [0,0]（notes【无花】）"
+ }
+}

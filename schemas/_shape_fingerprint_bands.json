@@ -1,0 +1,6 @@
+{
+  "_comment": "T-20 结构指纹基线带。同科/同物种多 seed 采样后回填每项 [lo,hi]；空带 = 不比对（no_band）。指纹量口径见 engine/qa/shape_fingerprint.py。",
+  "version": 1,
+  "tolerance": 0.15,
+  "bands": {}
+}

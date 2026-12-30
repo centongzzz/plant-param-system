@@ -1,0 +1,87 @@
+{
+  "enum_id": "spot_shape",
+  "version": "1.0",
+  "module": "pattern",
+  "description": "斑点形状",
+  "value_case": "lower_snake_case",
+  "authority": "petal v0.4 模块 F（§11.1 沿用，值不变）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "round",
+      "label_cn": "圆形",
+      "label_en": "round",
+      "description": "圆斑",
+      "program_hint": "圆形遮罩",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "spot_mask",
+        "params": {
+          "aspect": 1.0,
+          "jitter": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "圆形"
+      }
+    },
+    {
+      "value": "oval",
+      "label_cn": "椭圆形",
+      "label_en": "oval",
+      "description": "椭圆斑",
+      "program_hint": "椭圆遮罩",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "spot_mask",
+        "params": {
+          "aspect": 1.8,
+          "jitter": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "椭圆形"
+      }
+    },
+    {
+      "value": "irregular",
+      "label_cn": "不规则",
+      "label_en": "irregular",
+      "description": "不规则斑",
+      "program_hint": "噪声扰动遮罩",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "spot_mask",
+        "params": {
+          "aspect": 1.0,
+          "jitter": 0.4
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "不规则"
+      }
+    },
+    {
+      "value": "elongated",
+      "label_cn": "长形",
+      "label_en": "elongated",
+      "description": "长条斑",
+      "program_hint": "各向异性遮罩",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "spot_mask",
+        "params": {
+          "aspect": 3.0,
+          "jitter": 0.1
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "沿轴拉长"
+      }
+    }
+  ]
+}

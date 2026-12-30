@@ -1,0 +1,506 @@
+{
+  "enum_id": "organ_code",
+  "version": "1.0",
+  "module": "meta",
+  "description": "器官 code 全表（§2.2 权威）。34 一级 + 13 果实细分 + 8 花序细分。",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §2.2",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "root",
+      "label_cn": "根",
+      "label_en": "root",
+      "description": "层级：根；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #1",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "rhizome",
+      "label_cn": "根茎",
+      "label_en": "rhizome",
+      "description": "层级：根；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #2",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "stem",
+      "label_cn": "茎",
+      "label_en": "stem",
+      "description": "层级：茎；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #3",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "branch",
+      "label_cn": "枝",
+      "label_en": "branch",
+      "description": "层级：茎；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #4",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "thorn",
+      "label_cn": "刺",
+      "label_en": "thorn",
+      "description": "层级：茎；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #5",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "tendril",
+      "label_cn": "卷须",
+      "label_en": "tendril",
+      "description": "层级：茎；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #6",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "bulb",
+      "label_cn": "鳞茎",
+      "label_en": "bulb",
+      "description": "层级：茎；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #7",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "corm",
+      "label_cn": "球茎",
+      "label_en": "corm",
+      "description": "层级：茎；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #8",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "tuber",
+      "label_cn": "块茎",
+      "label_en": "tuber",
+      "description": "层级：茎；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #9",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "leaf",
+      "label_cn": "叶（整叶，含叶柄）",
+      "label_en": "leaf",
+      "description": "层级：叶；建模级别：2D + 3D",
+      "program_hint": "§2.2.1 一级 code #10",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "lamina",
+      "label_cn": "叶片（叶身，不含叶柄）",
+      "label_en": "leaf blade",
+      "description": "层级：叶；建模级别：2D + 3D",
+      "program_hint": "§2.2.1 一级 code #11",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "petiole",
+      "label_cn": "叶柄",
+      "label_en": "petiole",
+      "description": "层级：叶；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #12",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "flower",
+      "label_cn": "花（整朵）",
+      "label_en": "flower",
+      "description": "层级：花；建模级别：装配体",
+      "program_hint": "§2.2.1 一级 code #13",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "petal",
+      "label_cn": "花瓣",
+      "label_en": "petal",
+      "description": "层级：花被；建模级别：2D + 3D",
+      "program_hint": "§2.2.1 一级 code #14",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "sepal",
+      "label_cn": "萼片",
+      "label_en": "sepal",
+      "description": "层级：花被；建模级别：2D + 3D",
+      "program_hint": "§2.2.1 一级 code #15",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "ligule",
+      "label_cn": "舌片",
+      "label_en": "ligule",
+      "description": "层级：花被；建模级别：2D + 3D",
+      "program_hint": "§2.2.1 一级 code #16",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "floret",
+      "label_cn": "小花",
+      "label_en": "floret",
+      "description": "层级：花被；建模级别：2D + 3D",
+      "program_hint": "§2.2.1 一级 code #17",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "tepal",
+      "label_cn": "被片",
+      "label_en": "tepal",
+      "description": "层级：花被；建模级别：2D + 3D",
+      "program_hint": "§2.2.1 一级 code #18",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "corolla_tube",
+      "label_cn": "花冠筒",
+      "label_en": "corolla tube",
+      "description": "层级：花被；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #19",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "bract",
+      "label_cn": "苞片",
+      "label_en": "bract",
+      "description": "层级：花；建模级别：2D + 3D",
+      "program_hint": "§2.2.1 一级 code #20",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "stamen",
+      "label_cn": "雄蕊（花丝 + 花药）",
+      "label_en": "stamen",
+      "description": "层级：雄蕊；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #21",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "filament",
+      "label_cn": "花丝",
+      "label_en": "filament",
+      "description": "层级：雄蕊；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #22",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "anther",
+      "label_cn": "花药",
+      "label_en": "anther",
+      "description": "层级：雄蕊；建模级别：3D + 2D",
+      "program_hint": "§2.2.1 一级 code #23",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "carpel",
+      "label_cn": "心皮",
+      "label_en": "carpel",
+      "description": "层级：雌蕊；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #24",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "ovary",
+      "label_cn": "子房",
+      "label_en": "ovary",
+      "description": "层级：雌蕊；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #25",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "style",
+      "label_cn": "花柱",
+      "label_en": "style",
+      "description": "层级：雌蕊；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #26",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "stigma",
+      "label_cn": "柱头",
+      "label_en": "stigma",
+      "description": "层级：雌蕊；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #27",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "receptacle",
+      "label_cn": "花托",
+      "label_en": "receptacle",
+      "description": "层级：花；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #28",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "pedicel",
+      "label_cn": "花梗",
+      "label_en": "pedicel",
+      "description": "层级：花；建模级别：3D",
+      "program_hint": "§2.2.1 一级 code #29",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit",
+      "label_cn": "果实（总称）",
+      "label_en": "fruit",
+      "description": "层级：果实；建模级别：3D + 2D",
+      "program_hint": "§2.2.1 一级 code #30",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "seed",
+      "label_cn": "种子",
+      "label_en": "seed",
+      "description": "层级：种子；建模级别：3D + 2D",
+      "program_hint": "§2.2.1 一级 code #31",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "inflorescence",
+      "label_cn": "花序",
+      "label_en": "inflorescence",
+      "description": "层级：花序；建模级别：装配体",
+      "program_hint": "§2.2.1 一级 code #32",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "whole_plant",
+      "label_cn": "整株",
+      "label_en": "whole plant",
+      "description": "层级：整株；建模级别：装配体",
+      "program_hint": "§2.2.1 一级 code #33",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "bud",
+      "label_cn": "花蕾",
+      "label_en": "bud",
+      "description": "层级：花；建模级别：3D + 2D",
+      "program_hint": "§2.2.1 一级 code #34",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_follicle",
+      "label_cn": "蓇葖果",
+      "label_en": "follicle",
+      "description": "果实细分：单果·开裂（F1）",
+      "program_hint": "§2.2.2 下级 code；与 fruit 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_capsule",
+      "label_cn": "蒴果",
+      "label_en": "capsule",
+      "description": "果实细分：单果·开裂（F2）",
+      "program_hint": "§2.2.2 下级 code；与 fruit 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_achene",
+      "label_cn": "瘦果",
+      "label_en": "achene",
+      "description": "果实细分：单果·闭果（F3）",
+      "program_hint": "§2.2.2 下级 code；与 fruit 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_nut",
+      "label_cn": "坚果",
+      "label_en": "nut",
+      "description": "果实细分：单果·闭果（F4）",
+      "program_hint": "§2.2.2 下级 code；与 fruit 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_drupe",
+      "label_cn": "核果",
+      "label_en": "drupe",
+      "description": "果实细分：单果·闭果（F5）",
+      "program_hint": "§2.2.2 下级 code；与 fruit 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_berry",
+      "label_cn": "浆果",
+      "label_en": "berry",
+      "description": "果实细分：单果·闭果（F6）",
+      "program_hint": "§2.2.2 下级 code；与 fruit 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_pepo",
+      "label_cn": "瓠果",
+      "label_en": "pepo",
+      "description": "果实细分：单果·闭果（F7）",
+      "program_hint": "§2.2.2 下级 code；与 fruit 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_samara",
+      "label_cn": "翅果",
+      "label_en": "samara",
+      "description": "果实细分：单果·闭果（F8）",
+      "program_hint": "§2.2.2 下级 code；与 fruit 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_schizocarp",
+      "label_cn": "裂果",
+      "label_en": "schizocarp",
+      "description": "果实细分：裂果（F9）",
+      "program_hint": "§2.2.2 下级 code；与 fruit 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_pome",
+      "label_cn": "梨果",
+      "label_en": "pome",
+      "description": "果实细分：假果（F10）",
+      "program_hint": "§2.2.2 下级 code；与 fruit 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_fig",
+      "label_cn": "隐花果",
+      "label_en": "fig",
+      "description": "果实细分：聚花果（F11）",
+      "program_hint": "§2.2.2 下级 code；与 fruit 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_aggregate",
+      "label_cn": "聚合果",
+      "label_en": "aggregate fruit",
+      "description": "果实细分：聚花果（F12）",
+      "program_hint": "§2.2.2 下级 code；与 fruit 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruit_multiple",
+      "label_cn": "复果",
+      "label_en": "multiple fruit",
+      "description": "果实细分：聚花果（F13）",
+      "program_hint": "§2.2.2 下级 code；与 fruit 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "inflorescence_raceme",
+      "label_cn": "总状花序",
+      "label_en": "raceme",
+      "description": "花序细分（I1）",
+      "program_hint": "§2.2.3 下级 code；与 inflorescence 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "inflorescence_spike",
+      "label_cn": "穗状花序",
+      "label_en": "spike",
+      "description": "花序细分（I2）",
+      "program_hint": "§2.2.3 下级 code；与 inflorescence 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "inflorescence_panicle",
+      "label_cn": "圆锥花序",
+      "label_en": "panicle",
+      "description": "花序细分（I3）",
+      "program_hint": "§2.2.3 下级 code；与 inflorescence 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "inflorescence_umbel",
+      "label_cn": "伞形花序",
+      "label_en": "umbel",
+      "description": "花序细分（I4）",
+      "program_hint": "§2.2.3 下级 code；与 inflorescence 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "inflorescence_capitulum",
+      "label_cn": "头状花序",
+      "label_en": "capitulum",
+      "description": "花序细分（I5）",
+      "program_hint": "§2.2.3 下级 code；与 inflorescence 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "inflorescence_cyme",
+      "label_cn": "聚伞花序",
+      "label_en": "cyme",
+      "description": "花序细分（I6）",
+      "program_hint": "§2.2.3 下级 code；与 inflorescence 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "inflorescence_verticillaster",
+      "label_cn": "轮伞花序",
+      "label_en": "verticillaster",
+      "description": "花序细分（I7）",
+      "program_hint": "§2.2.3 下级 code；与 inflorescence 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "inflorescence_thyrse",
+      "label_cn": "圆锥聚伞花序",
+      "label_en": "thyrse",
+      "description": "花序细分（I8）",
+      "program_hint": "§2.2.3 下级 code；与 inflorescence 共存（R-2）",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

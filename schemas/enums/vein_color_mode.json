@@ -1,0 +1,65 @@
+{
+  "enum_id": "vein_color_mode",
+  "version": "1.0",
+  "module": "venation",
+  "description": "脉线颜色模式",
+  "value_case": "lower_snake_case",
+  "authority": "petal v0.4 模块 C（§11.1 沿用，值不变）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "darker",
+      "label_cn": "深于瓣面",
+      "label_en": "darker",
+      "description": "脉线比主色深",
+      "program_hint": "HSL l 下调",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_color",
+        "params": {
+          "delta_l": -0.15
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "脉深于瓣面"
+      }
+    },
+    {
+      "value": "lighter",
+      "label_cn": "浅于瓣面",
+      "label_en": "lighter",
+      "description": "脉线比主色浅",
+      "program_hint": "HSL l 上调",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_color",
+        "params": {
+          "delta_l": 0.15
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "脉浅于瓣面"
+      }
+    },
+    {
+      "value": "same",
+      "label_cn": "同色仅凹凸",
+      "label_en": "same",
+      "description": "颜色一致仅靠凹凸表现",
+      "program_hint": "仅写 normal 不改 albedo",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "vein_color",
+        "params": {
+          "delta_l": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "同色，仅凹凸表现"
+      }
+    }
+  ]
+}

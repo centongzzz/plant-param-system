@@ -1,0 +1,58 @@
+{
+ "slug": "fragaria_ananassa",
+ "source": "user",
+ "url": null,
+ "file": "presets/_research/fragaria_ananassa_ref.png",
+ "standard_check": {
+  "whole_plant_in_situ": true,
+  "natural_posture": true,
+  "vegetative_and_reproductive_visible": true,
+  "scale_reference": true,
+  "side_view_readable": true,
+  "real_photo_not_ai": true,
+  "species_matched": true
+ },
+ "architecture": [
+  {
+   "trait": "无直立主干，基生叶丛外展铺地",
+   "keys": {
+    "leaf_arrangement": "basal",
+    "stem.branching_pattern": "none"
+   }
+  },
+  {
+   "trait": "三出复叶、叶柄长而外展拱垂、叶面水平至微垂",
+   "keys": {
+    "leaf.lamina_type": "trifoliate",
+    "leaf.petiole_length": "long"
+   }
+  },
+  {
+   "trait": "花葶多数(4-6)、与叶丛等高或略高",
+   "keys": {
+    "stem.count": ">1"
+   },
+   "engine_gap": "197#5 多茎丛生不生效"
+  },
+  {
+   "trait": "聚伞疏松、每序2-5朵、花柄分明",
+   "keys": {
+    "inflorescence.inflorescence_type": "cyme",
+    "inflorescence.flower_count": "2-5/ scape"
+   }
+  },
+  {
+   "trait": "花面向外上、角度多样",
+   "keys": {
+    "flower.head_orientation": "outward-up"
+   }
+  },
+  {
+   "trait": "横向展幅>>纵向高度",
+   "keys": {
+    "habit": "spreading"
+   }
+  }
+ ],
+ "note": "定性架构清单，数值仍来自志书；图不反推毫米数(docs/212 §14.6/§2.1)。多花葶与疏松聚伞为引擎架构缺口，标 engine_gap 不判数据错。"
+}

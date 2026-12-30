@@ -1,0 +1,33 @@
+{
+  "enum_id": "pollen_presence",
+  "version": "1.0",
+  "module": "flower",
+  "authority": "docs/01-organ-taxonomy.md §4.7 分类专有字段",
+  "description": "TF2 补录：docs/10-flower-parts.md §3 TODO A-* 收敛后入表。",
+  "values": [
+    {
+      "value": "absent",
+      "label_cn": "无花粉",
+      "label_en": "absent",
+      "program_hint": "见 docs/10-flower-parts.md 对应参数表的程序化实现列",
+      "default": false,
+      "description": "无花粉（不育花或单性花雄蕊退化）"
+    },
+    {
+      "value": "present",
+      "label_cn": "有花粉",
+      "label_en": "present",
+      "program_hint": "见 docs/10-flower-parts.md 对应参数表的程序化实现列",
+      "default": false,
+      "description": "有花粉（正常可育）"
+    },
+    {
+      "value": "sterile",
+      "label_cn": "不育",
+      "label_en": "sterile",
+      "program_hint": "见 docs/10-flower-parts.md 对应参数表的程序化实现列",
+      "default": false,
+      "description": "花粉不育（有花药但花粉败育）"
+    }
+  ]
+}

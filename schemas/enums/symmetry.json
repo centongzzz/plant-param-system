@@ -1,0 +1,68 @@
+{
+  "enum_id": "symmetry",
+  "version": "1.0",
+  "module": "geometry",
+  "description": "左右对称性（瓣片类）",
+  "value_case": "lower_snake_case",
+  "authority": "petal v0.4 模块 A（§11.1 沿用，值不变）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "symmetric",
+      "label_cn": "两侧对称",
+      "label_en": "symmetric",
+      "description": "左右镜像",
+      "program_hint": "左右样条共享镜像控制点",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "mirror": true,
+          "asym_scale": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "左右对称"
+      }
+    },
+    {
+      "value": "asymmetric",
+      "label_cn": "不对称",
+      "label_en": "asymmetric",
+      "description": "整体不对称",
+      "program_hint": "左右样条独立采样",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "mirror": false,
+          "asym_scale": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "左右不对称"
+      }
+    },
+    {
+      "value": "oblique_base",
+      "label_cn": "仅基部偏斜",
+      "label_en": "oblique_base",
+      "description": "仅基部偏斜",
+      "program_hint": "仅基部中线偏移",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "mirror": true,
+          "asym_scale": 0.5
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "仅基部偏斜"
+      }
+    }
+  ]
+}

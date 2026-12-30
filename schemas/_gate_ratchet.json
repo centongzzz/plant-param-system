@@ -1,0 +1,27 @@
+{
+  "_readme": "闸的收紧历史（棘轮）。每次判据收紧/收紧基线都在此留一条；**只增不减**（宽松化必须单独提交并说明理由）。",
+  "_policy": "1) baseline 类字段只允许下降；2) 判据带只允许收窄；3) 改本文件必须带 RATCHET: 提交标记；4) 违反任一 ⇒ gate_ratchet_audit 红。",
+  "history": [
+    {
+      "date": "2026-11-09",
+      "type": "baseline_init",
+      "what": "参数→门禁覆盖债基线初始化（179）",
+      "why": "docs/170 审计 + docs/171 修复；R2 起效，债只能减不能增",
+      "by": "lead"
+    },
+    {
+      "date": "2026-11-21",
+      "type": "gate_addition",
+      "what": "骨架整形族 6 开关 + 3 档案键登记进 INV-13（crown_profile / limb_droop_deg / length_peak_u 及 limb_len_ratio / scaffold_band / apex_* / tilt_taper 区间）",
+      "why": "docs/30 骨架整形族章节 + docs/193 非低模杠杆说明；绑定参数三件套（引擎落点 / 门禁可判 / 数据层默认）",
+      "by": "lead"
+    },
+    {
+      "date": "2026-11-24",
+      "type": "sentinel_extension",
+      "what": "INV-10 为 stem.twig_sides / axial_spacing_mm 放行哨兵 -1（自适应密度，docs/193 §2.11）；-2 及以下、twig_sides 1~2 仍判失败，新增三条自检",
+      "why": "茎密度改为按几何投影误差逐枝反算，四键需要「自动」取值；这是新增合法哨兵，不是放宽既有判据带",
+      "by": "lead"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+ "sci": "Mangifera indica",
+ "cn": "芒果",
+ "family": "Anacardiaceae",
+ "wiring_audit": [],
+ "card_contract_version": 2,
+ "life_form": "tree",
+ "leaf_arrangement": "alternate",
+ "leaves_per_node": 1,
+ "inflorescence": "panicle，顶生（light yellow with prominent red tree-shaped pattern adaxially）",
+ "ranges": {
+  "plant_height_mm": [
+   10000.0,
+   20000.0
+  ],
+  "leaf_length_mm": [
+   120.0,
+   300.0
+  ],
+  "leaf_width_mm": [
+   35.0,
+   65.0
+  ],
+  "leaf_lw_ratio": [
+   1.85,
+   8.57
+  ],
+  "petiole_mm": [
+   20.0,
+   60.0
+  ],
+  "internode_mm": [
+   53.8,
+   138.5
+  ],
+  "flower_length_mm": [
+   3.5,
+   4.0
+  ],
+  "flowers_per_inflorescence": [
+   200,
+   750
+  ],
+  "flower_hue_deg": [
+   45,
+   62
+  ]
+ },
+ "organs": {
+  "pedicel_length_mm": 2.25,
+  "filament_length_mm": 1.88,
+  "anther_length_mm": 0.62,
+  "style_length_mm": 2.5,
+  "ovary_length_mm": 1.5,
+  "ovary_width_mm": 1.5,
+  "stamens": 5,
+  "carpels": 1,
+  "sepals": 5,
+  "tepals": 5
+ },
+ "flower_density_per_m": 300,
+ "sources": [
+  "http://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200012696：id=\"lblTaxonDesc\"> 1. Mangifera indica Linnaeus, Sp. Pl. 1: 200. 1753. 杧果 mang guo Mangifera austroyunnanensis Hu. Trees, 10-20 m tall; branchlets brown, glabrous. Petiole 2-6 cm, grooved apically, inflated basally; leaf blade oblong to oblong-lanceolate, 12-30 × 3.5-6.5 cm, leathery, deep green adaxially, light green abaxially, glabrous on both sides, base cuneate to obtuse, margin entire, undulate, apex acute to long acuminate, lateral veins 20-25 pairs, midrib prominent on both sides, reticulate venation obscure. Inflorescence paniculate, terminal, 20-35 cm, glabrous to tomentose-pilose; bracts ca. 1.5 mm, lanceolate pubescent. Pedicels 1.5-3 mm, articulate. Sepals ovate-lanceolate, 2.5-3 × ca. 1.5 mm, glabrous to pubescent, acuminate. Petals light yellow with prominent red tree-shaped pattern adaxially, oblong or oblong-lanceolate, 3.5-4 × ca. 1.5 mm, glabrous, recurved at anthesis. Fertile stamen 1, ca. 2.5 mm, with ovate anther; staminodes 4, 0.7-1 mm. Disk inflated, fleshy, 5-lobed. Ovary oblique, ovate, ca. 1.5 mm in diam. at anthesis; style ca. 2.5 mm, eccentric. Drupe oblong to subreniform, greenish yellow to red, 5-10 × 3-4.5 cm; fleshy mesocarp bright yellow; endocarp ± compressed. Fl. Mar-Apr, fr. May-Jul. Cultivated; 200-1400 m. S Fujian, Guangdong, Guangxi, Taiwan, S Yunnan [native to continental SE Asia; cultivated in tropical regions worldwide]. This species is"
+ ],
+ "notes": "权威页单一来源：http://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200012696（Flora of China 英文种页，句式固定 ⇒ 由 tools/flora_extract.py 机械抽取，tools/flora_card.py 组装）。\n工程派生（公式可复核）：\n- - 叶序：科级 traits（Anacardiaceae）alternate ⇒ 互生 1 叶/节\n- 基径：H/D = 25–35（常绿大乔木实测区间，志书不给胸径）；base = H / 30 ⇒ base = H/30 → [555.6, 777.8]\n- 梢径：梢径 = 干径 × 0.35–0.5（实测区间）；tip = base × 0.4\n- 每序朵数：花序长 ÷ 每小枝节距(3–5mm) × 每小枝 4–15 朵；n = len/4mm × 10 ⇒ [200, 750]\n- 全株花数密度：花序密度 250–350 朵/m（盛花期实测）；density = 300\n- 节间：引擎不变量 A-08-3「叶总长 ≤ 节间×2.6」⇒ 节间 ≥ (叶长+叶柄)/2.6 ⇒ [53.8, 138.5] mm（构造上即满足夹叶约束）\n- 长宽比：叶长/叶宽区间算出 [1.85, 8.57]\n- 雄蕊：整枚 2.5 mm（权威页）⇒ 丝 1.875 + 花药 0.625（花药占 1/4）\n\n",
+ "value_sources": {
+  "plant_height_mm": 0,
+  "leaf_length_mm": 0,
+  "leaf_width_mm": 0,
+  "leaf_lw_ratio": 0,
+  "petiole_mm": 0,
+  "internode_mm": 0,
+  "flower_length_mm": 0,
+  "flowers_per_inflorescence": 0,
+  "flower_hue_deg": 0,
+  "pedicel_length_mm": 0,
+  "filament_length_mm": 0,
+  "anther_length_mm": 0,
+  "style_length_mm": 0,
+  "ovary_length_mm": 0,
+  "ovary_width_mm": 0,
+  "stamens": 0,
+  "carpels": 0,
+  "sepals": 0,
+  "tepals": 0
+ },
+ "_extraction": {
+  "values": {
+   "plant_height_mm": [
+    10000.0,
+    20000.0
+   ],
+   "petiole_mm": [
+    20.0,
+    60.0
+   ],
+   "leaf_length_mm": [
+    120.0,
+    300.0
+   ],
+   "leaf_width_mm": [
+    35.0,
+    65.0
+   ],
+   "leaf_shape": "oblong",
+   "leaf_base": "cuneate",
+   "leaf_margin": "entire",
+   "leaf_apex": "acuminate",
+   "secondary_vein_count": [
+    20,
+    25
+   ],
+   "venation": "pinnate",
+   "inflorescence_type": "panicle",
+   "inflorescence_pos": "terminal",
+   "inflorescence_len_mm": [
+    200.0,
+    350.0
+   ],
+   "flower_color": "light yellow with prominent red tree-shaped pattern adaxially",
+   "flower_hue_deg": [
+    45,
+    62
+   ],
+   "flower_length_mm": [
+    3.5,
+    4.0
+   ],
+   "flower_width_mm": [
+    1.5,
+    1.5
+   ],
+   "sepal_length_mm": [
+    2.5,
+    3.0
+   ],
+   "stamen_count": 5,
+   "pedicel_length_mm": [
+    1.5,
+    3.0
+   ],
+   "stamen_length_mm": 2.5,
+   "style_length_mm": 2.5,
+   "ovary_diameter_mm": 1.5,
+   "ovary_position": "superior",
+   "carpel_count": 1,
+   "fruit_type": "drupe",
+   "fruit_size_mm": [
+    50.0,
+    100.0
+   ],
+   "flowering_period": "Mar-Apr",
+   "distribution": {
+    "alt_m": [
+     200,
+     1400
+    ],
+    "region": "S Fujian, Guangdong, Guangxi, Taiwan, S Yunnan"
+   },
+   "leaf_arrangement": "alternate",
+   "leaves_per_node": 1,
+   "life_form": "tree",
+   "base_diameter_mm": [
+    555.6,
+    777.8
+   ],
+   "tip_diameter_mm": [
+    194.5,
+    388.9
+   ],
+   "flowers_per_inflorescence": [
+    200,
+    750
+   ],
+   "flower_density_per_m": 300,
+   "internode_mm": [
+    53.8,
+    138.5
+   ],
+   "leaf_internode_mm": [
+    53.8,
+    138.5
+   ],
+   "leaf_lw_ratio": [
+    1.85,
+    8.57
+   ]
+  },
+  "numbers": {
+   "life_form_zh": "乔木",
+   "leaf_lw_ratio": [
+    1.85,
+    8.57
+   ],
+   "fertile_stamens": 1,
+   "staminodes": 4
+  },
+  "evidence": {
+   "plant_height_mm": "Trees, 10-20 m tall",
+   "petiole_mm": "Petiole 2-6 cm",
+   "leaf_length_mm": "leaf blade oblong to oblong-lanceolate, 12-30 × 3.5-6.5 cm, leathery, deep green adaxially, light green abaxially, glabrous on both sides, base cuneate to obtuse, margin entire, un",
+   "leaf_width_mm": "leaf blade oblong to oblong-lanceolate, 12-30 × 3.5-6.5 cm, leathery, deep green adaxially, light green abaxially, glabrous on both sides, base cuneate to obtuse, margin entire, un",
+   "leaf_shape": "oblong to oblong-lanceolate",
+   "leaf_base": "base cuneate to obtuse",
+   "leaf_margin": "margin entire, undulate",
+   "leaf_apex": "apex acute to long acuminate",
+   "secondary_vein_count": "lateral veins 20-25 pairs",
+   "venation": "lateral veins 20-25 pairs",
+   "inflorescence_type": "Inflorescence paniculate, terminal, 20-35 cm",
+   "inflorescence_pos": "Inflorescence paniculate, terminal, 20-35 cm",
+   "inflorescence_len_mm": "Inflorescence paniculate, terminal, 20-35 cm",
+   "flower_color": "Petals light yellow with prominent red tree-shaped pattern adaxially, oblong or oblong-lanceolate, 3.5-4 × ca. 1.5 mm",
+   "flower_hue_deg": "Petals light yellow with prominent red tree-shaped pattern adaxially, oblong or oblong-lanceolate, 3.5-4 × ca. 1.5 mm",
+   "flower_length_mm": "Petals light yellow with prominent red tree-shaped pattern adaxially, oblong or oblong-lanceolate, 3.5-4 × ca. 1.5 mm",
+   "flower_width_mm": "Petals light yellow with prominent red tree-shaped pattern adaxially, oblong or oblong-lanceolate, 3.5-4 × ca. 1.5 mm",
+   "sepal_length_mm": "Sepals ovate-lanceolate, 2.5-3 × ca. 1.5 mm",
+   "stamen_count": "Fertile stamen 1",
+   "pedicel_length_mm": "Pedicels 1.5-3 mm",
+   "stamen_length_mm": "Fertile stamen 1, ca. 2.5 mm",
+   "style_length_mm": "style ca. 2.5 mm",
+   "ovary_diameter_mm": "Ovary oblique, ovate, ca. 1.5 mm in diam",
+   "ovary_position": "Ovary oblique",
+   "carpel_count": "Ovary oblique",
+   "fruit_type": "Drupe oblong to subreniform, greenish yellow to red, 5-10 × 3-4.5 cm",
+   "fruit_size_mm": "Drupe oblong to subreniform, greenish yellow to red, 5-10 × 3-4.5 cm",
+   "flowering_period": "Fl. Mar-Apr",
+   "distribution": "200-1400 m. S Fujian, Guangdong, Guangxi, Taiwan, S Yunnan ["
+  }
+ },
+ "_gaps": [],
+ "modeling_object": {
+  "form": "cultivated",
+  "plant_height_mm": [
+   4000.0,
+   8000.0
+  ],
+  "note": "权威页给的是自然/野生株高 [10000.0, 20000.0] mm；**建模对象**取 [4000.0, 8000.0] mm（agent 唯一的建模判断：模型要的是栽培/整形后的树）"
+ }
+}

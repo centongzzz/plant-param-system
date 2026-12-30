@@ -1,0 +1,42 @@
+{
+  "trait": "spur_whip",
+  "organ": "stem",
+  "source": "docs/171 §2.5；docs/183 A7",
+  "_comment": "短枝/细长枝：成熟度 m 决定是否开短枝；细长枝比透传。",
+  "inputs": {
+    "m": {
+      "type": "number"
+    },
+    "whip_ratio": {
+      "type": "number"
+    },
+    "spur_switch_m": {
+      "type": "number",
+      "default": 0.7
+    },
+    "spur_level_high": {
+      "type": "int",
+      "default": 3
+    }
+  },
+  "outputs": {
+    "stem.spur_level": {
+      "rule": "spur_level"
+    },
+    "stem.whip_ratio": {
+      "from": "whip_ratio"
+    }
+  },
+  "rules": {
+    "spur_level": {
+      "input": "m",
+      "step": [
+        [
+          0.7,
+          "@spur_level_high"
+        ]
+      ],
+      "default": 0
+    }
+  }
+}

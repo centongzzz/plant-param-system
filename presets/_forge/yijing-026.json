@@ -1,0 +1,52 @@
+{
+  "batch": "yijing-026",
+  "creatures": [
+    {
+      "slug": "fenyun_guan",
+      "name_cn": "粉云冠树",
+      "recipe": "rosaceae_tree",
+      "life_form": "tree",
+      "seed": 20261202,
+      "concept": "直立圆头小乔木，繁花密被冠面如一片压在绿顶上的粉云；小叶椭圆、薄而亮绿透光。全株压到最低模块面，辨识度靠饱满圆冠、花量和叶的通透感，不靠细模细节。",
+      "signature_intent": "直：主干直立几乎不弯 / 圆：冠头饱满圆润 / 密：花铺满整冠面 / 透：叶薄透光、亮绿不发闷 / 低：花叶都走最简低模",
+      "signature": {
+        "stem.ref_length_mm": 2600.0,
+        "stem.crown_form": "rounded",
+        "stem.branch_order": 4,
+        "stem.length_taper": 0.6,
+        "stem.curvature": 0.006,
+        "stem.up_bias": 0.4,
+        "flower.petal_cup_deg": 18.0,
+        "flower.length_mm": 22.0,
+        "flower.petal_count": 6,
+        "flower.whorls": 2,
+        "flower.opening_angle_deg": 75.0,
+        "flower.base_color_hsl": "328,0.72,0.70",
+        "flower.pigment_pattern": "throat_distinct",
+        "leaf.outline_shape": "elliptic",
+        "leaf.length_width_ratio": 1.8,
+        "leaf.margin_type": "crenate",
+        "leaf.apex": "acute",
+        "inflorescence.flower_count": 7,
+        "inflorescence.spread_deg": 78.0,
+        "inflorescence.axis_length_mm": 48.5,
+        "flower_density": 18.0,
+        "leaf.count": 1
+      },
+      "overrides": {
+        "flower_mode": "both",
+        "leaves_mode": "on",
+        "flower_workflow": "blade",
+        "flower_scale": 1.5,
+        "stem.habit": "erect",
+        "leaf.leaf_mode": "blade",
+        "leaf.translucency": 0.62,
+        "leaf.sss_strength": 0.5,
+        "leaf.base_hue": 132,
+        "leaf.base_saturation": 0.68,
+        "leaf.base_lightness": 0.42
+      },
+      "notes": "花多靠 flower_density 18 + 每序 7 朵 + 花顶腋双生；叶通透靠高 translucency/sss + 亮绿中高明度；最低模：花 lowpoly 盘、叶 blade grid12（12 三角）。冠形 rounded 撑起辨识轮廓。"
+    }
+  ]
+}

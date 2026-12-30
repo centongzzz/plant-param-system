@@ -1,0 +1,115 @@
+{
+  "enum_id": "axis_shape",
+  "version": "1.0",
+  "module": "geometry",
+  "description": "花序**中心体**形态（花序轴本体；总状/圆锥/伞形等花序的柱体）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/136-axis-shape.md",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "tube",
+      "label_cn": "圆柱",
+      "label_en": "tube",
+      "description": "等半径的圆柱体（多数总状花序的轴）",
+      "program_hint": "",
+      "default": true,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "axis_profile",
+        "params": {
+          "taper_exp": 0.0,
+          "cap_frac": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/136-axis-shape.md",
+        "note": "等半径"
+      }
+    },
+    {
+      "value": "capsule",
+      "label_cn": "胶囊",
+      "label_en": "capsule",
+      "description": "两端半球帽的胶囊体（风信子/郁金香的肉质花序轴）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "axis_profile",
+        "params": {
+          "taper_exp": 0.0,
+          "cap_frac": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/136-axis-shape.md",
+        "note": "帽高 = 半径"
+      }
+    },
+    {
+      "value": "cone",
+      "label_cn": "锥体",
+      "label_en": "cone",
+      "description": "向上收成尖的锥体（穗状花序的渐细轴）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "axis_profile",
+        "params": {
+          "taper_exp": 1.2,
+          "cap_frac": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/136-axis-shape.md",
+        "note": "r ∝ (1-t)^1.2"
+      }
+    },
+    {
+      "value": "spindle",
+      "label_cn": "纺锤",
+      "label_en": "spindle",
+      "description": "中间鼓、两端收的纺锤体（毛茛/铁线莲的果序轴）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "axis_profile",
+        "params": {
+          "taper_exp": 0.6,
+          "cap_frac": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/136-axis-shape.md",
+        "note": "r ∝ sin(πt)^0.6"
+      }
+    },
+    {
+      "value": "sphere",
+      "label_cn": "球体",
+      "label_en": "sphere",
+      "description": "球形中心体（头状花序的花托）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "axis_profile",
+        "params": {
+          "taper_exp": 0.5,
+          "cap_frac": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/136-axis-shape.md",
+        "note": "r ∝ sin(πt)^0.5"
+      }
+    },
+    {
+      "value": "none",
+      "label_cn": "无中心体",
+      "label_en": "none",
+      "description": "只保留小花，不建花序轴体（禾草穗等）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

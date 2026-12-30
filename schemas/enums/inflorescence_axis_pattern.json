@@ -1,0 +1,56 @@
+{
+  "enum_id": "inflorescence_axis_pattern",
+  "version": "1.0",
+  "module": "inflorescence",
+  "description": "花序轴排布模式（§3.7）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "spiral",
+      "label_cn": "螺旋",
+      "label_en": "spiral",
+      "description": "单元按黄金角螺旋排布",
+      "program_hint": "花序轴上的单元排布",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "whorled",
+      "label_cn": "轮生",
+      "label_en": "whorled",
+      "description": "单元轮生排布",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "alternate",
+      "label_cn": "互生",
+      "label_en": "alternate",
+      "description": "单元互生排布",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "opposite",
+      "label_cn": "对生",
+      "label_en": "opposite",
+      "description": "单元对生排布",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "distichous",
+      "label_cn": "二列",
+      "label_en": "distichous",
+      "description": "单元排成两列",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

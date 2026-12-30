@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "_comment": "T-11 偏差归因映射表：越界项 → 责任参数 + 反解方向。增删映射改本表，不改 diagnose.py。scale: proportional 同比例 / inverse_ratio 反比(长宽比) / count 只给方向不反解连续值 / composite 组合。",
+  "items": {
+    "plant_height_mm": {
+      "label": "株高",
+      "scale": "proportional",
+      "params": [
+        {
+          "key": "stem.ref_length_mm",
+          "role": "主尺度",
+          "dir": "实测偏低→增大 ref；偏高→减小 ref"
+        },
+        {
+          "key": "stem.axis_length",
+          "role": "轴向系数",
+          "dir": "轴向系数（无量纲），仅提示方向，不参与闭式反解",
+          "solvable": false
+        }
+      ]
+    },
+    "leaf_length_mm": {
+      "label": "叶长",
+      "scale": "proportional",
+      "params": [
+        {
+          "key": "leaf.ref_length_mm",
+          "role": "叶主尺度",
+          "dir": "同比例"
+        }
+      ]
+    },
+    "leaf_width_mm": {
+      "label": "叶宽",
+      "scale": "inverse_ratio",
+      "params": [
+        {
+          "key": "leaf.length_width_ratio",
+          "role": "长宽比",
+          "dir": "偏宽→增大 lwr；偏窄→减小 lwr"
+        }
+      ]
+    },
+    "leaf_lw_ratio": {
+      "label": "叶长宽比",
+      "scale": "proportional",
+      "params": [
+        {
+          "key": "leaf.length_width_ratio",
+          "role": "长宽比",
+          "dir": "同比例"
+        }
+      ]
+    },
+    "internode_mm": {
+      "label": "节间长",
+      "scale": "proportional",
+      "params": [
+        {
+          "key": "stem.internode_length",
+          "role": "节间归一长",
+          "dir": "同比例"
+        }
+      ]
+    },
+    "leaf_internode_mm": {
+      "label": "叶间距",
+      "scale": "count",
+      "params": [
+        {
+          "key": "leaf.internode_count",
+          "role": "叶站数",
+          "dir": "间距偏大→增站数；偏小→减站数"
+        }
+      ]
+    },
+    "flower_length_mm": {
+      "label": "花长",
+      "scale": "proportional",
+      "params": [
+        {
+          "key": "flower.length_mm",
+          "role": "花主尺度",
+          "dir": "同比例"
+        }
+      ]
+    },
+    "flowers_per_inflorescence": {
+      "label": "每花序花数",
+      "scale": "count",
+      "params": [
+        {
+          "key": "inflorescence.flower_count",
+          "role": "每序花数",
+          "dir": "偏少→增大 count"
+        },
+        {
+          "key": "flower_density",
+          "role": "花密度",
+          "dir": "偏少→增大密度"
+        }
+      ]
+    },
+    "leaf_density_per_m": {
+      "label": "叶密度",
+      "scale": "count",
+      "params": [
+        {
+          "key": "leaf.internode_count",
+          "role": "叶站数",
+          "dir": "偏疏→增站数；偏密→减站数"
+        },
+        {
+          "key": "leaf.count",
+          "role": "每节叶数",
+          "dir": "偏疏→增大 count"
+        }
+      ]
+    },
+    "crown_height_ratio": {
+      "label": "冠高比",
+      "scale": "composite",
+      "params": [
+        {
+          "key": "branch.scale",
+          "role": "冠幅缩放",
+          "dir": "调参序 scale → tilt → count"
+        },
+        {
+          "key": "stem.tilt_deg",
+          "role": "分枝倾角",
+          "dir": "辅调"
+        },
+        {
+          "key": "branch.count",
+          "role": "分枝数",
+          "dir": "末调"
+        }
+      ]
+    }
+  }
+}

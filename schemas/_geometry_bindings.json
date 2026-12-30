@@ -1,0 +1,1701 @@
+{
+  "_readme": "几何元语言 ↔ 实现 ↔ 预期 的对应表（仅覆盖 param3d_check 已注册的 123 个档案字段；684 全量另议）。",
+  "_howto": "kind: geometry=应影响网格 / texture=只影响贴图 / expression=表达方式 / assembly=装配位置（单器官探针测不出，需整株探针）；expected_3d 与 param3d 实测 alive3d 不一致即「预期违背」，是待查清单。",
+  "version": "1.0",
+  "generated_at": "2026-11-09",
+  "source": "engine/qa/param3d_result.json（123 字段）",
+  "bindings": {
+    "geometry.length_width_ratio": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/geom/primitives.py:329",
+        "engine/morph/sources.py:284"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "number",
+      "current": 1.02
+    },
+    "geometry.outline_shape": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/geom/primitives.py:324",
+        "engine/leaf/lamina.py:717"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "string",
+      "current": "obovate"
+    },
+    "geometry.widest_point": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/geom/primitives.py:73",
+        "engine/morph/sources.py:283"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "number",
+      "current": 0.6
+    },
+    "geometry.apex": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/geom/primitives.py:202",
+        "engine/geom/algo_registry.py:10"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "string",
+      "current": "obtuse"
+    },
+    "geometry.base": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/geom/primitives.py:326",
+        "engine/morph/sources.py:49"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "string",
+      "current": "attenuate"
+    },
+    "geometry.symmetry": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "paired",
+      "impl": [
+        "engine/geom/primitives.py:162",
+        "engine/geom/primitives.py:308"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "string",
+      "current": "symmetric",
+      "verdict": "已修复（成对探针）",
+      "verdict_category": "organ_scope",
+      "note": "对称性只是包络族开关；实际不对称量由 asymmetry_amount 提供 ⇒ 成对参数",
+      "co_perturb": "geometry.asymmetry_amount",
+      "level": "L2",
+      "evidence": "成对扰动 asymmetric+0.4 ⇒ 顶点位移 0.3247 mm（单改 symmetry 无效：symmetric 包络本身无不对称量）"
+    },
+    "geometry.symmetry_axis_x": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/tex/mask.py:124",
+        "engine/qa/param_coverage_check.py:30"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "number",
+      "current": null
+    },
+    "geometry.base_asymmetry_deg": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/extras.py:41",
+        "engine/qa/param_coverage_check.py:30"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null,
+      "verdict": "已修正分类",
+      "note": "不对称若将来做 3D 轮廓，须在 engine/leaf/lamina.py::_outline 接"
+    },
+    "geometry.asymmetry_amount": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "paired",
+      "impl": [
+        "engine/geom/primitives.py:162"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": 0.0,
+      "verdict": "已修复（成对探针）",
+      "co_perturb": "geometry.symmetry",
+      "level": "L2"
+    },
+    "geometry.face": {
+      "kind": "expression",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/geom/lamina.py:199"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "string",
+      "current": "adaxial"
+    },
+    "geometry.uv_mode": {
+      "kind": "expression",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/geom/lamina.py:223"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "string",
+      "current": "full"
+    },
+    "geometry.orientation": {
+      "kind": "expression",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/geom/lamina.py:221"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "string",
+      "current": "apex_up"
+    },
+    "margin.margin_type": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/leaf/params.py:75",
+        "engine/leaf/lamina.py:1089"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "string",
+      "current": "crisped"
+    },
+    "margin.margin_depth": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/leaf/params.py:82"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "number",
+      "current": 0.045
+    },
+    "margin.margin_frequency": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/tex/mask.py:140",
+        "engine/tex/compose.py:58"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "number",
+      "current": 13.0
+    },
+    "margin.margin_curl_angle_deg": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/morph/sources.py:328"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": null,
+      "verdict": "已修复（生产内核通道）",
+      "co_perturb": null,
+      "evidence": "顶点最大位移 0.36 mm",
+      "level": "L2",
+      "channel": "engine/morph/build.py::build_petal_mesh"
+    },
+    "margin.margin_irregularity": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/tex/mask.py:141",
+        "engine/tex/compose.py:59"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "number",
+      "current": 0.4
+    },
+    "margin.seed": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/mask.py:157",
+        "engine/tex/extras.py:136"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "integer",
+      "current": null,
+      "verdict": "已修正分类",
+      "note": "随机种子只驱动 2D 边缘噪声"
+    },
+    "venation.venation": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:91",
+        "engine/morph/sources.py:272"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "string",
+      "current": "actinodromous"
+    },
+    "venation.midrib_count": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/vein.py:65",
+        "engine/qa/param_coverage_check.py:42"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "integer",
+      "current": 1,
+      "verdict": "已修正分类",
+      "note": "脉序是贴图语义；中脉 3D 隆起需另立参数（当前无）"
+    },
+    "venation.secondary_vein_angle_deg": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/vein.py:75",
+        "engine/qa/param_coverage_check.py:42"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": 45.0,
+      "verdict": "已修正分类",
+      "note": "脉序是贴图语义；中脉 3D 隆起需另立参数（当前无）"
+    },
+    "venation.secondary_vein_density": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/vein.py:66",
+        "engine/tex/extras.py:263"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": 0.4,
+      "verdict": "已修正分类",
+      "note": "脉序是贴图语义；中脉 3D 隆起需另立参数（当前无）"
+    },
+    "venation.secondary_vein_count": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/extras.py:261",
+        "engine/qa/param_coverage_check.py:43"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "integer",
+      "current": null,
+      "verdict": "已修正分类",
+      "note": "脉序是贴图语义；中脉 3D 隆起需另立参数（当前无）"
+    },
+    "venation.vein_color_mode": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/compose.py:80",
+        "engine/qa/param_coverage_check.py:43"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "string",
+      "current": "darker",
+      "verdict": "已修正分类",
+      "note": "脉序是贴图语义；中脉 3D 隆起需另立参数（当前无）"
+    },
+    "venation.vein_width": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/tex/vein.py:61",
+        "engine/qa/param_coverage_check.py:43"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "number",
+      "current": 0.007
+    },
+    "venation.vein_opacity": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/compose.py:78",
+        "engine/qa/param_coverage_check.py:43"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 0.92,
+      "verdict": "已修正分类",
+      "note": "脉序是贴图语义；中脉 3D 隆起需另立参数（当前无）"
+    },
+    "venation.vein_bump_strength": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:153"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "number",
+      "current": 0.55
+    },
+    "venation.vein_branching": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/tex/vein.py:67",
+        "engine/qa/param_coverage_check.py:44"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "boolean",
+      "current": true
+    },
+    "venation.vein_branch_count": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/morph/sources.py:346"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "integer",
+      "current": 3
+    },
+    "venation.reticulation_density": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/morph/sources.py:347"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 0.1,
+      "verdict": "待查",
+      "verdict_category": "reclassify",
+      "note": "只喂贴图 vein_density（engine/tex/vein.py:241）⇒ kind 应为 texture"
+    },
+    "venation.areoles_present": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/extras.py:268",
+        "engine/qa/param_coverage_check.py:45"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "boolean",
+      "current": false,
+      "verdict": "已修正分类",
+      "note": "脉序是贴图语义；中脉 3D 隆起需另立参数（当前无）"
+    },
+    "venation.vein_count_multiplier": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/morph/sources.py:345"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "number",
+      "current": 1.4
+    },
+    "venation.vein_fade_mode": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/tex/vein.py:72",
+        "engine/qa/param_coverage_check.py:67"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "string",
+      "current": "none"
+    },
+    "venation.vein_fade_exponent": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/vein.py:73",
+        "engine/qa/param_coverage_check.py:67"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": 1.2,
+      "verdict": "已修正分类",
+      "note": "脉序是贴图语义；中脉 3D 隆起需另立参数（当前无）"
+    },
+    "venation.vein_edge_fade": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/tex/vein.py:74",
+        "engine/qa/param_coverage_check.py:67"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "number",
+      "current": 0.25
+    },
+    "venation.vein_angle_jitter": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/tex/vein.py:70",
+        "engine/qa/param_coverage_check.py:68"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "number",
+      "current": 0.1
+    },
+    "venation.vein_intensity_jitter": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/tex/vein.py:71",
+        "engine/qa/param_coverage_check.py:68"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "number",
+      "current": 0.2
+    },
+    "venation.vein_curvature": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/tex/vein.py:69",
+        "engine/qa/param_coverage_check.py:68"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "number",
+      "current": 0.4
+    },
+    "venation.vein_contrast": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/compose.py:89"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 0.3,
+      "verdict": "已修正分类",
+      "note": "脉序是贴图语义；中脉 3D 隆起需另立参数（当前无）"
+    },
+    "venation.vein_follows_outline": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/vein.py:128"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": 1.0,
+      "verdict": "已修正分类",
+      "note": "脉序是贴图语义；中脉 3D 隆起需另立参数（当前无）"
+    },
+    "surface.epidermal_cell": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/leaf/lamina.py:1682"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "string",
+      "current": "flat_striated"
+    },
+    "surface.surface_quality": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/leaf/lamina.py:1718"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "string",
+      "current": "thin_membranous"
+    },
+    "surface.micro_noise_frequency": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/micro.py:86",
+        "engine/qa/param_coverage_check.py:51"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 38.0
+    },
+    "surface.micro_noise_amplitude": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/micro.py:87",
+        "engine/qa/param_coverage_check.py:51"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 0.22
+    },
+    "surface.striation_direction": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/micro.py:94",
+        "engine/qa/param_coverage_check.py:51"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "string",
+      "current": "radiate"
+    },
+    "surface.trichome_density": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/extras.py:321",
+        "engine/qa/param_coverage_check.py:52"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 0.0
+    },
+    "surface.trichome_length": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/extras.py:325",
+        "engine/qa/param_coverage_check.py:52"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null
+    },
+    "surface.sheen_distribution": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/morph/sources.py:127"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "string",
+      "current": "base"
+    },
+    "surface.trichome_type": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/leaf/lamina.py:1634"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "string",
+      "current": "none"
+    },
+    "surface.abaxial_difference": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null
+    },
+    "surface.micro_octaves": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/micro.py:88",
+        "engine/qa/param_coverage_check.py:54"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "integer",
+      "current": 4
+    },
+    "surface.micro_lacunarity": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/micro.py:89",
+        "engine/qa/param_coverage_check.py:54"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": 2.0
+    },
+    "surface.micro_gain": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/micro.py:90",
+        "engine/qa/param_coverage_check.py:54"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": 0.55
+    },
+    "surface.bump_scale": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/micro.py:91",
+        "engine/qa/param_coverage_check.py:54"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 6.0
+    },
+    "color.gradient_axis": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/color.py:141",
+        "engine/qa/param_coverage_check.py:35"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "string",
+      "current": "base_to_apex"
+    },
+    "color.gradient_strength": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/color.py:142",
+        "engine/qa/param_coverage_check.py:35"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 1.0
+    },
+    "color.mottle_scale_mix": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/color.py:196",
+        "engine/qa/param_coverage_check.py:63"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "string",
+      "current": "large_dominant"
+    },
+    "color.hue_shift_range_deg": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/color.py:202",
+        "engine/qa/param_coverage_check.py:63"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 1.5
+    },
+    "color.pigment_gradient_mode": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/morph/sources.py:376"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "string",
+      "current": "base_heavy"
+    },
+    "color.pigment_gradient_falloff": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/color.py:206",
+        "engine/qa/param_coverage_check.py:64"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 1.8
+    },
+    "color.pigment_darken_amount": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/morph/sources.py:386"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 0.1
+    },
+    "color.pigment_saturate_amount": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/color.py:208",
+        "engine/qa/param_coverage_check.py:64"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 0.12
+    },
+    "color.saturation_noise_gain": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/color.py:201",
+        "engine/qa/param_coverage_check.py:65"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 0.8
+    },
+    "color.lightness_noise_gain": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/color.py:200",
+        "engine/qa/param_coverage_check.py:65"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 1.0
+    },
+    "pattern.pattern_type": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/pattern.py:26",
+        "engine/qa/param_coverage_check.py:47"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "string",
+      "current": "none"
+    },
+    "pattern.pattern_position": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/pattern.py:37",
+        "engine/qa/param_coverage_check.py:47"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "string",
+      "current": "base"
+    },
+    "pattern.spot_count": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/pattern.py:40",
+        "engine/qa/param_coverage_check.py:47"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "integer",
+      "current": 0
+    },
+    "pattern.spot_shape": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/extras.py:285",
+        "engine/qa/param_coverage_check.py:47"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "string",
+      "current": "round"
+    },
+    "pattern.stripe_direction": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/pattern.py:56",
+        "engine/qa/param_coverage_check.py:48"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "string",
+      "current": "parallel"
+    },
+    "pattern.stripe_width": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/pattern.py:54",
+        "engine/qa/param_coverage_check.py:48"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": 0.01
+    },
+    "pattern.stripe_spacing": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/pattern.py:55",
+        "engine/qa/param_coverage_check.py:48"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": 0.08
+    },
+    "pattern.pattern_feather": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/compose.py:103",
+        "engine/tex/pattern.py:72"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": 0.2
+    },
+    "pattern.pattern_seed": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/pattern.py:30",
+        "engine/qa/param_coverage_check.py:49"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "integer",
+      "current": null
+    },
+    "pattern.pattern_lightness_shift": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/compose.py:107",
+        "engine/qa/param_coverage_check.py:49"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": -0.15
+    },
+    "deformation.cup_shape": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "paired",
+      "impl": [
+        "engine/morph/sources.py:291"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "string",
+      "current": "flat",
+      "verdict": "已修复（生产内核通道）",
+      "co_perturb": "deformation.cup_depth",
+      "evidence": "顶点最大位移 27.27 mm",
+      "level": "L2",
+      "channel": "engine/morph/build.py::build_petal_mesh"
+    },
+    "deformation.longitudinal_curve": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:149",
+        "engine/morph/sources.py:335"
+      ],
+      "class_observed": "2D死 3D活",
+      "type": "number",
+      "current": null
+    },
+    "deformation.transverse_curl": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/morph/sources.py:319"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null,
+      "verdict": "已修复（生产内核通道）",
+      "co_perturb": null,
+      "evidence": "顶点最大位移 14.07 mm",
+      "level": "L2",
+      "channel": "engine/morph/build.py::build_petal_mesh"
+    },
+    "deformation.wrinkle_amount": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:167"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "number",
+      "current": 0.26
+    },
+    "deformation.wrinkle_frequency": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:177"
+      ],
+      "class_observed": "2D活 3D活",
+      "type": "number",
+      "current": 11.0
+    },
+    "deformation.thickness": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/morph/sources.py:346"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": 0.015,
+      "verdict": "已修复（生产内核通道）",
+      "verdict_category": "bug_kernel_path",
+      "note": "档案为相对 ref_length 的比例（默认 0.015 = 倍数 1.0），按倍数映射到 thickness_center_mm ⇒ 默认不改几何；只改 thickness 属性/法线",
+      "level": "L2",
+      "channel": "engine/morph/build.py::build_petal_mesh",
+      "evidence": "顶点最大位移 2.16 mm"
+    },
+    "deformation.edge_wave_2d": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/extras.py:504",
+        "engine/qa/param_coverage_check.py:32"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 0.18
+    },
+    "deformation.cup_depth": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "paired",
+      "impl": [
+        "engine/morph/sources.py:292"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null,
+      "verdict": "已修复（生产内核通道）",
+      "co_perturb": "deformation.cup_shape",
+      "evidence": "成对探针（cup_shape+cup_depth）",
+      "level": "L2",
+      "channel": "engine/morph/build.py::build_petal_mesh"
+    },
+    "deformation.twist": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/morph/sources.py:340",
+        "engine/flower/bud.py:200"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null,
+      "verdict": "已修复（生产内核通道）",
+      "verdict_category": "open",
+      "note": "morph 内核有 twist_gradient（sources.py:340）；未做成对/幅度探针，待验",
+      "level": "L2",
+      "channel": "engine/morph/build.py::build_petal_mesh",
+      "evidence": "顶点最大位移 19.06 mm"
+    },
+    "deformation.growth_edge_strain_base": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:109"
+      ],
+      "class_observed": "2D死 3D活",
+      "type": "number",
+      "current": 0.2
+    },
+    "deformation.growth_edge_strain_tip": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:110",
+        "engine/morph/sources.py:334"
+      ],
+      "class_observed": "2D死 3D活",
+      "type": "number",
+      "current": 0.5
+    },
+    "deformation.growth_edge_exponent": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:111"
+      ],
+      "class_observed": "2D死 3D活",
+      "type": "number",
+      "current": 1.0
+    },
+    "deformation.growth_edge_weight_exponent": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "paired",
+      "impl": [
+        "engine/morph/fields.py:213",
+        "engine/morph/build.py:283"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": 3.0,
+      "verdict": "已修复（per-(v,u) 边缘弧长加权）",
+      "verdict_category": "bug_namespace",
+      "note": "语义：边缘分生组织活性相对中央的权重指数 |u|^m。**必须走面外波皱**（Z），不能走面内缩放（X）——后者只是顶点沿同一曲面重分布（实测截面弧长/包络不变，肉眼无变化）。实现：edge_ripple=|u|^m×margin_activity×gain → Z += amp·sin(2π·s/λ)，λ=max(L/(2+m), 6·L/nv)，振幅上限 0.12L；gain=0 或 margin_activity=0 ⇒ 逐位不变",
+      "level": "L2",
+      "co_perturb": "margin.margin_curl_angle_deg",
+      "channel": "engine/morph",
+      "evidence": "margin=-120 时 m:1.6→4.0 ⇒ 顶点位移 0.4634 mm"
+    },
+    "deformation.growth_adaxial_abaxial_diff": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:144",
+        "engine/morph/sources.py:339"
+      ],
+      "class_observed": "2D死 3D活",
+      "type": "number",
+      "current": 0.12
+    },
+    "deformation.cup_from_growth_gain": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:145"
+      ],
+      "class_observed": "2D死 3D活",
+      "type": "number",
+      "current": 1.0
+    },
+    "deformation.buckle_wavelength_ratio": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:123"
+      ],
+      "class_observed": "2D死 3D活",
+      "type": "number",
+      "current": 0.16
+    },
+    "deformation.buckle_wavelength_shrink": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:124"
+      ],
+      "class_observed": "2D死 3D活",
+      "type": "number",
+      "current": 0.35
+    },
+    "deformation.buckle_amplitude_gain": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:125"
+      ],
+      "class_observed": "2D死 3D活",
+      "type": "number",
+      "current": 1.0
+    },
+    "deformation.buckle_decay_depth": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:126"
+      ],
+      "class_observed": "2D死 3D活",
+      "type": "number",
+      "current": 0.25
+    },
+    "deformation.thickness_center_mm": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:184",
+        "engine/morph/sources.py:95"
+      ],
+      "class_observed": "2D死 3D活",
+      "type": "number",
+      "current": 0.35
+    },
+    "deformation.thickness_exponent": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:185"
+      ],
+      "class_observed": "2D死 3D活",
+      "type": "number",
+      "current": 2.4
+    },
+    "deformation.thickness_tip_decay": {
+      "kind": "geometry",
+      "expected_3d": true,
+      "probe": "single-organ",
+      "impl": [
+        "engine/mesh/lamina.py:186",
+        "engine/morph/sources.py:342"
+      ],
+      "class_observed": "2D死 3D活",
+      "type": "number",
+      "current": 0.3
+    },
+    "material.roughness": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/geom/primitives.py:219",
+        "engine/geom/lamina.py:117"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 0.46
+    },
+    "material.gloss_strength": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/extras.py:442",
+        "engine/qa/param_coverage_check.py:59"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null
+    },
+    "material.gloss_size": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/extras.py:443",
+        "engine/qa/param_coverage_check.py:59"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null
+    },
+    "material.clearcoat": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/geom/primitives.py:220",
+        "engine/geom/lamina.py:124"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": 0.08
+    },
+    "material.sss_strength": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/geom/lamina.py:125"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 0.62
+    },
+    "material.velvet_sheen": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/geom/lamina.py:127"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": 0.4
+    },
+    "material.color_attenuation": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/color.py:239",
+        "engine/qa/param_coverage_check.py:60"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 0.04
+    },
+    "material.surface_noise_on_roughness": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/micro.py:178",
+        "engine/qa/param_coverage_check.py:56"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 0.0
+    },
+    "material.anisotropy": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/geom/lamina.py:128"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null
+    },
+    "material.normal_strength": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/micro.py:92",
+        "engine/blender_backend/scene_lamina.py:166"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 1.0
+    },
+    "material.translucency": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/geom/lamina.py:129"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 0.55
+    },
+    "material.edge_attenuation_width": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/color.py:241",
+        "engine/qa/param_coverage_check.py:61"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 0.1
+    },
+    "material.sss_edge_gain": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/extras.py:449",
+        "engine/qa/param_coverage_check.py:61"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 1.6
+    },
+    "material.sss_edge_exponent": {
+      "kind": "texture",
+      "expected_3d": false,
+      "probe": "none",
+      "impl": [
+        "engine/tex/extras.py:450",
+        "engine/qa/param_coverage_check.py:61"
+      ],
+      "class_observed": "2D活 3D死",
+      "type": "number",
+      "current": 1.4
+    },
+    "attachment.attachment_type": {
+      "kind": "assembly",
+      "expected_3d": false,
+      "probe": "whole-plant",
+      "impl": [
+        "engine/flower/placement.py:195",
+        "engine/leaf/phyllotaxy.py:500"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "string",
+      "current": "radial_ring"
+    },
+    "attachment.attachment_angle_deg": {
+      "kind": "assembly",
+      "expected_3d": false,
+      "probe": "whole-plant",
+      "impl": [],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null
+    },
+    "attachment.is_free": {
+      "kind": "assembly",
+      "expected_3d": false,
+      "probe": "whole-plant",
+      "impl": [],
+      "class_observed": "2D死 3D死",
+      "type": "boolean",
+      "current": null
+    },
+    "attachment.is_detachable": {
+      "kind": "assembly",
+      "expected_3d": false,
+      "probe": "whole-plant",
+      "impl": [],
+      "class_observed": "2D死 3D死",
+      "type": "boolean",
+      "current": null
+    },
+    "assembly.count": {
+      "kind": "assembly",
+      "expected_3d": false,
+      "probe": "whole-plant",
+      "impl": [
+        "engine/flower/inflorescence.py:302",
+        "engine/flower/capitulum.py:290"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "integer",
+      "current": null
+    },
+    "assembly.radial_start_deg": {
+      "kind": "assembly",
+      "expected_3d": false,
+      "probe": "whole-plant",
+      "impl": [],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null
+    },
+    "assembly.radial_step_deg": {
+      "kind": "assembly",
+      "expected_3d": false,
+      "probe": "whole-plant",
+      "impl": [
+        "engine/stem/stem.py:1282",
+        "engine/leaf/phyllotaxy.py:505"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null
+    },
+    "assembly.radial_jitter_deg": {
+      "kind": "assembly",
+      "expected_3d": false,
+      "probe": "whole-plant",
+      "impl": [
+        "engine/qa/stem_check.py:396"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null
+    },
+    "assembly.tilt_deg": {
+      "kind": "assembly",
+      "expected_3d": false,
+      "probe": "whole-plant",
+      "impl": [
+        "engine/flower/assemble.py:302",
+        "engine/flower/build_flower.py:47"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null
+    },
+    "assembly.tilt_jitter_deg": {
+      "kind": "assembly",
+      "expected_3d": false,
+      "probe": "whole-plant",
+      "impl": [
+        "engine/flower/assemble.py:117"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null
+    },
+    "assembly.scale": {
+      "kind": "assembly",
+      "expected_3d": false,
+      "probe": "whole-plant",
+      "impl": [
+        "engine/flower/assemble.py:301",
+        "engine/flower/solver.py:167"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null
+    },
+    "assembly.scale_jitter": {
+      "kind": "assembly",
+      "expected_3d": false,
+      "probe": "whole-plant",
+      "impl": [],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null
+    },
+    "assembly.phase": {
+      "kind": "assembly",
+      "expected_3d": false,
+      "probe": "whole-plant",
+      "impl": [
+        "engine/qa/param_coverage_check.py:75"
+      ],
+      "class_observed": "2D死 3D死",
+      "type": "number",
+      "current": null
+    }
+  },
+  "triage": {
+    "geometry.symmetry": {
+      "verdict": "接了点未生效",
+      "diagnosis": "有 3D 落点但顶点不变 ⇒ 查赋值/生效条件",
+      "impl": [
+        "engine/flower/assemble.py:98"
+      ],
+      "class": "2D死 3D死"
+    },
+    "geometry.base_asymmetry_deg": {
+      "verdict": "分类修正",
+      "diagnosis": "实现只在贴图层 ⇒ 若本质是贴图参数应改 kind=texture",
+      "impl": [
+        "engine/tex/extras.py:41",
+        "engine/qa/param_coverage_check.py:30"
+      ],
+      "class": "2D死 3D死"
+    },
+    "geometry.asymmetry_amount": {
+      "verdict": "分类修正",
+      "diagnosis": "实现只在贴图层 ⇒ 若本质是贴图参数应改 kind=texture",
+      "impl": [
+        "engine/tex/mask.py:123",
+        "engine/qa/param_coverage_check.py:30"
+      ],
+      "class": "2D死 3D死"
+    },
+    "margin.margin_curl_angle_deg": {
+      "verdict": "接了点未生效",
+      "diagnosis": "有 3D 落点但顶点不变 ⇒ 查赋值/生效条件",
+      "impl": [
+        "engine/morph/sources.py:328"
+      ],
+      "class": "2D活 3D死"
+    },
+    "margin.seed": {
+      "verdict": "分类修正",
+      "diagnosis": "实现只在贴图层 ⇒ 若本质是贴图参数应改 kind=texture",
+      "impl": [
+        "engine/tex/mask.py:157",
+        "engine/tex/extras.py:136"
+      ],
+      "class": "2D死 3D死"
+    },
+    "venation.midrib_count": {
+      "verdict": "分类修正",
+      "diagnosis": "实现只在贴图层 ⇒ 若本质是贴图参数应改 kind=texture",
+      "impl": [
+        "engine/tex/vein.py:65",
+        "engine/qa/param_coverage_check.py:42"
+      ],
+      "class": "2D死 3D死"
+    },
+    "venation.secondary_vein_angle_deg": {
+      "verdict": "分类修正",
+      "diagnosis": "实现只在贴图层 ⇒ 若本质是贴图参数应改 kind=texture",
+      "impl": [
+        "engine/tex/vein.py:75",
+        "engine/qa/param_coverage_check.py:42"
+      ],
+      "class": "2D死 3D死"
+    },
+    "venation.secondary_vein_density": {
+      "verdict": "分类修正",
+      "diagnosis": "实现只在贴图层 ⇒ 若本质是贴图参数应改 kind=texture",
+      "impl": [
+        "engine/tex/vein.py:66",
+        "engine/tex/extras.py:263"
+      ],
+      "class": "2D死 3D死"
+    },
+    "venation.secondary_vein_count": {
+      "verdict": "分类修正",
+      "diagnosis": "实现只在贴图层 ⇒ 若本质是贴图参数应改 kind=texture",
+      "impl": [
+        "engine/tex/extras.py:261",
+        "engine/qa/param_coverage_check.py:43"
+      ],
+      "class": "2D死 3D死"
+    },
+    "venation.vein_color_mode": {
+      "verdict": "分类修正",
+      "diagnosis": "实现只在贴图层 ⇒ 若本质是贴图参数应改 kind=texture",
+      "impl": [
+        "engine/tex/compose.py:80",
+        "engine/qa/param_coverage_check.py:43"
+      ],
+      "class": "2D活 3D死"
+    },
+    "venation.vein_opacity": {
+      "verdict": "分类修正",
+      "diagnosis": "实现只在贴图层 ⇒ 若本质是贴图参数应改 kind=texture",
+      "impl": [
+        "engine/tex/compose.py:78",
+        "engine/qa/param_coverage_check.py:43"
+      ],
+      "class": "2D活 3D死"
+    },
+    "venation.reticulation_density": {
+      "verdict": "接了点未生效",
+      "diagnosis": "有 3D 落点但顶点不变 ⇒ 查赋值/生效条件",
+      "impl": [
+        "engine/morph/sources.py:347"
+      ],
+      "class": "2D活 3D死"
+    },
+    "venation.areoles_present": {
+      "verdict": "分类修正",
+      "diagnosis": "实现只在贴图层 ⇒ 若本质是贴图参数应改 kind=texture",
+      "impl": [
+        "engine/tex/extras.py:268",
+        "engine/qa/param_coverage_check.py:45"
+      ],
+      "class": "2D死 3D死"
+    },
+    "venation.vein_fade_exponent": {
+      "verdict": "分类修正",
+      "diagnosis": "实现只在贴图层 ⇒ 若本质是贴图参数应改 kind=texture",
+      "impl": [
+        "engine/tex/vein.py:73",
+        "engine/qa/param_coverage_check.py:67"
+      ],
+      "class": "2D死 3D死"
+    },
+    "venation.vein_contrast": {
+      "verdict": "分类修正",
+      "diagnosis": "实现只在贴图层 ⇒ 若本质是贴图参数应改 kind=texture",
+      "impl": [
+        "engine/tex/compose.py:89"
+      ],
+      "class": "2D活 3D死"
+    },
+    "venation.vein_follows_outline": {
+      "verdict": "分类修正",
+      "diagnosis": "实现只在贴图层 ⇒ 若本质是贴图参数应改 kind=texture",
+      "impl": [
+        "engine/tex/vein.py:128"
+      ],
+      "class": "2D死 3D死"
+    },
+    "deformation.cup_shape": {
+      "verdict": "接了点未生效",
+      "diagnosis": "有 3D 落点但顶点不变 ⇒ 查赋值/生效条件",
+      "impl": [
+        "engine/morph/sources.py:291"
+      ],
+      "class": "2D死 3D死"
+    },
+    "deformation.transverse_curl": {
+      "verdict": "接了点未生效",
+      "diagnosis": "有 3D 落点但顶点不变 ⇒ 查赋值/生效条件",
+      "impl": [
+        "engine/morph/sources.py:319"
+      ],
+      "class": "2D死 3D死"
+    },
+    "deformation.thickness": {
+      "verdict": "接了点未生效",
+      "diagnosis": "有 3D 落点但顶点不变 ⇒ 查赋值/生效条件",
+      "impl": [
+        "engine/mesh/lamina.py:67",
+        "engine/mesh/decimate.py:352"
+      ],
+      "class": "2D死 3D死"
+    },
+    "deformation.cup_depth": {
+      "verdict": "接了点未生效",
+      "diagnosis": "有 3D 落点但顶点不变 ⇒ 查赋值/生效条件",
+      "impl": [
+        "engine/morph/sources.py:292"
+      ],
+      "class": "2D死 3D死"
+    },
+    "deformation.twist": {
+      "verdict": "接了点未生效",
+      "diagnosis": "有 3D 落点但顶点不变 ⇒ 查赋值/生效条件",
+      "impl": [
+        "engine/morph/sources.py:340",
+        "engine/flower/bud.py:200"
+      ],
+      "class": "2D死 3D死"
+    },
+    "deformation.growth_edge_weight_exponent": {
+      "verdict": "接了点未生效",
+      "diagnosis": "有 3D 落点但顶点不变 ⇒ 查赋值/生效条件",
+      "impl": [
+        "engine/mesh/lamina.py:112"
+      ],
+      "class": "2D死 3D死"
+    }
+  },
+  "_stats": {
+    "total": 123,
+    "geometry_expect_3d": 45,
+    "fixed": 9,
+    "open": 1,
+    "gap": 0
+  }
+}

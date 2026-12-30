@@ -1,0 +1,164 @@
+{
+  "enum_id": "module_code",
+  "version": "1.0",
+  "module": "cross_organ",
+  "description": "模块 code（§7.2）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §7.2",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "meta",
+      "label_cn": "元信息",
+      "label_en": "meta",
+      "description": "schema 版本、seed、色彩空间、辨识优先级",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "species",
+      "label_cn": "物种信息",
+      "label_en": "species",
+      "description": "学名、中文名、科、器官 code、物候",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "geometry",
+      "label_cn": "整体几何与轮廓",
+      "label_en": "geometry",
+      "description": "长宽比、轮廓形、先端、基部、对称",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "margin",
+      "label_cn": "边缘形态",
+      "label_en": "margin",
+      "description": "齿 / 波 / 裂 / 卷",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "venation",
+      "label_cn": "脉纹结构",
+      "label_en": "venation",
+      "description": "脉序、主脉数、脉色",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "surface",
+      "label_cn": "表面微观质感",
+      "label_en": "surface",
+      "description": "表皮细胞、质地、毛被",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "color",
+      "label_cn": "色彩与色素",
+      "label_en": "color",
+      "description": "基色、渐变、色晕、色带",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "pattern",
+      "label_cn": "斑纹与图案",
+      "label_en": "pattern",
+      "description": "斑点 / 条纹 / 靶心 / 蜜导",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "deformation",
+      "label_cn": "三维形变",
+      "label_en": "deformation",
+      "description": "杯状、弯曲、褶皱、厚度",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "material",
+      "label_cn": "材质与光照",
+      "label_en": "material",
+      "description": "粗糙度、光泽、清漆、SSS、绒感",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "attachment",
+      "label_cn": "着生与连接",
+      "label_en": "attachment",
+      "description": "着生方式、连接点、与母体关系",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "assembly",
+      "label_cn": "装配参数",
+      "label_en": "assembly",
+      "description": "位置、朝向、缩放、分布",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "absolute",
+      "label_cn": "绝对尺度",
+      "label_en": "absolute",
+      "description": "ref_length_mm 等绝对锚点",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "phenology",
+      "label_cn": "物候",
+      "label_en": "phenology",
+      "description": "生长与开花结实期",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "cross_organ",
+      "label_cn": "跨器官",
+      "label_en": "cross_organ",
+      "description": "非单一器官专有的概念",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "texture",
+      "label_cn": "贴图",
+      "label_en": "texture",
+      "description": "贴图元数据",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "modeling",
+      "label_cn": "建模",
+      "label_en": "modeling",
+      "description": "建模方式与生成器线索",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

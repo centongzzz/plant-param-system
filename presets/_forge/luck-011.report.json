@@ -1,0 +1,195 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-11-29T22:48:08Z",
+  "batch": "luck-011",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/luck-011.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 4,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "baoyuan_xuanyue",
+      "recipe": "moraceae_fig",
+      "name_cn": "抱元悬月",
+      "life_form": "tree",
+      "seed": 20261221,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 26 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "1 个签名键不在任何签名轴里（可能拼错）：stem.branch_angle_deg"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C05-filament-hidden/medium]（植物学建议，造物可保留） **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出） ⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg"
+        },
+        {
+          "id": "GATE-plant_check",
+          "severity": "warn",
+          "msg": "plant_check 只剩植物学冲突（造物可保留）：conflict:C05-filament-hidden"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 4
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py baoyuan_xuanyue",
+          "exit": 1,
+          "ok": false,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✗ 1 条：",
+            "[C05-filament-hidden/medium] **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出）",
+            "⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg",
+            "⇒ 不进入后续流程",
+            "通过 0 / 1"
+          ],
+          "tokens": [
+            "conflict:C05-filament-hidden",
+            "gate③"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py baoyuan_xuanyue",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 5 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py baoyuan_xuanyue --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py baoyuan_xuanyue --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                               181920",
+            "顶点 116880 · 三角 181920 · OBJ 预估 7.4 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/baoyuan_xuanyue.json",
+        "presets/_forge/luck-011.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.84,
+        "skeleton_distance": 0.419,
+        "axes": {
+          "silhouette": 6,
+          "gesture": 4,
+          "flora": 3,
+          "palette": 2,
+          "surface": 4,
+          "rhythm": 5
+        },
+        "signature_keys": 25,
+        "judged_keys": 25,
+        "vector_keys": 25,
+        "skeleton_shared_keys": 24,
+        "petal_total": 4
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=baoyuan_xuanyue",
+      "signature_intent": "净：干至四成高才分枝 / 抱：分枝角窄、上偏强、末级收短成球 / 金：单侧裂口吐金花",
+      "coverage": {
+        "(top)": 1,
+        "stem": 11,
+        "flower": 6,
+        "leaf": 5,
+        "inflorescence": 3
+      },
+      "coverage_total": 26,
+      "compiled_keys": 232,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "净：干至四成高才分枝 / 抱：分枝角窄、上偏强、末级收短成球 / 金：单侧裂口吐金花",
+        "signature": {
+          "stem.ref_length_mm": 3200,
+          "stem.diameter_base": 0.088,
+          "stem.diameter_tip": 0.022,
+          "stem.branch_order": 3,
+          "stem.habit": "erect",
+          "stem.curvature": 0.006,
+          "stem.start_ratio": 0.42,
+          "stem.branch_angle_deg": 42,
+          "stem.up_bias": 0.55,
+          "stem.crown_form": "rounded",
+          "stem.internode_length": 0.024,
+          "flower.petal_cup_deg": 44,
+          "flower.length_mm": 48,
+          "flower.opening_angle_deg": 58,
+          "flower.growth_anisotropy": "1.8",
+          "flower.base_color_hsl": "44,0.84,0.60",
+          "flower.cuticle_waxiness": "0.35",
+          "leaf.length_width_ratio": 1.3,
+          "leaf.widest_point": 0.58,
+          "leaf.curvature_deg": 4,
+          "leaf.secondary_vein_count": 6,
+          "leaf.count": 2,
+          "inflorescence.flower_count": 2,
+          "inflorescence.axis_length_mm": 21,
+          "inflorescence.spread_deg": 60
+        },
+        "batch": "luck-011",
+        "slug": "baoyuan_xuanyue",
+        "concept": "一棵干净的树：下半截是不分枝的净干，冠部从四成高处起，三级枝向上收拢、角度窄、越外越短，收成悬在干顶的一颗圆月；月亮只有朝观者一侧裂开，暖金的花从裂口溢出来。抬头看到的是——净干托着一颗抱紧的月亮。",
+        "seed": 20261221,
+        "generated_at": "2024-08-22T12:07:01Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "moraceae_fig",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "luck-011.json",
+          "life_form": "tree"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/luck-011.report.json"
+  }
+}

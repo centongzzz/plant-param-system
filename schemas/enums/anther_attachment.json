@@ -1,0 +1,56 @@
+{
+  "enum_id": "anther_attachment",
+  "version": "1.0",
+  "module": "stamen",
+  "description": "花药着生方式（§3.3.1）。花药与花丝的连接 / 着生方式。",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3.3.1",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "basifixed",
+      "label_cn": "基部固定",
+      "label_en": "basifixed",
+      "description": "花药以基部固定于花丝顶端",
+      "program_hint": "花药与丝的连接处",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "versatile",
+      "label_cn": " versatile",
+      "label_en": "versatile",
+      "description": "花药活动中摆动（以中段连接）",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "dorsifixed",
+      "label_cn": "背部固定",
+      "label_en": "dorsifixed",
+      "description": "花药以背部固定于花丝",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "introrse",
+      "label_cn": "内向",
+      "label_en": "introrse",
+      "description": "花药朝向花轴内侧",
+      "program_hint": "花药在丝上的朝向",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "extrorse",
+      "label_cn": "外向",
+      "label_en": "extrorse",
+      "description": "花药朝向花轴外侧",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

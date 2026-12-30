@@ -1,0 +1,47 @@
+[
+ {
+  "ver": "v01",
+  "tag": "short",
+  "note": "矮、只有几片叶",
+  "shot": "",
+  "at": "2026-11-29T20:53:21",
+  "stats": {
+   "tris": 3942,
+   "n_branches": 39,
+   "n_leaves": 9,
+   "n_flowers": 8,
+   "height_mm": 413.56589291824963,
+   "diameter_mm": 134.65071183409538
+  }
+ },
+ {
+  "ver": "v02",
+  "tag": "zen",
+  "note": "矮粗干+几片叶（振东选定）",
+  "shot": "trifurcate_01_plant_20261129-205408.png",
+  "at": "2026-11-29T20:54:17",
+  "stats": {
+   "tris": 3942,
+   "n_branches": 39,
+   "n_leaves": 9,
+   "n_flowers": 8,
+   "height_mm": 413.56589291824963,
+   "diameter_mm": 134.65071183409538
+  }
+ },
+ {
+  "ver": "v03",
+  "tag": "stump",
+  "note": "朽木燃灯（残桩+发光花）",
+  "shot": "trifurcate_01_plant_20261129-205600.png",
+  "at": "2026-11-29T20:56:05",
+  "stats": {
+   "tris": 3942,
+   "n_branches": 39,
+   "n_leaves": 9,
+   "n_flowers": 8,
+   "height_mm": 413.56589291824963,
+   "diameter_mm": 134.65071183409538
+  }
+ }
+]

@@ -1,0 +1,101 @@
+{
+  "enum_id": "stigma_shape",
+  "version": "1.0",
+  "module": "carpel",
+  "description": "柱头形态（§3.4.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "capitate",
+      "label_cn": "头状",
+      "label_en": "capitate",
+      "description": "柱头呈头状",
+      "program_hint": "柱头几何生成器",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "globose",
+      "label_cn": "球形",
+      "label_en": "globose",
+      "description": "柱头球形",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "clavate",
+      "label_cn": "棒状",
+      "label_en": "clavate",
+      "description": "柱头呈棒状",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "oblique",
+      "label_cn": "斜生",
+      "label_en": "oblique",
+      "description": "柱头斜生",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "peltate",
+      "label_cn": "盾状",
+      "label_en": "peltate",
+      "description": "柱头呈盾状",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "branched",
+      "label_cn": "分裂",
+      "label_en": "branched",
+      "description": "柱头分枝",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "lamellate",
+      "label_cn": "片状",
+      "label_en": "lamellate",
+      "description": "柱头呈片状",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "cleft",
+      "label_cn": " cleft",
+      "label_en": "cleft",
+      "description": "柱头具裂口",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "partite",
+      "label_cn": "深裂",
+      "label_en": "partite",
+      "description": "柱头深裂成部分",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "stellate",
+      "label_cn": "星状",
+      "label_en": "stellate",
+      "description": "柱头呈星状",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

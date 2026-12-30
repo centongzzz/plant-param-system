@@ -1,0 +1,36 @@
+{
+ "slug": "convolvulus_arvensis",
+ "sci": "Convolvulus arvensis L.",
+ "cn": "田旋花",
+ "source": "agent",
+ "url": "https://www.zgbk.com/ecph/words?ID=528328&SiteID=1",
+ "files": [
+  "convolvulus_arvensis_ref.jpg",
+  "convolvulus_arvensis_ref_flower.jpg"
+ ],
+ "image_note": "ref.jpg = 中国大百科全书网「图1 田旋花植株」田间整株侧视（600×400，NIKON D810 原片）；ref_flower.jpg = 粉花特写（2879×2160），用于花色/瓣中带核对。",
+ "standard_check": {
+  "1_整株在位自然姿态": "pass —— 田边整株铺散，未切枝、非盆栽、非压制标本",
+  "2_营养体+繁殖体同框": "pass —— 戟形叶丛、叶柄姿态、无主干；同框 10+ 朵腋生单花可见疏密与朝向",
+  "3_比例参照": "pass —— 田地背景可读尺度，与志书株长 20–100 cm 交叉印证",
+  "4_视角": "partial —— 斜侧视可读架构，缺顶视（花朝向另由 ref_flower.jpg 补）",
+  "5_真实照片": "pass —— 相机原始 Exif（NIKON D810, 2017-08-23）",
+  "6_学名核对": "pass —— 条目为 Convolvulus arvensis 专条，叶基戟形/箭形、线形苞片与本种一致，非打碗花（打碗花苞片宽大紧贴花萼）"
+ },
+ "architecture_read": {
+  "life_form": "多年生草质藤本，无主干；基部多分枝、枝端缠绕/平卧铺散",
+  "leaf_cluster": "互生单叶，叶柄短于叶片，戟形侧裂片开展成耳状，叶面平展外倾、不簇生成基生莲座",
+  "flower_stems": "无独立花葶；花由叶腋的总梗单生抽出，梗长于叶柄，花位不低于叶层",
+  "inflorescence_density": "疏散，1 朵/叶腋（偶 2–3），全株 10–20 朵量级",
+  "flower_orientation": "朝侧上方平展开张，宽漏斗形平口，不正对天",
+  "coverage_ratio": "冠幅 < 株长（0.15–0.50）"
+ },
+ "map_to_preset": {
+  "life_form": "stem.habit=twining + woodiness=herbaceous + branch_order=1",
+  "leaf": "leaf.outline_shape/base=sagittate + leaf_arrangement=alternate + petiole_length<1",
+  "flower_stems": "flower_mode=axillary + stem.flower_stem.enabled=false",
+  "inflorescence_density": "flower_density=8 + flower_peduncle_mm=55",
+  "flower_orientation": "flower_tilt_deg 25 + opening_angle_deg 50",
+  "coverage_ratio": "stem.count=1, scale=0.6, tilt_deg=30"
+ }
+}

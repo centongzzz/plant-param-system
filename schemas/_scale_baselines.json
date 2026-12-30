@@ -1,0 +1,71 @@
+{
+  "_comment": "T-02 真值基线常量表：前置闸 / 规模闸 / 回检器共用，单一事实源。常量带来源物种与测量入口；无出处不写默认值。",
+  "version": 1,
+  "instance_cost": {
+    "leaf_quad": {
+      "verts": 4,
+      "tris": 2,
+      "source": "docs/165 §8.2；quad_planes=1"
+    },
+    "flower_quad": {
+      "verts": 4,
+      "tris": 2,
+      "source": "docs/165 §8.2"
+    },
+    "flower_lowpoly": {
+      "verts": 1630,
+      "tris": 2480,
+      "source": "prunus_mume 实测 2026-11-12（docs/165 §8.2）"
+    },
+    "spur": {
+      "verts": 40,
+      "tris": 64,
+      "source": "docs/165 §8.2 花簇腋生短枝"
+    },
+    "pedicel": {
+      "verts": 20,
+      "tris": 18,
+      "source": "docs/165 §8.2 花柄条带"
+    },
+    "petiole": {
+      "verts": 6,
+      "tris": 4,
+      "source": "docs/165 §8.2 叶柄平面条带（measure 未启用，登记备用）"
+    },
+    "skeleton": {
+      "verts": 10000,
+      "tris": 20000,
+      "source": "docs/165 §8.2 welded 茎骨架实测上界（梅 a1 14.6k / a6 20.2k）；闭式不可逐枝推算"
+    }
+  },
+  "leaf_density_per_m": {
+    "value": 5200.0,
+    "source": "docs/165 §8.2；银杏 ≈5000，梅实测 4664–5600，取保守上界"
+  },
+  "height_ratio": {
+    "_note": "k_crown = 实测株高 mm / (stem.ref_length_mm × stem.axis_length)。H_est = axis × ref × k_crown。缺省按 habit 取 1.0（待实测校准）；samples 为已实测物种样本。",
+    "defaults": {
+      "herbaceous": 1.0,
+      "semi_woody": 1.0,
+      "woody": 1.0,
+      "culm": 1.0
+    },
+    "samples": [
+      {
+        "species": "prunus_mume",
+        "habit": "woody",
+        "k_crown": 1.05,
+        "source": "docs/212 §13.1 梅 a1 实测 高/ref ≈1.05"
+      }
+    ]
+  },
+  "flower_to_plant_ratio": {
+    "_note": "瓣长 mm = 株高 L × ratio（L = axis_length × ref_length_mm，已含个体系数缩放）。0 = 关闭、独立标定。显式 length_mm / flower_scale 优先，不被覆盖。暂无实测物种样本标定中值，samples 留空，默认 0 不联动；待探针标定后回填。",
+    "default": 0.0,
+    "range": [0.0, 0.5],
+    "samples": []
+  },
+  "crown_height_band_ref": "schemas/_species_shape_ranges.json#habit_bands",
+  "tolerances_ref": "schemas/_species_shape_ranges.json#tolerances",
+  "ranges_ref": "schemas/_species_shape_ranges.json#species"
+}

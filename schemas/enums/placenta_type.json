@@ -1,0 +1,65 @@
+{
+  "enum_id": "placenta_type",
+  "version": "1.0",
+  "module": "carpel",
+  "description": "胎座类型（§3.4.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "marginal",
+      "label_cn": "边缘胎座",
+      "label_en": "marginal",
+      "description": "胎座位于子房壁边缘",
+      "program_hint": "胎座在子房壁上的分布（影响种子着生位置计算）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "axile",
+      "label_cn": "中轴胎座",
+      "label_en": "axile",
+      "description": "胎座位于中央轴",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "parietal",
+      "label_cn": "侧膜胎座",
+      "label_en": "parietal",
+      "description": "胎座沿子房壁侧面",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "free",
+      "label_cn": "游离胎座",
+      "label_en": "free",
+      "description": "胎座游离于中央",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "basal",
+      "label_cn": "基底胎座",
+      "label_en": "basal",
+      "description": "胎座位于子房基部",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "superficial",
+      "label_cn": "表面胎座",
+      "label_en": "superficial",
+      "description": "胎座散布于子房壁表面",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

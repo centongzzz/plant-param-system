@@ -1,0 +1,210 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-11-30T16:17:18Z",
+  "batch": "radial-01",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/radial-01.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 3,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "radial_star_sedge_01",
+      "recipe": "caryophyllaceae_herb",
+      "name_cn": "八方星芒",
+      "life_form": "herb",
+      "seed": 20261201,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 53 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R8",
+          "severity": "warn",
+          "msg": "配方骨架自带 2 个草本禁用的木本键（非本次决策，配方层待清理）：stem.branch_diameter_order_taper, stem.up_bias"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "24 个签名键不在任何签名轴里（可能拼错）：stem.count, stem.radial_jitter_deg, stem.tilt_deg, stem.tilt_jitter_deg, stem.branching_pattern, stem.branch_angle_deg"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 3
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py radial_star_sedge_01",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✓（无植物学矛盾）",
+            "⇒ 通过，可生成：tools/plant_build.py radial_star_sedge_01",
+            "通过 1 / 1"
+          ],
+          "tokens": []
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py radial_star_sedge_01",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 1 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py radial_star_sedge_01 --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py radial_star_sedge_01 --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                22498",
+            "顶点 11650 · 三角 22498 · OBJ 预估 0.8 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/radial_star_sedge_01.json",
+        "presets/_forge/radial-01.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.854,
+        "skeleton_distance": 0.331,
+        "axes": {
+          "silhouette": 6,
+          "gesture": 4,
+          "flora": 5,
+          "palette": 4,
+          "surface": 3,
+          "rhythm": 3
+        },
+        "signature_keys": 49,
+        "judged_keys": 48,
+        "vector_keys": 49,
+        "skeleton_shared_keys": 41,
+        "petal_total": 5
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=radial_star_sedge_01",
+      "signature_intent": "破默认直立：茎向四外平铺成轮，不从中心拔高 / 弯：每枝近水平外展，端部轻微上扬 / 光：花小不自发光，白到极淡粉",
+      "coverage": {
+        "(top)": 4,
+        "stem": 22,
+        "leaf": 10,
+        "flower": 11,
+        "inflorescence": 3,
+        "organ": 3
+      },
+      "coverage_total": 53,
+      "compiled_keys": 142,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "破默认直立：茎向四外平铺成轮，不从中心拔高 / 弯：每枝近水平外展，端部轻微上扬 / 光：花小不自发光，白到极淡粉",
+        "signature": {
+          "stem.ref_length_mm": 210,
+          "stem.axis_length": 0.7,
+          "stem.habit": "prostrate",
+          "stem.count": 9,
+          "stem.radial_jitter_deg": 3,
+          "stem.tilt_deg": 84,
+          "stem.tilt_jitter_deg": 3,
+          "stem.branching_pattern": "monopodial",
+          "stem.branch_order": 1,
+          "stem.branch_angle_deg": 88,
+          "stem.curvature": 0.05,
+          "stem.curvature_direction_deg": 90,
+          "stem.scale": 1.0,
+          "stem.scale_jitter": 0.07,
+          "stem.start_ratio": 0.02,
+          "stem.diameter_base": 0.005,
+          "stem.diameter_tip": 0.003,
+          "stem.base_hue": 100,
+          "stem.base_saturation": 0.45,
+          "stem.base_lightness": 0.28,
+          "stem.apex_hue": 96,
+          "stem.apex_lightness": 0.42,
+          "leaf.ref_length_mm": 26,
+          "leaf.outline_shape": "linear",
+          "leaf.length_width_ratio": 6.5,
+          "leaf.leaf_angle_deg": 55,
+          "leaf.curvature_deg": -18,
+          "leaf.base_hue": 108,
+          "leaf.base_saturation": 0.42,
+          "leaf.base_lightness": 0.31,
+          "leaf.apex_hue": 94,
+          "leaf.apex_lightness": 0.44,
+          "flower.length_mm": 17,
+          "flower.petal_count": 5,
+          "flower.whorls": 1,
+          "flower.opening_angle_deg": 52,
+          "flower.petal_cup_deg": 18,
+          "flower.growth_anisotropy": "1.7",
+          "flower.base_color_hsl": "20,0.10,0.96",
+          "flower.throat_color_hsl": "48,0.35,0.90",
+          "flower.pigment_class": "flavonoid",
+          "flower.pigment_pattern": "throat_distinct",
+          "flower.cuticle_waxiness": "0.2",
+          "inflorescence.inflorescence_type": "cyme",
+          "inflorescence.flower_count": 1,
+          "inflorescence.axis_length_mm": 6,
+          "organ.show_pedicel": true,
+          "organ.pedicel_length_mm": 9,
+          "organ.pedicel_bend_deg": 20
+        },
+        "batch": "radial-01",
+        "slug": "radial_star_sedge_01",
+        "concept": "一丛细茎从中心同时向四面八方平铺出去，几乎同一高度，像地面摊开的一枚星芒；每枝末端微微抬头，顶一朵小白花，花心一点淡黄。叶子细长贴枝，整株低矮、轻盈、均匀。",
+        "seed": 20261201,
+        "generated_at": "2024-08-22T12:06:41Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "caryophyllaceae_herb",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "radial-01.json",
+          "life_form": "herb"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/radial-01.report.json"
+  }
+}

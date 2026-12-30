@@ -1,0 +1,220 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "580e4c4fc948",
+  "generated_at": "2026-12-01T01:40:12Z",
+  "batch": "yijing-021",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/yijing-021.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 4,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "bingdi_tongxin",
+      "recipe": "amaryllidaceae",
+      "name_cn": "并蒂同心",
+      "life_form": "herb",
+      "seed": 20261231,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 52 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "28 个签名键不在任何签名轴里（可能拼错）：stem.base_hue, stem.base_saturation, stem.base_lightness, stem.apex_hue, stem.apex_lightness, leaf.leaf_angle_deg"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C08-leaf-curvature/medium]（植物学建议，造物可保留） **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展 ⇒ leaf.curvature_deg 取 0–6"
+        },
+        {
+          "id": "GATE-plant_check",
+          "severity": "warn",
+          "msg": "plant_check 只剩植物学冲突（造物可保留）：conflict:C08-leaf-curvature"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 4
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py bingdi_tongxin",
+          "exit": 1,
+          "ok": false,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✗ 1 条：",
+            "[C08-leaf-curvature/medium] **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展",
+            "⇒ leaf.curvature_deg 取 0–6",
+            "⇒ 不进入后续流程",
+            "通过 0 / 1"
+          ],
+          "tokens": [
+            "conflict:C08-leaf-curvature",
+            "gate③"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py bingdi_tongxin",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 5 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py bingdi_tongxin --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py bingdi_tongxin --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                24996",
+            "顶点 13300 · 三角 24996 · OBJ 预估 0.9 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/bingdi_tongxin.json",
+        "presets/_forge/yijing-021.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.848,
+        "skeleton_distance": 0.337,
+        "axes": {
+          "silhouette": 3,
+          "gesture": 2,
+          "flora": 5,
+          "palette": 4,
+          "surface": 3,
+          "rhythm": 5
+        },
+        "signature_keys": 50,
+        "judged_keys": 46,
+        "vector_keys": 47,
+        "skeleton_shared_keys": 39,
+        "petal_total": 6
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=bingdi_tongxin",
+      "signature_intent": "直：花葶 220 mm 直立，顶端双花共柄 / 卷：花被开角 55°，六片微外翻成漏斗 / 光：玫红被片、喉部奶油白、蜡质 0.45 / 量：两朵同高不同大小（缩放抖动 0.12），左右各偏一方向",
+      "coverage": {
+        "(top)": 9,
+        "stem": 13,
+        "leaf": 9,
+        "flower": 15,
+        "inflorescence": 6
+      },
+      "coverage_total": 52,
+      "compiled_keys": 208,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "直：花葶 220 mm 直立，顶端双花共柄 / 卷：花被开角 55°，六片微外翻成漏斗 / 光：玫红被片、喉部奶油白、蜡质 0.45 / 量：两朵同高不同大小（缩放抖动 0.12），左右各偏一方向",
+        "signature": {
+          "stem.ref_length_mm": 220,
+          "stem.curvature": 0.006,
+          "stem.diameter_base": 0.045,
+          "stem.diameter_tip": 0.03,
+          "stem.base_hue": 96,
+          "stem.base_saturation": 0.55,
+          "stem.base_lightness": 0.22,
+          "stem.apex_hue": 96,
+          "stem.apex_lightness": 0.28,
+          "leaf.count": 4,
+          "leaf.outline_shape": "lanceolate",
+          "leaf.length_width_ratio": 7,
+          "leaf.leaf_angle_deg": 30,
+          "leaf.ref_length_mm": 190,
+          "leaf.base_hue": 100,
+          "leaf.base_saturation": 0.6,
+          "leaf.base_lightness": 0.3,
+          "leaf.curvature_deg": 26,
+          "flower.length_mm": 48,
+          "flower.growth_anisotropy": "1.0",
+          "flower.petal_count": 6,
+          "flower.opening_angle_deg": 48,
+          "flower.petal_cup_deg": 34,
+          "flower.thickness_center_mm": 0.55,
+          "flower.cuticle_waxiness": "0.45",
+          "flower.base_color_hsl": "350,0.90,0.78",
+          "flower.throat_color_hsl": "42,0.35,0.92",
+          "flower.pigment_class": "anthocyanin",
+          "flower.pigment_concentration": 0.52,
+          "flower.midrib_pigment": "anthocyanin_vein",
+          "flower.midrib_pigment_strength": 0.35,
+          "inflorescence.inflorescence_type": "umbel",
+          "inflorescence.flower_count": 2,
+          "inflorescence.axis_length_mm": 30,
+          "inflorescence.axis_radius_mm": 2.2,
+          "inflorescence.branch_angle_deg": 110,
+          "inflorescence.spread_deg": 180,
+          "flower_tilt_jitter_deg": 8,
+          "flower.whorls": 1,
+          "flower_peduncle_mm": 26,
+          "pedicel_radius_mm": 1.6,
+          "pedicel_bend_deg": 10,
+          "pedicel_color_hsl": "118,0.45,0.26",
+          "flower.pedicel_bend_deg": 10,
+          "branch_angle_deg": 18,
+          "spread_deg": 180,
+          "stem.meander_amp_ratio": 0.012,
+          "stem.meander_waves": 1.5,
+          "stem.meander_phase_deg": 0,
+          "stem.twist_deg_per_m": 60
+        },
+        "batch": "yijing-021",
+        "slug": "bingdi_tongxin",
+        "concept": "一葶双花，共柄同高，是并蒂。花葶 220 mm 直立，顶端一个短短的花托把两朵花分别托向左右，夹角约 120°，两朵花冠都朝上外方开，中间留一条 15 mm 的缝，不碰。左边那朵略大、开得低一点，右边略小、抬得高一点——不是复制品。花是六被片漏斗形，玫红，喉部一圈奶油白。基部三片带状叶，两片向左倒、一片向右，像两个人靠在一起时衣摆的方向。",
+        "seed": 20261231,
+        "generated_at": "2024-08-22T12:07:11Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "amaryllidaceae",
+          "contract": "sha256:580e4c4fc948",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "yijing-021.json",
+          "life_form": "herb"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/yijing-021.report.json"
+  }
+}

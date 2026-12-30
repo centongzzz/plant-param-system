@@ -1,0 +1,83 @@
+{
+  "enum_id": "distribution_method",
+  "version": "1.0",
+  "module": "assembly",
+  "description": "散布分布方法",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §10.3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "none",
+      "label_cn": "无",
+      "label_en": "none",
+      "description": "规则排列",
+      "program_hint": true,
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "uniform_grid",
+      "label_cn": "均匀网格",
+      "label_en": "uniform_grid",
+      "description": "规则网格+抖动",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "jittered_grid",
+      "label_cn": "抖动网格",
+      "label_en": "jittered_grid",
+      "description": "网格+大幅抖动",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "poisson_disk",
+      "label_cn": "泊松盘",
+      "label_en": "poisson_disk",
+      "description": "最少间距采样，最自然",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fibonacci",
+      "label_cn": "斐波那契球",
+      "label_en": "fibonacci",
+      "description": "黄金角立体均匀",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "phyllotaxis",
+      "label_cn": "叶序",
+      "label_en": "phyllotaxis",
+      "description": "137.5° 黄金角螺旋，植物性最强",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "clustered",
+      "label_cn": "簇生",
+      "label_en": "clustered",
+      "description": "数个中心+局部散布",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "hierarchy",
+      "label_cn": "层级",
+      "label_en": "hierarchy",
+      "description": "两级：父点→子点",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

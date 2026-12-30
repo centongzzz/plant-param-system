@@ -1,0 +1,80 @@
+{
+ "sci": "Cornus florida",
+ "cn": "大花四照花（开花山茱萸）",
+ "family": "Cornaceae 山茱萸科",
+ "wiring_audit": [],
+ "card_contract_version": 2,
+ "fetches": 3,
+ "life_form": "落叶小乔木或多干灌木状乔木，野外至 20 m、栽培常更低，树皮木栓质、长方形鳞片状开裂；分枝多而开展，早春先叶或花叶同放",
+ "leaf_arrangement": "对生（opposite，每节 2 叶，十字对生 decussate）",
+ "leaves_per_node": 2,
+ "inflorescence": "头状（capitulate，平顶）花序，径 10–20 mm，每序 15–30 朵；总花梗 10–20 mm；花序下承托 4 枚大型花瓣状白色（偶粉红/红）苞片，倒卵形至倒心形（obcordate），20–60 × 10–45 mm，先端圆或微凹缺；真花细小，花瓣 4 枚奶油色或黄绿色，3–3.5 mm，花两性，雄蕊 4、与花瓣互生（对萼），子房下位，柱头头状",
+ "ranges": {
+  "plant_height_mm": [
+   2000,
+   12000
+  ],
+  "leaf_length_mm": [
+   50,
+   120
+  ],
+  "leaf_width_mm": [
+   20,
+   70
+  ],
+  "leaf_lw_ratio": [
+   1.7,
+   2.6
+  ],
+  "petiole_mm": [
+   3,
+   20
+  ],
+  "internode_mm": [
+   30,
+   70
+  ],
+  "flower_length_mm": [
+   3,
+   3.5
+  ],
+  "flowers_per_inflorescence": [
+   15,
+   30
+  ]
+ },
+ "organs": {
+  "stamens": 4,
+  "carpels": 2,
+  "sepals": 4,
+  "tepals": 4
+ },
+ "flower_hue_deg": [
+  60,
+  75
+ ],
+ "flower_density_per_m": 40,
+ "sources": [
+  "Flora of North America Vol.12, Cornaceae, Cornus florida L. · http://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=242412743 。Trees to 20 m, flowering at 2 m. Stems clustered; bark corky, forming rectangular plates 0.5–1 cm wide; branchlets green, maroon, or red, appressed-hairy. Leaves: petiole 3–20 mm; blade ovate, elliptic, or obovate, 5–12 × 2–7 cm, base cuneate to rounded, apex abruptly acuminate, abaxial surface whitish, appressed-hairy; secondary veins 5–7 per side. Inflorescences flat-topped, 1–2 cm diam., 15–30-flowered; peduncle 10–20 mm; petaloid bracts 4, white or tinged with red, obovate to obcordate, 2–6 × 1–4.5 cm, apex rounded or emarginate. Flowers: hypanthium appressed-hairy; sepals 0.5–0.8 mm; petals cream or yellow-green, 3–3.5 mm. Drupes 13–18 × 6–9 mm. Flowering Mar–Jun; fruiting Aug–Oct. 叶长宽比反解：50/70≈0.71、120/20=6.0，取中段 L/W 1.7–2.6。",
+  "Trees and Shrubs Online (Royal Horticultural Society) · Cornus florida · https://www.treesandshrubsonline.org/articles/cornus/cornus-florida/ 。Short-trunked or multistemmed bushy deciduous tree to 20 m, usually less in cultivation. Leaves opposite, 5–12 × 2–7 cm, chartaceous, elliptic, ovate or obovate, five to seven secondary veins on each side, margins entire, apex shortly acuminate; petiole 0.3–2 cm long. Inflorescence capitulate, flat-topped, 1–2 cm diameter, 15–30-flowered, peduncle 1–2 cm long, bracts four, large, petal-like, 2–6 × 1–4.5 cm, apex rounded or emarginate; flowers with petals 0.3–0.5 cm long. The large 'petals' are two pairs of obcordate bracts subtending a tight button-like cluster of four-petaled, greenish-yellow flowers in the centre.",
+  "Virginia Native Plant Society, Cornus florida field note PDF · https://vnps.org/wp-content/uploads/2018/02/2018-Flowering-Dogwood.pdf 。Flowers appear before the leaves in early spring and are perfect (bisexual). There are four scalelike sepals and four greenish-yellow, short, straplike petals; four stamens alternate with the petals; ovary is inferior, capped with a nectar-bearing disk and a short style with a capitate stigma. Fruits are short-cylindrical red drupes, 8–18 mm long."
+ ],
+ "value_sources": {
+  "plant_height_mm": 0,
+  "leaf_length_mm": 0,
+  "leaf_width_mm": 0,
+  "petiole_mm": 0,
+  "flowers_per_inflorescence": 0,
+  "flower_length_mm": 0,
+  "flower_hue_deg": 0,
+  "leaf_lw_ratio": 0
+ },
+ "notes": "建模对象：栽培小乔木，株高取 3000 mm（FNA 成体至 20 m、2 m 开花；本管线取园中低端尺度压住面数）。\n【志书取值，全部出自 FNA Vol.12 / TSO / VNPS，未参照系统内其他物种数值】\n· 叶：50–120 × 20–70 mm，卵形/椭圆形/倒卵形，基部楔形至圆形，先端短渐尖，全缘，侧脉每边 5–7；对生、每节 2 叶（decussate）；叶柄 3–20 mm。L/W 由 50/70≈0.71 与 120/20=6.0 反解后取中段 1.7–2.6。\n· 花序：头状平顶，头径 10–20 mm，每序 15–30 朵，总花梗 10–20 mm；4 枚花瓣状苞片 20–60 × 10–45 mm、倒心形先端凹缺。\n· 真花：花瓣 4、奶油/黄绿色 3–3.5 mm；萼片 4、0.5–0.8 mm；雄蕊 4、与花瓣互生；子房下位，1 心皮（2 室），短花柱、柱头头状。\n【engineering_derived 工程派生（可复核，非志书数值）】\n· internode_mm：FNA/TSO 未载节间长 ⇒ 按叶长 85 mm（50–120 中段）+ 叶柄 10 mm，引擎不变量 A-08-3「叶总长 ≤ 节间×2.6」⇒ 节间 ≥ (85+10)÷2.6 ≈ 36.5 mm；木本小乔木取 [30,70] mm 区间。\n· flower_density_per_m：志书只给每序 15–30 朵、不给全株花序数；按枝端着生点反推，全株约 120–160 枚头状花序 ÷ 3.0 m 株高 ⇒ 40 朵序/m（engineering_derived；引擎口径 target = density × ref_mm ÷ 1000）。\n· 花部小器官尺寸：志书仅给花瓣 3–3.5 mm、萼片 0.5–0.8 mm，未给花丝/花药/花柱/子房长度 ⇒ 这些取数据层默认量级（花丝 7.0、花药 2.2×1.0、花柱 5.0、子房 2.5×1.8、柱头 0.8 mm），preset 不覆盖；见 wiring_audit 缺口裁决。\n【引擎缺口与口径声明】\n· 四枚大型苞片是本种第一观赏特征；引擎有 show_bract/bract_count 接线（engine/flower/full.py:267），但苞片长度/宽度比/角度/颜色为 flower.coef.* 算法系数（数据层，不写进 preset），苞片形态与真实倒心形凹缺有差距，记 E01 类缺口。\n· 下位子房：引擎按 ovary_position=inferior 把雌蕊下沉花托（full.py:235），可表达位置关系；子房内 2 室胚珠未建模（show_ovules=False，not_applicable 于本管线）。\n· 核果（红色 drupe 13–18 mm）本管线不出果。\n· 花色：真花黄绿色（色相 60–75°、低饱和）；白色/粉红苞片色另由 bract 系数表达，不计入 flower_hue_deg。\n· 口径：以上区间为文献调研值；引擎端实测数字（顶点/高度/叶长）须另标「入口 + leaf_lod + seed」，不与本表混比。",
+ "modeling_object": "栽培小乔木 3.0 m 档；先叶/花叶同放；4 枚白色苞片围生头状小花序",
+ "_gaps": [
+  "苞片倒心形凹缺形态（build_bract 为简化片形）",
+  "下位子房内部 2 室胚珠",
+  "核果",
+  "花丝/花药/花柱/子房的种级实测长度（志书未载，取数据层默认量级）"
+ ]
+}

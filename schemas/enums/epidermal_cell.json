@@ -1,0 +1,91 @@
+{
+  "enum_id": "epidermal_cell",
+  "version": "1.0",
+  "module": "surface",
+  "description": "表皮细胞类型",
+  "value_case": "lower_snake_case",
+  "authority": "petal v0.4 模块 D（§11.1 沿用，值不变）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "conical",
+      "label_cn": "锥形乳头状",
+      "label_en": "conical",
+      "description": "锥形/乳头状表皮细胞",
+      "program_hint": "半球/圆锥点阵法线",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "micro_surface",
+        "params": {
+          "cell": "conical",
+          "freq_scale": 1.0,
+          "amp_scale": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "锥形乳头细胞"
+      }
+    },
+    {
+      "value": "flat_striated",
+      "label_cn": "扁平条纹状",
+      "label_en": "flat_striated",
+      "description": "扁平层状细胞",
+      "program_hint": "平行条纹法线",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "micro_surface",
+        "params": {
+          "cell": "flat_striated",
+          "freq_scale": 0.6,
+          "amp_scale": 0.5
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "扁平条纹细胞"
+      }
+    },
+    {
+      "value": "smooth",
+      "label_cn": "平滑",
+      "label_en": "smooth",
+      "description": "近平滑表皮",
+      "program_hint": "低幅噪声",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "micro_surface",
+        "params": {
+          "cell": "smooth",
+          "freq_scale": 0.3,
+          "amp_scale": 0.15
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "平滑"
+      }
+    },
+    {
+      "value": "trichome",
+      "label_cn": "表皮毛",
+      "label_en": "trichome",
+      "description": "具表皮毛",
+      "program_hint": "发丝状法线",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "micro_surface",
+        "params": {
+          "cell": "trichome",
+          "freq_scale": 1.4,
+          "amp_scale": 1.3
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "表皮毛发丝"
+      }
+    }
+  ]
+}

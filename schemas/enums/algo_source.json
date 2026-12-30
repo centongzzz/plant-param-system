@@ -1,0 +1,41 @@
+{
+  "enum_id": "algo_source",
+  "version": "1.0",
+  "module": "meta",
+  "authority": "docs/82 属性映射规范 §2",
+  "description": "算法参数数值的来源可信度标记。用于区分「有植物学依据」与「工程推导」。",
+  "values": [
+    {
+      "value": "botanical_standard",
+      "label_cn": "植物学标准",
+      "label_en": "botanical standard",
+      "description": "该值的形态学定义明确，参数由定义直接得出",
+      "program_hint": "可直接用于正式产物",
+      "default": true
+    },
+    {
+      "value": "engineering_derived",
+      "label_cn": "工程推导",
+      "label_en": "engineering derived",
+      "description": "形态方向由植物学定义，具体系数为工程推导",
+      "program_hint": "可用于正式产物，但需在文档标注并待实测替换",
+      "default": false
+    },
+    {
+      "value": "measured",
+      "label_cn": "实测标定",
+      "label_en": "measured",
+      "description": "采集台/标本实测得出的数值",
+      "program_hint": "最高可信度，可用于正式产物",
+      "default": false
+    },
+    {
+      "value": "none",
+      "label_cn": "无算法差异",
+      "label_en": "none",
+      "description": "纯标签，不影响生成结果",
+      "program_hint": "代码应跳过该值的算法分支",
+      "default": false
+    }
+  ]
+}

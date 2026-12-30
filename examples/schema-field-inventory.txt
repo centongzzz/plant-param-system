@@ -1,0 +1,268 @@
+### bract.schema.json (required=['meta', 'species'])
+  meta: $ref
+  species: $ref
+  geometry: $ref
+  margin: $ref
+  venation: $ref
+  surface: $ref
+  color: $ref
+  pattern: $ref
+  deformation: $ref
+  material: $ref
+  attachment: attachment_type, insertion_point, insertion_axis, parent_organ_code, attachment_angle_deg, is_free, is_detachable, detachment_notes
+  assembly: $ref
+  absolute: $ref
+  evidence: $ref
+
+### floret.schema.json (required=['meta', 'species'])
+  meta: $ref
+  species: $ref
+  geometry: $ref
+  margin: $ref
+  venation: $ref
+  surface: $ref
+  color: $ref
+  pattern: $ref
+  deformation: $ref
+  material: $ref
+  attachment: attachment_type, insertion_point, insertion_axis, parent_organ_code, attachment_angle_deg, is_free, is_detachable, detachment_notes
+  assembly: $ref
+  absolute: $ref
+  evidence: $ref
+
+### fruit.schema.json (required=['meta', 'species'])
+  meta: schema_version, global_seed, color_space, identification_priority, orientation, notes, confidence_summary, created_at, updated_at, license, version, tags, deprecated_aliases
+  species: latin, chinese, family, organ_code, origin, bloom_stage, organ_type, cultivar, organ_note, genus, taxon_code, taxon_code_system
+  geometry: length_width_ratio, outline_shape, widest_point, apex, base, symmetry, symmetry_axis_x, base_asymmetry_deg, asymmetry_amount, face, uv_mode, orientation, outline_spline, width_envelope, fruit_type, dehiscence, rib_count, lobe_count, locule_count, seed_count, pedicel_length, pedicel_diameter, attachment_type, spine_count, spine_length, surface_spline
+  surface: fruit_texture, has_bloom, gland_count, wart_count, pubescence_density, micro_noise_frequency, micro_noise_amplitude, surface_quality
+  color: pigment_class, base_color, gradient_axis, gradient_strength, color_apex, color_base, base_blotch, edge_band, color_variation_noise, translucent_tint, color_shift, color_mix, tint, immature_color, ripe_color
+  pattern: pattern_type, pattern_position, spot_count, spot_size, spot_shape, spot_color, pattern_color, stripe_direction, stripe_width, stripe_spacing, pattern_feather, pattern_seed
+  material: roughness, gloss_strength, gloss_size, clearcoat, sss_strength, sss_tint, velvet_sheen, color_attenuation, surface_noise_on_roughness, anisotropy, normal_strength, translucency
+  attachment: attachment_type, insertion_point, insertion_axis, parent_organ_code, attachment_angle_deg, is_free, is_detachable, detachment_notes
+  assembly: count, count_distribution, radial_start_deg, radial_step_deg, radial_jitter_deg, tilt_deg, tilt_jitter_deg, scale, scale_jitter, phase, distribution, parent
+  absolute: ref_length_mm, length_mm, width_mm, height_mm, mass_mg
+  evidence: type, items, description
+
+### inflorescence.schema.json (required=['meta', 'species'])
+  meta: schema_version, global_seed, color_space, identification_priority, orientation, notes, confidence_summary, created_at, updated_at, license, version, tags, deprecated_aliases
+  species: latin, chinese, family, organ_code, origin, bloom_stage, organ_type, cultivar, organ_note, genus, taxon_code, taxon_code_system
+  geometry: length_width_ratio, outline_shape, widest_point, apex, base, symmetry, symmetry_axis_x, base_asymmetry_deg, asymmetry_amount, face, uv_mode, orientation, outline_spline, width_envelope, inflorescence_type, floret_type, axis_length, axis_diameter, flower_count, floret_length, floret_width, flower_size, pedicel_length, phyllotaxy_angle_deg, density, branching_level_count, has_involucre, involucre_bract_count, receptacle_shape, receptacle_diameter, flowering_order, flowering_period_days, axis_spline
+  surface: stem_surface, pubescence_density, surface_quality, micro_noise_frequency, micro_noise_amplitude
+  color: pigment_class, base_color, gradient_axis, gradient_strength, color_apex, color_base, base_blotch, edge_band, color_variation_noise, translucent_tint, color_shift, color_mix, tint, involucre_color, peduncle_color
+  material: roughness, gloss_strength, gloss_size, clearcoat, sss_strength, sss_tint, velvet_sheen, color_attenuation, surface_noise_on_roughness, anisotropy, normal_strength, translucency
+  attachment: attachment_type, insertion_point, insertion_axis, parent_organ_code, attachment_angle_deg, is_free, is_detachable, detachment_notes
+  assembly: count, count_distribution, radial_start_deg, radial_step_deg, radial_jitter_deg, tilt_deg, tilt_jitter_deg, scale, scale_jitter, phase, distribution, parent
+  absolute: ref_length_mm, length_mm, width_mm, height_mm, mass_mg
+  evidence: type, items, description
+
+### leaf.schema.json (required=['meta', 'species'])
+  meta: schema_version, global_seed, color_space, identification_priority, orientation, notes, confidence_summary, created_at, updated_at, license, version, tags, deprecated_aliases
+  species: latin, chinese, family, organ_code, origin, bloom_stage, organ_type, cultivar, organ_note, genus, taxon_code, taxon_code_system
+  geometry: length_width_ratio, outline_shape, widest_point, apex, base, symmetry, symmetry_axis_x, base_asymmetry_deg, asymmetry_amount, face, uv_mode, orientation, outline_spline, width_envelope, lamina_type, leaflet_count, petiole_length, petiole_ratio, petiole_diameter, has_stipules, leaf_arrangement, phyllotaxy_angle_deg, internode_length, leaf_angle_deg, is_pinnate_venation
+  margin: margin_type, margin_depth, margin_frequency, margin_curl_angle_deg, margin_irregularity, seed
+  venation: venation, midrib_count, secondary_vein_angle_deg, secondary_vein_density, secondary_vein_count, vein_color_mode, vein_width, vein_opacity, vein_bump_strength, vein_branching, vein_branch_count, vein_color, reticulation_density, areoles_present
+  surface: epidermal_cell, surface_quality, micro_noise_frequency, micro_noise_amplitude, striation_direction, trichome_density, trichome_length, sheen_distribution, trichome_type, abaxial_difference, leaf_surface, leaf_texture
+  color: pigment_class, base_color, gradient_axis, gradient_strength, color_apex, color_base, base_blotch, edge_band, color_variation_noise, translucent_tint, color_shift, color_mix, tint, abaxial_color, autumn_color, variegation
+  pattern: pattern_type, pattern_position, spot_count, spot_size, spot_shape, spot_color, pattern_color, stripe_direction, stripe_width, stripe_spacing, pattern_feather, pattern_seed
+  material: roughness, gloss_strength, gloss_size, clearcoat, sss_strength, sss_tint, velvet_sheen, color_attenuation, surface_noise_on_roughness, anisotropy, normal_strength, translucency
+  attachment: attachment_type, insertion_point, insertion_axis, parent_organ_code, attachment_angle_deg, is_free, is_detachable, detachment_notes
+  assembly: count, count_distribution, radial_start_deg, radial_step_deg, radial_jitter_deg, tilt_deg, tilt_jitter_deg, scale, scale_jitter, phase, distribution, parent
+  absolute: ref_length_mm, length_mm, width_mm, height_mm, mass_mg
+  evidence: type, items, description
+
+### ligule.schema.json (required=['meta', 'species'])
+  meta: $ref
+  species: $ref
+  geometry: $ref
+  margin: $ref
+  venation: $ref
+  surface: $ref
+  color: $ref
+  pattern: $ref
+  deformation: $ref
+  material: $ref
+  attachment: attachment_type, insertion_point, insertion_axis, parent_organ_code, attachment_angle_deg, is_free, is_detachable, detachment_notes
+  assembly: $ref
+  absolute: $ref
+  evidence: $ref
+
+### organ_profile.schema.json (required=['organ_code', 'label_cn', 'label_en', 'category', 'profile_schema_ref', 'model_type'])
+  organ_code: $ref
+  label_cn: type, minLength
+  label_en: type, minLength
+  category: type, description, enum
+  subcategory: type, description
+  description: type
+  botanical_definition: type, description
+  parent_organ_code: $ref, type
+  is_detachable: type, description, default
+  detachment_difficulty: type, enum, description
+  detachment_notes: type, description
+  requires_detachment_fix: type, description, default
+  has_front_back: type, description, default
+  default_face: type, enum, description
+  default_orientation: type, enum, description
+  default_uv_mode: type, enum, description
+  ref_length_definition: type, description
+  origin_definition: type, description
+  texture_spec: background, orientation, canvas_px, grid, channels, content_span_ratio, background_note
+  model_type: type, enum, description
+  modeling_notes: type
+  generator_hint: type, description
+  applicable_species: type, description, items
+  default_profile_ref: type, description
+  profile_schema_ref: type, minLength, description, default
+  template_ref: type, description
+  module_list: type, items, description
+  enum_refs: type, items, description
+  default_confidence: $ref
+  schema_version: type, pattern
+  version: type
+  created_at: type
+  updated_at: type
+  notes: type
+  license: $ref, type
+  tags: type, items
+
+### parameter_library.schema.json (required=['library_id', 'version', 'entries'])
+  library_id: type, minLength
+  version: type, minLength
+  description: type
+  created_at: type
+  updated_at: type
+  entries: type, minItems, items
+  notes: type
+
+### petal.schema.json (required=['meta', 'species'])
+  meta: schema_version, global_seed, color_space, identification_priority, orientation, notes, confidence_summary, created_at, updated_at, license, version, tags, deprecated_aliases
+  species: latin, chinese, family, organ_code, origin, bloom_stage, organ_type, cultivar, organ_note, genus, taxon_code, taxon_code_system
+  geometry: length_width_ratio, outline_shape, widest_point, apex, base, symmetry, symmetry_axis_x, base_asymmetry_deg, asymmetry_amount, face, uv_mode, orientation, outline_spline, width_envelope, outline_noise
+  margin: margin_type, margin_depth, margin_frequency, margin_curl_angle_deg, margin_irregularity, seed
+  venation: venation, midrib_count, secondary_vein_angle_deg, secondary_vein_density, secondary_vein_count, vein_color_mode, vein_width, vein_opacity, vein_bump_strength, vein_branching, vein_branch_count, vein_color, reticulation_density, areoles_present
+  surface: epidermal_cell, surface_quality, micro_noise_frequency, micro_noise_amplitude, striation_direction, trichome_density, trichome_length, sheen_distribution, trichome_type, abaxial_difference
+  color: pigment_class, base_color, gradient_axis, gradient_strength, color_apex, color_base, base_blotch, edge_band, color_variation_noise, translucent_tint, color_shift, color_mix, tint
+  pattern: pattern_type, pattern_position, spot_count, spot_size, spot_shape, spot_color, pattern_color, stripe_direction, stripe_width, stripe_spacing, pattern_feather, pattern_seed
+  deformation: cup_shape, longitudinal_curve, transverse_curl, wrinkle_amount, wrinkle_frequency, thickness, edge_wave_2d, cup_depth, twist
+  material: roughness, gloss_strength, gloss_size, clearcoat, sss_strength, sss_tint, velvet_sheen, color_attenuation, surface_noise_on_roughness, anisotropy, normal_strength, translucency
+  attachment: attachment_type, insertion_point, insertion_axis, parent_organ_code, attachment_angle_deg, is_free, is_detachable, detachment_notes
+  assembly: count, count_distribution, radial_start_deg, radial_step_deg, radial_jitter_deg, tilt_deg, tilt_jitter_deg, scale, scale_jitter, phase, distribution, parent
+  absolute: ref_length_mm, length_mm, width_mm, height_mm, mass_mg
+  evidence: type, items, description
+
+### root.schema.json (required=['meta', 'species'])
+  meta: schema_version, global_seed, color_space, identification_priority, orientation, notes, confidence_summary, created_at, updated_at, license, version, tags, deprecated_aliases
+  species: latin, chinese, family, organ_code, origin, bloom_stage, organ_type, cultivar, organ_note, genus, taxon_code, taxon_code_system
+  geometry: length_width_ratio, outline_shape, widest_point, apex, base, symmetry, symmetry_axis_x, base_asymmetry_deg, asymmetry_amount, face, uv_mode, orientation, outline_spline, width_envelope, root_system_type, axis_length, depth, spread_radius, diameter_base, taper_ratio, curvature, branch_depth, branch_order, lateral_root_density, lateral_root_angle_deg, fiber_root_count, root_hair_length, has_root_nodules, axis_spline
+  surface: root_surface, has_periderm, has_root_hairs, micro_noise_frequency, micro_noise_amplitude, surface_quality, translucent_tint
+  color: pigment_class, base_color, gradient_axis, gradient_strength, color_apex, color_base, base_blotch, edge_band, color_variation_noise, translucent_tint, color_shift, color_mix, tint
+  material: roughness, gloss_strength, gloss_size, clearcoat, sss_strength, sss_tint, velvet_sheen, color_attenuation, surface_noise_on_roughness, anisotropy, normal_strength, translucency
+  attachment: attachment_type, insertion_point, insertion_axis, parent_organ_code, attachment_angle_deg, is_free, is_detachable, detachment_notes
+  assembly: count, count_distribution, radial_start_deg, radial_step_deg, radial_jitter_deg, tilt_deg, tilt_jitter_deg, scale, scale_jitter, phase, distribution, parent
+  absolute: ref_length_mm, length_mm, width_mm, height_mm, mass_mg
+  evidence: type, items, description
+
+### seed.schema.json (required=['meta', 'species'])
+  meta: schema_version, global_seed, color_space, identification_priority, orientation, notes, confidence_summary, created_at, updated_at, license, version, tags, deprecated_aliases
+  species: latin, chinese, family, organ_code, origin, bloom_stage, organ_type, cultivar, organ_note, genus, taxon_code, taxon_code_system
+  geometry: length_width_ratio, outline_shape, widest_point, apex, base, symmetry, symmetry_axis_x, base_asymmetry_deg, asymmetry_amount, face, uv_mode, orientation, outline_spline, width_envelope, seed_shape, thickness, volume_ratio, appendage, appendage_length, appendage_width, dormancy, viability_months, hilum_position, micropyle_position, has_raphe, seed_count_per_fruit, shape_spline
+  surface: seed_texture, surface_quality, micro_noise_frequency, micro_noise_amplitude, striation_direction
+  color: pigment_class, base_color, gradient_axis, gradient_strength, color_apex, color_base, base_blotch, edge_band, color_variation_noise, translucent_tint, color_shift, color_mix, tint, hilum_color, appendage_color
+  pattern: pattern_type, pattern_position, spot_count, spot_size, spot_shape, spot_color, pattern_color, stripe_direction, stripe_width, stripe_spacing, pattern_feather, pattern_seed
+  material: roughness, gloss_strength, gloss_size, clearcoat, sss_strength, sss_tint, velvet_sheen, color_attenuation, surface_noise_on_roughness, anisotropy, normal_strength, translucency
+  attachment: attachment_type, insertion_point, insertion_axis, parent_organ_code, attachment_angle_deg, is_free, is_detachable, detachment_notes
+  assembly: count, count_distribution, radial_start_deg, radial_step_deg, radial_jitter_deg, tilt_deg, tilt_jitter_deg, scale, scale_jitter, phase, distribution, parent
+  absolute: ref_length_mm, length_mm, width_mm, height_mm, mass_mg
+  evidence: type, items, description
+
+### sepal.schema.json (required=['meta', 'species'])
+  meta: $ref
+  species: $ref
+  geometry: $ref
+  margin: $ref
+  venation: $ref
+  surface: $ref
+  color: $ref
+  pattern: $ref
+  deformation: $ref
+  material: $ref
+  attachment: attachment_type, insertion_point, insertion_axis, parent_organ_code, attachment_angle_deg, is_free, is_detachable, detachment_notes
+  assembly: $ref
+  absolute: $ref
+  evidence: $ref
+
+### species.schema.json (required=['id', 'latin', 'family', 'organ_code'])
+  id: type, pattern, description
+  latin: type, minLength, description
+  chinese: type, description
+  family: type, minLength, description
+  family_cn: type
+  genus: type, description
+  genus_cn: type
+  order: type, description
+  class_: type, description
+  clade: type, description
+  rank: type, description
+  taxon_code: type, description
+  taxon_code_system: type, description
+  organ_code: $ref
+  origin: type, description
+  native_range: type, description
+  habitat: type, description
+  climate: type, description
+  altitude_range_m: type, items, description
+  habit: type, enum, description
+  height: type, exclusiveMinimum, description
+  synonyms: type, description, items
+  available_organs: type, description, items
+  organ_profiles: type, description, items
+  evidence: type, items, description
+  source: $ref, type
+  license: $ref, type
+  confidence: $ref
+  schema_version: type, pattern
+  version: type
+  created_at: type
+  updated_at: type
+  notes: type
+  tags: type, items
+
+### stem.schema.json (required=['meta', 'species'])
+  meta: schema_version, global_seed, color_space, identification_priority, orientation, notes, confidence_summary, created_at, updated_at, license, version, tags, deprecated_aliases
+  species: latin, chinese, family, organ_code, origin, bloom_stage, organ_type, cultivar, organ_note, genus, taxon_code, taxon_code_system
+  geometry: length_width_ratio, outline_shape, widest_point, apex, base, symmetry, symmetry_axis_x, base_asymmetry_deg, asymmetry_amount, face, uv_mode, orientation, outline_spline, width_envelope, cross_section, habit, axis_length, diameter_base, diameter_tip, taper_ratio, curvature, curvature_direction_deg, internode_count, internode_length, rib_count, rib_depth_ratio, wing_width, is_pith_solid, branching_pattern, branch_angle_deg, branch_order, axis_spline, has_thorns
+  surface: stem_surface, bark_texture, pubescence_density, pubescence_length, trichome_type, has_lenticels, gland_dot_count, spine_count, spine_length, micro_noise_frequency, micro_noise_amplitude, surface_quality
+  color: pigment_class, base_color, gradient_axis, gradient_strength, color_apex, color_base, base_blotch, edge_band, color_variation_noise, translucent_tint, color_shift, color_mix, tint
+  material: roughness, gloss_strength, gloss_size, clearcoat, sss_strength, sss_tint, velvet_sheen, color_attenuation, surface_noise_on_roughness, anisotropy, normal_strength, translucency
+  attachment: attachment_type, insertion_point, insertion_axis, parent_organ_code, attachment_angle_deg, is_free, is_detachable, detachment_notes
+  assembly: count, count_distribution, radial_start_deg, radial_step_deg, radial_jitter_deg, tilt_deg, tilt_jitter_deg, scale, scale_jitter, phase, distribution, parent
+  absolute: ref_length_mm, length_mm, width_mm, height_mm, mass_mg
+  evidence: type, items, description
+
+### tepal.schema.json (required=['meta', 'species'])
+  meta: $ref
+  species: $ref
+  geometry: $ref
+  margin: $ref
+  venation: $ref
+  surface: $ref
+  color: $ref
+  pattern: $ref
+  deformation: $ref
+  material: $ref
+  attachment: attachment_type, insertion_point, insertion_axis, parent_organ_code, attachment_angle_deg, is_free, is_detachable, detachment_notes
+  assembly: $ref
+  absolute: $ref
+  evidence: $ref
+
+### whole_plant.schema.json (required=['meta', 'species'])
+  meta: schema_version, global_seed, color_space, identification_priority, orientation, notes, confidence_summary, created_at, updated_at, license, version, tags, deprecated_aliases
+  species: latin, chinese, family, organ_code, origin, bloom_stage, organ_type, cultivar, organ_note, genus, taxon_code, taxon_code_system
+  geometry: length_width_ratio, outline_shape, widest_point, apex, base, symmetry, symmetry_axis_x, base_asymmetry_deg, asymmetry_amount, face, uv_mode, orientation, outline_spline, width_envelope, habit, crown_width_ratio, crown_shape, trunk_diameter_ratio, trunk_height_ratio, branch_count_primary, branch_count_total, branch_angle_deg, branch_diameter_ratio, growth_form_3d, billboard_cross_count, leaf_density_per_length, flower_density_per_length, organ_refs, root_profile_ref, stem_profile_ref, leaf_profile_ref, flower_profile_ref, fruit_profile_ref, seed_profile_ref
+  color: pigment_class, base_color, gradient_axis, gradient_strength, color_apex, color_base, base_blotch, edge_band, color_variation_noise, translucent_tint, color_shift, color_mix, tint
+  material: roughness, gloss_strength, gloss_size, clearcoat, sss_strength, sss_tint, velvet_sheen, color_attenuation, surface_noise_on_roughness, anisotropy, normal_strength, translucency
+  attachment: attachment_type, insertion_point, insertion_axis, parent_organ_code, attachment_angle_deg, is_free, is_detachable, detachment_notes
+  assembly: count, count_distribution, radial_start_deg, radial_step_deg, radial_jitter_deg, tilt_deg, tilt_jitter_deg, scale, scale_jitter, phase, distribution, parent
+  absolute: ref_length_mm, length_mm, width_mm, height_mm, mass_mg
+  phenology: leaf_persistence, growth_stage, flowering_start_doy, flowering_end_doy, fruiting_start_doy, leaf_fall_start_doy, deciduous_start_doy, deciduous_end_doy
+  evidence: type, items, description
+

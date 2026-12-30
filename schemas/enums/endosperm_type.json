@@ -1,0 +1,49 @@
+{
+  "enum_id": "endosperm_type",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/50-fruit-seed.md §3 / §9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "none",
+      "label_cn": "无胚乳",
+      "label_en": "none",
+      "description": "成熟种子无胚乳",
+      "program_hint": "仅作标签，不直接影响外观",
+      "default": true
+    },
+    {
+      "value": "starchy",
+      "label_cn": "淀粉质",
+      "label_en": "starchy",
+      "description": "胚乳富含淀粉",
+      "program_hint": "切面反光偏哑",
+      "default": false
+    },
+    {
+      "value": "oily",
+      "label_cn": "油质",
+      "label_en": "oily",
+      "description": "胚乳富含油脂",
+      "program_hint": "切面反光偏高",
+      "default": false
+    },
+    {
+      "value": "horny",
+      "label_cn": "角质",
+      "label_en": "horny",
+      "description": "胚乳坚硬半透明",
+      "program_hint": "切面半透 + 高光",
+      "default": false
+    },
+    {
+      "value": "fleshy",
+      "label_cn": "肉质",
+      "label_en": "fleshy",
+      "description": "胚乳肉质多汁",
+      "program_hint": "切面湿润感",
+      "default": false
+    }
+  ]
+}

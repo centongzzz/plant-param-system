@@ -1,0 +1,386 @@
+{
+  "enum_id": "apex",
+  "version": "1.0",
+  "module": "geometry",
+  "description": "先端形态（§8.2）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "obtuse",
+      "label_cn": "钝圆",
+      "label_en": "obtuse",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "apex_shape",
+        "params": {
+          "curvature": 0.55,
+          "cap_ratio": 0.3,
+          "flat_top": false,
+          "notches": 0,
+          "notch_depth": 0.0,
+          "tail": 0.0,
+          "indent": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "钝角端 >90°，大帽区自然圆润",
+        "family": "round"
+      }
+    },
+    {
+      "value": "rounded",
+      "label_cn": "圆形",
+      "label_en": "rounded",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "apex_shape",
+        "params": {
+          "curvature": 0.48,
+          "cap_ratio": 0.34,
+          "flat_top": false,
+          "notches": 0,
+          "notch_depth": 0.0,
+          "tail": 0.0,
+          "indent": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "圆形端，半径最大",
+        "family": "round"
+      }
+    },
+    {
+      "value": "acute",
+      "label_cn": "急尖",
+      "label_en": "acute",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "apex_shape",
+        "params": {
+          "curvature": 1.55,
+          "cap_ratio": 0.18,
+          "flat_top": false,
+          "notches": 0,
+          "notch_depth": 0.0,
+          "tail": 0.0,
+          "indent": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "锐角端 <90°",
+        "family": "pointed"
+      }
+    },
+    {
+      "value": "acuminate",
+      "label_cn": "渐尖",
+      "label_en": "acuminate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "apex_shape",
+        "params": {
+          "curvature": 2.4,
+          "cap_ratio": 0.3,
+          "flat_top": false,
+          "notches": 0,
+          "notch_depth": 0.0,
+          "tail": 0.1,
+          "indent": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "逐渐收窄成长尖",
+        "family": "pointed"
+      }
+    },
+    {
+      "value": "caudate",
+      "label_cn": "尾状",
+      "label_en": "caudate",
+      "description": "延伸成尾",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "apex_shape",
+        "params": {
+          "curvature": 3.2,
+          "cap_ratio": 0.38,
+          "flat_top": false,
+          "notches": 0,
+          "notch_depth": 0.0,
+          "tail": 0.3,
+          "indent": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "带长尾状延伸",
+        "family": "pointed"
+      }
+    },
+    {
+      "value": "cuspidate",
+      "label_cn": "骤尖",
+      "label_en": "cuspidate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "apex_shape",
+        "params": {
+          "curvature": 2.8,
+          "cap_ratio": 0.12,
+          "flat_top": false,
+          "notches": 0,
+          "notch_depth": 0.0,
+          "tail": 0.0,
+          "indent": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "突然收紧成硬尖",
+        "family": "pointed"
+      }
+    },
+    {
+      "value": "mucronate",
+      "label_cn": "短凸尖",
+      "label_en": "mucronate",
+      "description": "先端具短尖",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "apex_shape",
+        "params": {
+          "curvature": 1.9,
+          "cap_ratio": 0.2,
+          "flat_top": false,
+          "notches": 0,
+          "notch_depth": 0.0,
+          "tail": 0.04,
+          "indent": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "端部带短凸尖",
+        "family": "pointed"
+      }
+    },
+    {
+      "value": "emarginate",
+      "label_cn": "微凹",
+      "label_en": "emarginate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "apex_shape",
+        "params": {
+          "curvature": 0.7,
+          "cap_ratio": 0.26,
+          "flat_top": false,
+          "notches": 0,
+          "notch_depth": 0.0,
+          "tail": 0.0,
+          "indent": 0.12
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "端部中央微凹",
+        "family": "notched"
+      }
+    },
+    {
+      "value": "retuse",
+      "label_cn": "微缺",
+      "label_en": "retuse",
+      "description": "浅凹",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "apex_shape",
+        "params": {
+          "curvature": 0.62,
+          "cap_ratio": 0.28,
+          "flat_top": false,
+          "notches": 0,
+          "notch_depth": 0.0,
+          "tail": 0.0,
+          "indent": 0.07
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "端部中央浅凹口",
+        "family": "notched"
+      }
+    },
+    {
+      "value": "truncate",
+      "label_cn": "截形",
+      "label_en": "truncate",
+      "description": "平截",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "apex_shape",
+        "params": {
+          "curvature": 0.9,
+          "cap_ratio": 0.2,
+          "flat_top": true,
+          "notches": 0,
+          "notch_depth": 0.0,
+          "tail": 0.0,
+          "indent": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "平截端，切线水平",
+        "family": "truncate"
+      }
+    },
+    {
+      "value": "obcordate",
+      "label_cn": "倒心形",
+      "label_en": "obcordate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "apex_shape",
+        "params": {
+          "curvature": 0.75,
+          "cap_ratio": 0.3,
+          "flat_top": false,
+          "notches": 0,
+          "notch_depth": 0.0,
+          "tail": 0.0,
+          "indent": 0.24
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "倒心形，深凹",
+        "family": "notched"
+      }
+    },
+    {
+      "value": "tridentate",
+      "label_cn": "三浅齿",
+      "label_en": "tridentate",
+      "description": "菊科舌片典型",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "apex_shape",
+        "params": {
+          "curvature": 0.85,
+          "cap_ratio": 0.26,
+          "flat_top": false,
+          "notches": 3,
+          "notch_depth": 0.14,
+          "tail": 0.0,
+          "indent": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "三浅齿",
+        "family": "split"
+      }
+    },
+    {
+      "value": "bifid",
+      "label_cn": "二裂",
+      "label_en": "bifid",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "apex_shape",
+        "params": {
+          "curvature": 0.9,
+          "cap_ratio": 0.24,
+          "flat_top": false,
+          "notches": 2,
+          "notch_depth": 0.2,
+          "tail": 0.0,
+          "indent": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "二裂",
+        "family": "split"
+      }
+    },
+    {
+      "value": "fimbriate",
+      "label_cn": "流苏状",
+      "label_en": "fimbriate",
+      "description": "细丝分裂",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "apex_shape",
+        "params": {
+          "curvature": 0.8,
+          "cap_ratio": 0.3,
+          "flat_top": false,
+          "notches": 9,
+          "notch_depth": 0.26,
+          "tail": 0.0,
+          "indent": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "流苏状，细丝分裂",
+        "family": "split"
+      }
+    },
+    {
+      "value": "erose",
+      "label_cn": "啮蚀状",
+      "label_en": "erose",
+      "description": "边缘细齿蚀状",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "apex_shape",
+        "params": {
+          "curvature": 0.82,
+          "cap_ratio": 0.26,
+          "flat_top": false,
+          "notches": 7,
+          "notch_depth": 0.1,
+          "tail": 0.0,
+          "indent": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "啮蚀状，不规则齿",
+        "family": "split"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "enum_id": "micropyle_type",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/50-fruit-seed.md §3 / §9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "pore",
+      "label_cn": "孔状珠孔",
+      "label_en": "pore",
+      "description": "珠孔为小孔",
+      "program_hint": "单点暗斑",
+      "default": true
+    },
+    {
+      "value": "slit",
+      "label_cn": "缝状珠孔",
+      "label_en": "slit",
+      "description": "珠孔为狭缝",
+      "program_hint": "短线暗斑",
+      "default": false
+    },
+    {
+      "value": "not_visible",
+      "label_cn": "不可见",
+      "label_en": "not visible",
+      "description": "显微级别不可见",
+      "program_hint": "不生成",
+      "default": false
+    }
+  ]
+}

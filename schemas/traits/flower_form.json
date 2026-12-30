@@ -1,0 +1,64 @@
+{
+  "trait": "flower_form",
+  "organ": "flower",
+  "source": "docs/10；docs/171 §2.5 B；schemas/enums",
+  "_comment": "声明式性状：enums 从 schemas/enums 复制，逐项透传到引擎参数。",
+  "inputs": {
+    "symmetry": {
+      "type": "enum",
+      "values": [
+        "symmetric",
+        "asymmetric",
+        "oblique_base",
+        "actinomorphic",
+        "zygomorphic"
+      ]
+    },
+    "receptacle_shape": {
+      "type": "enum",
+      "values": [
+        "flat",
+        "convex",
+        "concave",
+        "columnar",
+        "domed",
+        "cup",
+        "conical"
+      ]
+    },
+    "ovary_position": {
+      "type": "enum",
+      "values": [
+        "superior",
+        "inferior",
+        "half_inferior"
+      ]
+    },
+    "placenta": {
+      "type": "enum",
+      "values": [
+        "marginal",
+        "axile",
+        "parietal",
+        "free",
+        "basal",
+        "superficial"
+      ]
+    }
+  },
+  "outputs": {
+    "flower.symmetry": {
+      "from": "symmetry"
+    },
+    "organ.receptacle_shape": {
+      "from": "receptacle_shape"
+    },
+    "organ.ovary_position": {
+      "from": "ovary_position"
+    },
+    "organ.placenta": {
+      "from": "placenta"
+    }
+  },
+  "rules": {}
+}

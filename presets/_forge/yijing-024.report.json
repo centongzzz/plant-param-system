@@ -1,0 +1,249 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "580e4c4fc948",
+  "generated_at": "2026-12-01T11:45:33Z",
+  "batch": "yijing-024",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/yijing-024.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 3,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "yanyu2",
+      "recipe": "lamiaceae_herb",
+      "name_cn": "檐雨",
+      "life_form": "herb",
+      "seed": 20261204,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R8",
+          "severity": "warn",
+          "msg": "配方骨架自带 2 个草本禁用的木本键（非本次决策，配方层待清理）：stem.branch_diameter_order_taper, stem.up_bias"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "54 个签名键不在任何签名轴里（可能拼错）：stem.cross_section, stem.rib_count, stem.rib_depth_ratio, stem.wing_width, stem.node_trace, stem.node_ring_count"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C05-filament-hidden/medium]（植物学建议，造物可保留） **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出） ⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 3
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py yanyu2",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ⚠ 1 条自洽提醒（medium/low，不拦）：",
+            "[C05-filament-hidden/medium] **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出）",
+            "⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg",
+            "⇒ 通过，可生成：tools/plant_build.py yanyu2",
+            "通过 1 / 1"
+          ],
+          "tokens": [
+            "conflict:C05-filament-hidden"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py yanyu2",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 6 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py yanyu2 --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py yanyu2 --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                42482",
+            "顶点 24850 · 三角 42482 · OBJ 预估 1.7 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/yanyu2.json",
+        "presets/_forge/yijing-024.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.827,
+        "skeleton_distance": 0.493,
+        "axes": {
+          "silhouette": 4,
+          "gesture": 4,
+          "flora": 4,
+          "palette": 7,
+          "surface": 6,
+          "rhythm": 6
+        },
+        "signature_keys": 85,
+        "judged_keys": 75,
+        "vector_keys": 80,
+        "skeleton_shared_keys": 44
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=yanyu2",
+      "signature_intent": "檐：一段下垂的花轴横挑出去，花挂在轴上而不是堆在顶 / 齿：钟口收窄、边缘齿蚀，不张口 / 翼：茎四棱带薄翼，节处环脊，柱本身有造型",
+      "coverage": {
+        "(top)": 9,
+        "stem": 17,
+        "leaf": 22,
+        "flower": 21,
+        "organ": 10,
+        "inflorescence": 9
+      },
+      "coverage_total": 88,
+      "compiled_keys": 167,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "檐：一段下垂的花轴横挑出去，花挂在轴上而不是堆在顶 / 齿：钟口收窄、边缘齿蚀，不张口 / 翼：茎四棱带薄翼，节处环脊，柱本身有造型",
+        "signature": {
+          "stem.habit": "erect",
+          "stem.curvature": "0.015",
+          "stem.axis_length": "1.5",
+          "stem.diameter_base": "0.016",
+          "stem.diameter_tip": "0.009",
+          "stem.cross_section": "quadrangular",
+          "stem.rib_count": "4",
+          "stem.rib_depth_ratio": "0.3",
+          "stem.wing_width": "0.34",
+          "stem.node_trace": "ridge",
+          "stem.node_ring_count": "2",
+          "stem.bark_texture": "striate",
+          "stem.gland_dot_count": "110",
+          "stem.start_ratio": "0.0",
+          "stem.leaf_end_frac": "0.2",
+          "stem.leaf_max_stations": "2",
+          "stem.leaf_spacing_mm": "70",
+          "leaf.count": "1",
+          "leaf.leaf_arrangement": "decussate",
+          "leaf.outline_shape": "lanceolate",
+          "leaf.length_width_ratio": "6.4",
+          "leaf.ref_length_mm": "46",
+          "leaf.leaf_angle_deg": "26",
+          "leaf.curvature_deg": "-6",
+          "leaf.tilt_deg": "10",
+          "leaf.leaf_surface": "punctate",
+          "leaf.surface_quality": "matte",
+          "leaf.gloss_strength": "0.06",
+          "leaf.roughness": "0.68",
+          "leaf.margin_type": "revolute",
+          "leaf.venation": "pinnate",
+          "leaf.apex": "acute",
+          "leaf.base": "cuneate",
+          "leaf.base_hue": "166",
+          "leaf.base_saturation": "0.24",
+          "leaf.base_lightness": "0.19",
+          "leaf.apex_hue": "170",
+          "leaf.apex_lightness": "0.26",
+          "leaf.gradient_strength": "0.4",
+          "flower_mode": "terminal",
+          "flower_peduncle_mm": "6",
+          "flower_tilt_deg": "74",
+          "flower_tilt_jitter_deg": "7",
+          "head_droop_auto": "0",
+          "head_droop_deg": "18",
+          "flower.length_mm": "34",
+          "flower.petal_count": "5",
+          "flower.petal_cup_deg": "152",
+          "flower.opening_angle_deg": "16",
+          "flower.petal_tip_inward_ratio": "-0.34",
+          "flower.petal_tip_inward_exp": "2.4",
+          "flower.throat_radius": "0.3",
+          "flower.throat_irregularity": "erose",
+          "flower.throat_wobble": "1.2",
+          "flower.throat_sharpness": "sharp",
+          "flower.whorls": "1",
+          "flower.thickness_center_mm": "0.4",
+          "flower.base_color_hsl": "200,0.20,0.12",
+          "flower.throat_color_hsl": "44,0.26,0.90",
+          "flower.pigment_class": "anthocyanin",
+          "flower.pigment_concentration": "0.95",
+          "flower.pigment_pattern": "throat_distinct",
+          "flower.cuticle_waxiness": "0.5",
+          "flower.translucency": "0.03",
+          "flower.sss_strength": "0.05",
+          "flower.sheen_distribution": "margin",
+          "organ.stamen_count": "4",
+          "organ.stamen_whorls": "1",
+          "organ.stamen_insertion_ratio": "0.24",
+          "organ.filament_length_mm": "6",
+          "organ.anther_length_mm": "2.4",
+          "organ.ovary_position": "superior",
+          "organ.ovary_length_mm": "2.2",
+          "organ.style_length_mm": "14",
+          "organ.stigma_type": "lobed",
+          "organ.stigma_size_mm": "0.8",
+          "inflorescence.inflorescence_type": "raceme",
+          "inflorescence.axis_body": "continuum",
+          "inflorescence.axis_length_mm": "300",
+          "inflorescence.axis_droop_deg": "96",
+          "inflorescence.per_node": "1",
+          "inflorescence.flower_count": "9",
+          "inflorescence.bract_per_node": "3",
+          "inflorescence.spread_deg": "58",
+          "inflorescence.axis_radius_ratio": "0.6"
+        },
+        "batch": "yijing-024",
+        "slug": "yanyu2",
+        "concept": "一根四棱带薄翼的直茎，下段干净，到顶端不结花球，而是横伸出一段向下弯的花轴，像一根挑出来的檐。花沿这根檐一节一节往下挂，靠根的大、越到梢越小，每节三枚窄苞向外翻，正好挡在花上面——所以从外面看到的是连成一条的檐口，不是一堆花。花都收着：钟口收窄，边沿咬出缺口，钟身冷青，只有最下面几盏在喉口漏一线奶白。叶子只在下段留两片，短而暗，退到暗部。",
+        "seed": 20261204,
+        "generated_at": "2024-08-22T12:06:44Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "lamiaceae_herb",
+          "contract": "sha256:580e4c4fc948",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "yijing-024.json",
+          "life_form": "herb"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/yijing-024.report.json"
+  }
+}

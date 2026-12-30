@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "authority": "crownlab · 包络驱动生长（SCA-lite）系数",
+  "note": "所有影响观感/形态的数值只写在本文件；代码不写死（对齐 AGENTS.md §0.3 参数化优先）。带 ratio 的量都是「÷ 株高」的无量纲比。",
+  "growth": {
+    "step_ratio": 0.018,
+    "influence_ratio": 0.26,
+    "kill_ratio": 0.03,
+    "max_steps_per_branch": 260,
+    "attractor_spacing_ratio": 0.105,
+    "attractor_margin_ratio": 0.035,
+    "attractor_oversample": 26,
+    "node_spacing_ratio": 0.012,
+    "child_spawn_prob": 0.62,
+    "divergence_deg": 137.5,
+    "attract_weight": 0.0,
+    "keep_weight": 1.0,
+    "up_weight": 0.16,
+    "max_tilt_from_parent_deg": 80.0,
+    "min_branch_len_ratio": 0.02,
+    "leonardo_exponent": 2.0,
+    "branch_radius_ratio": 0.55,
+    "min_branch_radius_ratio": 0.02,
+    "trunk_clear_ratio": 1.15,
+    "branch_tip_ratio": 0.12,
+    "attractor_shell_ratio": 0.25,
+    "attractor_interior_frac": 0.15,
+    "attractor_trunk_clear_ratio": 0.9,
+    "envelope_weight": 0.45,
+    "attractor_min_count": 64,
+    "child_azimuth_jitter_deg": 12.0,
+    "envelope_gate_order": 2,
+    "twig_len_ratio": 0.1,
+    "crown_branch_budget": 600,
+    "child_spawn_prob_by_order": [
+      0.75,
+      0.55
+    ],
+    "up_bias_decay_ratio": 1.2,
+    "max_turn_per_step_deg": 8.0
+  },
+  "metrics": {
+    "profile_bins": 32,
+    "fill_sample_count": 4000,
+    "fill_radius_ratio": 0.1,
+    "out_of_envelope_tol_ratio": 0.02,
+    "top_view_cells": 64,
+    "profile_window_ratio": 0.04
+  },
+  "thresholds": {
+    "max_out_of_envelope_rate": 0.02,
+    "min_fill_rate": 0.35,
+    "max_crown_ratio_rel_error": 0.25,
+    "max_azimuth_gap_deg": 200.0,
+    "max_silhouette_rmse": 0.2,
+    "min_band_coverage": 0.7,
+    "min_profile_corr": 0.6
+  }
+}

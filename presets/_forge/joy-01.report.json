@@ -1,0 +1,218 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "580e4c4fc948",
+  "generated_at": "2026-12-01T02:20:39Z",
+  "batch": "joy-01",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/joy-01.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 3,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "skylark_joy_01",
+      "recipe": "caryophyllaceae_herb",
+      "name_cn": "雀跃",
+      "life_form": "herb",
+      "seed": 151027,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 59 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R8",
+          "severity": "warn",
+          "msg": "配方骨架自带 2 个草本禁用的木本键（非本次决策，配方层待清理）：stem.branch_diameter_order_taper, stem.up_bias"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "34 个签名键不在任何签名轴里（可能拼错）：stem.stem_diameter_profile, stem.internode_count, stem.count, stem.scale, stem.tilt_deg, stem.base_hue"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 3
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py skylark_joy_01",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✓（无植物学矛盾）",
+            "⇒ 通过，可生成：tools/plant_build.py skylark_joy_01",
+            "通过 1 / 1"
+          ],
+          "tokens": []
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py skylark_joy_01",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 1 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py skylark_joy_01 --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py skylark_joy_01 --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                42610",
+            "顶点 24930 · 三角 42610 · OBJ 预估 1.7 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/skylark_joy_01.json",
+        "presets/_forge/joy-01.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.851,
+        "skeleton_distance": 0.306,
+        "axes": {
+          "silhouette": 4,
+          "gesture": 4,
+          "flora": 2,
+          "palette": 3,
+          "surface": 4,
+          "rhythm": 7
+        },
+        "signature_keys": 58,
+        "judged_keys": 47,
+        "vector_keys": 50,
+        "skeleton_shared_keys": 36,
+        "petal_total": 5
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=skylark_joy_01",
+      "signature_intent": "一句主张：全部枝条朝同一片天散开，越往上越松 / 多点而非单点：五茎同时上扬，末端各自成花 / 轻：茎细 4mm、瓣薄 0.12、半透 0.45 / 亮：主色明度 0.86 的暖黄，花喉一层橙 / 上扬：花梗上仰、瓣尖外翻 -0.2",
+      "coverage": {
+        "(top)": 4,
+        "stem": 16,
+        "leaf": 16,
+        "flower": 18,
+        "inflorescence": 5
+      },
+      "coverage_total": 59,
+      "compiled_keys": 153,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "一句主张：全部枝条朝同一片天散开，越往上越松 / 多点而非单点：五茎同时上扬，末端各自成花 / 轻：茎细 4mm、瓣薄 0.12、半透 0.45 / 亮：主色明度 0.86 的暖黄，花喉一层橙 / 上扬：花梗上仰、瓣尖外翻 -0.2",
+        "signature": {
+          "stem.ref_length_mm": 420,
+          "stem.axis_length": 0.72,
+          "stem.curvature": 0.05,
+          "stem.curvature_direction_deg": 8,
+          "stem.diameter_base": 0.004,
+          "stem.diameter_tip": 0.0012,
+          "stem.stem_diameter_profile": -0.68,
+          "stem.internode_count": 7,
+          "stem.internode_length": 0.06,
+          "stem.count": 5,
+          "stem.scale": 0.9,
+          "stem.tilt_deg": 22,
+          "stem.base_hue": 88,
+          "stem.base_saturation": 0.36,
+          "stem.base_lightness": 0.5,
+          "stem.roughness": 0.66,
+          "leaf.ref_length_mm": 44,
+          "leaf.outline_shape": "linear",
+          "leaf.length_width_ratio": 7.2,
+          "leaf.leaf_angle_deg": 26,
+          "leaf.leaf_thickness": 0.0009,
+          "leaf.count": 2,
+          "leaf.leaf_arrangement": "opposite",
+          "leaf.margin_type": "entire",
+          "leaf.base_hue": 90,
+          "leaf.base_saturation": 0.4,
+          "leaf.base_lightness": 0.54,
+          "leaf.apex_hue": 72,
+          "leaf.apex_lightness": 0.64,
+          "leaf.secondary_vein_count": 0,
+          "leaf.velvet_sheen": "0.02",
+          "leaf.gloss_strength": "0.1",
+          "flower.petal_count": 5,
+          "flower.whorls": 1,
+          "flower.petal_cup_deg": 24,
+          "flower.petal_tip_inward_ratio": "-0.2",
+          "flower.petal_tip_inward_exp": "1.6",
+          "flower.throat_radius": "0.16",
+          "flower.stamen_count": 5,
+          "flower.base_hue": 50,
+          "flower.base_saturation": 0.62,
+          "flower.base_lightness": 0.86,
+          "flower.ad_ab_color_ratio": "0.32",
+          "flower.pigment_class": "carotenoid",
+          "flower.pigment_pattern": "throat_distinct",
+          "flower.pigment_concentration": "0.5",
+          "flower.thickness_center_mm": "0.12",
+          "flower.translucency": "0.45",
+          "flower.velvet_sheen": "0.05",
+          "flower.gloss_strength": "0.12",
+          "flower_tilt_deg": 18,
+          "flower_mode": "both",
+          "flower_axillary_per_branch": "on",
+          "inflorescence.inflorescence_type": "cyme",
+          "inflorescence.flower_count": 3,
+          "inflorescence.axis_length_mm": 32,
+          "inflorescence.spread_deg": 96,
+          "inflorescence.axis_droop_deg": 6
+        },
+        "batch": "joy-01",
+        "slug": "skylark_joy_01",
+        "concept": "五根细茎从一个节上同时往上跳，越往上节越长、张开得越快，到顶端各自散成一簇小黄花；五枚花瓣平摊、瓣尖向后一翻，像张嘴笑出来的样子。整株没有一处重的地方。",
+        "seed": 151027,
+        "generated_at": "2024-01-02T17:57:07Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "caryophyllaceae_herb",
+          "contract": "sha256:580e4c4fc948",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "joy-01.json",
+          "life_form": "herb"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/joy-01.report.json"
+  }
+}

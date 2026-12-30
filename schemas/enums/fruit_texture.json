@@ -1,0 +1,92 @@
+{
+  "enum_id": "fruit_texture",
+  "version": "1.0",
+  "module": "fruit",
+  "description": "果皮质地",
+  "value_case": "lower_snake_case",
+  "authority": "待 docs/01-organ-taxonomy.md §8 术语映射表确认",
+  "status": "pending_01",
+  "values": [
+    {
+      "value": "smooth",
+      "label_cn": "平滑",
+      "label_en": "smooth",
+      "description": "果皮平滑",
+      "program_hint": "",
+      "default": true,
+      "status": "pending_01"
+    },
+    {
+      "value": "ribbed",
+      "label_cn": "具棱",
+      "label_en": "ribbed",
+      "description": "纵向棱",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "warty",
+      "label_cn": "具疣",
+      "label_en": "warty",
+      "description": "疣状突起",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "spiny",
+      "label_cn": "具刺",
+      "label_en": "spiny",
+      "description": "硬刺",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "pubescent",
+      "label_cn": "被毛",
+      "label_en": "pubescent",
+      "description": "柔毛",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "glandular",
+      "label_cn": "具腺体",
+      "label_en": "glandular",
+      "description": "腺体分泌",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "waxy",
+      "label_cn": "蜡被",
+      "label_en": "waxy",
+      "description": "蜡质光泽",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "rough",
+      "label_cn": "粗糙",
+      "label_en": "rough",
+      "description": "粗糙麻面",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "fleshy",
+      "label_cn": "肉质",
+      "label_en": "fleshy",
+      "description": "果肉厚",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    }
+  ]
+}

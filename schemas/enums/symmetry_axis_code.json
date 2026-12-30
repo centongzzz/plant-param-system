@@ -1,0 +1,56 @@
+{
+  "enum_id": "symmetry_axis_code",
+  "version": "1.0",
+  "module": "geometry",
+  "description": "对称型",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §2.4.3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "symmetric",
+      "label_cn": "两侧对称",
+      "label_en": "symmetric",
+      "description": "symmetry_axis_x = 0",
+      "program_hint": "左右轮廓互为镜像",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "asymmetric",
+      "label_cn": "不对称",
+      "label_en": "asymmetric",
+      "description": "左右轮廓不镜像",
+      "program_hint": "symmetry_axis_x 指定偏移",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "oblique_base",
+      "label_cn": "仅基部偏斜",
+      "label_en": "oblique_base",
+      "description": "上部对称基部不等",
+      "program_hint": "base_asymmetry_deg 给定",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "actinomorphic",
+      "label_cn": "辐射对称",
+      "label_en": "actinomorphic",
+      "description": "多器官环绕同一轴",
+      "program_hint": "用于花",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "zygomorphic",
+      "label_cn": "两侧对称",
+      "label_en": "zygomorphic",
+      "description": "花整体左右对称",
+      "program_hint": "用于花",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

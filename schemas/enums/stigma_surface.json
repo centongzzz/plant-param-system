@@ -1,0 +1,65 @@
+{
+  "enum_id": "stigma_surface",
+  "version": "1.0",
+  "module": "carpel",
+  "description": "柱头表面（§3.4.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "smooth",
+      "label_cn": "平滑",
+      "label_en": "smooth",
+      "description": "柱头表面平滑",
+      "program_hint": "柱头表面质感",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "granular",
+      "label_cn": "颗粒状",
+      "label_en": "granular",
+      "description": "柱头表面颗粒感",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "viscid",
+      "label_cn": "黏性",
+      "label_en": "viscid",
+      "description": "柱头具黏性（传粉媒介附着）",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "papillose",
+      "label_cn": "乳突状",
+      "label_en": "papillose",
+      "description": "柱头表面具宏观乳突",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "wrinkled",
+      "label_cn": "皱缩",
+      "label_en": "wrinkled",
+      "description": "柱头表面皱缩",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "lamellate",
+      "label_cn": "片状",
+      "label_en": "lamellate",
+      "description": "柱头呈片状",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "batch": "luck-012",
+  "creatures": [
+    {
+      "slug": "dietai_zhuizhu",
+      "name_cn": "叠台缀珠",
+      "recipe": "lamiaceae_herb",
+      "life_form": "herb",
+      "seed": 20261222,
+      "concept": "一株齐膝的小草，细直一根，节间压得很短：每一节对生两片叶，叶腋处开一轮小花。从下往上六层，层层收窄，收成一座小小的翠塔；塔尖顶着一串还没开的珠状花苞。远看是一层绿、一层紫红交替叠上去的塔，不是散开的草。",
+      "signature_intent": "叠：节间极短、层数多、层层收窄 / 对：每节对生双叶成台 / 珠：小花成轮、顶端留未开珠苞",
+      "signature": {
+        "stem.ref_length_mm": 400,
+        "stem.diameter_base": 0.0062,
+        "stem.diameter_tip": 0.0026,
+        "stem.branch_order": 1,
+        "stem.habit": "erect",
+        "stem.curvature": 0.03,
+        "stem.internode_length": 0.1,
+        "stem.branch_angle_deg": 58,
+        "stem.up_bias": 0.35,
+        "flower.petal_cup_deg": 26,
+        "flower.length_mm": 13,
+        "flower.opening_angle_deg": 34,
+        "flower.growth_anisotropy": "1.45",
+        "flower.base_color_hsl": "342,0.66,0.52",
+        "flower.cuticle_waxiness": "0.22",
+        "leaf.length_width_ratio": 1.9,
+        "leaf.widest_point": 0.42,
+        "leaf.curvature_deg": 5,
+        "leaf.secondary_vein_count": 5,
+        "leaf.count": 2,
+        "inflorescence.flower_count": 4,
+        "inflorescence.axis_length_mm": 32,
+        "inflorescence.spread_deg": 110
+      },
+      "overrides": {
+        "leaf_mode": "mesh"
+      },
+      "notes": "短节对生叠成小塔，紫红轮花一层层压上去，顶留珠苞。"
+    }
+  ]
+}

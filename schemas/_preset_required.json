@@ -1,0 +1,760 @@
+{
+ "version": "2026-11-05",
+ "source": "docs/ 植物学文档梳理",
+ "sections": {
+  "stem": [
+   {
+    "param": "ref_length_mm",
+    "required": true,
+    "unit": "mm",
+    "why": "全器官换算基准：所有归一化长度（diameter_base / internode_length / leaf_thickness…）都乘它得毫米值；默认 200 mm 只适合小型草本",
+    "expected": "海棠/乔木 1200–2000；草本 150–600；竹 4000–8000；菊 300–900",
+    "source": "docs/30-stem-branch.md §3.5.3 absolute；docs/00-meta-conventions.md §2.3",
+    "doc_ref": "docs/30-stem-branch.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "diameter_base",
+    "required": true,
+    "unit": "ratio",
+    "why": "基部直径（×ref_length）；同时是花头承载能力的尺度（A-08-4：头径/茎基径须落在 7–20），默认值对木本过细",
+    "expected": "海棠 0.012–0.02（12–20 mm）；向日葵 0.024（16 mm）；竹 0.0075（60 mm@8000）",
+    "source": "docs/30-stem-branch.md §3.1.1；docs/117-parameter-audit.md §2 P1-1",
+    "doc_ref": "docs/30-stem-branch.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "diameter_tip",
+    "required": true,
+    "unit": "ratio",
+    "why": "先端直径（×ref_length）；与 diameter_base 共同定义锥度，不写退回 0.005，锥度可能写反（基细顶粗）",
+    "expected": "top/base ≈ 0.25–0.6（向日葵 0.45）；竹梢 0.25",
+    "source": "docs/30-stem-branch.md §3.1.1；docs/117-parameter-audit.md §2 P1-1",
+    "doc_ref": "docs/30-stem-branch.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "stem_diameter_profile",
+    "required": true,
+    "unit": "ratio",
+    "why": "直径沿轴的分布剖面（−1 基部粗 / +1 顶端粗）；默认 0 是线性锥度，禾本科与菊科是明显幂律收敛",
+    "expected": "向日葵 −0.55；竹 −0.35；木本枝条 −0.5；草本 −0.3～−0.6",
+    "source": "docs/117-parameter-audit.md §2 P1-1；schemas/stem.schema.json geometry.stem_diameter_profile",
+    "doc_ref": "docs/30-stem-branch.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "cross_section",
+    "required": true,
+    "unit": "enum",
+    "why": "横截面形状（terete/trigonous/quadrangular/angular/grooved）是茎的一级辨识特征；默认 terete 把禾本科、莎草科做成圆柱",
+    "expected": "禾本科 terete；四角竹 quadrangular；莎草 trigonous；多数灌木 terete",
+    "source": "docs/30-stem-branch.md §3.1.2",
+    "doc_ref": "docs/30-stem-branch.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "habit",
+    "required": true,
+    "unit": "enum",
+    "why": "生长姿态决定轴线空间走向（直立/斜升/平卧/匍匐/攀援/缠绕）；默认 erect 让匍匐、攀援种长成直立",
+    "expected": "多数 erect；藤本 climbing/twining；匍匐百里香 prostrate",
+    "source": "docs/30-stem-branch.md §3.1.5",
+    "doc_ref": "docs/30-stem-branch.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "branching_pattern",
+    "required": true,
+    "unit": "enum",
+    "why": "分枝拓扑骨架；单轴顶生种（向日葵、牡丹、郁金香）必须写 none，否则默认 monopodial 会凭空长出 18 根侧枝",
+    "expected": "向日葵/牡丹 none；绣球/多数灌木 monopodial；兰科 sympodial",
+    "source": "docs/30-stem-branch.md §3.1.4；docs/117-parameter-audit.md §2 P1-2",
+    "doc_ref": "docs/30-stem-branch.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "branch_angle_deg",
+    "required": true,
+    "unit": "deg",
+    "why": "侧枝与母轴夹角（解剖级）；默认 42° 对多数种偏大，塔形/圆锥/开展三种冠型差别显著",
+    "expected": "塔形 10–25；圆锥 25–40；开展 45–60；垂枝 70–90",
+    "source": "docs/30-stem-branch.md §3.1.4；docs/60-whole-plant.md §3.4",
+    "doc_ref": "docs/30-stem-branch.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "internode_count",
+    "required": true,
+    "unit": "int",
+    "why": "节间数 = 叶着生站数；不写退回 8，向日葵需 9–16 才够叶量（实测只长 3 片叶且全堆基部）",
+    "expected": "向日葵 9–16；牡丹 4–6；绣球 5–7；竹 15–25",
+    "source": "docs/30-stem-branch.md §3.1.3；docs/117-parameter-audit.md §2 P1-3",
+    "doc_ref": "docs/30-stem-branch.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "internode_length",
+    "required": true,
+    "unit": "ratio",
+    "why": "节间长（×ref_length）；节间长/直径比是禾本科与部分双子叶的关键鉴别点，默认 0.12 常使节间过密",
+    "expected": "向日葵 0.135（≈155 mm）；牡丹 0.24；竹 0.03–0.05",
+    "source": "docs/30-stem-branch.md §3.1.3",
+    "doc_ref": "docs/30-stem-branch.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "woodiness",
+    "required": true,
+    "unit": "enum",
+    "why": "木质化等级（herbaceous/semi_woody/woody）；默认 herbaceous 会把海棠、牡丹、绣球画成草本",
+    "expected": "海棠/牡丹/绣球 woody；向日葵/蒲公英 herbaceous；菊 semi_woody",
+    "source": "docs/30-stem-branch.md §3.1；docs/60-whole-plant.md §3.1.2",
+    "doc_ref": "docs/30-stem-branch.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "stem_surface",
+    "required": true,
+    "unit": "enum",
+    "why": "茎表皮类型（glabrous/pubescent/waxy/fissured…）；默认 smooth 抹掉被毛、蜡被、纵裂树皮三大特征",
+    "expected": "向日葵 pubescent；竹 waxy；松/槐 fissured；绣球 glabrous",
+    "source": "docs/30-stem-branch.md §3.2 surface",
+    "doc_ref": "docs/30-stem-branch.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "base_hue",
+    "required": true,
+    "unit": "deg",
+    "why": "茎基色相（HSL 扁平别名，引擎映射到 color.base_color）；默认 105（绿）对木本、老茎、红枝都不对",
+    "expected": "绿茎 90–120；木本褐 20–40；红枝 0–15；紫枝 280–300",
+    "source": "docs/30-stem-branch.md §3.3；engine/qa/stem_check.py COLOR_FLAT_MAP",
+    "doc_ref": "docs/30-stem-branch.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "flower_stem.enabled",
+    "required": false,
+    "unit": "bool",
+    "why": "是否生成花茎段（头状花序的花柄归茎管，docs/116）；头状花序必须为 true，否则花盘直插着生点、垂头/倾头无从表达；非头状花序填 false",
+    "expected": "头状花序（向日葵/菊/蒲公英）true；总状/伞形/穗状 false",
+    "source": "docs/116-flower-stem.md §0、§1.1",
+    "doc_ref": "docs/30-stem-branch.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   }
+  ],
+  "leaf": [
+   {
+    "param": "ref_length_mm",
+    "required": true,
+    "unit": "mm",
+    "why": "叶的换算基准；叶长/宽/柄长/厚度都由它换算成毫米，默认 30 mm 对海棠、向日葵叶完全失真",
+    "expected": "海棠 80–120；向日葵 180–260；牡丹 150–210；竹 80–150；绣球 100–150",
+    "source": "docs/20-leaf.md §3.8.3 absolute；docs/107-hydrangea.md §2",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "outline_shape",
+    "required": true,
+    "unit": "enum",
+    "why": "叶轮廓主控（22 值）；叶片形状的主要载体，默认 ovate 让披针形/心形叶都长成卵形",
+    "expected": "海棠 ovate；向日葵 cordate；竹 lanceolate；牡丹 ovate；蒲公英 oblanceolate",
+    "source": "docs/20-leaf.md §3.1.1",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "length_width_ratio",
+    "required": true,
+    "unit": "ratio",
+    "why": "叶长宽比；与 outline_shape × widest_point 联动（生成器会由分项重算），档案值只作交叉校验，必须显式写出以锁定比例",
+    "expected": "向日葵 1.05（近圆）；竹 6–10；披针形叶 3–6；卵形叶 1.4–2.0",
+    "source": "docs/20-leaf.md §3.1.1；docs/00-meta-conventions.md §3.2 派生量规则",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "widest_point",
+    "required": true,
+    "unit": "ratio",
+    "why": "最宽处沿长轴的位置（0 基 → 1 尖）；与轮廓形状共同决定叶形胖瘦分布，默认 0.42 是卵形值",
+    "expected": "卵形 0.30–0.40；心形 0.25–0.35（基部最宽）；披针形 0.35–0.45；倒卵形 0.55–0.70",
+    "source": "docs/20-leaf.md §3.1.1",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "apex",
+    "required": true,
+    "unit": "enum",
+    "why": "叶尖形态（acuminate/cuspidate/emarginate…）；叶尖是最强辨识点之一，默认 acuminate 不适用于截形/凹缺叶尖",
+    "expected": "向日葵 acuminate；绣球 acuminate（骤尖）；牡丹 acute；蒲公英 acute",
+    "source": "docs/20-leaf.md §3.1.1",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "base",
+    "required": true,
+    "unit": "enum",
+    "why": "叶基形态（cordate/cuneate/oblique/attenuate…）；叶基是分类学第一判据，默认 cuneate 对心形基、斜升基都不对",
+    "expected": "向日葵 cordate；牡丹 truncate；绣球 rounded；多数乔木 cuneate；不对称基 oblique",
+    "source": "docs/20-leaf.md §3.1.1",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "lamina_type",
+    "required": true,
+    "unit": "enum",
+    "why": "叶身类型（simple/compound/pinnately_compound/palmately_compound/trifoliate）；复叶必须显式声明，否则被当单叶",
+    "expected": "牡丹 trifoliate（二回三出）；羽状复叶 pinnately_compound；绣球 simple；蕨类 pinnately_compound",
+    "source": "docs/20-leaf.md §3.1.2；docs/99-leaf-task.md §2.2",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "leaf_arrangement",
+    "required": true,
+    "unit": "enum",
+    "why": "叶序（alternate/opposite/decussate/whorled/basal/rosulate/distichous）；默认 alternate 让对生/轮生/二列种排布错误",
+    "expected": "竹 distichous；向日葵 alternate；绣球 opposite；水生/蒲公英 basal/rosulate；薄荷 decussate",
+    "source": "docs/20-leaf.md §3.1.5；docs/107-hydrangea.md §2",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "phyllotaxy_angle_deg",
+    "required": true,
+    "unit": "deg",
+    "why": "螺旋叶序角；互生种用黄金角 137.5°，对生用 180°、轮生 360÷n，默认 137.5 只对互生成立",
+    "expected": "互生 137.5；对生 180；轮生 360/n；二列 180",
+    "source": "docs/20-leaf.md §3.1.5",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "leaf_angle_deg",
+    "required": true,
+    "unit": "deg",
+    "why": "叶与茎的解剖固定夹角（区别于装配抖动 tilt_deg）；默认 35° 会让叶面立起如刀刃（实测法线离竖直 73.6–89.9°）",
+    "expected": "向日葵 55–70；禾草 15–30（近直立）；水生 20–40",
+    "source": "docs/20-leaf.md §3.1.5；docs/117-parameter-audit.md §2 P1-7",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "petiole_length",
+    "required": true,
+    "unit": "ratio",
+    "why": "叶柄长（×ref_length）；柄长/无柄是分类特征，默认 0.18 对多数种偏长",
+    "expected": "绣球 0.024（≈24 mm，植物志 1–3.5 cm）；向日葵 0.20–0.25；竹 0.03；无柄 0",
+    "source": "docs/20-leaf.md §3.1.4；docs/107-hydrangea.md §2",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "petiole_diameter",
+    "required": true,
+    "unit": "ratio",
+    "why": "叶柄直径（×ref_length）；受 A-08-1 约束（叶柄半径 ≤ 局部茎半径 ×0.55），默认 0.012 对粗叶柄过细",
+    "expected": "柄径/叶长 ≈ 0.005–0.02；绣球粗柄取上限",
+    "source": "docs/20-leaf.md §3.1.4；docs/117-parameter-audit.md §8 A-08-1",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "margin_type",
+    "required": true,
+    "unit": "enum",
+    "why": "叶缘类型（叶专属 17 值，含 doubly_serrate/sinuate/ciliate/spinose）；叶缘是速查鉴定第一判据，默认 entire 抹掉锯齿/波状/皱波",
+    "expected": "向日葵 serrate；绣球 serrate（粗齿）；牡丹 entire；竹 serrulate；蒲公英 sinuate",
+    "source": "docs/20-leaf.md §3.2；docs/107-hydrangea.md §2",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "margin_depth",
+    "required": true,
+    "unit": "ratio",
+    "why": "齿/波深入局部半宽的比例；默认 0 ⇒ 即使 margin_type=serrate 也看不到齿（实测 I-06 锯齿不可见）",
+    "expected": "锯齿 0.02–0.06；粗齿 0.06–0.10；波状 0.03–0.08；全缘 0",
+    "source": "docs/20-leaf.md §3.2；docs/106-code-gaps.md I-06",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "margin_curl_angle_deg",
+    "required": true,
+    "unit": "deg",
+    "why": "叶缘内卷/反卷角（负 = 内卷朝背面，正 = 反卷）；revolute/involute 型的唯一表达位，默认 0 让卷叶平摊",
+    "expected": "常绿灌木反卷 +20～+40；禾本科内卷 −20～−40；多数平展 0（**符号见 contract_ref**）",
+    "source": "docs/20-leaf.md §3.2",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "venation",
+    "required": true,
+    "unit": "enum",
+    "why": "脉序类型（9 值）；叶脉是运输骨架，必须显式，默认 pinnate 让掌状/平行脉全错",
+    "expected": "向日葵 palmate；牡丹/绣球 pinnate；竹 parallel；单子叶 arcuate；水生 dichotomous",
+    "source": "docs/20-leaf.md §3.3",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "secondary_vein_count",
+    "required": false,
+    "unit": "int",
+    "why": "单侧侧脉条数（显式计数优先于 density）；默认 7 只适合中等叶（绣球植物志：侧脉 6–8 对）",
+    "expected": "绣球 6–8；向日葵 6–10；大叶 10–16",
+    "source": "docs/20-leaf.md §3.3；docs/107-hydrangea.md §1",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "count",
+    "required": true,
+    "unit": "int",
+    "why": "单节叶数；对生/轮生必须 >1，默认 1 让所有种每节只长一片叶",
+    "expected": "互生 1；对生 2；轮生 3–8；基生/莲座 多",
+    "source": "docs/20-leaf.md §3.8.2",
+    "doc_ref": "docs/20-leaf.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   }
+  ],
+  "flower": [
+   {
+    "param": "petal_count",
+    "required": true,
+    "unit": "int",
+    "why": "花被数 merosity（3 单子叶 / 4–5 双子叶 / 多为原始类群）；花的第一判据，默认 5 让单子叶花长成五瓣",
+    "expected": "郁金香 6；向日葵舌状花 3；牡丹单瓣 5（重瓣 10–17）；绣球不孕花 4",
+    "source": "docs/92-flower-arrangement.md §四；docs/10-flower-parts.md §3.6",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "whorls",
+    "required": true,
+    "unit": "int",
+    "why": "花被轮数（单瓣/重瓣）；重瓣与轮生花必须显式，默认 1 只对单轮花成立",
+    "expected": "单瓣 1；牡丹重瓣 3–5；菊科 2–3",
+    "source": "docs/92-flower-arrangement.md §四",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "arrangement",
+    "required": true,
+    "unit": "enum",
+    "why": "花部排列（whorl/spiral/alternate）；决定原基在花托上的位置序列，默认 whorl 抹掉螺旋排列的原始类群花",
+    "expected": "多数双子叶 whorl；木兰/睡莲/毛茛 spiral；多轮花 alternate",
+    "source": "docs/92-flower-arrangement.md §一",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "aestivation",
+    "required": true,
+    "unit": "enum",
+    "why": "花被卷叠式（valvate/imbricate/contorted/quincuncial/cochlear）；直接决定谁压谁，默认 contorted 使五数花全部旋转状",
+    "expected": "郁金香 valvate；覆瓦 imbricate；风车 contorted；五数覆瓦 quincuncial；旋卷 cochlear",
+    "source": "docs/92-flower-arrangement.md §二",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "symmetry",
+    "required": true,
+    "unit": "enum",
+    "why": "整花对称性（actinomorphic/zygomorphic）；辐射 vs 两侧对称是科级判据，默认 actinomorphic 让唇形/蝶形花失去不对称",
+    "expected": "多数 actinomorphic；唇形科/罂粟科 zygomorphic",
+    "source": "docs/92-flower-arrangement.md §三",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "opening_angle_deg",
+    "required": true,
+    "unit": "deg",
+    "why": "花瓣张开角（0 闭合 / 90 平展）；花的开合状态由此决定，默认 58° 是通用值",
+    "expected": "郁金香 25–45（杯状）；牡丹 70–90；绣球 15–25；菊 55",
+    "source": "docs/92-flower-arrangement.md §四；docs/107-hydrangea.md §2",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "insertion_radius",
+    "required": true,
+    "unit": "ratio",
+    "why": "着生半径 ÷ 瓣长；反映花托形状（扁平花托小、杯状花托大），默认 0.01 让所有花的着生半径过小",
+    "expected": "0.005–0.15；杯状/球形花托取上限",
+    "source": "docs/92-flower-arrangement.md §四",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "overlap_amount",
+    "required": true,
+    "unit": "ratio",
+    "why": "卷叠造成的径向错位 ÷ 瓣长；决定花被层叠厚度，默认 0.16 是通用值",
+    "expected": "0.05–0.25；覆瓦/旋卷多，镊合少",
+    "source": "docs/92-flower-arrangement.md §二、§四",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "length_mm",
+    "required": true,
+    "unit": "mm",
+    "why": "单瓣片长度（mm）；决定整朵花的花径，是尺度锚点，默认 30 mm 对牡丹（5–8 cm）、绣球都不对",
+    "expected": "牡丹 50–80；郁金香 45–70；绣球不孕花 14–24；向日葵舌状花 30–40",
+    "source": "docs/10-flower-parts.md §3.1；docs/104-tulip-preset.md",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "base_color_hsl",
+    "required": true,
+    "unit": "HSL",
+    "why": "主色 HSL；花色是检索第一字段。注意头状花序里不要用它（texture_assert 会按 anthocyanin 色相域核对而误判黄/白舌片），改用 ray/disc/involucre 三通道",
+    "expected": "牡丹 \"344,0.62,0.56\"；向日葵黄 \"48,0.92,0.52\"",
+    "source": "docs/10-flower-parts.md §3.1.5；docs/114-capitulum-morphology.md §2.6",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "pigment_class",
+    "required": true,
+    "unit": "enum",
+    "why": "色素族（anthocyanin/carotenoid/flavonoid/betalain/chlorophyll/achromatic）；色域约束器，默认 anthocyanin 使黄花/白花色相越界",
+    "expected": "黄花 carotenoid；粉紫花 anthocyanin；白花 achromatic/flavonoid",
+    "source": "docs/10-flower-parts.md §3.1.5",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "pigment_pattern",
+    "required": true,
+    "unit": "enum",
+    "why": "色素在花被上的分布（uniform/tip_heavy/base_heavy/margin_heavy/throat_distinct）；花色“图案”靠它，默认 base_heavy 抹掉基部色晕",
+    "expected": "郁金香 base_heavy；蒲公英 uniform；喉部对比型 throat_distinct",
+    "source": "docs/10-flower-parts.md §3.1.5",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "growth_anisotropy",
+    "required": true,
+    "unit": "ratio",
+    "why": "花瓣长宽比（生长各向异性）；花被片肥瘦的唯一主控，默认 1.6 让宽圆瓣变窄瓣",
+    "expected": "1.2–3.0；牡丹 obovate 宽瓣 1.2–1.6；郁金香 1.5–2.2",
+    "source": "docs/88-source-param-adequacy.md §1、§2；docs/10-flower-parts.md §3.1.1",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "auxin_peak_pos",
+    "required": true,
+    "unit": "ratio",
+    "why": "最宽处沿瓣长的位置（生长素峰）；花被轮廓胖瘦分布的主控，默认 0.6 对倒卵形（先端最宽）不合适",
+    "expected": "匙形/倒卵形 0.65–0.8；卵形 0.35–0.5；披针形 0.3–0.45",
+    "source": "docs/88-source-param-adequacy.md §1、§2",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   }
+  ],
+  "organ": [
+   {
+    "param": "stamen_count",
+    "required": true,
+    "unit": "int",
+    "why": "雄蕊数；花的第一性器官特征（5/10/多数），默认 5 让十雄蕊种与二强雄蕊全错",
+    "expected": "牡丹 5；绣球孕性花 10；多数菊科盘花 5；百合 6",
+    "source": "docs/10-flower-parts.md §3.3.1；docs/107-hydrangea.md §1",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "stamen_whorls",
+    "required": true,
+    "unit": "int",
+    "why": "雄蕊轮数；轮生式雄蕊群（二轮十枚）必须显式，默认 1 只对一轮成立",
+    "expected": "多数 1–2；绣球 2；木兰/月季多轮",
+    "source": "docs/10-flower-parts.md §3.3.1",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "filament_length_mm",
+    "required": true,
+    "unit": "mm",
+    "why": "花丝长度；雄蕊长短是花内构型主控，默认 7 mm 对牡丹（花丝约 13 mm）偏短",
+    "expected": "牡丹 13；绣球孕性花 8–12；郁金香 25–40",
+    "source": "docs/10-flower-parts.md §3.3.1",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "anther_length_mm",
+    "required": true,
+    "unit": "mm",
+    "why": "花药长度；药/丝比例是种级特征，默认 2.2 mm 对牡丹（花药约 4 mm）偏小",
+    "expected": "牡丹 4；多数 1.5–3；百合 6–10",
+    "source": "docs/10-flower-parts.md §3.3.1",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "anther_width_mm",
+    "required": true,
+    "unit": "mm",
+    "why": "花药最大宽；与长度共同定义花药形态，默认 0.9 mm 偏窄",
+    "expected": "0.5–2.5；牡丹 1.4；黄花药 2+",
+    "source": "docs/10-flower-parts.md §3.3.1",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "carpel_count",
+    "required": true,
+    "unit": "int",
+    "why": "心皮数；雌蕊一级辨识项，默认 1 让五心皮（牡丹/木兰）退化为单雌蕊",
+    "expected": "牡丹 5；绣球 3；大多数被子植物 1–5 合生",
+    "source": "docs/10-flower-parts.md §3.4.1",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "ovary_length_mm",
+    "required": false,
+    "unit": "mm",
+    "why": "子房长度；与子房位置共同决定花内结构比例，默认 2.5 mm 偏小",
+    "expected": "1–10；下位子房通常短而宽",
+    "source": "docs/10-flower-parts.md §3.4.1",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "ovary_position",
+    "required": true,
+    "unit": "enum",
+    "why": "子房位置（superior/inferior/half_inferior）；决定子房在整朵花中的上下关系，是科级判据，默认 superior 对下位子房全错",
+    "expected": "上位（多数）；下位（绣球/葫芦科/菊科）；半下位（茜草科部分）",
+    "source": "docs/10-flower-parts.md §3.4.1；docs/107-hydrangea.md §1",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "style_length_mm",
+    "required": true,
+    "unit": "mm",
+    "why": "花柱长；柱头与子房的空间距离，默认 0 让柱头贴在子房上",
+    "expected": "0（无花柱：禾本科/向日葵）到 30+（鸢尾/长寿花）",
+    "source": "docs/10-flower-parts.md §3.4.1",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "stigma_type",
+    "required": true,
+    "unit": "enum",
+    "why": "柱头类型（capitate/clavate/branched/peltate…）；雌蕊二级辨识项，默认 capitate 让分裂柱头退化",
+    "expected": "头状 capitate；羽状/分裂 branched；盾状 peltate",
+    "source": "docs/10-flower-parts.md §3.4.1",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "n_sepal",
+    "required": true,
+    "unit": "int",
+    "why": "萼片数；花萼是花的第二轮器官（3/4/5/多数），默认 5 让四萼（绣球不孕花）多一片",
+    "expected": "绣球不孕花 4；多数 5；鸢尾/百合 3；木兰 3–5",
+    "source": "docs/10-flower-parts.md §3.5；docs/107-hydrangea.md §1",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "calyx_scale",
+    "required": true,
+    "unit": "ratio",
+    "why": "萼片相对瓣长的尺度；萼/冠比例是花形重要判据，默认 0.7 对多数种偏大",
+    "expected": "0.3–0.8；萼远小于瓣 0.3；宿存萼近等长 0.8",
+    "source": "docs/10-flower-parts.md §3.3；docs/95-flower-organs.md",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "calyx_opening_deg",
+    "required": false,
+    "unit": "deg",
+    "why": "萼片张开角；萼片是否反折/开张是识别特征，默认 74° 让所有萼片大开",
+    "expected": "直立萼 20–50；反折萼 100–160；绣球宿存萼 60–90",
+    "source": "docs/10-flower-parts.md §3.3",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "receptacle_shape",
+    "required": true,
+    "unit": "enum",
+    "why": "花托形状（domed/flat/convex/concave/columnar）；花托形状决定子房位置，默认 domed 使所有花都隆起",
+    "expected": "多数 domed/convex；平托 flat；杯状（决定下位子房）concave",
+    "source": "docs/10-flower-parts.md §3.5.1；docs/95-flower-organs.md",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "receptacle_radius_mm",
+    "required": true,
+    "unit": "mm",
+    "why": "花托半径；决定各轮器官着生半径与整朵花的结构比例，默认 2.2 mm 对大花偏小",
+    "expected": "1–8；牡丹 5.5；菊科小",
+    "source": "docs/10-flower-parts.md §3.5.1",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "pedicel_bend_deg",
+    "required": true,
+    "unit": "deg",
+    "why": "花梗弯曲（0 昂头 / 90 侧向 / 170 垂吊）；垂吊花的唯一表达位，默认 0 让垂花直立",
+    "expected": "0–30 昂头；90 侧向；150–170 垂吊（钟形花/垂序花）",
+    "source": "docs/10-flower-parts.md §3.5.1；docs/122-automation-pipeline.md §4",
+    "doc_ref": "docs/10-flower-parts.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   }
+  ],
+  "inflorescence": [
+   {
+    "param": "inflorescence_type",
+    "required": true,
+    "unit": "enum",
+    "why": "花序类型（raceme/spike/umbel/capitulum/cyme/corymb…）；整棵花序树的拓扑由它决定，默认 raceme 让所有种都长成总状",
+    "expected": "菊科 capitulum；薰衣草 spike；伞形 umbel；绣球 corymb；绣线菊 raceme；麦穗 spike",
+    "source": "docs/60-whole-plant.md §3.2.1、§3.2.7；docs/10-flower-parts.md §3.7",
+    "doc_ref": "docs/10-flower-parts.md §3.3 花序 / docs/60-whole-plant.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "flower_count",
+    "required": true,
+    "unit": "int",
+    "why": "单元（小花）总数；决定花序的密度与规模，默认 5 对真实花序远远不够（绣球 130+）",
+    "expected": "向日葵 34（盘花，另计舌状花）；绣球 130；雏菊 ~50；总状 20–60",
+    "source": "docs/60-whole-plant.md §3.2.2；docs/107-hydrangea.md §2",
+    "doc_ref": "docs/10-flower-parts.md §3.3 花序 / docs/60-whole-plant.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "capitulum_radius_mm",
+    "required": true,
+    "unit": "mm",
+    "why": "头状花序的花托半径（= 头径的一半）；头径是菊科第一量度，且受 A-08-4（头径/茎基径 7–20）约束",
+    "expected": "向日葵 105（头径 210，真实 200–300）；绣球 90；雏菊 12–15",
+    "source": "docs/60-whole-plant.md §3.2.3；docs/105-sunflower.md §1",
+    "doc_ref": "docs/10-flower-parts.md §3.3 花序 / docs/60-whole-plant.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）",
+    "applies_to": {
+     "inflorescence_type": "capitulum"
+    },
+    "note": "2026-11-27 补 applies_to：与同组 6 个 capitulum_* 键一致（原漏标导致非头状花序物种被误判缺项）"
+   },
+   {
+    "param": "capitulum_dome_height_frac",
+    "required": true,
+    "unit": "ratio",
+    "why": "花托穹面高度 ÷ 半径；浅盘 vs 半球是头状花序形态的关键轴，默认 0.18（浅盘）让绣球做成扁盘",
+    "expected": "向日葵 0.18；绣球 0.95（近半球）；蒲公英 0.05（平）",
+    "source": "docs/114-capitulum-morphology.md §2.2；docs/107-hydrangea.md §2",
+    "applies_to": {
+     "inflorescence_type": "capitulum"
+    },
+    "doc_ref": "docs/10-flower-parts.md §3.3 花序 / docs/60-whole-plant.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "capitulum_shape",
+    "required": true,
+    "unit": "enum",
+    "why": "花盘形状（flat/convex/conical/umbellate/columnar）；A4 形态轴，决定花托母线，默认空串走旧路径无法表达锥形/浅碟",
+    "expected": "向日葵 conical；绣球 convex；蒲公英 flat；novel_spiral_trifid umbellate",
+    "source": "docs/114-capitulum-morphology.md §2.1、§6",
+    "applies_to": {
+     "inflorescence_type": "capitulum"
+    },
+    "doc_ref": "docs/10-flower-parts.md §3.3 花序 / docs/60-whole-plant.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "disc_floret_style",
+    "required": true,
+    "unit": "enum",
+    "why": "盘花花冠形态（papillate/truncate/tubular）；A1 形态轴，决定盘区小花的冠端形态，默认空串时盘区全是同一种小花",
+    "expected": "向日葵 tubular；雏菊 papillate；菊 truncate",
+    "source": "docs/114-capitulum-morphology.md §2.4、§6",
+    "applies_to": {
+     "inflorescence_type": "capitulum"
+    },
+    "doc_ref": "docs/10-flower-parts.md §3.3 花序 / docs/60-whole-plant.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "ray_floret_count",
+    "required": true,
+    "unit": "int",
+    "why": "舌状花每轮片数；A2 形态轴，决定花盘外圈的“花瓣”数目，默认 0 让头状花序没有舌状花（向日葵缺整圈花瓣）",
+    "expected": "向日葵 24–34/轮；雏菊 46；蒲公英 88",
+    "source": "docs/114-capitulum-morphology.md §2.3、§6",
+    "applies_to": {
+     "inflorescence_type": "capitulum"
+    },
+    "doc_ref": "docs/10-flower-parts.md §3.3 花序 / docs/60-whole-plant.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "ray_whorl_count",
+    "required": true,
+    "unit": "int",
+    "why": "舌状花轮数；重瓣菊 4 轮，单轮种 1，默认 0 与 ray_floret_count 语义冲突",
+    "expected": "1（多数）；重瓣菊 4",
+    "source": "docs/114-capitulum-morphology.md §2.3、§6",
+    "applies_to": {
+     "inflorescence_type": "capitulum"
+    },
+    "doc_ref": "docs/10-flower-parts.md §3.3 花序 / docs/60-whole-plant.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "ray_floret_length_mm",
+    "required": true,
+    "unit": "mm",
+    "why": "单枚舌状花长；决定花盘外圈“花瓣”的伸出长度，默认 0 让舌状花缩在盘内",
+    "expected": "向日葵 35–50；雏菊 8–12；蒲公英 15–20",
+    "source": "docs/114-capitulum-morphology.md §2.3",
+    "applies_to": {
+     "inflorescence_type": "capitulum"
+    },
+    "doc_ref": "docs/10-flower-parts.md §3.3 花序 / docs/60-whole-plant.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   },
+   {
+    "param": "color_hsl",
+    "required": true,
+    "unit": "HSL",
+    "why": "花序轴/总苞基色（HSL 三元组）；此键是元组型，float() 解析会静默失败 ⇒ 花序永远是默认绿，默认值必须被显式覆盖",
+    "expected": "向日葵 \"26,0.55,0.20\"（深棕盘心）；绣球 \"96,0.34,0.34\"",
+    "source": "docs/10-flower-parts.md §3.7；docs/106-code-gaps.md P-01",
+    "doc_ref": "docs/10-flower-parts.md §3.3 花序 / docs/60-whole-plant.md",
+    "contract_ref": "docs/00-meta-conventions.md §3.4（符号/单位约定）"
+   }
+  ]
+ },
+ "optional_notes": "【适用性前提】本清单按器官分区给出；清单缺口只在对应器官存在时才应被当作缺口。无花种（竹、蕨类、蒲公英全舌状型）不写 organ 段是合理的；有头状花序的种（菊科、绣球）必须写 inflorescence 段；只有叶的种可不写 flower/organ。非头状花序（umbel/cyme/raceme/spike/panicle/corymb）的种，involucre_rows / capitulum_* / ray_* / disc_* 按适用性矩阵不适用 ⇒ 整组不写，不要填 0 或空数组占位；这些键引擎只在 capitulum 分支消费，写了不生效。【强烈建议显式写出（可选但影响真实感）】stem：base_saturation / base_lightness / apex_hue / apex_lightness（茎色配套，默认绿色对木本与红枝失真）；surface_quality 与 roughness（默认 waxy + 0.62 常与被毛茎矛盾）；is_pth_solid / lignified / culm（竹的空心髓、木本的木质化材质）；node_ring_count / node_trace（禾本科双节环）；count / tilt_deg / radial_jitter_deg（分枝数与冠形）；flower_stem.length_ratio / bend_deg / bearing_mode / bearing_ratio / diameter_ratio_base / diameter_ratio_tip / bearing_branch_orders（头状花序的花茎段：垂头、倾头、膨大成花托只在这些键上表达，docs/116）；leaf：leaf_thickness（革质/膜质/肉质叶在 3D 上的唯一区分手段，docs/20 §3.4）；widest_point 之外的 margin_frequency（齿密度按叶长换算）、secondary_vein_angle_deg、vein_opacity、vein_bump_strength（叶脉通常下凹，应取 0–0.1）、reticulation_density、midrib_count、leaf_surface、surface_quality、trichome_type、trichome_density、base_hue / base_saturation / base_lightness / apex_hue（叶色）、abaxial_difference（背面常更浅更毛）、curvature_deg（整体拱垂角：蕨/棕榈/禾草 40–90°）、tilt_deg、scale、radial_jitter_deg、has_stipules / stipule_length / stipule_width（蔷薇科、豆科有托叶）、leaflet_count / has_rachis / rachis_length / leaflet_size（复叶）、lobe_type / lobe_count / lobe_depth / lobe_pattern（叶裂）、margin_curl_angle_deg 的对偶：叶面卷曲用 curvature_deg 表达。flower：pigment_concentration（色素浓度）、throat_color_hsl / throat_sharpness / throat_irregularity / throat_wobble（喉部色晕与去色素前沿）、auxin_spread、apex_arrest_shape、base_arrest_shape、arrest_indent（先端/基部抑制前沿）、tip_incurvature_deg / petal_cup_deg / petal_tip_inward_ratio（杯状花冠：郁金香 erecto-connivent）、self_rotation_deg / self_rotation_mode（折扇叠瓦避穿插）、whorl_z_step / whorl_scale_step / whorl_angle_step_deg / whorl_tilt_step_deg、zygomorphy、roll_gain、relax_iters、vein_primary_count、midrib_pigment / midrib_pigment_strength、cuticle_waxiness、thickness_center_mm、thickness_tip_ratio、lateral_growth_bias、longitudinal_growth_bias（左右/纵向不对称）。organ：anther_attach（basifixed/versatile/dorsifixed）、stamen_arrangement（whorl/spiral）、filament_curve、stigma_size_mm、ovary_width_mm、style_curve、placentation、calyx_width_ratio / calyx_base_width / calyx_base_shape / calyx_apex_shape / calyx_vein_count、receptacle_height_mm、pedicel_length_mm / pedicel_radius_mm、show_calyx（萼退化种/观赏部位是萼片的种如绣球）、show_stamens / show_pistil（单性花必须显式关闭）、show_nectary / show_ovules、nectary_radius_mm / nectary_height_mm、ovule_count / ovule_size_mm、filament_color_hsl（花丝色，牡丹花丝粉紫是种级特征）。inflorescence：disc_color_hsl / ray_color_hsl / involucre_color_hsl（三个独立色通道；切勿在头状花序里用 base_color_hsl，texture_assert 会按 anthocyanin 色相域误判）、involucre_rows（总苞片轮次结构：轮数/片数/长宽/基部半径/倾角/先端附属物；docs/106 F-02）、disc_floret_size_mm / disc_floret_lobes、ray_floret_width_mm、spread_deg（黄金角 137.5°）、axis_length_mm / axis_radius_mm / branch_angle_deg。【顶层键（不在任何分区，但同为必备）】flower_mode（terminal/axillary/both/none）、flower_density（每站花数）、flower_tilt_deg（花面相对茎轴的倾角）、flower_scale（花相对植株的尺度）、flower_peduncle_mm（总花梗长）、flower_tilt_jitter_deg。【已知完备性缺口（不是 preset 能补的）】① schema 里有、但 web_preview_server 的 *_PARAM_META 未接线 ⇒ 写进 preset 也无效：stem.has_nodes、stem.branch_diameter_ratio、leaf.has_stipules、leaf.has_rachis、leaf.midrib_count、leaf.trichome_density（引擎读的是 leaf.surface.pubescence_density）、leaf.abaxial_difference、organ.filament_color_hsl、inflorescence.ray_color_hsl（仅在 generate_inflorescence 特判）、flower.petal_length_mm / flower.width_ratio（引擎读的是 flower.length_mm 与 petal_length_width_ratio）；② flower 分区与 organ 分区共用同一套花器官键（两分区同时写会产生覆盖歧义，见 docs/117 P0-5/P2-7）；③ flower_stem.* 用点号前缀键，与其它分区的裸键风格不一致（docs/117 P2-7）；④ 同一族参数在 stem/leaf 段同名（ref_length_mm / count / scale / tilt_deg），压平后只有一份生效（docs/117 P0-5）；⑤ 缺 docs/118（量纲统一与幂律细则）与 118 之后的重力下垂/叶卷专项文档；docs/117 P0-4 仍标注“全量绝对 mm 重写”未完成。 【闸门落实】preset 整段未写某器官 ⇒ 该器官对此物种不适用 ⇒ 该段 required 不计入缺口（引擎：engine/qa/preset_completeness_check.py）。",
+ "note": "数值口径的**唯一权威在 doc_ref 指向的章节**；本清单的 expected 只是植物学参考值，符号/单位一律以 contract_ref 为准（docs/00 §3.4）。"
+}

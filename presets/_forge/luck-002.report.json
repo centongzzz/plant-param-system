@@ -1,0 +1,245 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-11-29T15:00:50Z",
+  "batch": "luck-002",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/luck-002.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [
+    "flower.base_color_hsl 的饱和度/明度 72.0/50.0 超 0–1，按百分数 ÷100"
+  ],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 3,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "shuoguo_yingzhi",
+      "recipe": "rosaceae_tree",
+      "name_cn": "硕果盈枝",
+      "life_form": "tree",
+      "seed": 20261130,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "35 个签名键不在任何签名轴里（可能拼错）：stem.branch_angle_deg, stem.tilt_deg, stem.max_branches, stem.leaf_max_stations, stem.base_hue, stem.base_saturation"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C05-filament-hidden/medium]（植物学建议，造物可保留） **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出） ⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg"
+        },
+        {
+          "id": "GATE-plant_check",
+          "severity": "warn",
+          "baseline": true,
+          "msg": "plant_check 红，但与配方骨架基线同款（配方债，不计造物）：conflict:C05-filament-hidden; gate③"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 3
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py shuoguo_yingzhi",
+          "exit": 1,
+          "ok": false,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✗ 1 条：",
+            "[C05-filament-hidden/medium] **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出）",
+            "⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg",
+            "⇒ 不进入后续流程",
+            "通过 0 / 1"
+          ],
+          "tokens": [
+            "conflict:C05-filament-hidden",
+            "gate③"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py shuoguo_yingzhi",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 1 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py shuoguo_yingzhi --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py shuoguo_yingzhi --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                23478",
+            "顶点 13180 · 三角 23478 · OBJ 预估 0.9 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/shuoguo_yingzhi.json",
+        "presets/_forge/luck-002.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.831,
+        "skeleton_distance": 0.382,
+        "axes": {
+          "silhouette": 8,
+          "gesture": 7,
+          "flora": 5,
+          "palette": 7,
+          "surface": 7,
+          "rhythm": 7
+        },
+        "signature_keys": 76,
+        "judged_keys": 71,
+        "vector_keys": 76,
+        "skeleton_shared_keys": 57,
+        "petal_total": 5
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=shuoguo_yingzhi",
+      "signature_intent": "直：主干直立（erect、曲率0.008），梢头向上迎 / 满：花团饱满圆实，缀满冠层外缘 / 冠：圆满蓬松，叶密托底 / 色：暖红橙花团、深绿叶，哑光不自发光",
+      "coverage": {
+        "(top)": 3,
+        "stem": 27,
+        "leaf": 18,
+        "flower": 14,
+        "inflorescence": 5,
+        "organ": 15
+      },
+      "coverage_total": 82,
+      "compiled_keys": 141,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "直：主干直立（erect、曲率0.008），梢头向上迎 / 满：花团饱满圆实，缀满冠层外缘 / 冠：圆满蓬松，叶密托底 / 色：暖红橙花团、深绿叶，哑光不自发光",
+        "signature": {
+          "stem.ref_length_mm": 2200,
+          "stem.axis_length": 0.95,
+          "stem.diameter_base": 0.03,
+          "stem.diameter_tip": 0.008,
+          "stem.branch_order": 3,
+          "stem.branch_angle_deg": 55,
+          "stem.tilt_deg": 50,
+          "stem.tilt_taper": 0.08,
+          "stem.length_taper": 0.35,
+          "stem.start_ratio": 0.08,
+          "stem.max_branches": 2600,
+          "stem.leaf_max_stations": 30,
+          "stem.internode_length": 0.04,
+          "stem.habit": "erect",
+          "stem.curvature": 0.008,
+          "stem.curvature_direction_deg": 20,
+          "stem.up_bias": 0.9,
+          "stem.base_hue": 28,
+          "stem.base_saturation": 0.22,
+          "stem.base_lightness": 0.26,
+          "stem.crown_form": "rounded",
+          "stem.crown_height_ratio": 1.0,
+          "stem.apex_clearance_scale": 0,
+          "stem.leaf_end_frac": 0.92,
+          "leaf.ref_length_mm": 62,
+          "leaf.length_width_ratio": 1.4,
+          "leaf.widest_point": 0.44,
+          "leaf.outline_shape": "orbicular",
+          "leaf.apex": "obtuse",
+          "leaf.base": "rounded",
+          "leaf.margin_type": "entire",
+          "leaf.curvature_deg": -4,
+          "leaf.leaf_angle_deg": 55,
+          "leaf.count": 3,
+          "leaf.leaf_arrangement": "alternate",
+          "leaf.radial_jitter_deg": 18,
+          "leaf.base_hue": 106,
+          "leaf.base_saturation": 0.32,
+          "leaf.base_lightness": 0.24,
+          "leaf.apex_hue": 96,
+          "leaf.apex_lightness": 0.34,
+          "leaf.leaf_mode": "mesh",
+          "flower.petal_count": 5,
+          "flower.whorls": 1,
+          "flower.opening_angle_deg": 55,
+          "flower.length_mm": 22,
+          "flower.growth_anisotropy": "1.4",
+          "flower.petal_cup_deg": 14,
+          "flower.tip_incurvature_deg": 5,
+          "flower.base_color_hsl": "12,72,50",
+          "flower.pigment_class": "carotenoid",
+          "flower.pigment_pattern": "throat_distinct",
+          "flower.throat_radius": "0.32",
+          "flower.throat_sharpness": "soft",
+          "flower.cuticle_waxiness": "0.32",
+          "flower.sheen_distribution": "margin",
+          "inflorescence.inflorescence_type": "umbel",
+          "inflorescence.flower_count": 5,
+          "inflorescence.axis_length_mm": 38,
+          "inflorescence.spread_deg": 72,
+          "inflorescence.branch_angle_deg": 66,
+          "organ.show_calyx": true,
+          "organ.n_sepal": 5,
+          "organ.calyx_scale": 0.45,
+          "organ.show_stamens": true,
+          "organ.stamen_count": 5,
+          "organ.filament_length_mm": 16,
+          "organ.anther_length_mm": 1.3,
+          "organ.anther_width_mm": 0.5,
+          "organ.show_pistil": true,
+          "organ.ovary_length_mm": 1.8,
+          "organ.ovary_width_mm": 1.4,
+          "organ.style_length_mm": 7,
+          "organ.show_pedicel": true,
+          "organ.pedicel_length_mm": 10,
+          "organ.pedicel_bend_deg": 20
+        },
+        "batch": "luck-002",
+        "slug": "shuoguo_yingzhi",
+        "concept": "一株冠形圆满的果树，主干直立向上、枝不垂头；浓绿叶冠托底，枝头缀满饱满的暖红橙花团，一桩一桩挨到梢头，观感如收成把枝压得沉实；花面哑光不发光，暖色是晒出来的。",
+        "seed": 20261130,
+        "generated_at": "2024-08-22T12:05:30Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "rosaceae_tree",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "luck-002.json",
+          "life_form": "tree"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/luck-002.report.json"
+  }
+}

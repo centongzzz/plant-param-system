@@ -1,0 +1,74 @@
+{
+  "enum_id": "tint_state",
+  "version": "1.0",
+  "module": "color",
+  "description": "状态叠加态",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §3.7.3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "bud",
+      "label_cn": "花蕾",
+      "label_en": "bud",
+      "description": "未开态",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "half_open",
+      "label_cn": "半开",
+      "label_en": "half_open",
+      "description": "半开态",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "full_open",
+      "label_cn": "盛开",
+      "label_en": "full_open",
+      "description": "标准态",
+      "program_hint": true,
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "aging",
+      "label_cn": "衰老",
+      "label_en": "aging",
+      "description": "开始萎蔫",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "senescent",
+      "label_cn": "凋谢",
+      "label_en": "senescent",
+      "description": "凋谢态",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "dormant",
+      "label_cn": "休眠",
+      "label_en": "dormant",
+      "description": "休眠态",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fruiting",
+      "label_cn": "结实",
+      "label_en": "fruiting",
+      "description": "结实态",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

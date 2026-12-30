@@ -1,0 +1,68 @@
+{
+  "enum_id": "involucre_appendage",
+  "version": "1.0",
+  "module": "geometry",
+  "description": "总苞片先端附属物类型（docs/114 §2.5 · F-02）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/114-capitulum-morphology.md",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "none",
+      "label_cn": "无",
+      "label_en": "none",
+      "description": "先端无附属物",
+      "program_hint": "",
+      "default": true,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_involucre",
+        "params": {
+          "appendage_len_ratio": 0.0,
+          "appendage_width_ratio": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/114-capitulum-morphology.md",
+        "note": "纯苞片"
+      }
+    },
+    {
+      "value": "spine",
+      "label_cn": "刺状",
+      "label_en": "spine",
+      "description": "先端延伸成刺（水飞蓟）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_involucre",
+        "params": {
+          "appendage_len_ratio": 0.45,
+          "appendage_width_ratio": 0.24
+        },
+        "source": "botanical_standard",
+        "ref": "docs/114-capitulum-morphology.md",
+        "note": "硬刺，长度比 = 刺长/苞片长"
+      }
+    },
+    {
+      "value": "membrane",
+      "label_cn": "膜质",
+      "label_en": "membrane",
+      "description": "先端薄膜质附属片（蒲公英、矢车菊）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_involucre",
+        "params": {
+          "appendage_len_ratio": 0.28,
+          "appendage_width_ratio": 1.1
+        },
+        "source": "botanical_standard",
+        "ref": "docs/114-capitulum-morphology.md",
+        "note": "宽而薄的膜片"
+      }
+    }
+  ]
+}

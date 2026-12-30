@@ -1,0 +1,335 @@
+{
+  "meta": {
+    "schema_version": "v1.0",
+    "global_seed": null,
+    "color_space": "srgb",
+    "identification_priority": [
+      "__FILL__"
+    ],
+    "orientation": "apex_up",
+    "notes": "__FILL__",
+    "confidence_summary": {
+      "a_count": null,
+      "b_count": null,
+      "c_count": null,
+      "d_count": null
+    },
+    "created_at": "__FILL__",
+    "updated_at": "__FILL__",
+    "license": "public_domain",
+    "version": "__FILL__",
+    "tags": [
+      "__FILL__"
+    ],
+    "deprecated_aliases": {
+      "species.organ_type": "__FILL__",
+      "geometry.orientation": "__FILL__"
+    }
+  },
+  "species": {
+    "latin": "__FILL__",
+    "chinese": "__FILL__",
+    "family": "__FILL__",
+    "organ_code": "petal",
+    "origin": "__FILL__",
+    "bloom_stage": "bud",
+    "organ_type": "petal",
+    "cultivar": "__FILL__",
+    "organ_note": "__FILL__",
+    "genus": "__FILL__",
+    "taxon_code": "__FILL__",
+    "taxon_code_system": "__FILL__"
+  },
+  "geometry": {
+    "length_width_ratio": null,
+    "outline_shape": "ovate",
+    "widest_point": null,
+    "apex": "obtuse",
+    "base": "cuneate",
+    "symmetry": "symmetric",
+    "symmetry_axis_x": null,
+    "base_asymmetry_deg": null,
+    "asymmetry_amount": 0.0,
+    "face": "adaxial",
+    "uv_mode": "full",
+    "orientation": "apex_up",
+    "outline_spline": {
+      "control_points": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "closed": false,
+      "interpolation": "catmull_rom",
+      "tension": null
+    },
+    "width_envelope": [
+      [
+        null,
+        null
+      ]
+    ],
+    "outline_noise": {
+      "amplitude": 0.01,
+      "frequency": 4,
+      "seed": null
+    }
+  },
+  "margin": {
+    "margin_type": "entire",
+    "margin_depth": null,
+    "margin_frequency": null,
+    "margin_curl_angle_deg": null,
+    "margin_irregularity": 0.25,
+    "seed": null
+  },
+  "venation": {
+    "venation": "parallel",
+    "midrib_count": null,
+    "secondary_vein_angle_deg": null,
+    "secondary_vein_density": null,
+    "secondary_vein_count": null,
+    "vein_color_mode": "darker",
+    "vein_width": 0.008,
+    "vein_opacity": 0.35,
+    "vein_bump_strength": null,
+    "vein_branching": null,
+    "vein_branch_count": null,
+    "vein_color": {
+      "h": null,
+      "s": null,
+      "l": null
+    },
+    "reticulation_density": null,
+    "areoles_present": null
+  },
+  "surface": {
+    "epidermal_cell": "conical",
+    "surface_quality": "waxy",
+    "micro_noise_frequency": 90,
+    "micro_noise_amplitude": 0.3,
+    "striation_direction": "none",
+    "trichome_density": 0.0,
+    "trichome_length": null,
+    "sheen_distribution": "uniform",
+    "trichome_type": "none",
+    "abaxial_difference": null
+  },
+  "color": {
+    "pigment_class": [
+      "anthocyanin"
+    ],
+    "base_color": {
+      "h": 345,
+      "s": 0.62,
+      "l": 0.58
+    },
+    "gradient_axis": "base_to_apex",
+    "gradient_strength": 0.35,
+    "color_apex": {
+      "h": 348,
+      "s": 0.48,
+      "l": 0.7
+    },
+    "color_base": {
+      "h": 344,
+      "s": 0.72,
+      "l": 0.48
+    },
+    "base_blotch": {
+      "color": {
+        "h": null,
+        "s": null,
+        "l": null
+      },
+      "size": null,
+      "shape": "round",
+      "feather": null
+    },
+    "edge_band": {
+      "color": {
+        "h": null,
+        "s": null,
+        "l": null
+      },
+      "width": null,
+      "feather": null
+    },
+    "color_variation_noise": {
+      "amplitude": 0.08,
+      "frequency": 24,
+      "seed": null
+    },
+    "translucent_tint": {
+      "h": null,
+      "s": null,
+      "l": null
+    },
+    "color_shift": {
+      "delta_l": null,
+      "delta_h": null,
+      "delta_s": null
+    },
+    "color_mix": {
+      "target": {
+        "h": null,
+        "s": null,
+        "l": null
+      },
+      "weight": null
+    },
+    "tint": {
+      "state": "bud",
+      "color": {
+        "h": null,
+        "s": null,
+        "l": null
+      },
+      "weight": null
+    }
+  },
+  "pattern": {
+    "pattern_type": "none",
+    "pattern_position": "base",
+    "spot_count": null,
+    "spot_size": {
+      "min": null,
+      "max": null
+    },
+    "spot_shape": "round",
+    "spot_color": {
+      "h": null,
+      "s": null,
+      "l": null
+    },
+    "pattern_color": {
+      "h": null,
+      "s": null,
+      "l": null
+    },
+    "stripe_direction": "parallel",
+    "stripe_width": null,
+    "stripe_spacing": null,
+    "pattern_feather": null,
+    "pattern_seed": null
+  },
+  "deformation": {
+    "cup_shape": "flat",
+    "longitudinal_curve": null,
+    "transverse_curl": null,
+    "wrinkle_amount": null,
+    "wrinkle_frequency": null,
+    "thickness": 0.015,
+    "edge_wave_2d": null,
+    "cup_depth": null,
+    "twist": null
+  },
+  "material": {
+    "roughness": 0.45,
+    "gloss_strength": null,
+    "gloss_size": null,
+    "clearcoat": null,
+    "sss_strength": 0.4,
+    "sss_tint": {
+      "h": null,
+      "s": null,
+      "l": null
+    },
+    "velvet_sheen": null,
+    "color_attenuation": 0.2,
+    "surface_noise_on_roughness": null,
+    "anisotropy": null,
+    "normal_strength": null,
+    "translucency": null
+  },
+  "attachment": {
+    "attachment_type": "radial_ring",
+    "insertion_point": [
+      null,
+      null,
+      null
+    ],
+    "insertion_axis": [
+      null,
+      null,
+      null
+    ],
+    "parent_organ_code": "root",
+    "attachment_angle_deg": null,
+    "is_free": null,
+    "is_detachable": null,
+    "detachment_notes": "__FILL__"
+  },
+  "assembly": {
+    "count": null,
+    "count_distribution": {
+      "min": null,
+      "max": null,
+      "shape": "fixed",
+      "mean": null,
+      "stddev": null,
+      "mode": null
+    },
+    "radial_start_deg": null,
+    "radial_step_deg": null,
+    "radial_jitter_deg": null,
+    "tilt_deg": null,
+    "tilt_jitter_deg": null,
+    "scale": null,
+    "scale_jitter": null,
+    "phase": null,
+    "distribution": {
+      "method": "none",
+      "density": null,
+      "min_distance": null,
+      "domain": "receptacle_surface",
+      "edge_fade": null
+    },
+    "parent": {
+      "organ_code": "root",
+      "instance_id": "__FILL__"
+    },
+    "whorls": [
+      {
+        "whorl_index": null,
+        "organ_code": "root",
+        "attachment": {},
+        "count": null,
+        "count_distribution": {
+          "min": null,
+          "max": null,
+          "shape": "fixed",
+          "mean": null,
+          "stddev": null,
+          "mode": null
+        }
+      }
+    ]
+  },
+  "absolute": {
+    "ref_length_mm": null,
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "mass_mg": null
+  },
+  "evidence": [
+    {
+      "source_type": "capture_rig",
+      "citation": "__FILL__",
+      "url": "__FILL__",
+      "access_date": "__FILL__",
+      "license": "public_domain",
+      "field": "__FILL__",
+      "locator": "__FILL__",
+      "confidence": "A",
+      "evidence_id": "__FILL__",
+      "note": "__FILL__"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "version": "1.0",
+  "date": "2026-11-10",
+  "purpose": "调研 Agent 任务契约：沿分类链逐级逐维度查证，产出命中 schemas/taxonomy/<rank>.json + data/species_facts/<species>.json。禁止跳过继承链直接填 preset。",
+  "rank_order": ["kingdom", "phylum", "class", "order", "family", "genus", "species"],
+  "stages": [
+    {"id": "R0", "name": "分类定位", "output": "taxon_chain",
+     "steps": ["WFO/GBIF 核名 → 学名", "查 _tree.json 各级节点是否存在", "缺失级 → taxonomy_add.py 入库（R7）"]},
+    {"id": "R1", "name": "继承链取值", "output": "per_rank_traits",
+     "steps": ["从上级 taxon 的 traits/param_map 继承", "本级只补差异", "深合并：近者胜；fixed > default > range"]},
+    {"id": "R2", "name": "科级硬不变式", "output": "family.json",
+     "steps": ["照 dimensions.family 逐维度查证", "枚举用 docs/01 词表", "映射写入 param_map"]},
+    {"id": "R3", "name": "属级构型", "output": "genus.json",
+     "steps": ["叶轮廓/缘/尖、果型具体化、花序具体式、花部构型、着生细节"]},
+    {"id": "R4", "name": "种级个性", "output": "species.json",
+     "steps": ["只查 dimensions.species（尺寸/颜色/密度/特有性状/复现）", "共性零调研"]},
+    {"id": "R5", "name": "事实卡", "output": "data/species_facts/<species>.json",
+     "steps": ["meta/growth/anchors/constants(34+34)/policies(33)", "每值标 source"]},
+    {"id": "R6", "name": "生成型参数", "output": "fact_card + taxonomy",
+     "steps": ["叶序图输入：类型+每节叶数+叶序角+芽序", "叶形/脉序/花序/两型枝/枝径给够生成算法输入"]},
+    {"id": "R7", "name": "入库与校验", "output": "git",
+     "steps": ["taxonomy_add.py 写 _tree.json + <rank>.json", "research_lint error=0", "taxonomy_compose --verify 逐键相等"]}
+  ],
+  "dimensions": {
+    "family": {
+      "vegetative": [
+        {"dim": "life_form", "states": ["tree", "shrub", "vine", "herb"], "maps_to": "stem.woodiness,stem.habit", "override": "fixed"},
+        {"dim": "leaf_arrangement", "states": ["alternate", "opposite", "whorled", "fascicled", "basal"], "maps_to": "leaf.leaf_arrangement", "extra": "leaves_per_node", "override": "fixed"},
+        {"dim": "leaf_compound", "states": ["simple", "pinnate", "palmate", "trifoliate"], "maps_to": "leaf.leaflet_count,leaf.rachis_length", "override": "fixed"},
+        {"dim": "stipule", "states": ["absent", "present", "ochrea"], "maps_to": "leaf.stipule_*", "override": "fixed"},
+        {"dim": "pubescence", "states": ["glabrous", "simple", "stellate", "peltate", "glandular"], "maps_to": "surface.pubescence_*", "override": "default"},
+        {"dim": "crown_ratio", "states": "range", "maps_to": "stem.crown_height_ratio", "override": "range"},
+        {"dim": "branching_pattern", "states": ["monopodial", "sympodial", "dichotomous", "false_dichotomous"], "maps_to": "stem.branching_pattern", "override": "fixed"},
+        {"dim": "crown_form", "states": ["conical", "columnar", "ovoid", "round", "vase", "weeping"], "maps_to": "stem.crown_form", "override": "fixed"},
+        {"dim": "bud_arrangement", "states": ["alternate", "opposite", "decussate", "whorled", "imbricate"], "maps_to": "stem.bud_arrangement", "override": "fixed"},
+        {"dim": "spur", "states": "0-1", "maps_to": "stem.spur_level,stem.spur_spacing_mm,stem.spur_nodes", "override": "default"}
+      ],
+      "flower": [
+        {"dim": "inflorescence", "states": ["raceme", "spike", "umbel", "corymb", "capitulum", "cyme", "panicle", "spadix", "hypanthodium"], "maps_to": "inflorescence.inflorescence_type", "override": "fixed"},
+        {"dim": "attachment_mode", "states": ["axillary", "terminal"], "maps_to": "attachment_mode", "override": "fixed"},
+        {"dim": "flower_sex", "states": ["bisexual", "unisexual", "polygamous"], "maps_to": "flower.sex", "override": "fixed"},
+        {"dim": "symmetry", "states": ["radial", "bilateral"], "maps_to": "flower.symmetry", "override": "fixed"},
+        {"dim": "receptacle", "states": ["cup", "disc", "convex", "concave"], "maps_to": "organ.receptacle_shape", "override": "fixed"},
+        {"dim": "ovary_position", "states": ["superior", "inferior", "half_inferior"], "maps_to": "organ.ovary_position", "override": "fixed"},
+        {"dim": "sepal", "states": "numeric|free|fused", "maps_to": "organ.n_sepal", "override": "fixed"},
+        {"dim": "petal_count", "states": "numeric", "maps_to": "flower.petal_count", "extra": "whorls", "override": "fixed"},
+        {"dim": "petal_fusion", "states": ["free", "fused"], "maps_to": "flower.corolla_tube", "override": "fixed", "gap": "E01 合瓣花冠筒未建模"},
+        {"dim": "stamen_count", "states": "numeric", "maps_to": "organ.stamen_count", "extra": "whorls", "override": "default"},
+        {"dim": "carpel_count", "states": "numeric", "maps_to": "organ.carpel_count", "override": "fixed"},
+        {"dim": "placentation", "states": ["marginal", "axile", "parietal", "basal", "free_central"], "maps_to": "organ.placentation", "override": "default"},
+        {"dim": "pedicel", "states": "present|absent|len", "maps_to": "organ.pedicel_length_mm", "override": "default"}
+      ],
+      "fruit": [
+        {"dim": "fruit_type", "states": ["follicle", "capsule", "achene", "caryopsis", "samara", "nut", "drupe", "pome", "berry", "pepo", "hesperidium", "aggregate", "multiple"], "maps_to": "fruit.code", "override": "fixed"},
+        {"dim": "dehiscence", "states": ["dehiscent", "indehiscent", "valvate", "poricidal", "circumscissile"], "maps_to": "fruit.dehiscence", "override": "default"},
+        {"dim": "seed", "states": "cotyledon|endosperm", "maps_to": "seed.*", "override": "default"}
+      ]
+    },
+    "genus": [
+      {"dim": "leaf_outline", "states": ["ovate", "elliptic", "lanceolate", "palmate"], "maps_to": "leaf.outline_shape", "override": "default"},
+      {"dim": "leaf_margin", "states": ["entire", "serrate", "dentate", "crenate", "lobed"], "maps_to": "leaf.margin_type", "override": "default"},
+      {"dim": "leaf_apex", "states": ["acute", "acuminate", "obtuse", "rounded"], "maps_to": "leaf.apex", "override": "default"},
+      {"dim": "fruit_spec", "states": "genus-specific", "maps_to": "fruit.*", "override": "default"},
+      {"dim": "inflorescence_spec", "states": "genus-specific", "maps_to": "inflorescence.*", "override": "default"},
+      {"dim": "flower_spec", "states": "genus-specific", "maps_to": "organ.*", "override": "default"},
+      {"dim": "attachment_detail", "states": "genus-specific", "maps_to": "assembly.*", "override": "default"}
+    ],
+    "species": [
+      {"dim": "plant_height", "dtype": "numeric", "maps_to": "stem.ref_length_mm,ranges.plant_height", "override": "default"},
+      {"dim": "leaf_size", "dtype": "numeric", "maps_to": "leaf.ref_length,leaf.length_width_ratio", "override": "default"},
+      {"dim": "internode", "dtype": "numeric", "maps_to": "stem.internode_count,stem.internode_length", "override": "default"},
+      {"dim": "color_hsl", "dtype": "color", "maps_to": "leaf.base_*,flower.base_color_hsl", "override": "default"},
+      {"dim": "density", "dtype": "numeric", "maps_to": "flower_density,leaf_spacing_mm", "override": "default"},
+      {"dim": "special_trait", "dtype": "multi", "maps_to": "trait-specific", "override": "default"},
+      {"dim": "reproduce", "dtype": "int|str", "maps_to": "seed,family", "override": "fixed"}
+    ]
+  },
+  "r6_generative": [
+    {"dim": "phyllotaxy", "fields": ["type", "leaves_per_node", "phyllotaxy_angle_deg", "bud_arrangement"], "feeds": "Phase A 叶序图生成（现 leaf.phyllotaxy_angle_deg 手填 137.5 → 改生成）"},
+    {"dim": "leaf_shape", "fields": ["outline", "apex", "base", "margin", "venation", "pubescence", "petiole", "stipule"], "feeds": "leaf.*"},
+    {"dim": "venation", "fields": ["secondary_vein_count", "secondary_vein_angle_deg", "reticulation_density"], "feeds": "leaf.venation.*"},
+    {"dim": "inflorescence", "fields": ["inflorescence_type", "florets_per_inflorescence", "organ_count", "attachment_mode"], "feeds": "inflorescence.*"},
+    {"dim": "spur_whip", "fields": ["spur_ratio", "whip_ratio", "whip_leaf_spacing_mm"], "feeds": "Phase A 两型枝策略"},
+    {"dim": "branch_diameter", "fields": ["base_diameter", "tip_diameter", "order_taper"], "feeds": "Phase A 管道模型"}
+  ],
+  "source_tags": ["equation", "ramp", "step", "const", "llm_trial", "literature"],
+  "acceptance": {
+    "R2-R4": "research_lint error=0",
+    "R5": "phase_a_verify 完整性 101 键 + 锚点回归 + 双跑 SHA 一致",
+    "R6": "每维给够生成算法输入，非单值",
+    "R7": "taxonomy_compose --verify 逐键相等；_tree.json 节点计数 +1"
+  }
+}

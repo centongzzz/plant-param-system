@@ -1,0 +1,65 @@
+{
+  "enum_id": "distribution_domain",
+  "version": "1.0",
+  "module": "assembly",
+  "description": "散布域",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §10.3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "receptacle_surface",
+      "label_cn": "花托表面",
+      "label_en": "receptacle_surface",
+      "description": "花序轴表面",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "sphere",
+      "label_cn": "球面",
+      "label_en": "sphere",
+      "description": "球面",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "cylinder",
+      "label_cn": "柱面",
+      "label_en": "cylinder",
+      "description": "柱面",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "hemisphere",
+      "label_cn": "半球",
+      "label_en": "hemisphere",
+      "description": "半球面",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "volume",
+      "label_cn": "体积",
+      "label_en": "volume",
+      "description": "三维体积",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "plane",
+      "label_cn": "平面",
+      "label_en": "plane",
+      "description": "平面",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

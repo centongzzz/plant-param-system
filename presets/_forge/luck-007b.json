@@ -1,0 +1,42 @@
+{
+  "batch": "luck-007b",
+  "creatures": [
+    {
+      "slug": "chisan_qingtian",
+      "name_cn": "赤伞擎天",
+      "recipe": "rosaceae_tree",
+      "life_form": "woody",
+      "seed": 20261132,
+      "concept": "一根笔直略收的干升到四成高才分枝，三级枝向外铺开并强烈上翘，冠面被压成一块平坦的伞顶；花团沿伞面外缘排成一圈赤色，中心留出枝的骨架，远看像撑开的一把红伞，干是伞柄。",
+      "signature_intent": "直：干升到 40% 才分枝，冠面压平 / 卷：冠缘末梢上翘兜起 / 光：哑光赤红",
+      "signature": {
+        "stem.ref_length_mm": 1900,
+        "stem.diameter_base": 0.05,
+        "stem.diameter_tip": 0.009,
+        "stem.branch_order": 4,
+        "stem.start_ratio": 0.42,
+        "stem.length_taper": 0.9,
+        "stem.habit": "ascending",
+        "stem.curvature": 0.012,
+        "stem.up_bias": 0.88,
+        "flower.opening_angle_deg": 80,
+        "flower.length_mm": 15,
+        "flower.growth_anisotropy": "1.1",
+        "flower.overlap_amount": 0.4,
+        "flower.base_color_hsl": "357,76,46",
+        "flower.cuticle_waxiness": "0.12",
+        "leaf.length_width_ratio": 1.7,
+        "leaf.widest_point": 0.6,
+        "leaf.curvature_deg": 3,
+        "leaf.secondary_vein_count": 5,
+        "leaf.count": 1,
+        "stem.internode_length": 0.06,
+        "inflorescence.flower_count": 6,
+        "inflorescence.axis_length_mm": 43,
+        "inflorescence.spread_deg": 110
+      },
+      "overrides": { "leaf_mode": "mesh" },
+      "notes": "换蔷薇科乔木骨架，用 start_ratio 0.42 + up_bias 0.88 压出平伞顶，花沿伞缘一圈。"
+    }
+  ]
+}

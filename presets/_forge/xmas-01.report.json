@@ -1,0 +1,203 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "580e4c4fc948",
+  "generated_at": "2026-12-22T09:36:42Z",
+  "batch": "xmas-01",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/xmas-01.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 3,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "dengguo_tashan",
+      "recipe": "theaceae_camellia",
+      "name_cn": "灯果塔杉",
+      "life_form": "tree",
+      "seed": 20261225,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R2",
+          "severity": "warn",
+          "msg": "疑似死键 flower_maturity：引擎按变量名动态读取，手册 AST 扫描漏判（口径盲区，不计错）"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C05-filament-hidden/medium]（植物学建议，造物可保留） **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出） ⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C08-leaf-curvature/medium]（植物学建议，造物可保留） **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展 ⇒ leaf.curvature_deg 取 0–6"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 3
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py dengguo_tashan",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "② 合法性  ✓",
+            "③ 冲突    ⚠ 2 条自洽提醒（medium/low，不拦）：",
+            "[C05-filament-hidden/medium] **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出）",
+            "⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg",
+            "[C08-leaf-curvature/medium] **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展",
+            "⇒ leaf.curvature_deg 取 0–6",
+            "⇒ 通过，可生成：tools/plant_build.py dengguo_tashan",
+            "通过 1 / 1"
+          ],
+          "tokens": [
+            "conflict:C05-filament-hidden",
+            "conflict:C08-leaf-curvature"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py dengguo_tashan",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 5 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py dengguo_tashan --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py dengguo_tashan --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                71176",
+            "顶点 43760 · 三角 71176 · OBJ 预估 2.8 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/dengguo_tashan.json",
+        "presets/_forge/xmas-01.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.886,
+        "skeleton_distance": 0.59,
+        "axes": {
+          "silhouette": 6,
+          "gesture": 6,
+          "flora": 10,
+          "palette": 6,
+          "surface": 7,
+          "rhythm": 2
+        },
+        "signature_keys": 37,
+        "judged_keys": 35,
+        "vector_keys": 36,
+        "skeleton_shared_keys": 34,
+        "petal_total": 6
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=dengguo_tashan",
+      "signature_intent": "直：主干直立、绝对圆锥轮廓 / 卷：花瓣合拢成球，球形果饰垂悬 / 光：蜡质——针叶覆薄蜡中亮，红釉球高光 / 彩：深冷杉绿打底，红釉配金萼 / 纹：轮生枝层层套叠的塔层节奏 / 韵：密针叶—疏挂果—密枝层",
+      "coverage": {
+        "(top)": 8,
+        "stem": 23,
+        "leaf": 22,
+        "flower": 38,
+        "organ": 12
+      },
+      "coverage_total": 103,
+      "compiled_keys": 240,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "直：主干直立、绝对圆锥轮廓 / 卷：花瓣合拢成球，球形果饰垂悬 / 光：蜡质——针叶覆薄蜡中亮，红釉球高光 / 彩：深冷杉绿打底，红釉配金萼 / 纹：轮生枝层层套叠的塔层节奏 / 韵：密针叶—疏挂果—密枝层",
+        "signature": {
+          "stem.crown_form": "conical",
+          "stem.axis_length": 0.78,
+          "stem.length_taper": 0.6,
+          "stem.start_ratio": 0.07,
+          "stem.branch_order": 4,
+          "stem.diameter_base": 0.042,
+          "stem.habit": "erect",
+          "stem.curvature": 0.006,
+          "stem.up_bias": 0.05,
+          "flower.petal_cup_deg": "168.0",
+          "flower.petal_tip_inward_ratio": "0.55",
+          "flower.tip_incurvature_deg": 35.0,
+          "flower.petal_count": 6,
+          "flower.whorls": 1,
+          "flower.opening_angle_deg": 10.0,
+          "flower.overlap_amount": 0.42,
+          "flower.length_mm": 26.0,
+          "flower.insertion_radius": 0.02,
+          "flower.growth_anisotropy": "1.0",
+          "flower.margin_activity": "0.0",
+          "flower.auxin_peak_pos": "0.5",
+          "flower.auxin_spread": "0.5",
+          "flower.base_color_hsl": "352,0.84,0.40",
+          "flower.pigment_class": "anthocyanin",
+          "flower.pigment_pattern": "tip_heavy",
+          "flower.throat_radius": "0.06",
+          "flower.throat_sharpness": "soft",
+          "flower.cuticle_waxiness": "0.85",
+          "leaf.outline_shape": "linear",
+          "leaf.length_width_ratio": 13.0,
+          "leaf.widest_point": 0.32,
+          "leaf.margin_type": "entire",
+          "leaf.curvature_deg": 12.0,
+          "leaf.secondary_vein_count": 0,
+          "leaf.apex": "acute",
+          "stem.internode_length": 0.026,
+          "flower_density": 8.0
+        },
+        "batch": "xmas-01",
+        "slug": "dengguo_tashan",
+        "concept": "一棵冷杉式的塔形树：直立主干不弯，轮生枝从下往上每层缩短，整株收成一座九层裙摆般的深绿圆锥；针叶线性、密而短，压在枝上像刷毛。花不做平展花冠，六瓣厚瓣向上合拢成一颗颗红釉小球，六枚金色尖萼翻成小星，像挂球的金属帽，垂挂在枝层之下——整株退成暗绿底，只有这些红金小球是亮点。",
+        "seed": 20261225,
+        "generated_at": "2024-08-22T12:07:05Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "theaceae_camellia",
+          "contract": "sha256:580e4c4fc948",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "xmas-01.json",
+          "life_form": "tree"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/xmas-01.report.json"
+  }
+}

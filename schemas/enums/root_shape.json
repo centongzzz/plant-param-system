@@ -1,0 +1,57 @@
+{
+  "enum_id": "root_shape",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/40-root.md §3/§9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "conical",
+      "label_cn": "圆锥形",
+      "label_en": "conical",
+      "description": "上部粗下部渐细",
+      "program_hint": "半径沿轴线性收敛",
+      "default": true
+    },
+    {
+      "value": "fusiform",
+      "label_cn": "纺锤形",
+      "label_en": "fusiform",
+      "description": "中部膨大两端尖",
+      "program_hint": "半径先增后减",
+      "default": false
+    },
+    {
+      "value": "napiform",
+      "label_cn": "芜菁形",
+      "label_en": "napiform",
+      "description": "上部急剧膨大",
+      "program_hint": "顶部球化 + 下方细尾",
+      "default": false
+    },
+    {
+      "value": "clubbed",
+      "label_cn": "棒状",
+      "label_en": "clubbed",
+      "description": "末端膨大近等径",
+      "program_hint": "半径恒定后末端球化",
+      "default": false
+    },
+    {
+      "value": "filiform",
+      "label_cn": "线形",
+      "label_en": "filiform",
+      "description": "细长近等径",
+      "program_hint": "小半径恒定",
+      "default": false
+    },
+    {
+      "value": "tuberous",
+      "label_cn": "块状",
+      "label_en": "tuberous",
+      "description": "不规则膨大",
+      "program_hint": "多轴噪声变形球",
+      "default": false
+    }
+  ]
+}

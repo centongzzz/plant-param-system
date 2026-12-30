@@ -1,0 +1,49 @@
+{
+  "enum_id": "embryo_type",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/50-fruit-seed.md §3 / §9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "monocot",
+      "label_cn": "单子叶胚",
+      "label_en": "monocot",
+      "description": "单子叶植物胚型",
+      "program_hint": "仅作检索标签，不做解剖建模",
+      "default": true
+    },
+    {
+      "value": "dicot",
+      "label_cn": "双子叶胚",
+      "label_en": "dicot",
+      "description": "双子叶植物胚型",
+      "program_hint": "仅作检索标签",
+      "default": false
+    },
+    {
+      "value": "curved",
+      "label_cn": "弯胚",
+      "label_en": "curved",
+      "description": "胚体弯曲",
+      "program_hint": "仅作检索标签",
+      "default": false
+    },
+    {
+      "value": "horseshoe",
+      "label_cn": "马蹄形胚",
+      "label_en": "horseshoe",
+      "description": "胚体呈马蹄形",
+      "program_hint": "仅作检索标签",
+      "default": false
+    },
+    {
+      "value": "straight",
+      "label_cn": "直胚",
+      "label_en": "straight",
+      "description": "胚轴直立",
+      "program_hint": "仅作检索标签",
+      "default": false
+    }
+  ]
+}

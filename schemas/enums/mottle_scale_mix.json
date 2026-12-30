@@ -1,0 +1,41 @@
+{
+  "enum_id": "mottle_scale_mix",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/70 §11",
+  "description": "参数化视觉效果枚举。由 docs/70 §11 数据驱动原则新增。",
+  "values": [
+    {
+      "value": "large_dominant",
+      "label_cn": "大尺度主导",
+      "label_en": "large dominant",
+      "description": "区域级色差为主",
+      "program_hint": "noise 频率 3 权重 0.55",
+      "default": true
+    },
+    {
+      "value": "medium_dominant",
+      "label_cn": "中尺度主导",
+      "label_en": "medium dominant",
+      "description": "斑块级变化为主",
+      "program_hint": "noise 频率 11 权重 0.55",
+      "default": false
+    },
+    {
+      "value": "fine_dominant",
+      "label_cn": "微尺度主导",
+      "label_en": "fine dominant",
+      "description": "颗粒感为主",
+      "program_hint": "noise 频率 47 权重 0.55",
+      "default": false
+    },
+    {
+      "value": "balanced",
+      "label_cn": "均衡",
+      "label_en": "balanced",
+      "description": "三尺度等权",
+      "program_hint": "3/11/47 各 1/3",
+      "default": false
+    }
+  ]
+}

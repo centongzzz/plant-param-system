@@ -1,0 +1,17 @@
+[
+ {
+  "ver": "v01",
+  "tag": "v1",
+  "note": "九皋闻鹤 v1",
+  "shot": "nine_marsh_crane_01_plant_20261129-213029.png",
+  "at": "2026-11-29T21:30:49",
+  "stats": {
+   "tris": 32467,
+   "n_branches": 0,
+   "n_leaves": 4,
+   "n_flowers": 1,
+   "height_mm": 723.4242483938281,
+   "diameter_mm": 374.22757264259894
+  }
+ }
+]

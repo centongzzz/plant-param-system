@@ -1,0 +1,23 @@
+# macOS exFAT 卷产生的 AppleDouble / 系统文件
+._*
+**/._*
+.DS_Store
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 本地产出与素材（体积大，不入库）
+exports/
+assets/
+data/webstudio/
+data/taxonomy/*.sqlite
+data/taxonomy/*.zip
+
+# 运行期状态
+.run/
+.cache/
+*.log
+*.tmp
+presets/_studio_*
+presets/__*

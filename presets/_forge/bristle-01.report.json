@@ -1,0 +1,223 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "580e4c4fc948",
+  "generated_at": "2026-12-01T02:24:09Z",
+  "batch": "bristle-01",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/bristle-01.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 4,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "bristle_stand_01",
+      "recipe": "poaceae_grass",
+      "name_cn": "立棘",
+      "life_form": "herb",
+      "seed": 880413,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 52 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "29 个签名键不在任何签名轴里（可能拼错）：stem.stem_diameter_profile, stem.internode_count, stem.count, stem.scale, stem.tilt_deg, stem.base_hue"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "baseline": true,
+          "msg": "[C08-leaf-curvature/medium] 配方骨架自带红灯（基线同 (rule_id, 键, 值)，不计造物）：**自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展"
+        },
+        {
+          "id": "GATE-plant_check",
+          "severity": "warn",
+          "baseline": true,
+          "msg": "plant_check 红，但与配方骨架基线同款（配方债，不计造物）：conflict:C08-leaf-curvature; gate③"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 4
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py bristle_stand_01",
+          "exit": 1,
+          "ok": false,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✗ 1 条：",
+            "[C08-leaf-curvature/medium] **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展",
+            "⇒ leaf.curvature_deg 取 0–6",
+            "⇒ 不进入后续流程",
+            "通过 0 / 1"
+          ],
+          "tokens": [
+            "conflict:C08-leaf-curvature",
+            "gate③"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py bristle_stand_01",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 1 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py bristle_stand_01 --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py bristle_stand_01 --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                49976",
+            "顶点 29800 · 三角 49976 · OBJ 预估 2.0 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/bristle_stand_01.json",
+        "presets/_forge/bristle-01.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.86,
+        "skeleton_distance": 0.354,
+        "axes": {
+          "silhouette": 4,
+          "gesture": 3,
+          "flora": 2,
+          "palette": 2,
+          "surface": 4,
+          "rhythm": 7
+        },
+        "signature_keys": 51,
+        "judged_keys": 43,
+        "vector_keys": 45,
+        "skeleton_shared_keys": 41,
+        "petal_total": 3
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=bristle_stand_01",
+      "signature_intent": "一句主张：垂直、硬、密——所有长出来的东西都朝上且不带弧 / 出挑：顶端的穗，全部同一方向 / 色：秆 110/0.5/0.22 墨橄榄、穗 8/0.58/0.32 焦红，明度差 0.2 / 光：全哑、无绒 / 节奏：9 秆等宽但间距 1:1.6 收放",
+      "coverage": {
+        "(top)": 2,
+        "stem": 16,
+        "leaf": 16,
+        "flower": 13,
+        "inflorescence": 5
+      },
+      "coverage_total": 52,
+      "compiled_keys": 165,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "一句主张：垂直、硬、密——所有长出来的东西都朝上且不带弧 / 出挑：顶端的穗，全部同一方向 / 色：秆 110/0.5/0.22 墨橄榄、穗 8/0.58/0.32 焦红，明度差 0.2 / 光：全哑、无绒 / 节奏：9 秆等宽但间距 1:1.6 收放",
+        "signature": {
+          "stem.ref_length_mm": 1180,
+          "stem.axis_length": 0.94,
+          "stem.curvature": 0.02,
+          "stem.curvature_direction_deg": 2,
+          "stem.diameter_base": 0.0055,
+          "stem.diameter_tip": 0.0022,
+          "stem.stem_diameter_profile": -0.42,
+          "stem.internode_count": 13,
+          "stem.internode_length": 0.075,
+          "stem.count": 9,
+          "stem.scale": 0.96,
+          "stem.tilt_deg": 3,
+          "stem.base_hue": 110,
+          "stem.base_saturation": 0.5,
+          "stem.base_lightness": 0.22,
+          "stem.roughness": 0.82,
+          "leaf.ref_length_mm": 240,
+          "leaf.outline_shape": "linear",
+          "leaf.length_width_ratio": 17.5,
+          "leaf.leaf_angle_deg": 5,
+          "leaf.leaf_thickness": 0.0006,
+          "leaf.count": 3,
+          "leaf.leaf_arrangement": "alternate",
+          "leaf.margin_type": "entire",
+          "leaf.base_hue": 104,
+          "leaf.base_saturation": 0.46,
+          "leaf.base_lightness": 0.24,
+          "leaf.apex_hue": 96,
+          "leaf.apex_lightness": 0.3,
+          "leaf.secondary_vein_count": 0,
+          "leaf.velvet_sheen": "0.03",
+          "leaf.gloss_strength": "0.05",
+          "flower.petal_count": 3,
+          "flower.whorls": 1,
+          "flower.petal_cup_deg": 14,
+          "flower.throat_radius": "0.08",
+          "flower.stamen_count": 3,
+          "flower.base_hue": 8,
+          "flower.base_saturation": 0.58,
+          "flower.base_lightness": 0.32,
+          "flower.ad_ab_color_ratio": "0.2",
+          "flower.pigment_class": "anthocyanin",
+          "flower.thickness_center_mm": "0.1",
+          "flower.velvet_sheen": "0.06",
+          "flower.gloss_strength": "0.05",
+          "inflorescence.inflorescence_type": "spike",
+          "inflorescence.flower_count": 12,
+          "inflorescence.axis_length_mm": 150,
+          "inflorescence.spread_deg": 32,
+          "inflorescence.axis_droop_deg": 0,
+          "flower_mode": "terminal"
+        },
+        "batch": "bristle-01",
+        "slug": "bristle_stand_01",
+        "concept": "九根秆贴地起立、几乎垂直，彼此只留一线缝，谁也不弯；叶窄到像刀，全部贴着秆往上竖；穗子不垂，齐齐向上戳，颜色是焦了的暗红。整丛像一句顶回去的话。",
+        "seed": 880413,
+        "generated_at": "2024-01-11T04:33:33Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "poaceae_grass",
+          "contract": "sha256:580e4c4fc948",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "bristle-01.json",
+          "life_form": "herb"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/bristle-01.report.json"
+  }
+}

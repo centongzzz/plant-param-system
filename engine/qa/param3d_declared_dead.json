@@ -1,0 +1,464 @@
+{
+  "_readme": "3D 契约候选与死键的**显式登记册**。键 = 档案点分路径；值 = 豁免理由 + 缺口 ID + 状态 + 登记日期。",
+  "_howto": "只登记「已人工确认、且确实短期不修」的字段；每条必须写 reason 与 issue（含到期日）。未登记的候选会在 param3d_check 输出里被提示。2026-11-09 起：登记即**承诺**，每条都带 GAP 编号，可被缺口清单追踪；未登记的死键不再被静默忽略。",
+  "_policy": "键出现在本表 ⇒ 该字段当前**不进几何**；preset 里写了它无效。修好接线后应从本表移除。",
+  "exceptions": {
+    "deformation.cup_shape": {
+      "reason": "docs/10 §3.1 声明该字段应落 3D，但实测 3D 顶点不随其变化 ⇒ 契约与实现不符，待接线或改契约",
+      "issue": "GAP-3D-DEFORMATION-CUP_SHAPE",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "deformation.edge_wave_2d": {
+      "reason": "docs/10 §3.1 声明该字段应落 3D，但实测 3D 顶点不随其变化 ⇒ 契约与实现不符，待接线或改契约",
+      "issue": "GAP-3D-DEFORMATION-EDGE_WAVE_2D",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "deformation.thickness": {
+      "reason": "docs/10 §3.1 声明该字段应落 3D，但实测 3D 顶点不随其变化 ⇒ 契约与实现不符，待接线或改契约",
+      "issue": "GAP-3D-DEFORMATION-THICKNESS",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "deformation.twist": {
+      "reason": "docs/10 §3.1 声明该字段应落 3D，但实测 3D 顶点不随其变化 ⇒ 契约与实现不符，待接线或改契约",
+      "issue": "GAP-3D-DEFORMATION-TWIST",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "geometry.orientation": {
+      "reason": "docs/10 §3.1 声明该字段应落 3D，但实测 3D 顶点不随其变化 ⇒ 契约与实现不符，待接线或改契约",
+      "issue": "GAP-3D-GEOMETRY-ORIENTATION",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "geometry.uv_mode": {
+      "reason": "docs/10 §3.1 声明该字段应落 3D，但实测 3D 顶点不随其变化 ⇒ 契约与实现不符，待接线或改契约",
+      "issue": "GAP-3D-GEOMETRY-UV_MODE",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "margin.margin_curl_angle_deg": {
+      "reason": "docs/10 §3.1 声明该字段应落 3D，但实测 3D 顶点不随其变化 ⇒ 契约与实现不符，待接线或改契约",
+      "issue": "GAP-3D-MARGIN-MARGIN_CURL_ANGLE_DEG",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "surface.surface_quality": {
+      "reason": "docs/10 §3.1 声明该字段应落 3D，但实测 3D 顶点不随其变化 ⇒ 契约与实现不符，待接线或改契约",
+      "issue": "GAP-3D-SURFACE-SURFACE_QUALITY",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "geometry.symmetry": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-GEOMETRY-SYMMETRY",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "geometry.base_asymmetry_deg": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-GEOMETRY-BASE_ASYMMETRY_DEG",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "geometry.asymmetry_amount": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-GEOMETRY-ASYMMETRY_AMOUNT",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "geometry.face": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-GEOMETRY-FACE",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "margin.seed": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-MARGIN-SEED",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "venation.midrib_count": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-VENATION-MIDRIB_COUNT",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "venation.secondary_vein_angle_deg": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-VENATION-SECONDARY_VEIN_ANGLE_DEG",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "venation.secondary_vein_density": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-VENATION-SECONDARY_VEIN_DENSITY",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "venation.secondary_vein_count": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-VENATION-SECONDARY_VEIN_COUNT",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "venation.areoles_present": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-VENATION-AREOLES_PRESENT",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "venation.vein_fade_exponent": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-VENATION-VEIN_FADE_EXPONENT",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "venation.vein_follows_outline": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-VENATION-VEIN_FOLLOWS_OUTLINE",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "surface.trichome_length": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-SURFACE-TRICHOME_LENGTH",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "surface.trichome_type": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-SURFACE-TRICHOME_TYPE",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "surface.abaxial_difference": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-SURFACE-ABAXIAL_DIFFERENCE",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "surface.micro_octaves": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-SURFACE-MICRO_OCTAVES",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "surface.micro_lacunarity": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-SURFACE-MICRO_LACUNARITY",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "surface.micro_gain": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-SURFACE-MICRO_GAIN",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "color.gradient_axis": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-COLOR-GRADIENT_AXIS",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "pattern.pattern_position": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-PATTERN-PATTERN_POSITION",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "pattern.spot_count": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-PATTERN-SPOT_COUNT",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "pattern.spot_shape": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-PATTERN-SPOT_SHAPE",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "pattern.stripe_direction": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-PATTERN-STRIPE_DIRECTION",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "pattern.stripe_width": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-PATTERN-STRIPE_WIDTH",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "pattern.stripe_spacing": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-PATTERN-STRIPE_SPACING",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "pattern.pattern_feather": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-PATTERN-PATTERN_FEATHER",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "pattern.pattern_seed": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-PATTERN-PATTERN_SEED",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "pattern.pattern_lightness_shift": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-PATTERN-PATTERN_LIGHTNESS_SHIFT",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "deformation.transverse_curl": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-DEFORMATION-TRANSVERSE_CURL",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "deformation.cup_depth": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-DEFORMATION-CUP_DEPTH",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "deformation.growth_edge_weight_exponent": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-DEFORMATION-GROWTH_EDGE_WEIGHT_EXPONENT",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "material.gloss_strength": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-MATERIAL-GLOSS_STRENGTH",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "material.gloss_size": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-MATERIAL-GLOSS_SIZE",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "material.clearcoat": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-MATERIAL-CLEARCOAT",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "material.velvet_sheen": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-MATERIAL-VELVET_SHEEN",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "material.anisotropy": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-MATERIAL-ANISOTROPY",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "attachment.attachment_type": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-ATTACHMENT-ATTACHMENT_TYPE",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "attachment.attachment_angle_deg": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-ATTACHMENT-ATTACHMENT_ANGLE_DEG",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "attachment.is_free": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-ATTACHMENT-IS_FREE",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "attachment.is_detachable": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-ATTACHMENT-IS_DETACHABLE",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "assembly.count": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-ASSEMBLY-COUNT",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "assembly.radial_start_deg": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-ASSEMBLY-RADIAL_START_DEG",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "assembly.radial_step_deg": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-ASSEMBLY-RADIAL_STEP_DEG",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "assembly.radial_jitter_deg": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-ASSEMBLY-RADIAL_JITTER_DEG",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "assembly.tilt_deg": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-ASSEMBLY-TILT_DEG",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "assembly.tilt_jitter_deg": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-ASSEMBLY-TILT_JITTER_DEG",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "assembly.scale": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-ASSEMBLY-SCALE",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "assembly.scale_jitter": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-ASSEMBLY-SCALE_JITTER",
+      "status": "open",
+      "registered": "2026-11-09"
+    },
+    "assembly.phase": {
+      "reason": "实测该字段 2D 与 3D 产物均不变 ⇒ 未接线（死键）；已登记入缺口清单，不得在 preset 里填写",
+      "issue": "GAP-DEAD-ASSEMBLY-PHASE",
+      "status": "open",
+      "registered": "2026-11-09"
+    }
+  },
+  "rejected_probes": {
+    "_comment": "探针疑似死键、人工核实为活键的排除记录。整株路径探针读列不可信（T-18），读了无变化/未读提示可能是误报；核实落点后在此登记，避免重复归入死键。",
+    "items": [
+      {
+        "key": "flower_tilt_deg",
+        "verified": "alive",
+        "evidence": "web_preview_server.py:3503 读 qs.flower_tilt_deg 传入 flower_placements(tilt_deg=)；placement.py:170,196 参与花轴倾角 ang",
+        "jitter_key": "flower_tilt_jitter_deg",
+        "verified_date": "2026-11-23"
+      },
+      {
+        "key": "stem.node_trace",
+        "verified": "alive",
+        "evidence": "stem.py:274 定义、756-770 四型 collar/ridge/scar/annular 分支消费；preset 现存取值 collar/scar，无 sheath 枚举",
+        "note": "sheath 非当前合法枚举值；若需补充须先登记枚举与分支",
+        "verified_date": "2026-11-23"
+      }
+    ]
+  },
+  "exempt_blocks": {
+    "meta": {
+      "class": "metadata",
+      "reason": "档案元数据（版本/时间戳/标签/备注/置信度/颜色空间/全局种子），不参与几何装配，几何消费判定整体豁免。"
+    },
+    "species": {
+      "class": "taxonomy",
+      "reason": "分类标识（科属/二名法/中文名/器官代码/分类编号/来源），非几何参数，几何消费判定整体豁免。"
+    },
+    "phenology": {
+      "class": "phenology",
+      "reason": "物候期与落叶 Doy 描述；静态几何不消费，留作生长阶段/动画/季相档，当前不计死键。"
+    },
+    "texture_spec": {
+      "class": "texture_spec",
+      "reason": "贴图画布规格（画布 px/通道/背景/网格），属贴图侧契约，不进几何网格消费判定。"
+    }
+  },
+  "exempt_keys": {
+    "attachment.parent_organ_code": {
+      "class": "taxonomy",
+      "reason": "拓扑归属说明（父器官代码），描述性元数据，不驱动几何。"
+    },
+    "attachment.detachment_notes": {
+      "class": "metadata",
+      "reason": "脱落性人工备注，描述性文字，不驱动几何。"
+    },
+    "attachment.is_detachable": {
+      "class": "metadata",
+      "reason": "是否可分离的标记位，当前装配不消费，属描述性契约。"
+    },
+    "attachment.is_free": {
+      "class": "metadata",
+      "reason": "是否离生的标记位，当前装配不消费，属描述性契约。"
+    },
+    "absolute.mass_mg": {
+      "class": "physical",
+      "reason": "器官质量（mg），物理属性预留，不进网格几何；非尺寸量。"
+    }
+  },
+  "pending_clusters": {
+    "geometry": {
+      "issue": "GAP-CLUSTER-GEOMETRY",
+      "reason": "器官模板预留几何字段（花/果/种子/根/雄蕊/花柱/花序细节等）；引擎对应器官尚未接线，随该器官模板落地后逐条移出本簇。",
+      "status": "open",
+      "registered": "2026-11-23"
+    },
+    "color": {
+      "issue": "GAP-CLUSTER-COLOR",
+      "reason": "颜色/色素梯度预留字段；当前顶点色通道未覆盖，随颜色通道扩展接线。",
+      "status": "open",
+      "registered": "2026-11-23"
+    },
+    "deformation": {
+      "issue": "GAP-CLUSTER-DEFORMATION",
+      "reason": "杯形/翘曲/褶皱/厚度等形变预留字段；3D 顶点不随其变化，随形变内核接线。",
+      "status": "open",
+      "registered": "2026-11-23"
+    },
+    "material": {
+      "issue": "GAP-CLUSTER-MATERIAL",
+      "reason": "次表面散射/光泽/材质衰减预留字段；随 Blender 材质节点扩展接线。",
+      "status": "open",
+      "registered": "2026-11-23"
+    },
+    "surface": {
+      "issue": "GAP-CLUSTER-SURFACE",
+      "reason": "表皮/毛被/腺体/表皮纹理预留字段；随表面细节层接线。",
+      "status": "open",
+      "registered": "2026-11-23"
+    },
+    "venation": {
+      "issue": "GAP-CLUSTER-VENATION",
+      "reason": "脉序分支/颜色/曲率预留字段；随叶脉层接线。",
+      "status": "open",
+      "registered": "2026-11-23"
+    },
+    "pattern": {
+      "issue": "GAP-CLUSTER-PATTERN",
+      "reason": "斑点/条纹/斑纹预留字段；随表皮图案层接线。",
+      "status": "open",
+      "registered": "2026-11-23"
+    },
+    "attachment": {
+      "issue": "GAP-CLUSTER-ATTACHMENT",
+      "reason": "着生角度/着生类型/着生轴/着生点等几何性着生字段；随装配着生站接线。",
+      "status": "open",
+      "registered": "2026-11-23"
+    },
+    "absolute": {
+      "issue": "GAP-CLUSTER-ABSOLUTE",
+      "reason": "绝对尺寸预留字段（非 ref_length 的独立宽度等）；随器官尺寸链接线。",
+      "status": "open",
+      "registered": "2026-11-23"
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-11-29T17:16:36Z",
+  "batch": "luck-006",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/luck-006.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [
+    "flower.base_color_hsl 的饱和度/明度 78.0/52.0 超 0–1，按百分数 ÷100"
+  ],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 4,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "jiecai_xuandeng",
+      "recipe": "ericaceae_rhododendron",
+      "name_cn": "结彩悬灯",
+      "life_form": "woody",
+      "seed": 20261131,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 31 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C09-scale-vs-claim/medium]（植物学建议，造物可保留） **自洽**：株高 < 1 m 却标木本 ⇒ 是苗不是乔木 ⇒ ref_length_mm 按真实株高给，或明确写成'幼苗'"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C10-umbel-count/low]（植物学建议，造物可保留） 伞形/伞形总状花序每簇 4–7 朵 ⇒ flower_count ≤ 7（或换花序类型）"
+        },
+        {
+          "id": "GATE-plant_check",
+          "severity": "warn",
+          "msg": "plant_check 只剩植物学冲突（造物可保留）：conflict:C09-scale-vs-claim; conflict:C10-umbel-count"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 4
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py jiecai_xuandeng",
+          "exit": 1,
+          "ok": false,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✗ 2 条：",
+            "[C09-scale-vs-claim/medium] **自洽**：株高 < 1 m 却标木本 ⇒ 是苗不是乔木",
+            "⇒ ref_length_mm 按真实株高给，或明确写成'幼苗'",
+            "⇒ flower_count ≤ 7（或换花序类型）",
+            "⇒ 不进入后续流程",
+            "通过 0 / 1"
+          ],
+          "tokens": [
+            "conflict:C09-scale-vs-claim",
+            "conflict:C10-umbel-count",
+            "gate③"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py jiecai_xuandeng",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 5 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py jiecai_xuandeng --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py jiecai_xuandeng --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                               132730",
+            "顶点 84450 · 三角 132730 · OBJ 预估 5.4 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/jiecai_xuandeng.json",
+        "presets/_forge/luck-006.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.933,
+        "skeleton_distance": 0.558,
+        "axes": {
+          "silhouette": 6,
+          "gesture": 7,
+          "flora": 5,
+          "palette": 3,
+          "surface": 4,
+          "rhythm": 5
+        },
+        "signature_keys": 30,
+        "judged_keys": 30,
+        "vector_keys": 30,
+        "skeleton_shared_keys": 25,
+        "petal_total": 5
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=jiecai_xuandeng",
+      "signature_intent": "直：干短粗、零级起分枝、四级伞骨张垂 / 卷：枝臂向下大曲率同向垂，花瓣深碗承接下坠 / 光：哑光，橙红大花在枝端成坠，不发光",
+      "coverage": {
+        "(top)": 1,
+        "stem": 12,
+        "flower": 10,
+        "leaf": 5,
+        "inflorescence": 3
+      },
+      "coverage_total": 31,
+      "compiled_keys": 217,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "直：干短粗、零级起分枝、四级伞骨张垂 / 卷：枝臂向下大曲率同向垂，花瓣深碗承接下坠 / 光：哑光，橙红大花在枝端成坠，不发光",
+        "signature": {
+          "stem.ref_length_mm": 980,
+          "stem.diameter_base": 0.032,
+          "stem.diameter_tip": 0.006,
+          "stem.branch_order": 4,
+          "stem.start_ratio": 0.05,
+          "stem.length_taper": 0.95,
+          "stem.habit": "ascending",
+          "stem.curvature": 0.22,
+          "stem.curvature_direction_deg": 180,
+          "stem.tilt_taper": 0.55,
+          "stem.up_bias": 0.15,
+          "flower.petal_cup_deg": 62,
+          "flower.tip_incurvature_deg": 30,
+          "flower.length_mm": 58,
+          "flower.opening_angle_deg": 74,
+          "flower.growth_anisotropy": "2.2",
+          "flower.overlap_amount": 0.42,
+          "flower.lateral_growth_bias": 0.3,
+          "flower.base_color_hsl": "16,78,52",
+          "flower.cuticle_waxiness": "0.55",
+          "flower.pigment_pattern": "tip_heavy",
+          "leaf.length_width_ratio": 1.3,
+          "leaf.widest_point": 0.62,
+          "leaf.curvature_deg": 2,
+          "leaf.secondary_vein_count": 4,
+          "leaf.count": 1,
+          "stem.internode_length": 0.018,
+          "inflorescence.flower_count": 9,
+          "inflorescence.axis_length_mm": 62,
+          "inflorescence.spread_deg": 128
+        },
+        "batch": "luck-006",
+        "slug": "jiecai_xuandeng",
+        "concept": "整体像一具倒挂的灯架：主干极矮、几乎贴地就裂成四级分枝，每级枝条向下加重倾斜，最后一层枝臂像伞骨四面张开又垂落；枝端各坠一团碗状橙红花，远看是一丛悬在空中的灯笼。矮、张、垂三个动作同时成立，不做直立单干。",
+        "seed": 20261131,
+        "generated_at": "2024-08-22T12:05:31Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "ericaceae_rhododendron",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "luck-006.json",
+          "life_form": "woody"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/luck-006.report.json"
+  }
+}

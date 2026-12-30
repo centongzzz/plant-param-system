@@ -1,0 +1,41 @@
+{
+  "enum_id": "bud_arrangement",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/30-stem-branch.md §3/§9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "alternate",
+      "label_cn": "互生",
+      "label_en": "alternate",
+      "description": "芽在节上交错",
+      "program_hint": "相邻节相位偏移 180°",
+      "default": true
+    },
+    {
+      "value": "opposite",
+      "label_cn": "对生",
+      "label_en": "opposite",
+      "description": "同节两芽相对",
+      "program_hint": "同节两芽 180°对置",
+      "default": false
+    },
+    {
+      "value": "whorled",
+      "label_cn": "轮生",
+      "label_en": "whorled",
+      "description": "每节多芽环列",
+      "program_hint": "同节 n 芽均分 360°",
+      "default": false
+    },
+    {
+      "value": "superposed",
+      "label_cn": "叠生",
+      "label_en": "superposed",
+      "description": "同节多芽纵向叠置",
+      "program_hint": "同位置纵向偏移",
+      "default": false
+    }
+  ]
+}

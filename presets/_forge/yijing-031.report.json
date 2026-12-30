@@ -1,0 +1,228 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "580e4c4fc948",
+  "generated_at": "2026-12-08T08:44:50Z",
+  "batch": "yijing-031",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/yijing-031.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 3,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "qing_bi_san_zhang_v3",
+      "recipe": "malvaceae_hibiscus",
+      "name_cn": "擎碧三章",
+      "life_form": "herb",
+      "seed": 20261208,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R8",
+          "severity": "warn",
+          "msg": "生活型混搭：life_form=herb + 写了木本键（2 个）：stem.crown_form, stem.up_bias ⇒ 造物允许，但草本上木本短枝/树冠多半不生效，确认是有意的"
+        },
+        {
+          "id": "R8",
+          "severity": "warn",
+          "msg": "配方骨架自带 1 个草本禁用的木本键（非本次决策，配方层待清理）：stem.spur_stem_mesh"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "37 个签名键不在任何签名轴里（可能拼错）：stem.internode_count, leaf.ref_length_mm, leaf.margin_curl_angle_deg, leaf.venation, leaf.petiole_length, leaf.leaf_angle_deg"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 3
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py qing_bi_san_zhang_v3",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✓（无植物学矛盾）",
+            "⇒ 通过，可生成：tools/plant_build.py qing_bi_san_zhang_v3",
+            "通过 1 / 1"
+          ],
+          "tokens": []
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py qing_bi_san_zhang_v3",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 8 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py qing_bi_san_zhang_v3 --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py qing_bi_san_zhang_v3 --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                57726",
+            "顶点 34910 · 三角 57726 · OBJ 预估 2.3 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/qing_bi_san_zhang_v3.json",
+        "presets/_forge/yijing-031.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.844,
+        "skeleton_distance": 0.676,
+        "axes": {
+          "silhouette": 5,
+          "gesture": 4,
+          "flora": 5,
+          "palette": 2,
+          "surface": 9,
+          "rhythm": 5
+        },
+        "signature_keys": 67,
+        "judged_keys": 45,
+        "vector_keys": 52,
+        "skeleton_shared_keys": 42,
+        "petal_total": 15
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=qing_bi_san_zhang_v3",
+      "signature_intent": "带：瓣宽压窄到长宽比 2.8，瓣间不再互压 / 弓：纵向曲率 -0.65，瓣身整体后弓外挑 / 差：逐层缩 0.62、抬 0.12、多倾 22° / 空：层与层之间露出背景，三圈各自成环 / 齿：尖端三齿保留",
+      "coverage": {
+        "(top)": 5,
+        "stem": 9,
+        "leaf": 23,
+        "flower": 16,
+        "petal": 17,
+        "inflorescence": 3
+      },
+      "coverage_total": 73,
+      "compiled_keys": 236,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "带：瓣宽压窄到长宽比 2.8，瓣间不再互压 / 弓：纵向曲率 -0.65，瓣身整体后弓外挑 / 差：逐层缩 0.62、抬 0.12、多倾 22° / 空：层与层之间露出背景，三圈各自成环 / 齿：尖端三齿保留",
+        "signature": {
+          "stem.ref_length_mm": 1420.0,
+          "stem.crown_form": "none",
+          "stem.branch_order": 1,
+          "stem.length_taper": 0.28,
+          "stem.curvature": 0.006,
+          "stem.up_bias": 0.92,
+          "stem.internode_count": 4,
+          "stem.diameter_base": 0.032,
+          "leaf.ref_length_mm": 360.0,
+          "leaf.length_width_ratio": 1.0,
+          "leaf.outline_shape": "peltate",
+          "leaf.widest_point": 0.5,
+          "leaf.apex": "caudate",
+          "leaf.base": "peltate",
+          "leaf.margin_type": "crisped",
+          "leaf.margin_depth": 0.22,
+          "leaf.margin_frequency": 6.0,
+          "leaf.margin_curl_angle_deg": 96.0,
+          "leaf.venation": "actinodromous",
+          "leaf.secondary_vein_count": 12,
+          "leaf.petiole_length": 0.92,
+          "leaf.leaf_angle_deg": 74.0,
+          "leaf.count": 4,
+          "leaf.translucency": 0.68,
+          "leaf.sss_strength": 0.72,
+          "leaf.base_hue": 172,
+          "leaf.base_saturation": 0.78,
+          "leaf.base_lightness": 0.24,
+          "leaf.roughness": 0.26,
+          "leaf.gloss_strength": 0.66,
+          "flower.petal_count": 5,
+          "flower.whorls": 3,
+          "flower.opening_angle_deg": 100.0,
+          "flower.petal_cup_deg": 0.0,
+          "flower.length_mm": 90.0,
+          "flower.overlap_amount": 0.05,
+          "flower.base_color_hsl": "215,0.55,0.45",
+          "flower.throat_color_hsl": "34,0.95,0.62",
+          "flower.pigment_pattern": "throat_distinct",
+          "flower.gradient_axis": "base_to_apex",
+          "flower.gradient_strength": 0.35,
+          "petal.outline_shape": "lanceolate",
+          "petal.length_width_ratio": 2.8,
+          "petal.widest_point": 0.3,
+          "petal.apex": "tridentate",
+          "petal.base": "clawed",
+          "petal.margin_type": "undulate",
+          "petal.margin_depth": 0.1,
+          "petal.margin_frequency": 5.0,
+          "petal.margin_curl_angle_deg": 28.0,
+          "petal.edge_wave_2d": 0.28,
+          "petal.twist": 0.1,
+          "petal.clearcoat": 0.2,
+          "petal.translucency": 0.5,
+          "petal.sss_strength": 0.74,
+          "inflorescence.flower_count": 3,
+          "inflorescence.spread_deg": 74.0,
+          "inflorescence.axis_length_mm": 92.0,
+          "flower_density": 3.0,
+          "flower.whorl_auto": false,
+          "flower.whorl_scale_step": "0.62",
+          "flower.whorl_z_step": 0.12,
+          "flower.whorl_tilt_step_deg": "22.0",
+          "flower.petal_tip_inward_ratio": 0.0,
+          "petal.longitudinal_curve": -0.65,
+          "petal.transverse_curl": 0.4,
+          "petal.roughness": 0.5
+        },
+        "batch": "yijing-031",
+        "slug": "qing_bi_san_zhang_v3",
+        "concept": "四片盾形叶不变。花改成三层塔：每层五片窄带瓣，瓣身向后弓、尖端外挑，层间留出可见的空隙；外层层最宽最平，中层缩到 0.62 并抬高，内层最窄、竖着围成钟。",
+        "seed": 20261208,
+        "generated_at": "2024-08-22T12:06:48Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "malvaceae_hibiscus",
+          "contract": "sha256:580e4c4fc948",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "yijing-031.json",
+          "life_form": "herb"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/yijing-031.report.json"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "organ_code": "root",
+  "label_cn": "__FILL__",
+  "label_en": "__FILL__",
+  "category": "reproductive_flower",
+  "subcategory": "__FILL__",
+  "description": "__FILL__",
+  "botanical_definition": "__FILL__",
+  "parent_organ_code": "root",
+  "is_detachable": true,
+  "detachment_difficulty": "trivial",
+  "detachment_notes": "__FILL__",
+  "requires_detachment_fix": false,
+  "has_front_back": true,
+  "default_face": "adaxial",
+  "default_orientation": "apex_up",
+  "default_uv_mode": "full",
+  "ref_length_definition": "__FILL__",
+  "origin_definition": "__FILL__",
+  "texture_spec": {
+    "background": "black",
+    "orientation": "apex_up",
+    "canvas_px": null,
+    "grid": null,
+    "channels": "albedo",
+    "content_span_ratio": null,
+    "background_note": "__FILL__"
+  },
+  "model_type": "2d",
+  "modeling_notes": "__FILL__",
+  "generator_hint": "__FILL__",
+  "applicable_species": [
+    {
+      "scope": "all",
+      "taxon_ref": {
+        "id": "__FILL__",
+        "latin_name": "__FILL__",
+        "chinese_name": "__FILL__",
+        "family": "__FILL__",
+        "genus": "__FILL__",
+        "rank": "species",
+        "taxon_code": "__FILL__",
+        "taxon_code_system": "powo"
+      },
+      "taxon_name": "__FILL__",
+      "note": "__FILL__"
+    }
+  ],
+  "default_profile_ref": "__FILL__",
+  "profile_schema_ref": "https://plant-params.local/schemas/petal/v1.0",
+  "template_ref": "__FILL__",
+  "module_list": [
+    "__FILL__"
+  ],
+  "enum_refs": [
+    {
+      "enum_id": "__FILL__",
+      "version": "__FILL__",
+      "value": "__FILL__",
+      "label_cn": "__FILL__",
+      "label_en": "__FILL__",
+      "path": "__FILL__"
+    }
+  ],
+  "default_confidence": "A",
+  "schema_version": "v1.0",
+  "version": "__FILL__",
+  "created_at": "__FILL__",
+  "updated_at": "__FILL__",
+  "notes": "__FILL__",
+  "license": "public_domain",
+  "tags": [
+    "__FILL__"
+  ]
+}

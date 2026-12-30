@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "schema_version": "v1.0",
+    "global_seed": 20261101,
+    "color_space": "hsl_srgb",
+    "identification_priority": [
+      "__FILL__"
+    ],
+    "orientation": "apex_up",
+    "notes": "__FILL__",
+    "confidence_summary": {
+      "a_count": null,
+      "b_count": null,
+      "c_count": null,
+      "d_count": null
+    },
+    "created_at": "__FILL__",
+    "updated_at": "__FILL__",
+    "license": "public_domain",
+    "version": "__FILL__",
+    "tags": [
+      "__FILL__"
+    ]
+  },
+  "species": {
+    "latin": "__FILL__",
+    "chinese": "__FILL__",
+    "family": "__FILL__",
+    "organ_code": "root",
+    "organ_type": "petal",
+    "origin": "__FILL__",
+    "bloom_stage": "full_open",
+    "cultivar": "__FILL__",
+    "organ_note": "__FILL__",
+    "genus": "__FILL__",
+    "taxon_code": "__FILL__",
+    "taxon_code_system": "__FILL__"
+  },
+  "geometry": {
+    "length_width_ratio": null,
+    "outline_shape": "ovate",
+    "widest_point": null,
+    "apex": "obtuse",
+    "base": "cuneate",
+    "symmetry": "symmetric",
+    "symmetry_axis_x": null,
+    "base_asymmetry_deg": null,
+    "asymmetry_amount": 0.0,
+    "face": "adaxial",
+    "uv_mode": "full",
+    "orientation": "apex_up",
+    "outline_spline": {
+      "control_points": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "closed": false,
+      "interpolation": "catmull_rom",
+      "tension": null
+    },
+    "width_envelope": [
+      [
+        null,
+        null
+      ]
+    ],
+    "style_length": null,
+    "style_diameter": null,
+    "style_split_count": null,
+    "style_curvature": null
+  },
+  "color": {
+    "base_color": {
+      "h": 350,
+      "s": 0.6,
+      "l": 0.55
+    },
+    "gradient_axis": "none",
+    "gradient_strength": 0.3,
+    "color_apex": {
+      "h": null,
+      "s": null,
+      "l": null
+    },
+    "color_base": {
+      "h": null,
+      "s": null,
+      "l": null
+    },
+    "base_blotch": {
+      "color": {
+        "h": null,
+        "s": null,
+        "l": null
+      },
+      "size": null,
+      "shape": "round",
+      "feather": null
+    },
+    "edge_band": {
+      "color": {
+        "h": null,
+        "s": null,
+        "l": null
+      },
+      "width": null,
+      "feather": null
+    },
+    "color_variation_noise": {
+      "amplitude": 0.08,
+      "frequency": null,
+      "seed": null
+    },
+    "translucent_tint": {
+      "h": null,
+      "s": null,
+      "l": null
+    },
+    "pigment_class": [
+      "anthocyanin"
+    ],
+    "tint": {
+      "state": "bud",
+      "color": {
+        "h": null,
+        "s": null,
+        "l": null
+      },
+      "weight": null
+    },
+    "color_shift": {
+      "delta_l": null,
+      "delta_h": null,
+      "delta_s": null
+    },
+    "color_mix": {
+      "target": {
+        "h": null,
+        "s": null,
+        "l": null
+      },
+      "weight": null
+    },
+    "style_color": {
+      "h": null,
+      "s": null,
+      "l": null
+    }
+  },
+  "surface": {
+    "surface_quality": "waxy",
+    "epidermal_cell": "conical",
+    "micro_noise_frequency": 90,
+    "micro_noise_amplitude": 0.3,
+    "striation_direction": "none",
+    "trichome_density": null,
+    "trichome_length": null,
+    "trichome_type": "none"
+  },
+  "deformation": {
+    "cup_shape": "flat",
+    "longitudinal_curve": null,
+    "transverse_curl": null,
+    "wrinkle_amount": null,
+    "wrinkle_frequency": null,
+    "thickness": 0.015,
+    "edge_wave_2d": null,
+    "cup_depth": null,
+    "twist": null
+  },
+  "absolute": {
+    "ref_length_mm": null,
+    "length_mm": null,
+    "width_mm": null,
+    "height_mm": null,
+    "mass_mg": null
+  },
+  "evidence": [
+    {
+      "source_type": "capture_rig",
+      "citation": "__FILL__",
+      "url": "__FILL__",
+      "access_date": "__FILL__",
+      "license": "public_domain",
+      "field": "__FILL__",
+      "locator": "__FILL__",
+      "confidence": "A",
+      "evidence_id": "__FILL__",
+      "note": "__FILL__"
+    }
+  ]
+}

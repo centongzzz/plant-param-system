@@ -1,0 +1,45 @@
+{
+  "batch": "luck-007c",
+  "creatures": [
+    {
+      "slug": "chisan_qingtian",
+      "name_cn": "赤伞擎天",
+      "recipe": "rosaceae_tree",
+      "life_form": "woody",
+      "seed": 20261133,
+      "concept": "干升到两成高就分枝，三级枝向外张开再在末端上翘，冠面摊平成一把伞；叶大而密贴满伞面，赤红小花开在伞面外缘与枝端成片，远看是撑开的一顶红伞，中心骨架略透。",
+      "signature_intent": "直：早期分枝、冠面横向摊平 / 卷：冠缘末梢上翘 / 光：哑光赤红与深绿叶对照",
+      "signature": {
+        "stem.ref_length_mm": 1600,
+        "stem.diameter_base": 0.045,
+        "stem.diameter_tip": 0.009,
+        "stem.branch_order": 3,
+        "stem.start_ratio": 0.22,
+        "stem.length_taper": 0.85,
+        "stem.habit": "ascending",
+        "stem.curvature": 0.018,
+        "stem.up_bias": 0.55,
+        "flower.opening_angle_deg": 74,
+        "flower.length_mm": 17,
+        "flower.growth_anisotropy": "1.2",
+        "flower.overlap_amount": 0.36,
+        "flower.base_color_hsl": "357,76,46",
+        "flower.cuticle_waxiness": "0.12",
+        "leaf.ref_length_mm": 150,
+        "leaf.length_width_ratio": 1.7,
+        "leaf.widest_point": 0.6,
+        "leaf.curvature_deg": 3,
+        "leaf.secondary_vein_count": 5,
+        "leaf.count": 3,
+        "stem.internode_length": 0.07,
+        "inflorescence.flower_count": 7,
+        "inflorescence.axis_length_mm": 48.5,
+        "inflorescence.spread_deg": 110
+      },
+      "overrides": {
+        "leaf_mode": "mesh"
+      },
+      "notes": "伞冠 + 大叶贴面 + 伞缘一圈赤花；解决上一版叶片过小导致空枝的问题。"
+    }
+  ]
+}

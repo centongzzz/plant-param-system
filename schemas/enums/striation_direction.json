@@ -1,0 +1,87 @@
+{
+  "enum_id": "striation_direction",
+  "version": "1.0",
+  "module": "surface",
+  "description": "条纹走向",
+  "value_case": "lower_snake_case",
+  "authority": "petal v0.4 模块 D（§11.1 沿用，值不变）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "none",
+      "label_cn": "无",
+      "label_en": "none",
+      "description": "无条纹",
+      "program_hint": "不生成条纹层",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "striation_field",
+        "params": {
+          "direction": "none",
+          "freq_scale": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "无条纹"
+      }
+    },
+    {
+      "value": "parallel",
+      "label_cn": "纵向",
+      "label_en": "parallel",
+      "description": "沿长轴平行",
+      "program_hint": "沿 y 方向条纹",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "striation_field",
+        "params": {
+          "direction": "parallel",
+          "freq_scale": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "纵向平行"
+      }
+    },
+    {
+      "value": "radiate",
+      "label_cn": "放射",
+      "label_en": "radiate",
+      "description": "自基部放射",
+      "program_hint": "扇形条纹",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "striation_field",
+        "params": {
+          "direction": "radiate",
+          "freq_scale": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "放射"
+      }
+    },
+    {
+      "value": "random",
+      "label_cn": "随机",
+      "label_en": "random",
+      "description": "随机走向",
+      "program_hint": "噪声条纹",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "striation_field",
+        "params": {
+          "direction": "random",
+          "freq_scale": 1.2
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "随机"
+      }
+    }
+  ]
+}

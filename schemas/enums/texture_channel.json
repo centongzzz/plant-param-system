@@ -1,0 +1,128 @@
+{
+  "enum_id": "texture_channel",
+  "version": "1.0",
+  "module": "texture",
+  "description": "贴图输出通道（§9.4）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §9.4",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "albedo",
+      "label_cn": "基础色",
+      "label_en": "albedo",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "alpha",
+      "label_cn": "透明度",
+      "label_en": "alpha",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "normal",
+      "label_cn": "法线",
+      "label_en": "normal",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "roughness",
+      "label_cn": "粗糙度",
+      "label_en": "roughness",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "height",
+      "label_cn": "高度",
+      "label_en": "height",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "ao",
+      "label_cn": "环境光遮蔽",
+      "label_en": "ao",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "metallic",
+      "label_cn": "金属度",
+      "label_en": "metallic",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "sss",
+      "label_cn": "次表面散射",
+      "label_en": "sss",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "thickness",
+      "label_cn": "厚度",
+      "label_en": "thickness",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "translucency",
+      "label_cn": "透射",
+      "label_en": "translucency",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "sheen",
+      "label_cn": "绒感",
+      "label_en": "sheen",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "mask",
+      "label_cn": "遮罩",
+      "label_en": "mask",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "emissive",
+      "label_cn": "自发光",
+      "label_en": "emissive",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "580e4c4fc948",
+  "generated_at": "2026-12-01T06:46:32Z",
+  "batch": "redcrouch-01",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/redcrouch-01.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 0,
+    "ok_total": "0/1",
+    "fail": 1,
+    "errors": 1,
+    "warns": 3,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "red_crouch_01",
+      "recipe": "portulacaceae",
+      "name_cn": "赤匐",
+      "life_form": "herb",
+      "seed": 551882,
+      "ok": false,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 57 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "31 个签名键不在任何签名轴里（可能拼错）：stem.stem_diameter_profile, stem.internode_count, stem.count, stem.scale, stem.tilt_deg, stem.base_hue"
+        },
+        {
+          "id": "R17",
+          "severity": "warn",
+          "msg": "flower.petal_cup_deg=162.00 超过强偏离阈值 80.00，但意图里没提（平展就 0–10）"
+        },
+        {
+          "id": "GATE-plant_check",
+          "severity": "error",
+          "msg": "plant_check 红（新增 1 项）：gate④"
+        }
+      ],
+      "counts": {
+        "error": 1,
+        "warn": 3
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py red_crouch_01",
+          "exit": 1,
+          "ok": false,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✓（无植物学矛盾）",
+            "④ 形态自检  ✗ 超时 60s（卡死防护）",
+            "⇒ 不进入后续流程（加 --no-shape 跳过）",
+            "通过 0 / 1"
+          ],
+          "tokens": [
+            "gate④"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py red_crouch_01",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 5 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py red_crouch_01 --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py red_crouch_01 --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                80272",
+            "顶点 49800 · 三角 80272 · OBJ 预估 3.2 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/red_crouch_01.json",
+        "presets/_forge/redcrouch-01.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.936,
+        "skeleton_distance": 0.429,
+        "axes": {
+          "silhouette": 5,
+          "gesture": 5,
+          "flora": 2,
+          "palette": 2,
+          "surface": 4,
+          "rhythm": 7
+        },
+        "signature_keys": 56,
+        "judged_keys": 47,
+        "vector_keys": 50,
+        "skeleton_shared_keys": 46,
+        "petal_total": 4
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=red_crouch_01",
+      "signature_intent": "一句主张：一块贴地的暗红饼——所有器官水平铺开，最高处不超过 60mm / 依据一：高重力+尘暴 ⇒ 茎倾 88°、节长 30mm、无垂直结构 / 依据二：侧逆光 ⇒ 叶角 86°、叶面近水平、背面朝上、厚 5mm / 依据三：暗红矮星 ⇒ 色相 352/0.4/0.2，只在叶背留一层极弱反光 / 依据四：避风繁殖 ⇒ 囊壳 162° 全合拢、无雄蕊、贴盘缘四枚",
+      "coverage": {
+        "(top)": 3,
+        "stem": 18,
+        "leaf": 16,
+        "flower": 15,
+        "inflorescence": 5
+      },
+      "coverage_total": 57,
+      "compiled_keys": 222,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "一句主张：一块贴地的暗红饼——所有器官水平铺开，最高处不超过 60mm / 依据一：高重力+尘暴 ⇒ 茎倾 88°、节长 30mm、无垂直结构 / 依据二：侧逆光 ⇒ 叶角 86°、叶面近水平、背面朝上、厚 5mm / 依据三：暗红矮星 ⇒ 色相 352/0.4/0.2，只在叶背留一层极弱反光 / 依据四：避风繁殖 ⇒ 囊壳 162° 全合拢、无雄蕊、贴盘缘四枚",
+        "signature": {
+          "stem.ref_length_mm": 190,
+          "stem.axis_length": 0.92,
+          "stem.habit": "creeping",
+          "stem.curvature": 0.3,
+          "stem.curvature_direction_deg": 96,
+          "stem.diameter_base": 0.022,
+          "stem.diameter_tip": 0.006,
+          "stem.stem_diameter_profile": -0.46,
+          "stem.internode_count": 10,
+          "stem.internode_length": 0.03,
+          "stem.branch_order": 2,
+          "stem.count": 4,
+          "stem.scale": 0.94,
+          "stem.tilt_deg": 81,
+          "stem.base_hue": 356,
+          "stem.base_saturation": 0.3,
+          "stem.base_lightness": 0.17,
+          "stem.roughness": 0.88,
+          "leaf.ref_length_mm": 92,
+          "leaf.outline_shape": "obovate",
+          "leaf.length_width_ratio": 1.5,
+          "leaf.leaf_angle_deg": 86,
+          "leaf.leaf_thickness": 0.0026,
+          "leaf.count": 3,
+          "leaf.leaf_arrangement": "opposite",
+          "leaf.margin_type": "entire",
+          "leaf.base_hue": 352,
+          "leaf.base_saturation": 0.4,
+          "leaf.base_lightness": 0.2,
+          "leaf.apex_hue": 8,
+          "leaf.apex_lightness": 0.26,
+          "leaf.secondary_vein_count": 3,
+          "leaf.velvet_sheen": "0.06",
+          "leaf.gloss_strength": "0.12",
+          "flower.petal_count": 4,
+          "flower.whorls": 1,
+          "flower.petal_cup_deg": 162,
+          "flower.petal_tip_inward_ratio": "0.46",
+          "flower.petal_tip_inward_exp": "3.6",
+          "flower.throat_radius": "0.07",
+          "flower.stamen_count": 0,
+          "flower.base_hue": 8,
+          "flower.base_saturation": 0.6,
+          "flower.base_lightness": 0.28,
+          "flower.ad_ab_color_ratio": "0.44",
+          "flower.pigment_class": "anthocyanin",
+          "flower.thickness_center_mm": "0.7",
+          "flower.velvet_sheen": "0.03",
+          "flower.gloss_strength": "0.05",
+          "flower_mode": "both",
+          "flower_axillary_per_branch": "on",
+          "inflorescence.inflorescence_type": "cyme",
+          "inflorescence.flower_count": 4,
+          "inflorescence.axis_length_mm": 26,
+          "inflorescence.spread_deg": 150,
+          "inflorescence.axis_droop_deg": 4
+        },
+        "batch": "redcrouch-01",
+        "slug": "red_crouch_01",
+        "concept": "2.4 倍地球重力、常年水平尘暴、光来自暗红矮星。所以它不敢高：整株摊在地面上，像一块被压实过的饼；枝条全部平躺，节极短；叶背面朝上（唯一的光从侧面斜着来），厚到 5mm 抗磨损；孢子不走风——风会把它们刮死——所以四只囊壳贴着地面合拢，等尘暴过去才从缝里挤出。",
+        "seed": 551882,
+        "generated_at": "2024-01-07T09:18:02Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "portulacaceae",
+          "contract": "sha256:580e4c4fc948",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "redcrouch-01.json",
+          "life_form": "herb"
+        }
+      },
+      "reason": "闸不过：plant_check"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/redcrouch-01.report.json"
+  }
+}

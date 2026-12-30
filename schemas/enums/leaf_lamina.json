@@ -1,0 +1,56 @@
+{
+  "enum_id": "leaf_lamina",
+  "version": "1.0",
+  "module": "leaf",
+  "description": "叶片形态特征",
+  "value_case": "lower_snake_case",
+  "authority": "待 docs/01-organ-taxonomy.md §8 术语映射表确认",
+  "status": "pending_01",
+  "values": [
+    {
+      "value": "simple",
+      "label_cn": "单叶",
+      "label_en": "simple",
+      "description": "单一片叶身",
+      "program_hint": "",
+      "default": true,
+      "status": "pending_01"
+    },
+    {
+      "value": "compound",
+      "label_cn": "复叶",
+      "label_en": "compound",
+      "description": "多枚小叶组成",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "pinnately_compound",
+      "label_cn": "羽状复叶",
+      "label_en": "pinnately_compound",
+      "description": "小叶沿轴两侧排列",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "palmately_compound",
+      "label_cn": "掌状复叶",
+      "label_en": "palmately_compound",
+      "description": "小叶自一点放射",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "trifoliate",
+      "label_cn": "三出复叶",
+      "label_en": "trifoliate",
+      "description": "三枚小叶",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+ "schema_version": "1.0",
+ "meta": {
+  "species": "zantedeschia_aethiopica",
+  "family": "Araceae 天南星科",
+  "species_hint": "Zantedeschia aethiopica (L.) Spreng.",
+  "display_name_cn": "马蹄莲",
+  "default_age_years": 1.0,
+  "default_age_class": "mature",
+  "default_seed": 20261125,
+  "age_class_years": {
+   "sapling": 0.5,
+   "mature": 1.0,
+   "ancient": 1.0
+  },
+  "life_form": "herb"
+ },
+ "anchors": [
+  {
+   "age_years": 1.0,
+   "height_mm": 700.0,
+   "base_diameter_mm": 11.1,
+   "tip_diameter_mm": 9.0
+  }
+ ],
+ "growth": {
+  "height": {
+   "model": "monomolecular",
+   "Hmax_mm": 800.0,
+   "k": 1.38629,
+   "t0_years": 0.0
+  },
+  "base_diameter": {
+   "model": "power_on_height",
+   "a": 0.0185,
+   "b": 1.0
+  },
+  "tip_diameter": {
+   "model": "power_on_height",
+   "a": 0.015,
+   "b": 1.0
+  }
+ },
+ "fit_residual": {
+  "height_pct": [
+   0.0
+  ],
+  "base_diameter_pct": [
+   0.0
+  ],
+  "tip_diameter_pct": [
+   0.0
+  ]
+ },
+ "tolerance": {
+  "height": 0.05,
+  "base_diameter": 0.05,
+  "tip_diameter": 0.05
+ },
+ "constants": {},
+ "policies": {
+  "ref_length_mm": {
+   "rule": "macro",
+   "value": "H"
+  },
+  "diameter_base": {
+   "rule": "ratio",
+   "numerator": "D_base",
+   "denominator": "H"
+  },
+  "diameter_tip": {
+   "rule": "ratio",
+   "numerator": "D_tip",
+   "denominator": "H"
+  }
+ },
+ "top_level": {
+  "family": "Araceae",
+  "seed": 20261125,
+  "flower_mode": "terminal",
+  "flower_maturity": 1.0,
+  "flower_density": 1.7,
+  "flower_scale": 1.0,
+  "flower_tilt_deg": 25.0,
+  "flower_tilt_jitter_deg": 6.0,
+  "flower_peduncle_mm": 0.0
+ }
+}

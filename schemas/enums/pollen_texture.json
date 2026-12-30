@@ -1,0 +1,29 @@
+{
+  "enum_id": "pollen_texture",
+  "version": "1.0",
+  "module": "stamen",
+  "description": "花粉层纹理（§3.3.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "granular",
+      "label_cn": "颗粒状",
+      "label_en": "granular",
+      "description": "粉层有颗粒感",
+      "program_hint": "粉层微观（颗粒感 / 均匀）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "smooth",
+      "label_cn": "均匀",
+      "label_en": "smooth",
+      "description": "粉层均匀",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+ "species": "Davidia involucrata",
+ "cn": "珙桐（中国鸽子树）",
+ "family": "Nyssaceae",
+ "cached_at": "2026-11-20",
+ "modeling_scale_note": "建模对象为 2.5–3.5 m 幼树（志书成体 15–20 m），按 docs/155 Phase B' 建模尺度≠志书成体规则",
+ "plant_height_mm": [
+  2500,
+  3500
+ ],
+ "leaf_length_mm": [
+  90,
+  150
+ ],
+ "leaf_width_mm": [
+  70,
+  120
+ ],
+ "internode_mm": [
+  55,
+  85
+ ],
+ "flower_length_mm": [
+  70,
+  200
+ ],
+ "flowers_per_inflorescence": [
+  1,
+  1
+ ],
+ "leaves_per_node": 1,
+ "leaf_arrangement": "alternate",
+ "inflorescence_type": "capitulum",
+ "life_form": "deciduous tree",
+ "flower_hue_deg": [
+  30,
+  70
+ ],
+ "flower_saturation": [
+  0.02,
+  0.1
+ ],
+ "flower_lightness": [
+  0.86,
+  0.96
+ ],
+ "leaf_internode_mm": [
+  55,
+  85
+ ],
+ "flower_density_per_m": [
+  1.2,
+  2.0
+ ],
+ "engineering_derived": {
+  "internode_mm": "幼枝年生长量 200–250 mm ÷ 3–4 节 ≈ 55–85 mm；用于满足 叶总长 ≤ 节间×2.6 的装配不变量",
+  "leaf_internode_mm": "同 internode_mm（叶着生于节）",
+  "flower_density_per_m": "成龄幼树短侧枝承载 1–2 个花单位 / 每米枝长（志书未载花数，据『着生于短侧枝』与花期整树开花观察派生）"
+ },
+ "sources": [
+  {
+   "category": "plant_height_mm",
+   "value": "15–20 m（成体）；建模 2.5–3.5 m",
+   "locator": "Flora of China 13: 300, 'Trees to 20 m high'; FRPS 52(2):1 '高15-20米'",
+   "url": "http://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200014694"
+  },
+  {
+   "category": "leaf_length_mm",
+   "value": "8–15 cm（FOC）/ 9–15 cm（FRPS）",
+   "locator": "FOC: 'leaf blade broadly ovate, 8-15 × 7-12 cm'; FRPS: '长9-15厘米，宽7-12厘米'",
+   "url": "http://blooge.cn/flora/6070.html"
+  },
+  {
+   "category": "leaf_width_mm",
+   "value": "7–12 cm",
+   "locator": "FOC: '8-15 × 7-12 cm'; FRPS: '宽7-12厘米'",
+   "url": "http://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200014694"
+  },
+  {
+   "category": "internode_mm",
+   "value": "55–85（engineering_derived）",
+   "locator": "派生：FRPS '叶…常密集于幼枝顶端' 与年生长量推算，见 engineering_derived",
+   "url": "http://blooge.cn/flora/6070.html"
+  },
+  {
+   "category": "flower_length_mm",
+   "value": "苞片 7–15(–20) cm；头状花序径约 2 cm",
+   "locator": "FOC: 'bracts 2(or 3)…larger one to 16 cm, smaller one ca. 1/2 as long'; FRPS: '苞片…长7-15厘米，稀达20厘米'",
+   "url": "https://www.iplant.cn/info/Davidia%20involucrata"
+  },
+  {
+   "category": "flowers_per_inflorescence",
+   "value": "1（建模单位：2 苞片+头状花序=一只鸽子）",
+   "locator": "FRPS: '由多数的雄花与1个雌花或两性花成近球形的头状花序'；模型单元口径见 notes",
+   "url": "http://blooge.cn/flora/6070.html"
+  },
+  {
+   "category": "flower_hue_deg",
+   "value": "苞片乳白（无彩色 S≤0.10）",
+   "locator": "FRPS: '初淡绿色，继变为乳白色，后变为棕黄色而脱落'",
+   "url": "http://blooge.cn/flora/6070.html"
+  }
+ ],
+ "notes": {
+  "habitat": "山地混交林，海拔 1100–2600 m；贵州、鄂西、湘西、四川、滇北",
+  "habit": "落叶乔木，树皮灰褐至深褐、不规则薄片剥落；单型属（珙桐属仅 1 种）",
+  "leaf": "叶纸质互生，常密集幼枝顶端；宽卵形至近圆形，基部心形至深心形，先端骤尖带弯曲尖头，三角状粗锯齿，侧脉 8–9 对，上面亮绿无毛、下面密被淡黄丝状粗毛；叶柄 3.6–7 cm",
+  "flower": "杂性同株；近球形头状花序径约 2 cm，顶生于短侧枝，花序梗约 7 cm；基部 2（稀 3）枚花瓣状大苞片，极不等大（大者达 16 cm，小者约其半长），由淡绿转乳白再转棕黄脱落；雄花无萼无瓣，雄蕊 1–7、长 6–8 mm、花药紫色；两性花子房下位 6–10 室，花柱 6–10 分枝",
+  "fruit": "核果单生，梨形，3–4 × 1.5–2 cm，绿色被紫粉，具黄色斑点与纵沟",
+  "phenology": "花期 4 月，果期 10 月",
+  "identity": "第三纪孑遗、中国特有单型属，国家一级保护；苞片似鸽翼、紫色头状花序似鸽首，故名中国鸽子树",
+  "modeling_unit": "引擎无『苞片对 + 头状花序』这一器官，故把整只鸽子建成一个花单位：flower.petal_count=2 即两枚苞片（petal 在此代表苞片，长度取大苞片 70–200 mm），organ 段用 show_receptacle 出紫色头状花序球；一大一小用 symmetry=asymmetric + asymmetry_amount≈0.5 表达",
+  "sources": "Flora of China 13: 300 (efloras 200014694)；中国植物志 FRPS 52(2):1（blooge 6070）；iPlant 中国珍稀濒危植物信息系统"
+ },
+ "wiring_audit": [],
+ "wiring_checked_at": "2026-11-20",
+ "value_sources": {
+  "flower_saturation": "FRPS: 苞片『初淡绿色，继变为乳白色』⇒ 乳白阶段近无彩色，S 0.02–0.10",
+  "flower_lightness": "FRPS: 同上，乳白阶段明度 0.86–0.96",
+  "flower_density_per_m": "engineering_derived: 成龄幼树短侧枝 1–2 花单位 / m 枝长"
+ }
+}

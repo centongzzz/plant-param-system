@@ -1,0 +1,32 @@
+{
+  "_readme": "mesh_budget 存量红灯基线（docs/197 §8.2.0p #4 / §8.2.0s）。这些是 mesh 线低模拓扑 + 载荷位置 round(,2) 的结构性结果，现存同类低模 preset 普遍同值；生产链对它们**只报告、不阻断交付**。判据阈值本身不放宽（docs/148 R1/R2/R6 数值不变），只是把已知拓扑性红灯从 blocking 降级为 reported。",
+  "_policy": "1) 新增红灯（不在本清单的 check/规则）仍按硬判据阻断；2) 本清单只登记规则类别，不登记具体 preset 数值；3) 若未来引擎修掉根因（焊点/拓扑），对应条目应从本清单移除并在 ratchet 留痕；4) 改本文件属判据配套，提交 message 以 RATCHET: 开头。",
+  "reported_non_blocking": [
+    {
+      "check": "mesh_budget",
+      "rule": "R1",
+      "label": "重复顶点",
+      "reason": "载荷位置 round 到 2 位小数（mm 级）后，clean 焊点已合并的相邻顶点被压到同一坐标；lamina 原始网格 clean 后 dup=0（docs/197 §8.2.0s #1）",
+      "scope": "mesh 线叶/花段；quad 卡段不适用"
+    },
+    {
+      "check": "mesh_budget",
+      "rule": "R2",
+      "label": "零面积面",
+      "reason": "同 R1：round(,2) 把共线/近共线顶点压平成退化面；原始网格 clean 后 zero=0",
+      "scope": "mesh 线叶/花段；quad 卡段不适用"
+    },
+    {
+      "check": "mesh_budget",
+      "rule": "R6",
+      "label": "V/F 比",
+      "reason": "disk 低模拓扑（5 瓣 × 49v/80f）merge 不焊接，顶点不共享，V/F 结构性 ≈0.61；现存 mesh 低模花段同值",
+      "scope": "mesh 线花段；实体高模/quad 卡段不适用"
+    }
+  ],
+  "still_blocking": [
+    {"check": "mesh_budget", "rule": "R3", "label": "非流形边", "reason": "漏面/加厚度唯一硬判据，=0 不可豁免"},
+    {"check": "mesh_budget", "rule": "R7", "label": "每叶顶点", "reason": "整株顶点爆炸防线，超限必须减叶/降 LOD"},
+    {"check": "gates", "rule": "*", "label": "参数层三闸/合规/不变量", "reason": "读 JSON 的静态判据，红即阻断，不属拓扑存量"}
+  ]
+}

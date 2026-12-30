@@ -1,0 +1,38 @@
+{
+  "enum_id": "scale_arrangement",
+  "version": "1.0",
+  "module": "bulb",
+  "description": "鳞片排列（§30 §3.8）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/30-stem-branch.md §3.8",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "imbricate",
+      "label_cn": "覆瓦",
+      "label_en": "imbricate",
+      "description": "鳞片互相覆叠",
+      "program_hint": "鳞片在球体上的排布",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "decussate",
+      "label_cn": "交互对生",
+      "label_en": "decussate",
+      "description": "鳞片交互对生排列",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "spiral",
+      "label_cn": "螺旋",
+      "label_en": "spiral",
+      "description": "鳞片螺旋排列",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

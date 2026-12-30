@@ -1,0 +1,101 @@
+{
+  "enum_id": "bark_texture",
+  "version": "1.0",
+  "module": "stem",
+  "description": "树皮纹理（§30 §3.2）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/30-stem-branch.md §3.2",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "smooth",
+      "label_cn": "平滑",
+      "label_en": "smooth",
+      "description": "树皮平滑",
+      "program_hint": "树皮的宏观开裂模式",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "reticulate",
+      "label_cn": "网纹",
+      "label_en": "reticulate",
+      "description": "网状开裂",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "tuberculate",
+      "label_cn": "具瘤",
+      "label_en": "tuberculate",
+      "description": "瘤状突起",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "verrucose",
+      "label_cn": "具疣",
+      "label_en": "verrucose",
+      "description": "疣状突起",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "spiny",
+      "label_cn": "具刺",
+      "label_en": "spiny",
+      "description": "树皮具刺",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "ribbed",
+      "label_cn": "具棱",
+      "label_en": "ribbed",
+      "description": "纵向棱纹",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "maculate",
+      "label_cn": "斑点状",
+      "label_en": "maculate",
+      "description": "斑点状纹理",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "striate",
+      "label_cn": "条纹状",
+      "label_en": "striate",
+      "description": "条纹状纹理",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "foveolate",
+      "label_cn": "蜂窝状",
+      "label_en": "foveolate",
+      "description": "蜂窝状凹坑",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "rugose",
+      "label_cn": "皱缩",
+      "label_en": "rugose",
+      "description": "皱缩纹理",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

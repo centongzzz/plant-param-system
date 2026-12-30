@@ -1,0 +1,106 @@
+{
+ "Magnoliopsida": {
+  "traits": {
+   "cotyledons": 2,
+   "venation": "reticulate",
+   "vascular_bundle": "ring",
+   "floral_base": [
+    4,
+    5
+   ],
+   "root": "taproot"
+  },
+  "param_map": {
+   "leaf.venation": {
+    "from": "venation",
+    "override": "fixed"
+   },
+   "plant.cotyledon_count": {
+    "from": "cotyledons",
+    "override": "fixed",
+    "note": "概念参数，未注册"
+   },
+   "plant.vascular_bundle": {
+    "from": "vascular_bundle",
+    "override": "fixed",
+    "note": "解剖，未注册"
+   },
+   "plant.floral_base": {
+    "from": "floral_base",
+    "override": "default",
+    "note": "花基数4-5，未注册"
+   },
+   "plant.root_system": {
+    "from": "root",
+    "override": "default",
+    "note": "直根系，未注册"
+   }
+  },
+  "constraints": [],
+  "engine_gaps": []
+ },
+ "Ginkgoopsida": {
+  "traits": {
+   "cotyledons": 2,
+   "venation": "dichotomous",
+   "vascular_bundle": "ring",
+   "floral_base": null,
+   "root": "taproot"
+  },
+  "param_map": {
+   "leaf.venation": {
+    "from": "venation",
+    "override": "fixed",
+    "note": "二叉脉"
+   },
+   "plant.cotyledon_count": {
+    "from": "cotyledons",
+    "override": "fixed",
+    "note": "未注册"
+   }
+  },
+  "constraints": [],
+  "engine_gaps": []
+ },
+ "Liliopsida": {
+  "traits": {
+   "cotyledons": 1,
+   "venation": "parallel",
+   "vascular_bundle": "scattered",
+   "floral_base": [
+    3,
+    3
+   ],
+   "root": "fibrous",
+   "value_source": "FRPS 2 单子叶植物纲 Monocotyledoneae（1979）纲描述 — 胚具1子叶；叶脉常平行；维管束散生；花基数3；须根系"
+  },
+  "param_map": {
+   "leaf.venation": {
+    "from": "venation",
+    "override": "fixed"
+   },
+   "plant.cotyledon_count": {
+    "from": "cotyledons",
+    "override": "fixed",
+    "note": "概念参数，未注册"
+   },
+   "plant.vascular_bundle": {
+    "from": "vascular_bundle",
+    "override": "fixed",
+    "note": "解剖，未注册"
+   },
+   "plant.floral_base": {
+    "from": "floral_base",
+    "override": "default",
+    "note": "花基数3，未注册"
+   },
+   "plant.root_system": {
+    "from": "root",
+    "override": "default",
+    "note": "须根系，未注册"
+   }
+  },
+  "constraints": [],
+  "engine_gaps": []
+ }
+}

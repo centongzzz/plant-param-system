@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "note": "冠形档案：crown_profile=True 时按 crown_form 取整套骨架梯度，取代仅靠 crown_height_ratio 的'只调高度'。数值口径与前缀 stem.assembly./stem.tropism. 同名键一致。",
+  "profiles": {
+    "conical": {
+      "tilt_deg": 34.0,
+      "tilt_taper": 0.55,
+      "length_taper": 0.55,
+      "length_peak_u": 0.0,
+      "limb_len_ratio": 0.5,
+      "apex_damp_scale": 0.7
+    },
+    "columnar": {
+      "tilt_deg": 16.0,
+      "tilt_taper": 0.0,
+      "length_taper": 0.15,
+      "length_peak_u": 0.0,
+      "limb_len_ratio": 0.7,
+      "apex_damp_scale": 0.8
+    },
+    "ovoid": {
+      "tilt_deg": 30.0,
+      "tilt_taper": 0.15,
+      "length_taper": 0.55,
+      "length_peak_u": 0.42,
+      "limb_len_ratio": 0.64,
+      "apex_damp_scale": 0.78
+    },
+    "rounded": {
+      "tilt_deg": 36.0,
+      "tilt_taper": 0.1,
+      "length_taper": 0.6,
+      "length_peak_u": 0.45,
+      "limb_len_ratio": 0.6,
+      "apex_damp_scale": 0.75
+    },
+    "vase": {
+      "tilt_deg": 44.0,
+      "tilt_taper": -0.25,
+      "length_taper": 0.3,
+      "length_peak_u": 0.15,
+      "limb_len_ratio": 0.6,
+      "apex_damp_scale": 0.85
+    },
+    "weeping": {
+      "tilt_deg": 45.0,
+      "tilt_taper": 0.1,
+      "length_taper": 0.1,
+      "length_peak_u": 0.0,
+      "limb_len_ratio": 0.95,
+      "apex_damp_scale": 0.9,
+      "limb_droop_deg": 85.0,
+      "droop_override_deg": 50.0
+    }
+  }
+}

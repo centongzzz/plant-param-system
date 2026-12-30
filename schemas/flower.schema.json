@@ -1,0 +1,2766 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plant-params.local/schemas/flower/v1.0",
+  "title": "程序化整朵花参数档案 Schema v1.0",
+  "description": "程序化整朵花参数档案 Schema v1.0。对齐 docs/10-flower-parts.md §3.6。产物形态：Class-B 组合体（中性灰底 #ececec），不做 2D 单器官贴图。模块适用性（01 §3.4）：必填 geometry / color / assembly；可选 surface / material / attachment；不适用 margin / venation / pattern / deformation。",
+  "type": "object",
+  "required": [
+    "meta",
+    "species"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "pattern": "^v[0-9]+\\.[0-9]+$",
+          "default": "v1.0",
+          "description": "§7.6 Schema 版本。"
+        },
+        "global_seed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "default": 20261101,
+          "description": "§6.1 全局种子，子种子按路径派生。",
+          "normalization": "dimensionless"
+        },
+        "color_space": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "srgb",
+                "linear_srgb",
+                "hsl_srgb"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "hsl_srgb",
+          "description": "§3.7.1 色彩空间声明。"
+        },
+        "identification_priority": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "§8.2 一级辨识字段路径数组。"
+        },
+        "orientation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "apex_up",
+            "base_up",
+            "tip_down",
+            "horizontal",
+            "radial",
+            "free",
+            null
+          ],
+          "description": "§2.4.1 朝向。",
+          "default": "apex_up"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confidence_summary": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "a_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "normalization": "dimensionless"
+            },
+            "b_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "normalization": "dimensionless"
+            },
+            "c_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "normalization": "dimensionless"
+            },
+            "d_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "normalization": "dimensionless"
+            }
+          },
+          "additionalProperties": false
+        },
+        "created_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "updated_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/license"
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tags": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "global_seed",
+        "color_space"
+      ],
+      "title": "元信息 (meta)"
+    },
+    "species": {
+      "type": "object",
+      "properties": {
+        "latin": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "§5.5 学名"
+        },
+        "chinese": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "§5.5 中文名"
+        },
+        "family": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "§5.5 科名"
+        },
+        "organ_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "root",
+            "rhizome",
+            "stem",
+            "branch",
+            "thorn",
+            "tendril",
+            "bulb",
+            "corm",
+            "tuber",
+            "leaf",
+            "lamina",
+            "petiole",
+            "flower",
+            "petal",
+            "sepal",
+            "ligule",
+            "floret",
+            "tepal",
+            "corolla_tube",
+            "bract",
+            "stamen",
+            "filament",
+            "anther",
+            "carpel",
+            "ovary",
+            "style",
+            "stigma",
+            "receptacle",
+            "pedicel",
+            "fruit",
+            "seed",
+            "inflorescence",
+            "whole_plant",
+            "bud",
+            "fruit_follicle",
+            "fruit_capsule",
+            "fruit_achene",
+            "fruit_nut",
+            "fruit_drupe",
+            "fruit_berry",
+            "fruit_pepo",
+            "fruit_samara",
+            "fruit_schizocarp",
+            "fruit_pome",
+            "fruit_fig",
+            "fruit_aggregate",
+            "fruit_multiple",
+            "inflorescence_raceme",
+            "inflorescence_spike",
+            "inflorescence_panicle",
+            "inflorescence_umbel",
+            "inflorescence_capitulum",
+            "inflorescence_cyme",
+            "inflorescence_verticillaster",
+            "inflorescence_thyrse",
+            null
+          ],
+          "description": "§2.2 器官 code。"
+        },
+        "organ_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "petal",
+            "bract",
+            null
+          ],
+          "description": "§11.2 deprecated 别名。"
+        },
+        "origin": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "§5.5 原产地/分布"
+        },
+        "bloom_stage": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "bud",
+            "half_open",
+            "full_open",
+            "aging",
+            "senescent",
+            null
+          ],
+          "description": "§5.5 物候阶段。",
+          "default": "full_open"
+        },
+        "cultivar": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "organ_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "§5.5 器官来源说明（术语错位须显式记录）。"
+        },
+        "genus": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "taxon_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "taxon_code_system": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "分类编码体系。§8 未收录，自由字符串。"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "latin"
+      ],
+      "description": "§5.5 物种信息。organ_code 与 deprecated 别名 organ_type 二者必居其一。",
+      "title": "物种信息 (species)"
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "length_width_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.05,
+          "maximum": 20.0,
+          "description": "§3.1.1 长 / 宽比（T_RATIO）。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "outline_shape": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "ovate",
+            "obovate",
+            "lanceolate",
+            "oblanceolate",
+            "elliptic",
+            "orbicular",
+            "spatulate",
+            "ligulate",
+            "cordate",
+            "oblique",
+            "triangular",
+            "rhombic",
+            "obtriangular",
+            "flabellate",
+            "oblong",
+            "semicircular",
+            "peltate",
+            "sagittate",
+            "hastate",
+            null,
+            "spathulate",
+            "linear"
+          ],
+          "description": "§3.1.1 整体轮廓形（outline_shape 词表子集）。"
+        },
+        "widest_point": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "§3.1.1 最宽处沿长轴位置。0=基部，1=先端。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "apex": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "obtuse",
+            "rounded",
+            "acute",
+            "acuminate",
+            "caudate",
+            "cuspidate",
+            "mucronate",
+            "emarginate",
+            "retuse",
+            "truncate",
+            "obcordate",
+            "tridentate",
+            "bifid",
+            "fimbriate",
+            "erose",
+            null
+          ],
+          "description": "§3.1.2 先端形态（apex 词表子集）。"
+        },
+        "base": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "cuneate",
+            "rounded",
+            "cordate",
+            "truncate",
+            "oblique",
+            "attenuate",
+            "clawed",
+            "auriculate",
+            "hastate",
+            "sagittate",
+            "acuminate",
+            "peltate",
+            "cucullate",
+            null
+          ],
+          "description": "§3.1.1 基部形态（base 词表子集）。"
+        },
+        "symmetry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "symmetric",
+            "asymmetric",
+            "oblique_base",
+            "actinomorphic",
+            "zygomorphic",
+            null
+          ],
+          "description": "§3.6 对称性（symmetry_axis_code 词表 5 值）。"
+        },
+        "symmetry_axis_x": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -0.5,
+          "maximum": 0.5,
+          "description": "§2.4.3 对称轴归一化横向偏移。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "base_asymmetry_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -180,
+          "maximum": 180,
+          "description": "§2.4.3 基部左右角与中轴的夹角差。",
+          "unit": "deg",
+          "normalization": "dimensionless"
+        },
+        "asymmetry_amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.0,
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "face": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "adaxial",
+            "abaxial",
+            "both",
+            "n_a",
+            null
+          ],
+          "description": "§2.4.2 正背面声明（V-27）。茎/根/花轴为 n_a。",
+          "default": "adaxial"
+        },
+        "uv_mode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "full",
+            "mirrored_half",
+            null
+          ],
+          "description": "§2.5.2 UV 模式。",
+          "default": "full"
+        },
+        "orientation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "apex_up",
+            "base_up",
+            "tip_down",
+            "horizontal",
+            "radial",
+            "free",
+            null
+          ],
+          "description": "§11.2 deprecated 别名 → meta.orientation。",
+          "default": "apex_up"
+        },
+        "outline_spline": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/splineSpec"
+        },
+        "width_envelope": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "description": "§3.5.1 宽度包络 [[t, value], ...]。花梗沿长的直径变化（基粗尖细）。"
+        },
+        "flower_height": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "§3.6 花的高（纵向跨度，相对 ref_length）。整朵花的纵向尺寸。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "flower_diameter_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "description": "§3.6 花径 / 花全长。相对尺度。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "flower_diameter": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "§3.6 花的最大直径（相对 ref_length）。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "flower_symmetry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "symmetric",
+            "asymmetric",
+            "oblique_base",
+            "actinomorphic",
+            "zygomorphic",
+            null
+          ],
+          "description": "§3.6 整花对称性。actinomorphic = 辐射对称（绕轴等角重复）；zygomorphic = 两侧对称（沿一中面镜像）。"
+        },
+        "floral_formula": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "actinomorphic",
+            "zygomorphic",
+            "unisexual",
+            "bisexual",
+            "polypetalous",
+            "sympetalous",
+            "polyosepalous",
+            "gamosepalous",
+            null
+          ],
+          "description": "§3.6 花程式记号。用于检索标签。"
+        },
+        "whorl_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 20,
+          "description": "§3.6 花被轮数。花被（萼 + 冠 + 副花冠）的轮数。",
+          "normalization": "dimensionless"
+        },
+        "whorl_arrangement": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "whorl_index": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 20,
+                "description": "第几轮",
+                "normalization": "dimensionless"
+              },
+              "organ_code": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "root",
+                  "rhizome",
+                  "stem",
+                  "branch",
+                  "thorn",
+                  "tendril",
+                  "bulb",
+                  "corm",
+                  "tuber",
+                  "leaf",
+                  "lamina",
+                  "petiole",
+                  "flower",
+                  "petal",
+                  "sepal",
+                  "ligule",
+                  "floret",
+                  "tepal",
+                  "corolla_tube",
+                  "bract",
+                  "stamen",
+                  "filament",
+                  "anther",
+                  "carpel",
+                  "ovary",
+                  "style",
+                  "stigma",
+                  "receptacle",
+                  "pedicel",
+                  "fruit",
+                  "seed",
+                  "inflorescence",
+                  "whole_plant",
+                  "bud",
+                  "fruit_follicle",
+                  "fruit_capsule",
+                  "fruit_achene",
+                  "fruit_nut",
+                  "fruit_drupe",
+                  "fruit_berry",
+                  "fruit_pepo",
+                  "fruit_samara",
+                  "fruit_schizocarp",
+                  "fruit_pome",
+                  "fruit_fig",
+                  "fruit_aggregate",
+                  "fruit_multiple",
+                  "inflorescence_raceme",
+                  "inflorescence_spike",
+                  "inflorescence_panicle",
+                  "inflorescence_umbel",
+                  "inflorescence_capitulum",
+                  "inflorescence_cyme",
+                  "inflorescence_verticillaster",
+                  "inflorescence_thyrse",
+                  null
+                ]
+              },
+              "attachment": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "description": "本轮各器官的着生与排列参数"
+              },
+              "count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100000,
+                "normalization": "dimensionless"
+              },
+              "count_distribution": {
+                "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/countDistribution"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "whorl_index"
+            ]
+          },
+          "minItems": 1,
+          "description": "§3.6 各轮的着生排列。每轮 {whorl_index, attachment{...}}（01 §5.6 whorls 结构）。"
+        },
+        "receptacle_shape": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "flat",
+            "convex",
+            "concave",
+            "columnar",
+            null,
+            "domed",
+            "cup",
+            "conical"
+          ],
+          "description": "§3.6 花托形状。花托轮廓。"
+        },
+        "opening_angle_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 20 个预设。",
+          "unit": "deg",
+          "normalization": "dimensionless"
+        },
+        "aestivation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": "valvate",
+          "description": "花被卷叠式（docs/10 §3.1）：valvate=镊合状（默认，边缘相接不重叠）；imbricate=覆瓦状；contorted=旋转状；quincuncial=五数覆瓦；cochlear=螺卷状；auto=按枚数×轮数自动解析。"
+        },
+        "anther_attach": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "anther_length_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 2 个预设。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "anther_width_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 2 个预设。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "apex_arrest_length": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "apex_arrest_shape": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "arrest_indent": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "auxin_peak_pos": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "auxin_spread": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "base_arrest_shape": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "calyx_apex_shape": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "calyx_base_shape": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "calyx_base_width": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "calyx_opening_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 2 个预设。",
+          "unit": "deg",
+          "normalization": "dimensionless"
+        },
+        "calyx_width_ratio": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "cuticle_waxiness": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "filament_curve": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。",
+          "unit": "ratio",
+          "normalization": "dimensionless"
+        },
+        "filament_length_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 2 个预设。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "growth_anisotropy": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "lateral_growth_bias": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "description": "左右生长差 → 横向弯折（圆弧弯，弧长守恒、左右对称）。docs/10 §3.1。⚠ 2026-11-06 起为唯一的横向弯曲通道（自定义曲线模式已下线）。",
+          "normalization": "dimensionless"
+        },
+        "longitudinal_bend_pos": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "纵向弯折的曲率峰位：0=基部最大、0.5=均匀（圆弧）、1=先端最大。docs/10 §3.1，与纵向生长差配合使用。",
+          "normalization": "dimensionless"
+        },
+        "longitudinal_growth_bias": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "description": "纵向生长差 → 纵向弯折（变曲率梁弯曲，弧长守恒；基部切线水平 θ(0)=0 ⇒ 花瓣平放插进花托）。docs/10 §3.1。⚠ 2026-11-06 起为唯一的纵向弯曲通道（自定义曲线模式已下线）。",
+          "normalization": "dimensionless"
+        },
+        "margin_activity": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "midrib_groove_ratio": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "midrib_groove_width": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "n_sepal": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 2 个预设。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "nectary_height_mm": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "nectary_radius_mm": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "ovary_length_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。；2026-11-11 修正类型 string|null→number|null：引擎 full.py:239/313 按 float 读取，原类型系 preset 反推登记时该值为 null 的产物（同段 38 个兄弟键已是 number|null）"
+        },
+        "ovary_width_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。；2026-11-11 修正类型 string|null→number|null：引擎 full.py:239/313 按 float 读取，原类型系 preset 反推登记时该值为 null 的产物（同段 38 个兄弟键已是 number|null）"
+        },
+        "overlap_amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 4 个预设。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "ovule_size_mm": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "pedicel_bend_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。",
+          "unit": "deg",
+          "normalization": "dimensionless"
+        },
+        "pedicel_length_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "pedicel_radius_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "petal_cup_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。",
+          "unit": "deg",
+          "normalization": "dimensionless"
+        },
+        "petal_tip_inward_exp": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。",
+          "unit": "deg",
+          "normalization": "dimensionless"
+        },
+        "petal_tip_inward_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。",
+          "unit": "deg",
+          "normalization": "dimensionless"
+        },
+        "placentation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "polarity_ad_ab": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "receptacle_height_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 2 个预设。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "receptacle_radius_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 2 个预设。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "relax_iters": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "roll_gain": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "self_rotation_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 4 个预设。",
+          "unit": "deg",
+          "normalization": "dimensionless"
+        },
+        "self_rotation_mode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 4 个预设。"
+        },
+        "spiral_angle_deg": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "stigma_size_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "stigma_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "style_curve": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "style_length_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "thickness_tip_ratio": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "throat_irregularity": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "throat_radius": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "throat_sharpness": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "throat_wobble": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "tip_incurvature_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。",
+          "unit": "deg",
+          "normalization": "dimensionless"
+        },
+        "zygomorphy": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 2 个预设。"
+        },
+        "width_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "petal_length_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "curve_amplitude": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 2 个预设。"
+        },
+        "transverse_curve": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 2 个预设。 接受数值或 't:y,…' 曲线串。",
+          "unit": "deg",
+          "normalization": "dimensionless"
+        },
+        "vein_density": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "flower_maturity": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "开花成熟度：0=花蕾 1=盛开。preset 可钉死（默认按 seed 派生）。2026-11-05 振东：石榴等需固定盛开，否则生成成半开青蕾、花色偏绿。",
+          "unit": "ratio",
+          "normalization": "absolute"
+        },
+        "curl_radius_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 0.9,
+          "normalization": "dimensionless",
+          "description": "瓣尖卷曲半径 / 瓣长（上限 0.9）。docs/10 3.1.8 卷尺式卷曲；实际半径会被瓣长容量自动收紧以容纳 curl_turns。"
+        },
+        "curl_turns": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -2.5,
+          "maximum": 2.5,
+          "normalization": "dimensionless",
+          "description": "瓣尖卷曲程度（圈数，1 圈 = 360 度），滑杆上限 2.5 圈（不少于 2 周）。符号 = 卷向：正 = 向近轴面(+Z)内卷，负 = 向远轴面(-Z)外翻。docs/10 3.1.8；0 = 不卷。"
+        },
+        "curl_start_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 0.9,
+          "normalization": "dimensionless",
+          "description": "起卷位置：基部保持平直的瓣长占比（0 = 自动，由卷曲量反推）。docs/10 3.1.8。"
+        },
+        "curl_gap_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "normalization": "dimensionless",
+          "description": "相邻圈净间隙 / 瓣厚。卷曲螺距 = 瓣厚 x (1+gap)，大于等于 0 即构造上不穿插。docs/10 3.1.8。"
+        },
+        "whorl_auto": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "轮间自适应（docs/10 3.1.9）：true = 逐轮错位角/缩放/张开角/着生高度/叠压按植物学规则由「枚数 x 轮数」派生；false = 用 whorl_* 手动滑杆。默认 true。"
+        },
+        "whorl_z_mode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "flat",
+            "dome",
+            "cup",
+            "staggered",
+            null
+          ],
+          "default": "flat",
+          "description": "轮间着生高度分布（docs/10 3.1.9）：flat=各轮同高（默认）；dome=隆起花托内轮渐高；cup=杯状花托外低内高；staggered=奇偶轮错落。总升高受 budget 上限约束（<=0.14x瓣长）。"
+        },
+        "lowpoly": {
+          "type": "object",
+          "description": "低模片状模态（blade）参数：极简网格承载低频形变 + α 卡承载高频轮廓（docs/216）。锯齿/叶裂/脉纹/斑点为贴图项，无几何参数。",
+          "properties": {
+            "topology": {
+              "type": "string",
+              "enum": [
+                "grid12",
+                "grid20",
+                "disk"
+              ],
+              "default": "grid12",
+              "description": "拓扑档：grid12=3×4(12三角) / grid20=4×5(24三角) / disk=旧极坐标盘(49v/80f，仅复现旧产物)"
+            },
+            "nu": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12,
+              "default": 0,
+              "description": "横向顶点数；0=跟随 topology 档位"
+            },
+            "nv": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12,
+              "default": 0,
+              "description": "长轴顶点数；0=跟随 topology 档位"
+            },
+            "fold_deg": {
+              "type": "number",
+              "minimum": -45.0,
+              "maximum": 45.0,
+              "default": 7.5,
+              "description": "横向 V 折角（度）：中脉为折痕，两侧翼面绕中脉抬头/低头"
+            },
+            "curl_ratio": {
+              "type": "number",
+              "minimum": -0.5,
+              "maximum": 0.5,
+              "default": 0.1,
+              "description": "沿长轴端部下卷比例（×瓣长）：负=上翘，正=下卷"
+            },
+            "cup_ratio": {
+              "type": "number",
+              "minimum": -1.5,
+              "maximum": 1.5,
+              "default": 0.06,
+              "description": "横向杯形比例（×半宽）：正=边缘抬起成杯，负=边缘下压"
+            },
+            "twist_deg": {
+              "type": "number",
+              "minimum": -30.0,
+              "maximum": 30.0,
+              "default": 3.4,
+              "description": "绕长轴扭转角（度）：基部 0、先端最大"
+            },
+            "derive": {
+              "type": "boolean",
+              "default": true,
+              "description": "从高模形变派生四参数（最小二乘拟合高模中面）；关掉才用本组显式值"
+            },
+            "single_sided": {
+              "type": "boolean",
+              "default": true,
+              "description": "单层曲面 + 双面材质（省一半面）；低模默认开"
+            },
+            "blade_surface": {
+              "type": "string",
+              "enum": [
+                "color",
+                "card"
+              ],
+              "default": "color",
+              "description": "blade 材质口径：color=薄网格+顶点色（现状）/ card=薄网格+真 α 卡（轮廓归贴图，几何只做中段曲面弯曲）"
+            }
+          }
+        },
+        "petal_quad_tex": {
+          "type": "string",
+          "minLength": 1,
+          "description": "单片花瓣 α 卡路径（blade 工作流专用，docs/216 §13）"
+        },
+        "petal_quad_model": {
+          "type": "string",
+          "description": "花瓣卡生成来源登记（追溯用）"
+        },
+        "organ_render": {
+          "type": "string",
+          "enum": [
+            "mesh",
+            "pom_card"
+          ],
+          "description": "花器官渲染档（docs/216 §14）：mesh=实体雄蕊/雌蕊；pom_card=花心卡(6 tri)+视差（sdf 档已废弃下线）"
+        },
+        "organ_card_tex": {
+          "type": "string",
+          "description": "花心 α 卡路径（pom_card 专用）"
+        },
+        "organ_card_planes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6,
+          "default": 3,
+          "description": "花心卡平面数（pom_card 用，3 片 = 6 tri）"
+        },
+        "organ_card_width_ratio": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 1.2,
+          "description": "花心卡宽度 = 该比例 × 瓣长"
+        },
+        "organ_card_height_tex": {
+          "type": "string",
+          "description": "花心卡高度图（灰度，occlusion 槽承载；viewer POM 视差用）"
+        }
+      },
+      "additionalProperties": false,
+      "description": "§7.2 模块 geometry。§3.6 整花几何。",
+      "title": "整体几何与轮廓 (geometry)"
+    },
+    "color": {
+      "type": "object",
+      "properties": {
+        "base_color": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/hslColor"
+        },
+        "gradient_axis": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "none",
+            "base_to_apex",
+            "margin_to_center",
+            "apex_to_base",
+            null
+          ],
+          "description": "§3.1.5 渐变方向（承通用）。"
+        },
+        "gradient_strength": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "§3.1.5 渐变幅度（承通用）。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "color_apex": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/hslColor"
+        },
+        "color_base": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/hslColor"
+        },
+        "base_blotch": {
+          "type": "object",
+          "properties": {
+            "color": {
+              "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/hslColor"
+            },
+            "size": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1,
+              "normalization": "dimensionless",
+              "unit": "ratio"
+            },
+            "shape": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "round",
+                "triangle",
+                "cloud",
+                null
+              ],
+              "description": "色晕形状。"
+            },
+            "feather": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1,
+              "normalization": "dimensionless",
+              "unit": "ratio"
+            }
+          },
+          "additionalProperties": false,
+          "title": "基部色晕"
+        },
+        "edge_band": {
+          "type": "object",
+          "properties": {
+            "color": {
+              "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/hslColor"
+            },
+            "width": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 0.5,
+              "normalization": "dimensionless",
+              "unit": "mm"
+            },
+            "feather": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1,
+              "normalization": "dimensionless",
+              "unit": "ratio"
+            }
+          },
+          "additionalProperties": false,
+          "title": "边缘色带"
+        },
+        "color_variation_noise": {
+          "type": "object",
+          "properties": {
+            "amplitude": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 0.3,
+              "normalization": "dimensionless",
+              "unit": "ratio"
+            },
+            "frequency": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "normalization": "dimensionless",
+              "unit": "ratio"
+            },
+            "seed": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "normalization": "dimensionless"
+            }
+          },
+          "additionalProperties": false,
+          "title": "色彩斑驳"
+        },
+        "translucent_tint": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/hslColor"
+        },
+        "pigment_class": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "anthocyanin",
+              "carotenoid",
+              "flavonoid",
+              "betalain",
+              "chlorophyll",
+              "achromatic",
+              null
+            ]
+          },
+          "description": "色素族（可多选）。"
+        },
+        "tint": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/tint"
+        },
+        "color_shift": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/colorShift"
+        },
+        "color_mix": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/colorMix"
+        },
+        "pigment_pattern": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 20 个预设。"
+        },
+        "pigment_concentration": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 21 个预设。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "ad_ab_color_ratio": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "base_color_hsl": {
+          "type": [
+            "string",
+            "array",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 7 个预设。 接受 'h,s,l' 字符串或 [h,s,l] 数组（docs/117 P0-6）。"
+        },
+        "midrib_pigment": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 5 个预设。"
+        },
+        "midrib_pigment_strength": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 5 个预设。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "twist_gradient": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "throat_color_hsl": {
+          "type": [
+            "string",
+            "array",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。 接受 'h,s,l' 字符串或 [h,s,l] 数组（docs/117 P0-6）。"
+        },
+        "filament_color_hsl": {
+          "type": [
+            "string",
+            "array",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。 接受 'h,s,l' 字符串或 [h,s,l] 数组（docs/117 P0-6）。"
+        },
+        "anther_color_hsl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "花药色（h,s,l）——如海棠亮黄、向日葵黄褐。",
+          "unit": "hsl",
+          "normalization": "color"
+        },
+        "calyx_color_hsl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "花萼色（h,s,l）——如海棠萼偏红绿。",
+          "unit": "hsl",
+          "normalization": "color"
+        },
+        "ovary_color_hsl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "子房色（HSL）（引擎已接线；2026-11-05 补登记）",
+          "unit": "hsl",
+          "normalization": "color"
+        },
+        "style_color_hsl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "花柱色（HSL）（引擎已接线；2026-11-05 补登记）",
+          "unit": "hsl",
+          "normalization": "color"
+        },
+        "stigma_color_hsl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "柱头色（HSL）（引擎已接线；2026-11-05 补登记）",
+          "unit": "hsl",
+          "normalization": "color"
+        },
+        "nectary_color_hsl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "蜜腺色（HSL）（引擎已接线；2026-11-05 补登记）",
+          "unit": "hsl",
+          "normalization": "color"
+        },
+        "bract_color_hsl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "苞片色（HSL）（引擎已接线；2026-11-05 补登记）",
+          "unit": "hsl",
+          "normalization": "color"
+        },
+        "receptacle_color_hsl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "花托色（HSL）（引擎已接线；2026-11-05 补登记）",
+          "unit": "hsl",
+          "normalization": "color"
+        },
+        "pedicel_color_hsl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "花柄色（HSL）（引擎已接线；2026-11-05 补登记）",
+          "unit": "hsl",
+          "normalization": "color"
+        }
+      },
+      "additionalProperties": false,
+      "description": "§7.2 色彩与色素。",
+      "title": "色彩与色素 (color)"
+    },
+    "surface": {
+      "type": "object",
+      "properties": {
+        "surface_quality": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "waxy",
+            "glossy",
+            "velvety",
+            "succulent",
+            "thin_membranous",
+            "translucent",
+            "wrinkled",
+            "rough",
+            "ribbed",
+            "warty",
+            "farinose",
+            "viscid",
+            "coriaceous",
+            "membranous",
+            null,
+            "matte",
+            "hairy",
+            "glaucous",
+            "glabrous",
+            "pubescent",
+            "tomentose",
+            "scabrous",
+            "hispid",
+            "sericeous",
+            "araneous"
+          ],
+          "description": "§3.1.4 表面质感（承通用 7 值 + 扩展）。"
+        },
+        "epidermal_cell": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "conical",
+            "flat_striated",
+            "smooth",
+            "trichome",
+            null
+          ],
+          "description": "§3.1.4 表皮细胞类型。"
+        },
+        "micro_noise_frequency": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 500,
+          "description": "§3.1.4 微观频率",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "micro_noise_amplitude": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "§3.1.4 微观幅度",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "striation_direction": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "none",
+            "parallel",
+            "radiate",
+            "random",
+            "transverse",
+            null
+          ],
+          "description": "§3.1.4 条纹方向。"
+        },
+        "trichome_density": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "§3.1.4 毛密度（强度语义，`0` = 跳过毛层）。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "trichome_length": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "§3.1.4 毛长",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "trichome_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "none",
+            "glabrous",
+            "pubescent",
+            "villous",
+            "tomentose",
+            "glandular_hairy",
+            "hispid",
+            "stellate",
+            "lepidote",
+            null
+          ],
+          "description": "§3.1.4 毛型"
+        }
+      },
+      "additionalProperties": false,
+      "description": "§7.2 表面微观质感。",
+      "title": "表面微观质感 (surface)"
+    },
+    "material": {
+      "type": "object",
+      "properties": {
+        "roughness": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.02,
+          "maximum": 1.0,
+          "description": "§3.1.8 粗糙度",
+          "default": 0.5,
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "gloss_strength": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "gloss_size": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "clearcoat": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "sss_strength": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "§3.3.3 散射强度",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "sss_tint": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/hslColor"
+        },
+        "velvet_sheen": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "color_attenuation": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "surface_noise_on_roughness": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "anisotropy": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "normal_strength": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 2,
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "translucency": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "§3.3.3 整体薄透（与 sss_strength 不同）。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        }
+      },
+      "additionalProperties": false,
+      "description": "§7.2 材质与光照。",
+      "title": "材质与光照 (material)"
+    },
+    "attachment": {
+      "type": "object",
+      "properties": {
+        "attachment_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "radial_ring",
+            "whorl",
+            "alternate",
+            "opposite",
+            "decussate",
+            "basal",
+            "terminal",
+            "axillary",
+            "pedicel_cluster",
+            "capitulum",
+            "sheathing",
+            "adnate",
+            "connate",
+            "superposed",
+            null
+          ],
+          "description": "§5.5 着生模式（必填）。"
+        },
+        "insertion_point": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "§10.2 着生点（父级局部坐标，归一化到父级 ref_length）。"
+        },
+        "insertion_axis": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "§10.2 着生轴方向（单位向量）。"
+        },
+        "parent_organ_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "root",
+            "rhizome",
+            "stem",
+            "branch",
+            "thorn",
+            "tendril",
+            "bulb",
+            "corm",
+            "tuber",
+            "leaf",
+            "lamina",
+            "petiole",
+            "flower",
+            "petal",
+            "sepal",
+            "ligule",
+            "floret",
+            "tepal",
+            "corolla_tube",
+            "bract",
+            "stamen",
+            "filament",
+            "anther",
+            "carpel",
+            "ovary",
+            "style",
+            "stigma",
+            "receptacle",
+            "pedicel",
+            "fruit",
+            "seed",
+            "inflorescence",
+            "whole_plant",
+            "bud",
+            "fruit_follicle",
+            "fruit_capsule",
+            "fruit_achene",
+            "fruit_nut",
+            "fruit_drupe",
+            "fruit_berry",
+            "fruit_pepo",
+            "fruit_samara",
+            "fruit_schizocarp",
+            "fruit_pome",
+            "fruit_fig",
+            "fruit_aggregate",
+            "fruit_multiple",
+            "inflorescence_raceme",
+            "inflorescence_spike",
+            "inflorescence_panicle",
+            "inflorescence_umbel",
+            "inflorescence_capitulum",
+            "inflorescence_cyme",
+            "inflorescence_verticillaster",
+            "inflorescence_thyrse",
+            null
+          ],
+          "description": "父级器官 code。"
+        },
+        "attachment_angle_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -180,
+          "maximum": 180,
+          "description": "§3.4 相对父级轴的夹角",
+          "unit": "deg",
+          "normalization": "dimensionless"
+        },
+        "is_free": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "是否可自由脱落"
+        },
+        "is_detachable": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "是否可单片剥离"
+        },
+        "detachment_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "§7.2 着生与连接。§5.5 着生模式 + §10.2 通用接口字段。",
+      "title": "着生与连接 (attachment)"
+    },
+    "assembly": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100000,
+          "description": "§10.2 子器官数量。`0` 合法（无雄蕊 / 无雌蕊）。",
+          "normalization": "dimensionless"
+        },
+        "count_distribution": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/countDistribution"
+        },
+        "radial_start_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -180,
+          "maximum": 180,
+          "description": "§10.2 环状排列起始角",
+          "unit": "deg",
+          "normalization": "dimensionless"
+        },
+        "radial_step_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -180,
+          "maximum": 180,
+          "description": "§10.2 环状排列角步长（由 360 / count 推导，A-01）",
+          "unit": "deg",
+          "normalization": "dimensionless"
+        },
+        "radial_jitter_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 180,
+          "description": "§10.2 角度抖动幅度（个体变异）",
+          "unit": "deg",
+          "normalization": "dimensionless"
+        },
+        "tilt_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -180,
+          "maximum": 180,
+          "description": "§10.2 相对父级轴的张开角（0 = 平行于父级轴）",
+          "unit": "deg",
+          "normalization": "dimensionless"
+        },
+        "tilt_jitter_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 180,
+          "description": "§10.2 张开角抖动",
+          "unit": "deg",
+          "normalization": "dimensionless"
+        },
+        "scale": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "§10.2 缩放",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "scale_jitter": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "§10.2 缩放抖动比例",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "phase": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "exclusiveMaximum": 1,
+          "description": "§10.2 相位偏移 [0,1)",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "distribution": {
+          "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/distribution"
+        },
+        "parent": {
+          "type": "object",
+          "properties": {
+            "organ_code": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "root",
+                "rhizome",
+                "stem",
+                "branch",
+                "thorn",
+                "tendril",
+                "bulb",
+                "corm",
+                "tuber",
+                "leaf",
+                "lamina",
+                "petiole",
+                "flower",
+                "petal",
+                "sepal",
+                "ligule",
+                "floret",
+                "tepal",
+                "corolla_tube",
+                "bract",
+                "stamen",
+                "filament",
+                "anther",
+                "carpel",
+                "ovary",
+                "style",
+                "stigma",
+                "receptacle",
+                "pedicel",
+                "fruit",
+                "seed",
+                "inflorescence",
+                "whole_plant",
+                "bud",
+                "fruit_follicle",
+                "fruit_capsule",
+                "fruit_achene",
+                "fruit_nut",
+                "fruit_drupe",
+                "fruit_berry",
+                "fruit_pepo",
+                "fruit_samara",
+                "fruit_schizocarp",
+                "fruit_pome",
+                "fruit_fig",
+                "fruit_aggregate",
+                "fruit_multiple",
+                "inflorescence_raceme",
+                "inflorescence_spike",
+                "inflorescence_panicle",
+                "inflorescence_umbel",
+                "inflorescence_capitulum",
+                "inflorescence_cyme",
+                "inflorescence_verticillaster",
+                "inflorescence_thyrse",
+                null
+              ]
+            },
+            "instance_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "§7.5 器官实例主键"
+            }
+          },
+          "additionalProperties": false,
+          "title": "父级引用"
+        },
+        "whorls": {
+          "type": [
+            "array",
+            "integer",
+            "number",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "whorl_index": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 20,
+                "description": "第几轮",
+                "normalization": "dimensionless"
+              },
+              "organ_code": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "root",
+                  "rhizome",
+                  "stem",
+                  "branch",
+                  "thorn",
+                  "tendril",
+                  "bulb",
+                  "corm",
+                  "tuber",
+                  "leaf",
+                  "lamina",
+                  "petiole",
+                  "flower",
+                  "petal",
+                  "sepal",
+                  "ligule",
+                  "floret",
+                  "tepal",
+                  "corolla_tube",
+                  "bract",
+                  "stamen",
+                  "filament",
+                  "anther",
+                  "carpel",
+                  "ovary",
+                  "style",
+                  "stigma",
+                  "receptacle",
+                  "pedicel",
+                  "fruit",
+                  "seed",
+                  "inflorescence",
+                  "whole_plant",
+                  "bud",
+                  "fruit_follicle",
+                  "fruit_capsule",
+                  "fruit_achene",
+                  "fruit_nut",
+                  "fruit_drupe",
+                  "fruit_berry",
+                  "fruit_pepo",
+                  "fruit_samara",
+                  "fruit_schizocarp",
+                  "fruit_pome",
+                  "fruit_fig",
+                  "fruit_aggregate",
+                  "fruit_multiple",
+                  "inflorescence_raceme",
+                  "inflorescence_spike",
+                  "inflorescence_panicle",
+                  "inflorescence_umbel",
+                  "inflorescence_capitulum",
+                  "inflorescence_cyme",
+                  "inflorescence_verticillaster",
+                  "inflorescence_thyrse",
+                  null
+                ],
+                "description": "本轮的器官 code。"
+              },
+              "attachment": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "description": "本轮各器官的着生与排列参数"
+              },
+              "count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100000,
+                "description": "本轮器官数",
+                "normalization": "dimensionless"
+              },
+              "count_distribution": {
+                "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/countDistribution"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "whorl_index"
+            ]
+          },
+          "minItems": 1,
+          "description": "§3.6 / 01 §5.6 花被各轮的着生排列数组。每轮 {whorl_index, attachment{...}}。 也接受标量（= 轮数，preset 简化写法；docs/117 P0-6）。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "petal_count": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 21 个预设。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "arrangement": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "calyx_scale": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 2 个预设。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "calyx_vein_count": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "insertion_radius": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 4 个预设。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "ovule_count": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "show_calyx": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 2 个预设。",
+          "normalization": "dimensionless"
+        },
+        "show_nectary": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。",
+          "normalization": "dimensionless"
+        },
+        "show_ovules": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。",
+          "normalization": "dimensionless"
+        },
+        "show_pedicel": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。",
+          "normalization": "dimensionless"
+        },
+        "show_pistil": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 2 个预设。",
+          "normalization": "dimensionless"
+        },
+        "show_receptacle": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。",
+          "normalization": "dimensionless"
+        },
+        "show_stamens": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 2 个预设。",
+          "normalization": "dimensionless"
+        },
+        "stamen_arrangement": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "stamen_count": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 2 个预设。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "stamen_insertion_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "stamen_whorls": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 2 个预设。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "whorl_angle_step_deg": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "whorl_tilt_step_deg": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 3 个预设。"
+        },
+        "whorl_z_step": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 4 个预设。",
+          "normalization": "dimensionless",
+          "unit": "ratio"
+        },
+        "whorl_scale_step": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "vein_primary_count": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "vein_branch_orders": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由 preset 实际使用反推登记（docs/117 P0-6/P0-7）。观测于 1 个预设。"
+        },
+        "show_bract": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "是否建苞片（引擎已接线；2026-11-05 补登记）"
+        },
+        "bract_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 64,
+          "description": "苞片数（引擎已接线；2026-11-05 补登记）"
+        }
+      },
+      "additionalProperties": false,
+      "description": "§7.2 装配参数。位置、朝向、缩放、分布 + §5.6 轮生（whorls）数组。",
+      "title": "装配参数 (assembly)"
+    },
+    "absolute": {
+      "type": "object",
+      "properties": {
+        "ref_length_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "§2.3 唯一顶层绝对锚点（V-30）。",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "length_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "width_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "height_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "mass_mg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "unit": "mm",
+          "normalization": "absolute"
+        }
+      },
+      "additionalProperties": false,
+      "description": "§2.3 绝对尺度辅轨。绝对量只在此对象内（V-07）。",
+      "title": "绝对尺度 (absolute)"
+    },
+    "evidence": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/sourceRef"
+      },
+      "description": "§5.1 证据条目数组。"
+    }
+  }
+}

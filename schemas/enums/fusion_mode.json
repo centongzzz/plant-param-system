@@ -1,0 +1,47 @@
+{
+  "enum_id": "fusion_mode",
+  "version": "1.0",
+  "module": "floral",
+  "description": "花被融合模式（§8.10）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "polypetalous",
+      "label_cn": "离瓣",
+      "label_en": "polypetalous",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "sympetalous",
+      "label_cn": "合瓣",
+      "label_en": "sympetalous",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "polyosepalous",
+      "label_cn": "离萼",
+      "label_en": "polyosepalous",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "gamosepalous",
+      "label_cn": "合萼",
+      "label_en": "gamosepalous",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

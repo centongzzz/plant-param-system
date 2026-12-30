@@ -1,0 +1,32 @@
+[
+ {
+  "ver": "v01",
+  "tag": "dense",
+  "note": "叶子多的一版（111 枝/777 叶）",
+  "shot": "twin_trunk_01_plant_20261129-205135.png",
+  "at": "2026-11-29T20:52:28",
+  "stats": {
+   "tris": 110458,
+   "n_branches": 111,
+   "n_leaves": 777,
+   "n_flowers": 160,
+   "height_mm": 982.8387999485186,
+   "diameter_mm": 530.9014113784432
+  }
+ },
+ {
+  "ver": "v02",
+  "tag": "sparse",
+  "note": "叶子很少的一版（振东选这版）",
+  "shot": "twin_trunk_01_plant_20261129-205110.png",
+  "at": "2026-11-29T20:52:35",
+  "stats": {
+   "tris": 35622,
+   "n_branches": 38,
+   "n_leaves": 246,
+   "n_flowers": 55,
+   "height_mm": 979.6174394538987,
+   "diameter_mm": 506.5588875601282
+  }
+ }
+]

@@ -1,0 +1,41 @@
+{
+  "enum_id": "periderm_type",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/40-root.md §3/§9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "smooth",
+      "label_cn": "光滑周皮",
+      "label_en": "smooth",
+      "description": "周皮平滑",
+      "program_hint": "无裂纹",
+      "default": true
+    },
+    {
+      "value": "scaly",
+      "label_cn": "鳞状周皮",
+      "label_en": "scaly",
+      "description": "周皮呈鳞片状剥落",
+      "program_hint": "鳞片状凸起",
+      "default": false
+    },
+    {
+      "value": "fibrous",
+      "label_cn": "纤维状",
+      "label_en": "fibrous",
+      "description": "周皮纤维状",
+      "program_hint": "纵向纤维条纹",
+      "default": false
+    },
+    {
+      "value": "reticulate",
+      "label_cn": "网状",
+      "label_en": "reticulate",
+      "description": "周皮网纹",
+      "program_hint": "网状裂纹",
+      "default": false
+    }
+  ]
+}

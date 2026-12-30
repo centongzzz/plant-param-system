@@ -1,0 +1,92 @@
+{
+  "enum_id": "unit_suffix",
+  "version": "1.0",
+  "module": "cross_organ",
+  "description": "单位后缀（§7.3，唯一权威）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §7.3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "mm",
+      "label_cn": "毫米",
+      "label_en": "mm",
+      "description": "T_ALEN 绝对长度",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "deg",
+      "label_cn": "度",
+      "label_en": "deg",
+      "description": "T_ANG 角度",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "ratio",
+      "label_cn": "无量纲比值",
+      "label_en": "ratio",
+      "description": "T_RATIO",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "count",
+      "label_cn": "个数",
+      "label_en": "count",
+      "description": "T_COUNT",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "px",
+      "label_cn": "像素",
+      "label_en": "px",
+      "description": "仅贴图分辨率元数据",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "uv",
+      "label_cn": "UV 坐标",
+      "label_en": "uv",
+      "description": "仅贴图元数据",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "id",
+      "label_cn": "标识符",
+      "label_en": "id",
+      "description": "主键",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "at",
+      "label_cn": "日期时间",
+      "label_en": "at",
+      "description": "ISO 8601 元数据",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "none",
+      "label_cn": "无单位",
+      "label_en": "none",
+      "description": "纯布尔/文本",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

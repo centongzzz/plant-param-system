@@ -1,0 +1,59 @@
+{
+  "cn": "银杏（白果／公孙树）",
+  "sci": "Ginkgo biloba L.",
+  "family": "Ginkgoaceae",
+  "life_form": "落叶乔木（幼树树冠圆锥形，老则广卵形）",
+  "leaf_arrangement": "长枝上螺旋状散生；短枝上 3–8 叶簇生",
+  "leaves_per_node": 1,
+  "inflorescence": "无典型花序：雌雄异株，雄球花葇荑花序状下垂、雌球花盘状珠座 —— 引擎未建模（缺口）",
+  "flower_hue_deg": [
+    45,
+    58
+  ],
+  "ranges": {
+    "plant_height_mm": [
+      2500,
+      3500
+    ],
+    "leaf_length_mm": [
+      80,
+      130
+    ],
+    "leaf_width_mm": [
+      70,
+      150
+    ],
+    "leaf_lw_ratio": [
+      0.85,
+      1.2
+    ],
+    "petiole_mm": [
+      30,
+      100
+    ],
+    "internode_mm": [
+      90,
+      130
+    ],
+    "flower_length_mm": [
+      0,
+      0
+    ],
+    "flowers_per_inflorescence": [
+      0,
+      0
+    ]
+  },
+  "organs": {},
+  "sources": [
+    "植物智·银杏 Ginkgo biloba（FRPS 口径）https://www.iplant.cn/bk/CCCF0E1FFD39175A —— 乔木高达 40 m、胸径 4 m；叶扇形，上部宽 5–8 cm，上缘浅或深波状缺刻，基部楔形，有长柄；短枝上 3–8 叶簇生；雄球花 4–6 生于短枝顶端叶腋，长圆形、下垂、淡黄色；雌球花数个生于短枝叶丛，淡绿色；种子长 2–3.5 cm，成熟黄或橙黄、被白粉；花期 3 月下旬–4 月中旬。",
+    "《中国植物志》银杏科 Ginkgoaceae（blooge.cn 转录全文）http://blooge.cn/rep/ginkgo_biloba.html —— 叶在一年生长枝上螺旋状散生、短枝上 3–8 叶簇生；叶柄长 3–10（多为 5–8）cm；顶端宽 5–8 cm，长枝上常 2 裂；幼树及萌生枝叶片长达 13 cm、宽 15 cm；有多数叉状并列细脉（= dichotomous 二叉脉）；幼年及壮年树冠圆锥形。",
+    "GBIF Ginkgo biloba L. 分类核名 https://www.gbif.org/species/2687882 —— 接受名 Ginkgo biloba L.，科 Ginkgoaceae。"
+  ],
+  "notes": "建模对象：3–5 m 幼树（引擎整株尺度与网格预算上限；成熟树高达 40 m，见 FRPS）。叶长取 8–13 cm（FRPS「幼树及萌生枝叶片长达 13 cm」）、顶端宽 7–15 cm；本模型取 L 略大于 W（lwr 0.85–1.2），与幼枝常态一致。二叉脉 = venation=dichotomous（引擎 LEAF_VENATION_MODELS 有该模型）；叶形 flabellate（扇形）。**无花**：银杏为裸子植物，无花被/雄蕊/心皮结构；flower_mode=none ⇒ 只交付营养体（干+枝+叶），雄球花/种子未建模属引擎缺口，不计数据错。花色区间记录的是雄球花淡黄色（45–58°），非花被色。节间 20–35 cm 为 engineering_derived（4 m 幼树 ÷ 12–18 节，FRPS 未载节间长）。冠高比取幼树圆锥形 0.35–0.8（见判据表）。\n花长/每序朵数写 0 = 本种无花模型（裸子植物，球花未建模）；不是缺数据。\n建模尺度定为 2.5–3.5 m 幼树（苗圃苗/园林小苗）：引擎整株尺度内、叶/干的视觉比例接近实物；成熟树 40 m 见 FRPS。\n节间改按 2.5–3.5 m 幼树 25–30 节重算（90–130 mm，engineering_derived；FRPS 未载节间长），叶密度由此提高。",
+  "cached": true,
+  "cached_at": "2026-11-08",
+  "wiring_audit": [],
+  "wiring_checked_at": "2026-11-10",
+  "wiring_note": "Ginkgoaceae 骨架维度全部有引擎落点（tools/research_contract.py --with-dimensions 复核）"
+}

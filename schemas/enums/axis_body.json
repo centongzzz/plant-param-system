@@ -1,0 +1,65 @@
+{
+  "enum_id": "axis_body",
+  "version": "1.0",
+  "module": "inflorescence",
+  "description": "轴体归属：花序轴由谁造、是否存在（docs/232）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/232-inflorescence-axis-refactor.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "legacy",
+      "label_cn": "旧路径",
+      "label_en": "legacy",
+      "description": "独立中心体 mesh（axis_shape + 绝对 axis_radius_mm），保持既有产物逐字节不变；**legacy 兼容态，新预设不要选**。",
+      "default": false,
+      "status": "deprecated",
+      "program_hint": "axis_body 未声明时按旧路径处理（产物不变）"
+    },
+    {
+      "value": "continuum",
+      "label_cn": "茎的延续",
+      "label_en": "continuum",
+      "description": "不建独立 mesh：由茎模块从梢/花梗沿切线延拓同一根管，半径由茎梢半径派生",
+      "default": true,
+      "status": "confirmed",
+      "program_hint": "轴与茎连续：不建独立轴，花直接撒在茎上"
+    },
+    {
+      "value": "slender",
+      "label_cn": "细轴",
+      "label_en": "slender",
+      "description": "独立建但半径封顶（≤1.2mm），不允许比茎粗",
+      "default": false,
+      "status": "confirmed",
+      "program_hint": "细轴：花序自建细轴并把口封在顶端"
+    },
+    {
+      "value": "fleshy",
+      "label_cn": "肉质轴",
+      "label_en": "fleshy",
+      "description": "肉质轴（风信子/肉穗花序）：允许绝对半径 + axis_shape 形态",
+      "default": false,
+      "status": "confirmed",
+      "program_hint": "肉质轴（spadix）：粗大肉质轴，小花埋生其表"
+    },
+    {
+      "value": "receptacle",
+      "label_cn": "花托",
+      "label_en": "receptacle",
+      "description": "头状花序的花托，走 capitulum 路径",
+      "default": false,
+      "status": "confirmed",
+      "program_hint": "花托：轴体并入花托，由花器官承担"
+    },
+    {
+      "value": "none",
+      "label_cn": "不建",
+      "label_en": "none",
+      "description": "不建轴（禾草穗等只保留小花）",
+      "default": false,
+      "status": "confirmed",
+      "program_hint": "无轴：花直接坐在花梗顶端"
+    }
+  ]
+}

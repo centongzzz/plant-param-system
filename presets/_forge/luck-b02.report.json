@@ -1,0 +1,180 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-11-29T17:33:00Z",
+  "batch": "luck-b02",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/luck-b02.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 0,
+    "ok_total": "0/1",
+    "fail": 1,
+    "errors": 1,
+    "warns": 2,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "zhuguan_yingxi",
+      "recipe": "malvaceae_hibiscus",
+      "name_cn": "朱冠迎曦",
+      "life_form": "woody",
+      "seed": 20261202,
+      "ok": false,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 18 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "1 个签名键不在任何签名轴里（可能拼错）：leaf.ref_length_mm"
+        },
+        {
+          "id": "GATE-measure",
+          "severity": "error",
+          "msg": "measure 红（新增 2 项）：✗ J3 闭式估算 288180 三角 > 预算 250000; 结果: 不通过 ✗（不要导出）"
+        }
+      ],
+      "counts": {
+        "error": 1,
+        "warn": 2
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py zhuguan_yingxi",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✓（无植物学矛盾）",
+            "⇒ 通过，可生成：tools/plant_build.py zhuguan_yingxi",
+            "通过 1 / 1"
+          ],
+          "tokens": []
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py zhuguan_yingxi",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 4 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py zhuguan_yingxi --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py zhuguan_yingxi --leaf-lod 12",
+          "exit": 2,
+          "ok": false,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                               288180",
+            "顶点 187020 · 三角 288180 · OBJ 预估 11.8 MB",
+            "结果: 不通过 ✗（不要导出）"
+          ],
+          "tokens": [
+            "✗ J3 闭式估算 288180 三角 > 预算 250000",
+            "结果: 不通过 ✗（不要导出）"
+          ]
+        }
+      },
+      "files": [
+        "presets/zhuguan_yingxi.json",
+        "presets/_forge/luck-b02.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.882,
+        "skeleton_distance": 0.183,
+        "axes": {
+          "silhouette": 2,
+          "gesture": 2,
+          "flora": 3,
+          "palette": 2,
+          "surface": 3,
+          "rhythm": 4
+        },
+        "signature_keys": 17,
+        "judged_keys": 17,
+        "vector_keys": 17,
+        "skeleton_shared_keys": 16,
+        "petal_total": 5
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=zhuguan_yingxi",
+      "signature_intent": "直：主干直立、近零曲率 / 姿：冠形收拢不铺张 / 光：哑光不发光",
+      "coverage": {
+        "(top)": 1,
+        "stem": 5,
+        "flower": 5,
+        "leaf": 5,
+        "inflorescence": 2
+      },
+      "coverage_total": 18,
+      "compiled_keys": 204,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "直：主干直立、近零曲率 / 姿：冠形收拢不铺张 / 光：哑光不发光",
+        "signature": {
+          "stem.ref_length_mm": 3325.0,
+          "flower.length_mm": 48.8,
+          "flower.base_color_hsl": "20,0.80,0.55",
+          "flower.opening_angle_deg": 66.0,
+          "stem.habit": "erect",
+          "stem.curvature": 0.006,
+          "leaf.length_width_ratio": 1.55,
+          "inflorescence.flower_count": 2,
+          "inflorescence.axis_length_mm": 21.0,
+          "leaf.ref_length_mm": 52.5,
+          "leaf.count": 1,
+          "stem.internode_length": 0.019,
+          "stem.diameter_base": 0.0079,
+          "leaf.widest_point": 0.5,
+          "flower.cuticle_waxiness": "0.2",
+          "flower.growth_anisotropy": "1.6",
+          "leaf.curvature_deg": 4.0
+        },
+        "batch": "luck-b02",
+        "slug": "zhuguan_yingxi",
+        "concept": "直立主干带侧枝，橙红大花张开朝向四面，瓣薄而舒展，像清晨举起的朱色冠冕。",
+        "seed": 20261202,
+        "generated_at": "2024-08-22T12:06:42Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "malvaceae_hibiscus",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "luck-b02.json",
+          "life_form": "woody"
+        }
+      },
+      "reason": "闸不过：measure"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/luck-b02.report.json"
+  }
+}

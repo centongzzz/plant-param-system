@@ -1,0 +1,65 @@
+{
+  "enum_id": "growth_stage",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/60-whole-plant.md §3/§9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "dormant",
+      "label_cn": "休眠期",
+      "label_en": "dormant",
+      "description": "无生长活动",
+      "program_hint": "不落贴图，驱动场景可见性",
+      "default": true
+    },
+    {
+      "value": "budding",
+      "label_cn": "萌芽期",
+      "label_en": "budding",
+      "description": "芽开始膨大",
+      "program_hint": "嫩芽色",
+      "default": false
+    },
+    {
+      "value": "leafing",
+      "label_cn": "展叶期",
+      "label_en": "leafing",
+      "description": "新叶展开",
+      "program_hint": "嫩绿",
+      "default": false
+    },
+    {
+      "value": "flowering",
+      "label_cn": "开花期",
+      "label_en": "flowering",
+      "description": "花期",
+      "program_hint": "花瓣材质激活",
+      "default": false
+    },
+    {
+      "value": "fruiting",
+      "label_cn": "结果期",
+      "label_en": "fruiting",
+      "description": "果实发育",
+      "program_hint": "果实颜色激活",
+      "default": false
+    },
+    {
+      "value": "senescent",
+      "label_cn": "衰老期",
+      "label_en": "senescent",
+      "description": "叶片/植株衰老",
+      "program_hint": "黄化色",
+      "default": false
+    },
+    {
+      "value": "dying",
+      "label_cn": "枯萎期",
+      "label_en": "dying",
+      "description": "凋亡",
+      "program_hint": "褐化",
+      "default": false
+    }
+  ]
+}

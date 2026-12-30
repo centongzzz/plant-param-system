@@ -1,0 +1,396 @@
+{
+  "version": "1.0",
+  "doc": "docs/236-creature-forge.md",
+  "principle": "虚构造物：结构键只来自 recipe 骨架；数值只来自本 brief；不查物种志书、不写调研卡、不建 taxonomy。",
+  "conditions": {
+    "flower.whorl_z_step": {
+      "expr": "flower.whorls > 1 and not flower.whorl_auto",
+      "why": "docs/130 §花朵·构型：轮间自适应开启时手动逐轮滑杆被派生值取代"
+    },
+    "flower.whorl_scale_step": {
+      "expr": "flower.whorls > 1 and not flower.whorl_auto",
+      "why": "同上"
+    },
+    "flower.whorl_tilt_step_deg": {
+      "expr": "flower.whorls > 1 and not flower.whorl_auto",
+      "why": "同上"
+    },
+    "flower.whorl_angle_step_deg": {
+      "expr": "flower.whorls > 1 and not flower.whorl_auto",
+      "why": "同上"
+    },
+    "flower.spiral_angle_deg": {
+      "expr": "flower.arrangement == 'spiral'",
+      "why": "docs/130 §花朵·构型：只有螺旋排布吃方位角步进"
+    },
+    "flower.overlap_amount": {
+      "expr": "flower.aestivation != 'valvate'",
+      "why": "C22：镊合状边缘相接、互不重叠"
+    },
+    "flower.zygomorphy": {
+      "expr": "flower.symmetry == 'zygomorphic'",
+      "why": "C20：辐射对称花没有两侧对称量"
+    },
+    "flower.symmetry": {
+      "expr": "flower.zygomorphy != 0",
+      "why": "C20：zygomorphy=0 时改对称性无效"
+    },
+    "flower.petal_tip_inward_exp": {
+      "expr": "flower.petal_tip_inward_ratio != 0",
+      "why": "docs/130：不收拢时分布指数无意义"
+    },
+    "organ.receptacle_shape": {
+      "expr": "organ.show_receptacle",
+      "why": "docs/130 花器官：需 show_receptacle"
+    },
+    "organ.receptacle_radius_mm": {
+      "expr": "organ.show_receptacle",
+      "why": "同上"
+    },
+    "organ.receptacle_height_mm": {
+      "expr": "organ.show_receptacle",
+      "why": "同上"
+    },
+    "organ.n_sepal": {
+      "expr": "organ.show_calyx",
+      "why": "docs/130：需 show_calyx"
+    },
+    "organ.calyx_scale": {
+      "expr": "organ.show_calyx",
+      "why": "同上"
+    },
+    "organ.calyx_opening_deg": {
+      "expr": "organ.show_calyx",
+      "why": "同上"
+    },
+    "organ.calyx_width_ratio": {
+      "expr": "organ.show_calyx",
+      "why": "同上"
+    },
+    "organ.calyx_base_width": {
+      "expr": "organ.show_calyx",
+      "why": "同上"
+    },
+    "organ.calyx_vein_count": {
+      "expr": "organ.show_calyx",
+      "why": "同上"
+    },
+    "organ.calyx_base_shape": {
+      "expr": "organ.show_calyx",
+      "why": "同上"
+    },
+    "organ.calyx_apex_shape": {
+      "expr": "organ.show_calyx",
+      "why": "同上"
+    },
+    "organ.nectary_radius_mm": {
+      "expr": "organ.show_nectary",
+      "why": "docs/130：需 show_nectary"
+    },
+    "organ.nectary_height_mm": {
+      "expr": "organ.show_nectary",
+      "why": "同上"
+    },
+    "organ.ovule_count": {
+      "expr": "organ.show_ovules",
+      "why": "docs/130：需 show_ovules"
+    },
+    "organ.ovule_size_mm": {
+      "expr": "organ.show_ovules",
+      "why": "同上"
+    },
+    "organ.placentation": {
+      "expr": "organ.show_ovules",
+      "why": "同上"
+    },
+    "organ.carpel_count": {
+      "expr": "organ.show_ovules or organ.stigma_type == 'lobed'",
+      "why": "docs/130：胚珠分组或柱头分瓣"
+    },
+    "organ.pedicel_length_mm": {
+      "expr": "organ.show_pedicel and organ.pedicel_length_mm > 0.05",
+      "why": "docs/130：柄长为 0 不建花柄"
+    },
+    "organ.pedicel_radius_mm": {
+      "expr": "organ.show_pedicel and organ.pedicel_length_mm > 0.05",
+      "why": "同上"
+    },
+    "organ.pedicel_bend_deg": {
+      "expr": "organ.show_pedicel and organ.pedicel_length_mm > 0.05",
+      "why": "同上"
+    },
+    "organ.stamen_count": {
+      "expr": "organ.show_stamens",
+      "why": "docs/130：需 show_stamens"
+    },
+    "organ.stamen_whorls": {
+      "expr": "organ.show_stamens",
+      "why": "同上"
+    },
+    "organ.stamen_arrangement": {
+      "expr": "organ.show_stamens",
+      "why": "同上"
+    },
+    "organ.filament_length_mm": {
+      "expr": "organ.show_stamens",
+      "why": "同上"
+    },
+    "organ.filament_curve": {
+      "expr": "organ.show_stamens",
+      "why": "同上"
+    },
+    "organ.anther_length_mm": {
+      "expr": "organ.show_stamens",
+      "why": "同上"
+    },
+    "organ.anther_width_mm": {
+      "expr": "organ.show_stamens",
+      "why": "同上"
+    },
+    "organ.stamen_insertion_ratio": {
+      "expr": "organ.show_stamens",
+      "why": "同上"
+    },
+    "organ.ovary_length_mm": {
+      "expr": "organ.show_pistil",
+      "why": "docs/130：需 show_pistil"
+    },
+    "organ.ovary_width_mm": {
+      "expr": "organ.show_pistil",
+      "why": "同上"
+    },
+    "organ.style_length_mm": {
+      "expr": "organ.show_pistil",
+      "why": "同上"
+    },
+    "organ.style_curve": {
+      "expr": "organ.show_pistil",
+      "why": "同上"
+    },
+    "organ.stigma_type": {
+      "expr": "organ.show_pistil",
+      "why": "同上"
+    },
+    "organ.stigma_size_mm": {
+      "expr": "organ.show_pistil",
+      "why": "同上"
+    },
+    "stem.branching_pattern": {
+      "expr": "stem.branch_order > 0",
+      "why": "docs/130 茎：branch_order=0 时不分枝"
+    },
+    "stem.branch_order": {
+      "expr": "stem.branching_pattern != 'none'",
+      "why": "docs/130 茎：单轴不分枝时级数无意义"
+    },
+    "leaf.margin_depth": {
+      "expr": "leaf.margin_type != 'entire'",
+      "why": "docs/130 叶：全缘叶没有边缘起伏"
+    },
+    "leaf.margin_frequency": {
+      "expr": "leaf.margin_type != 'entire'",
+      "why": "同上"
+    },
+    "leaf.margin_irregularity": {
+      "expr": "leaf.margin_type != 'entire'",
+      "why": "同上"
+    },
+    "leaf.phyllotaxy_angle_deg": {
+      "expr": "leaf.leaf_arrangement != 'basal' and leaf.leaf_arrangement != 'rosulate'",
+      "why": "docs/130 叶：基生/莲座叶序不适用"
+    },
+    "leaf.petiole_diameter": {
+      "expr": "leaf.lamina_type != 'simple'",
+      "why": "docs/130 叶：叶柄直径只对复叶叶轴有效"
+    },
+    "bud.bud_shape": {
+      "expr": "false",
+      "why": "docs/109：芽实体未实现（死键）"
+    }
+  },
+  "derived": {
+    "leaf_width": {
+      "expr": "leaf.ref_length_mm / leaf.length_width_ratio",
+      "check": "width_mm <= leaf.ref_length_mm",
+      "severity": "error",
+      "why": "length_width_ratio = 叶长 / 叶宽（不是宽/长）：W = L / lwr；W > L 必是反读"
+    },
+    "internode": {
+      "rule": "stem.internode_count = round(stem.axis_length / stem.internode_length)",
+      "tolerance": 0.15,
+      "severity": "error",
+      "why": "节间守恒 R = count*length/axis ∈ [0.85,1.30]，否则叶站错位（docs/235 §1.2）"
+    },
+    "taper": {
+      "rule": "stem.diameter_tip <= stem.diameter_base",
+      "severity": "error",
+      "why": "C06 倒锥违反维管束连续性"
+    },
+    "flower_size": {
+      "rule": "flower.length_mm * flower_scale <= 0.33 * stem.ref_length_mm * stem.axis_length",
+      "severity": "warn",
+      "why": "花比株高三分之一还大 ⇒ 装配穿插/比例失真"
+    }
+  },
+  "life_form": {
+    "herb_forbidden": [
+      "stem.spur_level",
+      "stem.spur_nodes",
+      "stem.spur_internode_mm",
+      "stem.spur_diameter_ratio",
+      "stem.spur_angle_deg",
+      "stem.spur_spacing_mm",
+      "stem.spur_noise_mm",
+      "stem.spur_stem_mesh",
+      "stem.crown_mode",
+      "stem.crown_form",
+      "stem.crown_profile",
+      "stem.crown_height_ratio",
+      "stem.leader_ratio",
+      "stem.leader_droop_deg",
+      "stem.whip_ratio",
+      "stem.whip_leaf_spacing_mm",
+      "stem.branch_diameter_order_taper",
+      "stem.scaffold_band",
+      "stem.limb_len_ratio",
+      "stem.up_bias"
+    ],
+    "herb_height_warn_mm": 1500,
+    "woody_min_branch_order": 2,
+    "woody_min_height_mm": 800,
+    "why": "T-23（docs/215）：生活型失配不许逐键打补丁——木本短枝/树冠键禁入草本"
+  },
+  "budget": {
+    "max_branches_warn": 12000,
+    "max_branches_hard": 60000,
+    "leaf_max_stations_warn": 80,
+    "petal_total_warn": 100,
+    "flower_count_warn": 400,
+    "why": "性能预算软阈值：超了先减量再谈形态（docs/165 闭式 + docs/130 手册区间）"
+  },
+  "naming": {
+    "slug_pattern": "^[a-z][a-z0-9_]{2,47}$",
+    "forbidden_slugs": [
+      "_tmp",
+      "_archive",
+      "_research",
+      "_forge"
+    ],
+    "why": "presets/*.json 直接被工作台下拉列出；下划线开头会被 /api/presets 过滤"
+  },
+  "provenance": {
+    "_forge_required": [
+      "batch",
+      "slug",
+      "concept",
+      "seed",
+      "rules_version",
+      "source"
+    ],
+    "why": "无调研卡也能审计：概念、种子、规则版本、契约哈希必须能回溯"
+  },
+  "signature": {
+    "required": true,
+    "why": "造物不是还原植物：形态自由度优先。签名只是「你必须自己定的高显著键」，下限 3 轴 × 2 键，防的是沉默落默认，不规定审美。",
+    "min_axes": 3,
+    "min_keys_per_axis": 2,
+    "axes": {
+      "silhouette": [
+        "stem.ref_length_mm",
+        "stem.axis_length",
+        "stem.diameter_base",
+        "stem.diameter_tip",
+        "stem.crown_form",
+        "stem.branch_order",
+        "stem.start_ratio",
+        "stem.length_taper"
+      ],
+      "gesture": [
+        "stem.habit",
+        "stem.curvature",
+        "stem.curvature_direction_deg",
+        "stem.tilt_taper",
+        "stem.up_bias",
+        "flower.tip_incurvature_deg",
+        "flower.petal_cup_deg",
+        "flower.petal_tip_inward_ratio"
+      ],
+      "flora": [
+        "flower.length_mm",
+        "flower.petal_count",
+        "flower.whorls",
+        "flower.opening_angle_deg",
+        "flower.insertion_radius",
+        "flower.overlap_amount",
+        "flower.aestivation",
+        "flower.growth_anisotropy",
+        "flower.auxin_peak_pos",
+        "flower.auxin_spread",
+        "flower.margin_activity",
+        "flower.apex_arrest_shape",
+        "flower.lateral_growth_bias"
+      ],
+      "palette": [
+        "flower.base_color_hsl",
+        "flower.pigment_class",
+        "flower.pigment_pattern",
+        "flower.throat_radius",
+        "flower.throat_sharpness",
+        "flower.midrib_pigment",
+        "flower.sheen_distribution",
+        "flower.cuticle_waxiness"
+      ],
+      "surface": [
+        "leaf.outline_shape",
+        "leaf.length_width_ratio",
+        "leaf.widest_point",
+        "leaf.margin_type",
+        "leaf.margin_depth",
+        "leaf.margin_frequency",
+        "leaf.curvature_deg",
+        "leaf.secondary_vein_count",
+        "leaf.apex",
+        "leaf.base"
+      ],
+      "rhythm": [
+        "stem.internode_length",
+        "leaf.count",
+        "leaf.leaf_arrangement",
+        "inflorescence.inflorescence_type",
+        "inflorescence.flower_count",
+        "inflorescence.spread_deg",
+        "flower_density",
+        "inflorescence.axis_length_mm",
+        "inflorescence.axis_render"
+      ]
+    },
+    "extremes": {
+      "rule": "数值：与默认值相对差 ≥10%，或落在元表区间外侧 30%；枚举：≠ 契约默认值",
+      "why": "中位数就是默认值的另一种写法；签名轴取中位等于没签名"
+    },
+    "targets": {
+      "non_default_rate_min": 0.78,
+      "skeleton_distance_min": 0.15,
+      "batch_min_distance": 0.15,
+      "duplicate_below": 0.08
+    },
+    "normalization": "数值：(v-min)/(max-min)；枚举：one-hot；缺失：跳过；距离 = 共有键上的平均 |Δ|"
+  },
+  "baseline_red": {
+    "why": "26 个配方里 17 个单跑冲突闸就红（C05 花丝/花冠、C08 叶曲率、C10 伞形朵数）。那是配方层的债，不是造物引入的错",
+    "rule": "对照基线 = 同一 recipe 不带 overrides 编译出的 preset；造物的冲突/闸红若 (rule_id, 键, 值) 与基线一致 ⇒ 降为 warn 并记 baseline:true；基线没有的新红 ⇒ error",
+    "targets": {
+      "baseline_red_max": 0.0
+    }
+  },
+  "advisory": {
+    "why": "造物不要求植物学成立：C 规则（花丝/花冠比例、叶曲率、伞形朵数…）是还原植物的判据，对造物只是建议",
+    "structural_must_fix": [
+      "C06-inverted-taper",
+      "C31-axis-thicker-than-stem",
+      "C32-axis-stem-seam-step",
+      "C33-axis-flowerstem-y-overlap"
+    ],
+    "note": "其余 C 规则、生活型混搭、写了不生效的键 ⇒ warn；阻断只有四类：几何破、不生效的死键、越界、守恒破"
+  }
+}

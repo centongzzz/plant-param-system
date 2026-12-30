@@ -1,0 +1,65 @@
+{
+  "trait": "phyllotaxy",
+  "organ": "leaf",
+  "source": "docs/01 §8 叶序词表；docs/171 §2.5",
+  "_comment": "叶序：每节叶数 + 相邻叶方位角。缺此配置时 Phase A 输出模板，不阻塞。",
+  "inputs": {
+    "arrangement": {
+      "type": "enum",
+      "values": [
+        "alternate",
+        "distichous",
+        "opposite",
+        "decussate",
+        "whorled",
+        "fascicled",
+        "rosulate",
+        "basal"
+      ]
+    },
+    "leaves_per_node": {
+      "type": "int",
+      "optional": true,
+      "default": 3
+    }
+  },
+  "outputs": {
+    "leaf.leaf_arrangement": {
+      "from": "arrangement"
+    },
+    "leaf.count": {
+      "rule": "count"
+    },
+    "leaf.phyllotaxy_angle_deg": {
+      "rule": "angle"
+    }
+  },
+  "rules": {
+    "count": {
+      "map": {
+        "alternate": 1,
+        "distichous": 1,
+        "opposite": 2,
+        "decussate": 2,
+        "whorled": "@leaves_per_node",
+        "fascicled": "@leaves_per_node",
+        "rosulate": "@leaves_per_node",
+        "basal": "@leaves_per_node"
+      },
+      "input": "arrangement"
+    },
+    "angle": {
+      "map": {
+        "alternate": 137.5,
+        "distichous": 180,
+        "opposite": 180,
+        "decussate": 90,
+        "whorled": "expr:360/leaves_per_node",
+        "fascicled": 137.5,
+        "rosulate": 137.5,
+        "basal": 137.5
+      },
+      "input": "arrangement"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "cn": "茑萝松（茑萝、五角星花、锦屏封）",
+  "sci": "Ipomoea quamoclit L.（FRPS 用异名 Quamoclit pennata (Desr.) Boj.）",
+  "family": "Convolvulaceae",
+  "life_form": "一年生缠绕草本",
+  "leaf_arrangement": "互生（每节 1 叶）",
+  "inflorescence": "腋生聚伞花序（少数花）",
+  "flower_hue_deg": [
+    [
+      350,
+      360
+    ]
+  ],
+  "flower_hue_bands": [
+    [
+      350,
+      360
+    ]
+  ],
+  "ranges": {
+    "plant_height_mm": [
+      1000,
+      3000
+    ],
+    "leaf_length_mm": [
+      20,
+      100
+    ],
+    "leaf_width_mm": [
+      10,
+      60
+    ],
+    "leaf_lw_ratio": [
+      1.5,
+      2.2
+    ],
+    "internode_mm": [
+      50,
+      100
+    ],
+    "leaf_internode_mm": [
+      50,
+      100
+    ],
+    "flower_length_mm": [
+      25,
+      30
+    ],
+    "flowers_per_inflorescence": [
+      1,
+      5
+    ]
+  },
+  "leaves_per_node": 1,
+  "flower_density_per_m": 30,
+  "organs": {
+    "tepals": 5,
+    "stamens": 5,
+    "carpels": 2,
+    "sepals": 5
+  },
+  "sources": [
+    "中国植物志 64(1): 110 (1979) 茑萝松 Quamoclit pennata（＝Ipomoea quamoclit L.）—— 一年生柔弱缠绕草本，无毛；叶卵形或长圆形，长 2–10 cm、宽 1–6 cm，羽状深裂至中脉，具 10–18 对线形至丝状的平展的细裂片，裂片先端锐尖；叶柄长 8–40 mm，基部常具假托叶；花序腋生，由少数花组成聚伞花序；总花梗大多超过叶，长 1.5–10 cm；花直立，花柄较花萼长，长 9–20 mm，在果时增厚成棒状；萼片绿色，稍不等长，椭圆形至长圆状匙形，外面 1 个稍短，长约 5 mm，先端钝而具小凸尖；花冠高脚碟状，长约 2.5 cm 以上，深红色，无毛，管柔弱，上部稍膨大，冠檐开展，直径约 1.7–2 cm，5 浅裂；雄蕊及花柱伸出；花丝基部具毛；子房无毛；蒴果卵形，长 7–8 mm，4 室，4 瓣裂，隔膜宿存，透明；种子 4，卵状长圆形，长 5–6 mm，黑褐色。https://www.iplant.cn/info/Ipomoea%20quamoclit",
+    "engineering_derived（推导项，非志书直引）：plant_height_mm 1000–3000（志书未记蔓长，取园林栽培常见藤长）；internode_mm / leaf_internode_mm 50–100（叶长 20–100 mm × 约 0.8，缠绕藤本一节一叶）；flower_density_per_m = 30（每节 1 个聚伞花序、节间 50–100 mm ⇒ 理论 10–20 序/m，×「少数花」3 朵 ⇒ 30–60 朵/m，取下限 30 作盛花期口径）；crown_height_ratio 0.4–0.6（缠绕藤本冠幅收窄）。"
+  ],
+  "notes": "① 花冠「5 浅裂」而非深裂成星形：五角星观感来自高脚碟状细管 + 开展冠檐，建模时瓣裂按 5 枚浅裂处理，星形轮廓交花卡承载。② 志书未记花期（同卷其他种有记），本卡不填。③ 总花梗「大多超过叶」⇒ 花序轴 1.5–10 cm 长于叶柄，因此花在冠层外缘更显眼。④ 叶「羽状深裂至中脉、10–18 对丝状裂片」几何层无法逐丝切出，采用 margin_type=incised + 叶卡贴图承载细裂；这是本种的已知表现层妥协。⑤ 与同科既有两种（打碗花 C. hederacea 戟形叶/淡紫漏斗花；旋花 C. sepium 戟形叶/4–7 cm 粉白花）在叶形、花形、花色、属级四处全不同。",
+  "cached": true,
+  "cached_at": "2026-11-13"
+}

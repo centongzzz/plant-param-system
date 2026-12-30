@@ -1,0 +1,56 @@
+{
+  "enum_id": "stem_cross_section",
+  "version": "1.0",
+  "module": "stem",
+  "description": "茎横截面（§8.11）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "terete",
+      "label_cn": "圆柱形",
+      "label_en": "terete",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "trigonous",
+      "label_cn": "三棱形",
+      "label_en": "trigonous",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "quadrangular",
+      "label_cn": "四棱形",
+      "label_en": "quadrangular",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "angular",
+      "label_cn": "多棱形",
+      "label_en": "angular",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "grooved",
+      "label_cn": "有槽",
+      "label_en": "grooved",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

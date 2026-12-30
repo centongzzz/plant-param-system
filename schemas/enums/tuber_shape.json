@@ -1,0 +1,47 @@
+{
+  "enum_id": "tuber_shape",
+  "version": "1.0",
+  "module": "bulb",
+  "description": "块茎形状（§30 §3.8）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/30-stem-branch.md §3.8",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "globose",
+      "label_cn": "球形",
+      "label_en": "globose",
+      "description": "块茎球形",
+      "program_hint": "块茎外形（多芽多眼用表面纹理表达，不单独建模）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "ovoid",
+      "label_cn": "卵形",
+      "label_en": "ovoid",
+      "description": "块茎卵形",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "elongate",
+      "label_cn": "长形",
+      "label_en": "elongate",
+      "description": "块茎长形",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "irregular",
+      "label_cn": "不规则",
+      "label_en": "irregular",
+      "description": "块茎形状不规则",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

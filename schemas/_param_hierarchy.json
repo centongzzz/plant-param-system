@@ -1,0 +1,851 @@
+{
+  "version": "1.0",
+  "date": "2026-11-11",
+  "_comment": "参数层级图：L0 物种本质 → L5 网格，依赖单向，禁止反向覆盖。source 说明该层参数的值从哪来。",
+  "levels": {
+    "L0": "物种本质（株高/干径/寿命）：由事实卡 anchors + growth 方程决定",
+    "L1": "宏观几何（冠高比/冠形/干径剖面）：目标，由 crown_form→coef 或 preset 显式给",
+    "L2": "骨架拓扑（分枝级数/侧枝数/枝长比/分枝角）：由 L1 派生（反解 L1→L2）",
+    "L3": "枝径传递（子枝径/锥度/下限）：由 L0+L2 派生（管道模型）",
+    "L4": "着生（叶序/叶间距/花密度/短枝/细长枝）：由 L3 派生",
+    "L5": "网格（段数/截面/条带）：由 L4 的枝径派生，不影响结构只影响面数"
+  },
+  "params": {
+    "stem.ref_length_mm": {
+      "level": "L0",
+      "source": "growth",
+      "can_override": false
+    },
+    "stem.diameter_base": {
+      "level": "L0",
+      "source": "growth",
+      "can_override": false
+    },
+    "stem.diameter_tip": {
+      "level": "L0",
+      "source": "growth",
+      "can_override": false
+    },
+    "stem.crown_height_ratio": {
+      "level": "L1",
+      "source": "form_coef|preset",
+      "can_override": true
+    },
+    "stem.crown_form": {
+      "level": "L1",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.stem_diameter_profile": {
+      "level": "L1",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.branching_pattern": {
+      "level": "L2",
+      "source": "taxonomy|preset",
+      "can_override": true
+    },
+    "stem.branch_order": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.count": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.branch_length_ratio": {
+      "level": "L2",
+      "source": "inverse_solve",
+      "can_override": false
+    },
+    "stem.tilt_deg": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.length_taper": {
+      "level": "L2",
+      "source": "form_coef|preset",
+      "can_override": true
+    },
+    "stem.tilt_taper": {
+      "level": "L2",
+      "source": "form_coef|preset",
+      "can_override": true
+    },
+    "stem.start_ratio": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.scale": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.branch_diameter_ratio": {
+      "level": "L3",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.branch_diameter_order_taper": {
+      "level": "L3",
+      "source": "pipe_model|preset",
+      "can_override": true
+    },
+    "stem.min_branch_diameter_mm": {
+      "level": "L3",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.spur_level": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.spur_nodes": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.spur_spacing_mm": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.whip_ratio": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.whip_leaf_spacing_mm": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.leaf_spacing_mm": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.leaf_max_stations": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.leaf_end_frac": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.flower_density": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.leaf_arrangement": {
+      "level": "L4",
+      "source": "trait|preset",
+      "can_override": true
+    },
+    "leaf.count": {
+      "level": "L4",
+      "source": "trait|preset",
+      "can_override": true
+    },
+    "leaf.phyllotaxy_angle_deg": {
+      "level": "L4",
+      "source": "trait|preset",
+      "can_override": true
+    },
+    "leaf.ref_length_mm": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.length_width_ratio": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.axial_spacing_mm": {
+      "level": "L5",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.ribbon_axial_spacing_mm": {
+      "level": "L5",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.ribbon_diameter_mm": {
+      "level": "L5",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.twig_sides": {
+      "level": "L5",
+      "source": "preset",
+      "can_override": true
+    },
+    "flower.aestivation": {
+      "level": "O2",
+      "source": "preset",
+      "can_override": true
+    },
+    "flower.arrangement": {
+      "level": "O2",
+      "source": "preset",
+      "can_override": true
+    },
+    "flower.auxin_peak_pos": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "flower.base_color_hsl": {
+      "level": "O3",
+      "source": "preset",
+      "can_override": true
+    },
+    "flower.gradient_strength": {
+      "level": "O3",
+      "source": "preset",
+      "can_override": true
+    },
+    "flower.growth_anisotropy": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "flower.insertion_radius": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "flower.length_mm": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "flower.opening_angle_deg": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "flower.overlap_amount": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "flower.petal_count": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "flower.pigment_class": {
+      "level": "O3",
+      "source": "preset",
+      "can_override": true
+    },
+    "flower.pigment_concentration": {
+      "level": "O3",
+      "source": "preset",
+      "can_override": true
+    },
+    "flower.pigment_pattern": {
+      "level": "O3",
+      "source": "preset",
+      "can_override": true
+    },
+    "flower.symmetry": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "flower.whorls": {
+      "level": "O2",
+      "source": "preset",
+      "can_override": true
+    },
+    "inflorescence.axis_length": {
+      "level": "O2",
+      "source": "preset",
+      "can_override": true
+    },
+    "inflorescence.branch_angle_deg": {
+      "level": "O2",
+      "source": "preset",
+      "can_override": true
+    },
+    "inflorescence.capitulum_dome_height_frac": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "inflorescence.capitulum_radius_mm": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "inflorescence.capitulum_shape": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "inflorescence.color_hsl": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "inflorescence.disc_floret_style": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "inflorescence.flower_count": {
+      "level": "O2",
+      "source": "preset",
+      "can_override": true
+    },
+    "inflorescence.inflorescence_type": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "inflorescence.ray_floret_count": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "inflorescence.ray_floret_length_mm": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "inflorescence.ray_whorl_count": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "inflorescence.spread_deg": {
+      "level": "O2",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.apex": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.base": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.base_hue": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.base_lightness": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.base_saturation": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.curvature_deg": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.lamina_type": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.leaf_angle_deg": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.leaf_mode": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.leaf_thickness": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.margin_curl_angle_deg": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.margin_depth": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.margin_type": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.outline_shape": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.petiole_diameter": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.petiole_length": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.quad_cross": {
+      "level": "L5",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.quad_planes": {
+      "level": "L5",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.quad_tex": {
+      "level": "L5",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.radial_jitter_deg": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.scale": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.tilt_deg": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.tilt_jitter_deg": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.venation": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.widest_point": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.anther_color_hsl": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.anther_length_mm": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.anther_width_mm": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.calyx_color_hsl": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.calyx_opening_deg": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.calyx_scale": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.carpel_count": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.filament_color_hsl": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.filament_curve": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.filament_length_mm": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.n_sepal": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.ovary_position": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.receptacle_height_mm": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.receptacle_radius_mm": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.receptacle_shape": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.show_calyx": {
+      "level": "O2",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.show_pistil": {
+      "level": "O2",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.show_receptacle": {
+      "level": "O2",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.show_stamens": {
+      "level": "O2",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.stamen_count": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.stamen_insertion_ratio": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.stamen_whorls": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.stigma_type": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "organ.style_length_mm": {
+      "level": "O1",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.axis_length": {
+      "level": "L1",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.base_hue": {
+      "level": "L5",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.base_lightness": {
+      "level": "L5",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.base_saturation": {
+      "level": "L5",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.branch_angle_deg": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.branch_spacing_mm": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.cross_section": {
+      "level": "L1",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.curvature": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.flower_stem.bear_capitulum": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.flower_stem.bearing_mode": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.flower_stem.enabled": {
+      "level": "L4",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.habit": {
+      "level": "L1",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.has_nodes": {
+      "level": "L1",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.internode_count": {
+      "level": "L1",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.internode_length": {
+      "level": "L1",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.leader_droop_deg": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.leader_ratio": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.max_branches": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.spur_angle_deg": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.spur_diameter_ratio": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.spur_internode_mm": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.spur_stem_mesh": {
+      "level": "L5",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.stem_surface": {
+      "level": "L5",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.sub_branch_length_ratio": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.up_bias": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.up_bias_jitter": {
+      "level": "L2",
+      "source": "preset",
+      "can_override": true
+    },
+    "stem.woodiness": {
+      "level": "L1",
+      "source": "preset",
+      "can_override": true
+    },
+    "leaf.petiole_ratio": {
+      "level": "O1",
+      "source": "derive",
+      "can_override": false
+    }
+  },
+  "edges": [
+    {
+      "from": "stem.crown_height_ratio",
+      "to": "stem.branch_length_ratio",
+      "kind": "inverse_solve",
+      "note": "冠形反解：L1 目标反解 L2 枝长比，preset 写的 L2 值被覆写",
+      "evidence": "engine/stem/stem.py:1368 _with_branch_length_ratio",
+      "override": true,
+      "verified": "手工核实"
+    },
+    {
+      "from": "stem.crown_form",
+      "to": "stem.crown_height_ratio",
+      "kind": "form_coef",
+      "note": "无 L1 目标时用 crown_form 查数据层 coef 当目标",
+      "evidence": "engine/stem/stem.py:1334 _crown_target",
+      "override": false,
+      "verified": "手工核实"
+    },
+    {
+      "from": "stem.crown_form",
+      "to": "stem.length_taper",
+      "kind": "form_taper",
+      "note": "fill-if-missing：preset 未写 length_taper 时按 crown_form 补",
+      "evidence": "engine/stem/stem.py:1357 _with_crown_form_taper",
+      "override": false,
+      "verified": "手工核实"
+    },
+    {
+      "from": "stem.crown_form",
+      "to": "stem.tilt_taper",
+      "kind": "form_taper",
+      "note": "fill-if-missing：preset 未写 tilt_taper 时按 crown_form 补",
+      "evidence": "engine/stem/stem.py:1357 _with_crown_form_taper",
+      "override": false,
+      "verified": "手工核实"
+    },
+    {
+      "from": "stem.branching_pattern",
+      "to": "stem.tilt_deg",
+      "kind": "clamp",
+      "note": "条件钳制：branching_pattern=fastigiate 时 tilt_deg 被 min(值, coef) 压低",
+      "evidence": "engine/stem/stem.py:1887 _build_branch_system_once",
+      "override": false,
+      "verified": "手工核实（仅 fastigiate 分支生效）"
+    },
+    {
+      "from": "stem.branch_diameter_ratio",
+      "to": "stem.branch_diameter_order_taper",
+      "kind": "order_taper",
+      "note": "逐级直径衰减：order 越高越细（dia_ratio × dtap^(order-1)）",
+      "evidence": "engine/stem/stem.py:1497 dia_ratio, 1592 sub.branch_diameter_ratio",
+      "override": false,
+      "verified": "扫描 + 读码"
+    },
+    {
+      "from": "stem.branch_diameter_ratio",
+      "to": "stem.min_branch_diameter_mm",
+      "kind": "clamp",
+      "note": "子枝半径被 min_branch_diameter_mm 夹住（半径下限 = 直径/2）",
+      "evidence": "engine/stem/stem.py:1650 _min_dia",
+      "override": false,
+      "verified": "读码"
+    },
+    {
+      "from": "stem.min_branch_diameter_mm",
+      "to": "stem.ribbon_diameter_mm",
+      "kind": "ribbon_threshold",
+      "note": "枝径中位数 ≤ ribbon_diameter_mm 时改用条带面代替圆管",
+      "evidence": "engine/stem/stem.py:1675-1677 _use_ribbon",
+      "override": false,
+      "verified": "读码"
+    },
+    {
+      "from": "leaf.petiole_length",
+      "to": "leaf.petiole_ratio",
+      "kind": "derive",
+      "note": "派生：petiole_ratio = petiole_length_mm（引擎算完写回）",
+      "evidence": "engine/leaf/params.py:430 finalize_leaf_params",
+      "override": false,
+      "verified": "手工核实"
+    }
+  ],
+  "_generated": "tools/gen_param_hierarchy.py --apply（自动归类）；层级经人工/规则双向校准",
+  "_engine_scan": {
+    "tool": "tools/gen_param_edges.py",
+    "scanned": [
+      "engine/stem/*.py",
+      "engine/leaf/*.py",
+      "engine/flower/*.py"
+    ],
+    "modules_count": 24,
+    "true_overrides": [
+      "stem.branch_length_ratio (stem.py:1368)"
+    ],
+    "conditional_clamps": [
+      "stem.tilt_deg (仅 fastigiate, stem.py:1887)"
+    ],
+    "fill_if_missing": [
+      "stem.length_taper",
+      "stem.tilt_taper (stem.py:1357)"
+    ],
+    "derived": [
+      "leaf.petiole_ratio (leaf/params.py:430)",
+      "+ 11 个 sub.* 子枝副本"
+    ],
+    "save_restore": [
+      "stem.count (stem.py:1872, saved=…→改→还原)"
+    ],
+    "note": "引擎里 preset 值被无条件覆写的只有 1 处。扫描器已区分真覆盖/派生/条件钳制/缺省填充/存改还原。"
+  },
+  "slots": {
+    "fruit": {
+      "status": "no_engine_impl",
+      "modules": [
+        "engine/fruit/*.py"
+      ],
+      "scan_cmd": "python3 tools/gen_param_edges.py --modules 'engine/fruit/*.py'",
+      "note": "果实尚无引擎实现。槽位已留，出现后补扫并补 edges；门禁不对空槽位报错。"
+    }
+  },
+  "stem.trunk_axial_spacing_mm": {
+    "level": "L5",
+    "source": "preset",
+    "can_override": true
+  }
+}

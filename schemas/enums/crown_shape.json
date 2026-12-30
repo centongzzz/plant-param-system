@@ -1,0 +1,65 @@
+{
+  "enum_id": "crown_shape",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/60-whole-plant.md §3/§9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "columnar",
+      "label_cn": "柱形",
+      "label_en": "columnar",
+      "description": "枝条近直立，冠幅窄",
+      "program_hint": "branch_angle 偏小 10–25°",
+      "default": true
+    },
+    {
+      "value": "conical",
+      "label_cn": "圆锥形",
+      "label_en": "conical",
+      "description": "下宽上尖",
+      "program_hint": "branch_angle 随高度递减",
+      "default": false
+    },
+    {
+      "value": "spreading",
+      "label_cn": "展开形",
+      "label_en": "spreading",
+      "description": "冠幅宽，枝条外张",
+      "program_hint": "branch_angle 45–60°",
+      "default": false
+    },
+    {
+      "value": "rounded",
+      "label_cn": "圆形",
+      "label_en": "rounded",
+      "description": "冠层近似半球",
+      "program_hint": "branch_angle 均匀 35–50°",
+      "default": false
+    },
+    {
+      "value": "weeping",
+      "label_cn": "垂枝形",
+      "label_en": "weeping",
+      "description": "枝条下垂",
+      "program_hint": "branch_angle 70–90° + 下垂偏置",
+      "default": false
+    },
+    {
+      "value": "umbrella",
+      "label_cn": "伞形",
+      "label_en": "umbrella",
+      "description": "顶部平展",
+      "program_hint": "上部分枝水平，下部无枝",
+      "default": false
+    },
+    {
+      "value": "irregular",
+      "label_cn": "不规则",
+      "label_en": "irregular",
+      "description": "无明显几何规则",
+      "program_hint": "角度随机分布",
+      "default": false
+    }
+  ]
+}

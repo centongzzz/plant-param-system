@@ -1,0 +1,56 @@
+{
+  "enum_id": "detachment_difficulty",
+  "version": "1.0",
+  "module": "modeling",
+  "description": "剥离难度",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §9.2（贴图 SOP 派生）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "trivial",
+      "label_cn": "极易",
+      "label_en": "trivial",
+      "description": "直接可剥离",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "easy",
+      "label_cn": "容易",
+      "label_en": "easy",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "moderate",
+      "label_cn": "中等",
+      "label_en": "moderate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "hard",
+      "label_cn": "困难",
+      "label_en": "hard",
+      "description": "需定点修复",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "not_applicable",
+      "label_cn": "不适用",
+      "label_en": "not_applicable",
+      "description": "不可单片剥离",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

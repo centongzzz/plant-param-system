@@ -1,0 +1,56 @@
+{
+  "enum_id": "seed_dormancy",
+  "version": "1.0",
+  "module": "seed",
+  "description": "休眠类型",
+  "value_case": "lower_snake_case",
+  "authority": "待 docs/01-organ-taxonomy.md §8 术语映射表确认",
+  "status": "pending_01",
+  "values": [
+    {
+      "value": "none",
+      "label_cn": "无休眠",
+      "label_en": "none",
+      "description": "不休眠",
+      "program_hint": "",
+      "default": true,
+      "status": "pending_01"
+    },
+    {
+      "value": "orthodox",
+      "label_cn": "干藏型",
+      "label_en": "orthodox",
+      "description": "可干藏",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "recalcitrant",
+      "label_cn": "湿藏型",
+      "label_en": "recalcitrant",
+      "description": "需湿藏",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "viability_short",
+      "label_cn": "短寿命",
+      "label_en": "short_lived",
+      "description": "存活期短",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "viability_long",
+      "label_cn": "长寿命",
+      "label_en": "long_lived",
+      "description": "可长期存种",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    }
+  ]
+}

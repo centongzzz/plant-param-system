@@ -1,0 +1,85 @@
+{
+ "cn": "李（中国李、李子树）",
+ "sci": "Prunus salicina Lindl.",
+ "family": "Rosaceae",
+ "life_form": "落叶乔木；树冠广圆形，树皮灰褐色起伏不平；老枝紫褐色或红褐色无毛，小枝黄红色无毛；冬芽卵圆形红紫色",
+ "leaf_arrangement": "互生，每节 1 叶（alternate，leaves_per_node=1）",
+ "leaves_per_node": 1,
+ "inflorescence": "花通常 3 朵并生（2–4 朵簇生叶腋），先叶开放；花梗 10–20 mm；无花序轴，腋生簇花",
+ "flower_hue_deg": [
+  0,
+  0
+ ],
+ "ranges": {
+  "plant_height_mm": [
+   2500,
+   3500
+  ],
+  "leaf_length_mm": [
+   60,
+   80
+  ],
+  "leaf_width_mm": [
+   30,
+   50
+  ],
+  "leaf_lw_ratio": [
+   1.6,
+   2.4
+  ],
+  "petiole_mm": [
+   10,
+   20
+  ],
+  "internode_mm": [
+   30,
+   45
+  ],
+  "flower_length_mm": [
+   7.5,
+   11.0
+  ],
+  "flowers_per_inflorescence": [
+   2,
+   4
+  ]
+ },
+ "organs": {
+  "stamens": 25,
+  "carpels": 1,
+  "sepals": 5
+ },
+ "flower_density_per_m": 300,
+ "sources": [
+  "《中国植物志》第38卷(1986) 38页 李（原变种）Prunus salicina Lindl. var. salicina（iPlant https://www.iplant.cn/z/frps/5861 ；PDF https://www.iplant.cn/frps/pdf/38/040a.PDF）—— 落叶乔木高9-12米；叶片长圆倒卵形、长椭圆形，长6-8(-12)厘米，宽3-5厘米，先端渐尖/急尖/短尾尖，基部楔形，边缘圆钝重锯齿混单锯齿，侧脉6-10对；叶柄长1-2厘米。花通常3朵并生；花梗1-2厘米；花直径1.5-2.2厘米；萼筒钟状，萼片长圆卵形长约5毫米；花瓣白色长圆倒卵形，先端啮蚀状，基部楔形，具紫色脉纹；雄蕊多数，花丝长短不等排成不规则2轮，比花瓣短；雌蕊1，柱头盘状，花柱比雄蕊稍长。花期4月。",
+  "《江苏植物志》李树 Prunus salicina（NSII PDF https://www.nsii.org.cn/nsiiresources/pdfs/flora/jiangsu/03-052%20%e6%9d%8f%e6%a0%91%20Armeniaca%20vulgaris.pdf）—— 花2-4朵常3朵簇生，先叶开放；花柄长1-1.5厘米；花瓣白色长圆倒卵形；雌蕊无毛。"
+ ],
+ "notes": "建模对象：5 年生栽培幼树（sapling，3–10 年幼树二级枝），株高取 2.5–3.5 m（mid 3000 mm）；志书成株高 9–12 m，建模取幼树尺度以压住低模面数与 OBJ 体积，冠形广圆开张。叶长 6–8 cm（mid 70 mm），叶宽 3–5 cm（mid 40 mm），lwr 1.6–2.4（长圆倒卵形/长椭圆形）；叶柄 1–2 cm（mid 15 mm）。花瓣白色（无彩色，S≤0.12，免判色相带）；花径 1.5–2.2 cm，瓣长 engineering_derived：花径/2 ≈ 7.5–11 mm（引擎 flower.length_mm 语义为瓣长）。花 2–4 朵常 3 朵簇生叶腋、花梗 10–20 mm ⇒ flower_mode=axillary + flower_peduncle_mm≈15 + stem.flower_stem.enabled=false（无花序轴）。器官数：雄蕊多数、2 轮，取 25；心皮 1（李属单心皮、子房上位）；花萼 5 裂。叶序互生、每节 1 叶。\nengineering_derived 项（志书不载的建模参量）：① 节间 30–45 mm（mid 38）：满足引擎不变量「叶长 ≤ 节间×2.6」（70 mm 叶至少 27 mm 节间）；② 节数 = 3000 ÷ 38 ≈ 79 节（internode_count × internode_length = axis_length 守恒）；③ 全株花数 = flower_density × ref_mm ÷ 1000 = 300 × 3.0 ≈ 900 朵（盛花期建模目标，非志书数值）；④ 叶密度期望 = 1000 ÷ 38 × 1 ≈ 26 片/m（由节间派生）。\n已知简化：① 李先花后叶，建模为盛花期叶花同框（叶量按常态布站）；② 核果（径 3.5–5 cm）本阶段无果实器官落点，未建模；③ 重瓣/紫叶等品种不建，模型对应原变种单瓣直枝型。",
+ "cached": true,
+ "cached_at": "2026-11-22",
+ "wiring_audit": [
+  {
+   "dimension": "fruit",
+   "verdict": "not_applicable",
+   "reason": "果实为核果（径 3.5–5 cm），本阶段引擎无果实器官建模，preset 不写 fruit 段；仅作描述性性状记录，不影响几何",
+   "ref": "FRPS 38:38 李",
+   "param": "plant.fruit_type"
+  }
+ ],
+ "wiring_checked_at": "2026-11-22",
+ "wiring_note": "Rosaceae 契约内维度（叶序/花序型/瓣数/花托/心皮/分枝型）均有引擎落点；fruit 为描述性无落点项，已在上条裁决",
+ "value_sources": {
+  "plant_height_mm": 0,
+  "leaf_length_mm": 0,
+  "leaf_width_mm": 0,
+  "leaf_lw_ratio": 0,
+  "petiole_mm": 0,
+  "internode_mm": 0,
+  "flower_length_mm": 0,
+  "flowers_per_inflorescence": 0,
+  "stamens": 1,
+  "carpels": 1,
+  "sepals": 1,
+  "flower_density_per_m": 0
+ }
+}

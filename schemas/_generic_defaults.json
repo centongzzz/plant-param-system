@@ -1,0 +1,91 @@
+{
+ "_readme": "通用默认值登记表：这些键的取值与物种无关（通用）/ 属科共有（family）/ 引擎按其它参数算（engine_derived）/ 成本预算旋钮（budget）。登记在此的键不算「抄别的物种的 preset」；未登记且与其它科物种同值 ⇒ 抄值嫌疑。",
+ "stem.internode_count": {
+  "level": "engine_derived",
+  "reason": "由覆盖不变量派生：count = axis_length ÷ internode_length（docs/152 C24）"
+ },
+ "stem.branch_order": {
+  "level": "family",
+  "reason": "木本单轴分枝的级数（Anacardiaceae param_map 承 monopodial）"
+ },
+ "stem.branch_angle_deg": {
+  "level": "generic",
+  "reason": "木本侧枝着生角通用值"
+ },
+ "stem.branch_diameter_ratio": {
+  "level": "generic",
+  "reason": "侧枝/母轴直径比通用值"
+ },
+ "stem.base_hue": {
+  "level": "family",
+  "reason": "木本树皮色相（棕褐）"
+ },
+ "stem.base_saturation": {
+  "level": "family",
+  "reason": "木本树皮饱和度"
+ },
+ "stem.base_lightness": {
+  "level": "family",
+  "reason": "木本树皮明度"
+ },
+ "stem.apex_hue": {
+  "level": "family",
+  "reason": "木本树梢色相"
+ },
+ "stem.apex_lightness": {
+  "level": "family",
+  "reason": "木本树梢明度"
+ },
+ "leaf.base_hue": {
+  "level": "family",
+  "reason": "常绿木本革质叶的深绿色相"
+ },
+ "leaf.base_saturation": {
+  "level": "family",
+  "reason": "革质叶饱和度"
+ },
+ "leaf.base_lightness": {
+  "level": "family",
+  "reason": "革质叶明度（深）"
+ },
+ "leaf.apex_hue": {
+  "level": "family",
+  "reason": "叶尖色相（略偏黄）"
+ },
+ "leaf.apex_lightness": {
+  "level": "family",
+  "reason": "叶尖明度"
+ },
+ "flower.pigment_concentration": {
+  "level": "generic",
+  "reason": "色素浓度通用值（权威页不给）"
+ },
+ "flower.midrib_pigment_strength": {
+  "level": "generic",
+  "reason": "中脉显色强度通用值"
+ },
+ "flower.tip_incurvature_deg": {
+  "level": "generic",
+  "reason": "花瓣反卷通用值"
+ },
+ "flower.petal_cup_deg": {
+  "level": "generic",
+  "reason": "花瓣杯度通用值"
+ },
+ "organ.calyx_color_hsl": {
+  "level": "family",
+  "reason": "木本萼片绿色（芒果萼绿白）"
+ },
+ "organ.receptacle_radius_mm": {
+  "level": "generic",
+  "reason": "花托半径通用值（权威页只说 disk inflated）"
+ },
+ "stem.crown_height_ratio": {
+  "level": "engine_derived",
+  "reason": "关系层 A5 derive_crown_ratio 由冠形解出"
+ },
+ "stem.leaf_max_stations": {
+  "level": "budget",
+  "reason": "单枝叶站上限＝成本/LAI 预算旋钮（docs/165），须按预算派生，不得照抄别物种"
+ }
+}

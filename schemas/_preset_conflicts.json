@@ -1,0 +1,405 @@
+{
+ "version": "2026-11-05",
+ "note": "参数间**植物学矛盾/冲突**规则。preset 完备（required 全写）之后跑这一层。when 命中 ⇒ conflict_if 命中即冲突。scope: family/species 限定适用taxon；无 scope 则全适用。",
+ "rules": [
+  {
+   "id": "C01-taxon-droop",
+   "severity": "high",
+   "scope": {
+    "species_hint": [
+     "Malus spectabilis",
+     "Malus halliana"
+    ]
+   },
+   "why": "**垂丝海棠 M. halliana** 花梗细长下垂；西府海棠 M. spectabilis 花梗不下垂 ⇒ 下垂时种名必须是 halliana",
+   "when": {
+    "pedicel_bend_deg": {
+     "min": 55
+    }
+   },
+   "conflict_if": {
+    "species_hint": "Malus spectabilis"
+   },
+   "fix": "species_hint 改成 Malus halliana（垂丝海棠），或把下垂角降到 30 以下"
+  },
+  {
+   "id": "C02-rosaceae-spur-cluster",
+   "severity": "medium",
+   "scope": {
+    "family": "Rosaceae"
+   },
+   "why": "蔷薇科/苹果属的花生在去年生枝的短枝（spur）顶端成簇；沿枝散生只有做成短枝簇生才对（仅 Rosaceae；非蔷薇科不适用）",
+   "when": {
+    "flower_mode": [
+     "axillary",
+     "both"
+    ]
+   },
+   "conflict_if": {
+    "flower_peduncle_mm": {
+     "max": 0
+    }
+   },
+   "fix": "启用短枝簇生（flower_peduncle_mm > 0：每簇自带花序梗）——引擎 A-09 门禁保证每朵花都有独立花柄"
+  },
+  {
+   "id": "C03-rosaceae-aestivation",
+   "severity": "medium",
+   "scope": {
+    "family": "Rosaceae"
+   },
+   "why": "蔷薇科花被**覆瓦状（imbricate）**；quincuncial/contorted 是风车排布 ⇒ 花像菊科",
+   "when": {
+    "aestivation": [
+     "quincuncial",
+     "contorted",
+     "valvate"
+    ]
+   },
+   "conflict_if": {
+    "family": "Rosaceae"
+   },
+   "fix": "aestivation 改 imbricate"
+  },
+  {
+   "id": "C04-petal-aspect",
+   "severity": "medium",
+   "scope": {
+    "family": "Rosaceae"
+   },
+   "why": "蔷薇科花瓣倒卵形（宽/长 < 1）；宽/长 > 1 ⇒ 花瓣宽过长的星形",
+   "when": {
+    "petal_length_width_ratio": {
+     "min": 1.0
+    }
+   },
+   "conflict_if": {
+    "family": "Rosaceae"
+   },
+   "fix": "petal_length_width_ratio 取 0.65–0.85"
+  },
+  {
+   "id": "C05-filament-hidden",
+   "severity": "medium",
+   "scope": {},
+   "why": "**自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出）",
+   "when": {
+    "filament_length_mm": {
+     "max": 16
+    }
+   },
+   "conflict_if": {
+    "flower.length_mm": {
+     "min": 15
+    }
+   },
+   "fix": "filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg"
+  },
+  {
+   "id": "C06-inverted-taper",
+   "severity": "high",
+   "scope": {},
+   "why": "**自洽**：梢径 > 基径 ⇒ 倒锥，违反维管束连续性（docs/117 P1-1）",
+   "when": {
+    "stem.diameter_base": {
+     "min": 0
+    }
+   },
+   "conflict_if": {
+    "stem.diameter_tip": {
+     "gt_key": "stem.diameter_base"
+    }
+   },
+   "fix": "diameter_tip < diameter_base（判据实现：base > tip 才命中；2026-11-27 补跨键比较）"
+  },
+  {
+   "id": "C07-woody-sapling",
+   "severity": "medium",
+   "scope": {},
+   "why": "**自洽**：成年/幼树标了 woody 却只有 1 级分枝 ⇒ 木本做不出来（seedling 一年生实生苗单干一级枝，豁免）",
+   "when": {
+    "branch_order": {
+     "max": 1
+    },
+    "growth_stage": [
+     "sapling",
+     "adult"
+    ]
+   },
+   "conflict_if": {
+    "woodiness": "woody"
+   },
+   "fix": "branch_order ≥ 2，或把 woodiness 改 herbaceous；幼苗档 growth_stage=seedling 豁免"
+  },
+  {
+   "id": "C08-leaf-curvature",
+   "severity": "medium",
+   "scope": {},
+   "why": "**自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展",
+   "when": {
+    "leaf.curvature_deg": {
+     "min": 8
+    }
+   },
+   "conflict_if": {},
+   "fix": "leaf.curvature_deg 取 0–6"
+  },
+  {
+   "id": "C09-scale-vs-claim",
+   "severity": "medium",
+   "scope": {},
+   "why": "**自洽**：株高 < 1 m 却标木本 ⇒ 是苗不是乔木",
+   "when": {
+    "stem.ref_length_mm": {
+     "max": 1000
+    }
+   },
+   "conflict_if": {
+    "woodiness": "woody"
+   },
+   "fix": "ref_length_mm 按真实株高给，或明确写成'幼苗'"
+  },
+  {
+   "id": "C10-umbel-count",
+   "severity": "low",
+   "scope": {},
+   "why": "伞形/伞形总状花序每簇 4–7 朵",
+   "when": {
+    "inflorescence.flower_count": {
+     "min": 8
+    }
+   },
+   "conflict_if": {
+    "inflorescence.inflorescence_type": [
+     "umbel",
+     "corymb"
+    ]
+   },
+   "fix": "flower_count ≤ 7（或换花序类型）"
+  },
+  {
+   "id": "C11-pedicel-too-short",
+   "severity": "low",
+   "scope": {
+    "family": "Rosaceae"
+   },
+   "why": "蔷薇科**苹果亚科**（苹果/梨，杯状/壶状花托）花梗 2–3 cm；李亚科（桃/李/杏/樱）花梗极短至近无梗（FOC: pedicel very short to flower subsessile） ⇒ 作用域按花托形状限定到苹果亚科（2026-11-10 修正，见 docs/175）；2026-11-12 再收窄：顶生圆锥花序（panicle）苹果亚科例外——枇杷 Eriobotrya japonica 为 Maleae 但花序顶生圆锥、花密集、小花梗仅 2–8 mm（FRPS 36:262），与苹果/梨的伞房式长梗花不同；规则只对非圆锥花序生效，未删除、未放宽阈值",
+   "when": {
+    "pedicel_length_mm": {
+     "max": 14
+    },
+    "receptacle_shape": [
+     "cup",
+     "concave"
+    ],
+    "inflorescence.inflorescence_type": [
+     "solitary",
+     "fascicle",
+     "umbel",
+     "corymb",
+     "cyme",
+     "capitulum",
+     "spike",
+     "raceme"
+    ]
+   },
+   "conflict_if": {
+    "family": "Rosaceae"
+   },
+   "fix": "苹果亚科：pedicel_length_mm 取 20–30；李亚科（花托 domed、子房上位）本项不适用"
+  },
+  {
+   "id": "C12-stamen-count",
+   "severity": "low",
+   "scope": {
+    "family": "Rosaceae"
+   },
+   "why": "蔷薇科雄蕊 20–30 枚",
+   "when": {
+    "stamen_count": {
+     "max": 15
+    }
+   },
+   "conflict_if": {
+    "family": "Rosaceae"
+   },
+   "fix": "stamen_count ≥ 20"
+  },
+  {
+   "id": "C13-bark-colour",
+   "severity": "low",
+   "scope": {
+    "family": "Rosaceae"
+   },
+   "why": "苹果属树皮灰褐（饱和度低）；高饱和 ⇒ 红褐皮",
+   "when": {
+    "stem.base_saturation": {
+     "min": 0.35
+    }
+   },
+   "conflict_if": {
+    "family": "Rosaceae"
+   },
+   "fix": "base_saturation 取 0.15–0.28"
+  },
+  {
+   "id": "C14-leaf-base",
+   "severity": "low",
+   "scope": {
+    "family": "Rosaceae"
+   },
+   "why": "苹果属叶基多楔形；rounded 偏圆",
+   "when": {
+    "leaf.base": [
+     "rounded",
+     "cordate"
+    ]
+   },
+   "conflict_if": {
+    "family": "Rosaceae"
+   },
+   "fix": "leaf.base 取 cuneate"
+  },
+  {
+   "id": "C15-margin-fine",
+   "severity": "low",
+   "scope": {
+    "family": "Rosaceae"
+   },
+   "why": "海棠叶缘**细锐锯齿 serrulate**（齿深 0.02–0.03）",
+   "when": {
+    "leaf.margin_type": [
+     "serrate",
+     "doubly_serrate",
+     "crenate"
+    ]
+   },
+   "conflict_if": {
+    "family": "Rosaceae"
+   },
+   "fix": "margin_type 取 serrulate，margin_depth 取 0.02–0.03"
+  },
+  {
+   "id": "C16-calyx-red",
+   "severity": "low",
+   "scope": {
+    "family": "Rosaceae"
+   },
+   "why": "苹果属萼筒外面**紫红色**；纯绿萼不像",
+   "when": {
+    "calyx_color_hsl": {
+     "hsl_hue_min": 90,
+     "hsl_hue_max": 140
+    }
+   },
+   "conflict_if": {
+    "family": "Rosaceae"
+   },
+   "fix": "calyx_color_hsl 取紫红（如 350,0.45,0.35）"
+  },
+  {
+   "id": "C20-zygomorphy-vs-symmetry",
+   "severity": "medium",
+   "scope": {},
+   "why": "zygomorphy 是**两侧对称强度**，引擎只在 symmetry=zygomorphic 时用它调制张开角与缩放（docs/92 §3）⇒ 辐射对称花写了它就是**静默失效**",
+   "when": {
+    "symmetry": "actinomorphic"
+   },
+   "conflict_if": {
+    "zygomorphy": {
+     "min": 0.001
+    }
+   },
+   "fix": "zygomorphy 改 0（辐射对称花本来就没有两侧对称量）；或 symmetry 改 zygomorphic"
+  },
+  {
+   "id": "C21-spiral-angle-vs-arrangement",
+   "severity": "low",
+   "scope": {},
+   "why": "spiral_angle_deg 只在 arrangement=spiral 或 aestivation=cochlear 时决定方位角；其余排布按 360/n 等分 ⇒ 写了非默认螺旋角也不生效（静默失效）",
+   "when": {
+    "arrangement": [
+     "whorl",
+     "alternate"
+    ]
+   },
+   "conflict_if": {
+    "spiral_angle_deg": {
+     "neq": 137.50776405
+    }
+   },
+   "fix": "arrangement 改 spiral（或 aestivation 改 cochlear）；或把 spiral_angle_deg 留默认黄金角"
+  },
+  {
+   "id": "C22-valvate-no-overlap",
+   "severity": "medium",
+   "scope": {},
+   "why": "镊合状(valvate)花被**边缘相接、互不重叠**（docs/92 §2）⇒ overlap_amount 必须为 0，否则这个叠压量是无效输入",
+   "when": {
+    "aestivation": "valvate"
+   },
+   "conflict_if": {
+    "overlap_amount": {
+     "min": 0.001
+    }
+   },
+   "fix": "overlap_amount 改 0；或 aestivation 改 imbricate/quincuncial/contorted"
+  },
+  {
+   "id": "C31-axis-thicker-than-stem",
+   "severity": "high",
+   "scope": {},
+   "why": "**轴比茎粗**（docs/232 §4）：非 fleshy 轴体半径必须派生自茎梢半径；若绝对 axis_radius_mm > 茎端半径 ×1.2 ⇒ 序轴比茎还粗，违反维管束连续性（绿色棒的直接来源之一）。仅对 continuum/slender/legacy 显式给了绝对半径的预设生效；fleshy（风信子/肉穗）与 receptacle（头状花托）豁免。注意 continuum 路径下 axis_radius_mm 只是 legacy 回落值，真正半径由 axis_radius_ratio 派生；本规则只拦截把绝对半径写到比茎端还粗的预设。",
+   "when": {
+    "inflorescence.axis_body": [
+     "continuum",
+     "slender",
+     "",
+     "legacy"
+    ],
+    "inflorescence.axis_radius_mm": {
+     "min": 0.001
+    }
+   },
+   "conflict_if": {
+    "inflorescence.axis_radius_mm": {
+     "ratio_max_to_stem_tip": 1.2
+    }
+   },
+   "fix": "非肉质轴删掉绝对 axis_radius_mm（留 -1/0 走派生），改由 axis_radius_ratio 控制；或把半径压到茎端半径 ×1.2 以内"
+  },
+  {
+   "id": "C32-axis-stem-seam-step",
+   "severity": "medium",
+   "scope": {},
+   "why": "**轴/茎接缝台阶**（docs/232 §4）：continuum 序轴由茎管延拓，接缝相邻环半径差应 < 3%；若 axis_radius_ratio 与茎端 taper 脱节过大 ⇒ 接缝一圈台阶。数值口径：延拓段起点半径 = 茎梢半径，终点 = 茎梢 × axis_radius_ratio，ratio 过小将在起点之外形成突变。",
+   "when": {
+    "inflorescence.axis_body": "continuum"
+   },
+   "conflict_if": {
+    "inflorescence.axis_radius_ratio": {
+     "lt": 0.35,
+     "gt": 1.2
+    }
+   },
+   "fix": "axis_radius_ratio 取 0.5–0.8（与茎梢 taper 衔接）；低于 0.35 接缝收尖过快，高于 1.2 轴比茎粗"
+  },
+  {
+   "id": "C33-axis-flowerstem-y-overlap",
+   "severity": "medium",
+   "scope": {},
+   "why": "**轴与花茎 y 区间重叠**（docs/232 §4）：flower_stem 只到第一朵花，花序轴从第一朵花到顶端；两段长度区间不得重叠，否则同一根管被插入第二次（两段圆柱串接的根因）。口径：flower_stem.length_ratio 占株高比例 + 花序 axis_length_mm/株高 之和不得 > 1。",
+   "when": {
+    "stem.flower_stem.length_ratio": {
+     "min": 0.001
+    }
+   },
+   "conflict_if": {
+    "infl_axis_frac_plus_flowerstem_ratio": {
+     "max": 1.0
+    }
+   },
+   "fix": "缩短 flower_stem.length_ratio 或 axis_length_mm；二者区间沿株高首尾相接、不重叠"
+  }
+ ]
+}

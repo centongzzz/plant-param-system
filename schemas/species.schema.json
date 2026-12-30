@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plant-params.local/schemas/species/v1.0",
+  "title": "物种档案 Schema v1.0",
+  "description": "物种级元档案：学名/中文名/科属/分布/器官清单/各器官 profile 引用/异名。对齐 docs/00-meta-conventions.md v1.0。§7.5 物种主键 = latin 标准化串（小写、空格→_）。",
+  "type": "object",
+  "required": [
+    "id",
+    "latin",
+    "family",
+    "organ_code"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "§7.5 物种主键：latin 标准化串（小写、空格→_），如 rosa_chinensis"
+    },
+    "latin": {
+      "type": "string",
+      "minLength": 1,
+      "description": "学名（属名 + 种加词）"
+    },
+    "chinese": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "中文名"
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1,
+      "description": "科名"
+    },
+    "family_cn": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "genus": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "属名"
+    },
+    "genus_cn": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "order": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "目名"
+    },
+    "class_": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "纲名"
+    },
+    "clade": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "演化支"
+    },
+    "rank": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "分类阶元 自由字符串（§8 未收录该维度；新值须先入 §8 再落 schema） 自由字符串（§8 未收录该维度；新值须先入 §8 再落 schema）"
+    },
+    "taxon_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "标准分类编码"
+    },
+    "taxon_code_system": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "编码体系 自由字符串（§8 术语映射表未收录该维度；值由 TF2 定义并回写 §8） 自由字符串（§8 术语映射表未收录该维度；值由 TF2 定义并回写 §8） 自由字符串（§8 未收录该维度；新值须先入 §8 再落 schema） 自由字符串（§8 未收录该维度；新值须先入 §8 再落 schema）"
+    },
+    "organ_code": {
+      "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/organCode"
+    },
+    "origin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "原产地/分布描述"
+    },
+    "native_range": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "原生分布区"
+    },
+    "habitat": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "生境"
+    },
+    "climate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "气候带"
+    },
+    "altitude_range_m": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "description": "海拔范围（m）"
+    },
+    "habit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "tree",
+        "shrub",
+        "subshrub",
+        "herb",
+        "vine",
+        "rosette",
+        "succulent",
+        "grass",
+        null
+      ],
+      "description": "植株形态"
+    },
+    "height": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "description": "株高（归一化到本物种 ref_length 基准；绝对值见 absolute.ref_length_mm）",
+      "unit": "mm",
+      "normalization": "absolute"
+    },
+    "synonyms": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "异名 / 别名列表",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name_cn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "异名类型 自由字符串（§8 未收录该维度；新值须先入 §8 再落 schema） 自由字符串（§8 未收录该维度；新值须先入 §8 再落 schema）"
+          },
+          "authority": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "命名人"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "available_organs": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "本物种存在的器官清单（organ_code 列表）",
+      "items": {
+        "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/organCode"
+      }
+    },
+    "organ_profiles": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "各器官 profile 引用清单",
+      "items": {
+        "type": "object",
+        "properties": {
+          "organ_code": {
+            "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/organCode"
+          },
+          "profile_ref": {
+            "type": "string",
+            "minLength": 1,
+            "description": "指向 organ profile 的 id / 文件路径"
+          },
+          "stage": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "bud",
+              "half_open",
+              "full_open",
+              "aging",
+              "senescent",
+              null
+            ],
+            "description": "绑定的发育阶段"
+          },
+          "confidence": {
+            "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/confidence"
+          },
+          "is_default": {
+            "type": "boolean",
+            "default": false
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "organ_code",
+          "profile_ref"
+        ]
+      }
+    },
+    "evidence": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/sourceRef"
+      },
+      "description": "§5.1 证据条目"
+    },
+    "source": {
+      "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/sourceRef",
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "license": {
+      "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/license",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidence": {
+      "$ref": "https://plant-params.local/schemas/_common/v1.0#/$defs/confidence"
+    },
+    "schema_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^v[0-9]+\\.[0-9]+$"
+    },
+    "version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tags": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

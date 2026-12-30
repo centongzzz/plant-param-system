@@ -1,0 +1,38 @@
+{
+  "enum_id": "tendril_coil_direction",
+  "version": "1.0",
+  "module": "tendril",
+  "description": "卷须卷曲方向（§30 §3.7）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/30-stem-branch.md §3.7",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "clockwise",
+      "label_cn": "顺时针",
+      "label_en": "clockwise",
+      "description": "螺旋顺时针卷曲",
+      "program_hint": "螺旋的手性（攀援方向的关键）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "counterclockwise",
+      "label_cn": "逆时针",
+      "label_en": "counterclockwise",
+      "description": "螺旋逆时针卷曲",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "none",
+      "label_cn": "不卷曲",
+      "label_en": "none",
+      "description": "不形成螺旋（直伸卷须）",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

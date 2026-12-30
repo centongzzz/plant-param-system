@@ -1,0 +1,107 @@
+{
+  "enum_id": "pattern_position",
+  "version": "1.0",
+  "module": "pattern",
+  "description": "图案分布位置",
+  "value_case": "lower_snake_case",
+  "authority": "petal v0.4 模块 F（§11.1 沿用，值不变）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "base",
+      "label_cn": "基部",
+      "label_en": "base",
+      "description": "集中在基部",
+      "program_hint": "y 权重偏 0",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "position_weight",
+        "params": {
+          "t_min": 0.0,
+          "t_max": 0.3
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "基部区间"
+      }
+    },
+    {
+      "value": "middle",
+      "label_cn": "中部",
+      "label_en": "middle",
+      "description": "集中在中部",
+      "program_hint": "y 权重偏 0.5",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "position_weight",
+        "params": {
+          "t_min": 0.3,
+          "t_max": 0.7
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "中部区间"
+      }
+    },
+    {
+      "value": "apex",
+      "label_cn": "先端",
+      "label_en": "apex",
+      "description": "集中在先端",
+      "program_hint": "y 权重偏 1",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "position_weight",
+        "params": {
+          "t_min": 0.7,
+          "t_max": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "先端区间"
+      }
+    },
+    {
+      "value": "margin",
+      "label_cn": "边缘",
+      "label_en": "margin",
+      "description": "集中边缘",
+      "program_hint": "边界距离权重",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "position_weight",
+        "params": {
+          "t_min": 0.0,
+          "t_max": 1.0,
+          "edge_weight": true
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "边缘带"
+      }
+    },
+    {
+      "value": "whole",
+      "label_cn": "全瓣",
+      "label_en": "whole",
+      "description": "全瓣分布",
+      "program_hint": "均匀权重",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "position_weight",
+        "params": {
+          "t_min": 0.0,
+          "t_max": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "全区"
+      }
+    }
+  ]
+}

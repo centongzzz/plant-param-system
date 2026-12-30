@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plant-params.local/schemas/_algo_map/v1.0",
+  "title": "枚举值 → 算法参数 映射契约",
+  "description": "把「植物学术语」翻译成「可计算的算法参数」。放入 enums/*.json 的每个 value.algorithm 字段。依据 docs/80 DP-01 与 docs/82 属性映射规范。",
+  "type": "object",
+  "required": [
+    "primitive",
+    "params",
+    "source"
+  ],
+  "properties": {
+    "primitive": {
+      "type": "string",
+      "description": "目标生成器原语的函数名。代码据此路由，不硬编码映射表。",
+      "examples": [
+        "apex_shape",
+        "base_shape",
+        "width_envelope",
+        "margin_wave",
+        "vein_pattern",
+        "micro_normal",
+        "none"
+      ]
+    },
+    "params": {
+      "type": "object",
+      "description": "传给该原语的算法参数。键名由原语的签名定义，值必须是数值/布尔/枚举。",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "source": {
+      "type": "string",
+      "description": "数值来源的可信度标记（词表 algo_source）"
+    },
+    "ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "依据出处（术语表 URL / 文档章节 / 测量记录 id）"
+    },
+    "note": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "实现说明或已知限制"
+    }
+  },
+  "additionalProperties": false
+}

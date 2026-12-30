@@ -1,0 +1,65 @@
+{
+  "enum_id": "tube_shape",
+  "version": "1.0",
+  "module": "corolla_tube",
+  "description": "花冠筒形状（§3.5.2）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "cylindrical",
+      "label_cn": "圆柱形",
+      "label_en": "cylindrical",
+      "description": "筒壁等径",
+      "program_hint": "沿长的半径曲线插值",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "funnel",
+      "label_cn": "漏斗形",
+      "label_en": "funnel",
+      "description": "筒口显著外扩",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "campanulate",
+      "label_cn": "钟形",
+      "label_en": "campanulate",
+      "description": "下部膨大上部收口",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "urceolate",
+      "label_cn": "壶形",
+      "label_en": "urceolate",
+      "description": "上部收缩呈壶状",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "hypanthium",
+      "label_cn": "花托筒",
+      "label_en": "hypanthium",
+      "description": "由花托形成的筒状结构",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "tubular",
+      "label_cn": "管状",
+      "label_en": "tubular",
+      "description": "细长管状",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

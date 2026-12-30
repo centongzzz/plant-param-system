@@ -1,0 +1,105 @@
+{
+  "trait": "stem_form",
+  "organ": "stem",
+  "source": "docs/30；schemas/enums",
+  "_comment": "声明式性状：enums 从 schemas/enums 复制，逐项透传到引擎参数。",
+  "inputs": {
+    "cross_section": {
+      "type": "enum",
+      "values": [
+        "terete",
+        "trigonous",
+        "quadrangular",
+        "angular",
+        "grooved"
+      ]
+    },
+    "habit": {
+      "type": "enum",
+      "values": [
+        "erect",
+        "ascending",
+        "decumbent",
+        "prostrate",
+        "climbing",
+        "twining",
+        "creeping",
+        "scandent"
+      ]
+    },
+    "bud_arrangement": {
+      "type": "enum",
+      "values": [
+        "alternate",
+        "opposite",
+        "whorled",
+        "superposed"
+      ]
+    },
+    "bud_shape": {
+      "type": "enum",
+      "values": [
+        "ovoid",
+        "ellipsoid",
+        "acute_ovoid",
+        "globose",
+        "fusiform"
+      ]
+    },
+    "woodiness": {
+      "type": "enum",
+      "values": [
+        "herbaceous",
+        "semi_woody",
+        "woody"
+      ]
+    },
+    "stem_surface": {
+      "type": "enum",
+      "values": [
+        "smooth",
+        "ribbed",
+        "fissured",
+        "glandular_dotted",
+        "glabrous",
+        "pubescent",
+        "spiny",
+        "waxy",
+        "papery"
+      ]
+    },
+    "node_trace": {
+      "type": "enum",
+      "values": [
+        "collar",
+        "ridge",
+        "scar",
+        "annular"
+      ]
+    }
+  },
+  "outputs": {
+    "stem.cross_section": {
+      "from": "cross_section"
+    },
+    "stem.habit": {
+      "from": "habit"
+    },
+    "stem.bud_arrangement": {
+      "from": "bud_arrangement"
+    },
+    "stem.bud_shape": {
+      "from": "bud_shape"
+    },
+    "stem.woodiness": {
+      "from": "woodiness"
+    },
+    "stem.stem_surface": {
+      "from": "stem_surface"
+    },
+    "stem.node_trace": {
+      "from": "node_trace"
+    }
+  },
+  "rules": {}
+}

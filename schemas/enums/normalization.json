@@ -1,0 +1,74 @@
+{
+  "enum_id": "normalization",
+  "version": "1.0",
+  "module": "cross_organ",
+  "description": "归一化方式",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §3.1 / §2.3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "none",
+      "label_cn": "不归一化",
+      "label_en": "none",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "normalized_0_1",
+      "label_cn": "归一化 0-1",
+      "label_en": "normalized_0_1",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "normalized_signed_1_1",
+      "label_cn": "归一化 -1..1",
+      "label_en": "normalized_signed_1_1",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "ratio_of_length",
+      "label_cn": "长之比",
+      "label_en": "ratio_of_length",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "ratio_of_width",
+      "label_cn": "宽之比",
+      "label_en": "ratio_of_width",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "angle_signed_180",
+      "label_cn": "角度 ±180",
+      "label_en": "angle_signed_180",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "absolute",
+      "label_cn": "绝对量",
+      "label_en": "absolute",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

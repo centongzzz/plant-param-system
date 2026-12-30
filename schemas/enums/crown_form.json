@@ -1,0 +1,74 @@
+{
+  "enum_id": "crown_form",
+  "version": "1.0",
+  "module": "stem",
+  "description": "树冠形态（骨架层：决定目标冠/高与冠形梯度）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/176-botanical-distinctiveness-plan.md §4 T1；docs/30-stem-branch.md §树冠形态",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "none",
+      "label_cn": "不约束",
+      "label_en": "none",
+      "description": "不施加冠形目标（旧行为逐字节不变）",
+      "program_hint": "crown_height_ratio 不参与反解",
+      "default": true,
+      "status": "confirmed"
+    },
+    {
+      "value": "conical",
+      "label_cn": "圆锥形",
+      "label_en": "conical",
+      "description": "银杏/杉类：上部急剧收拢，冠/高≈0.33",
+      "program_hint": "length_taper 0.55 + tilt_taper 0.55，目标 0.33",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "columnar",
+      "label_cn": "柱形",
+      "label_en": "columnar",
+      "description": "枝条平行上收（fastigiate 习惯），冠/高≈0.26",
+      "program_hint": "枝长沿高强递减、仰角不变，目标 0.26",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "ovoid",
+      "label_cn": "卵形",
+      "label_en": "ovoid",
+      "description": "下部略宽、上部收圆，冠/高≈0.70",
+      "program_hint": "length_taper 0.30 + tilt_taper 0.20，目标 0.70",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "rounded",
+      "label_cn": "圆头形",
+      "label_en": "rounded",
+      "description": "槭/榆等：冠接近半球，冠/高≈0.95",
+      "program_hint": "length_taper 0.22 + tilt_taper 0.10，目标 0.95",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "vase",
+      "label_cn": "开心形",
+      "label_en": "vase",
+      "description": "桃等合轴树：无中心主干、三主枝开张，冠/高≈1.05",
+      "program_hint": "length_taper 0.30 + tilt_taper 0.40，目标 1.05",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "weeping",
+      "label_cn": "垂枝形",
+      "label_en": "weeping",
+      "description": "枝条重力下垂，冠/高≈1.20",
+      "program_hint": "length_taper 0.30 + tilt_taper 0.60，目标 1.20",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

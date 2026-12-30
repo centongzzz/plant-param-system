@@ -1,0 +1,223 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "580e4c4fc948",
+  "generated_at": "2026-12-01T03:07:28Z",
+  "batch": "salt-01",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/salt-01.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 4,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "salt_urn_01",
+      "recipe": "amaryllidaceae",
+      "name_cn": "盐罍",
+      "life_form": "herb",
+      "seed": 704219,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 54 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "29 个签名键不在任何签名轴里（可能拼错）：stem.stem_diameter_profile, stem.internode_count, stem.count, stem.scale, stem.tilt_deg, stem.base_hue"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C08-leaf-curvature/medium]（植物学建议，造物可保留） **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展 ⇒ leaf.curvature_deg 取 0–6"
+        },
+        {
+          "id": "GATE-plant_check",
+          "severity": "warn",
+          "msg": "plant_check 只剩植物学冲突（造物可保留）：conflict:C08-leaf-curvature"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 4
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py salt_urn_01",
+          "exit": 1,
+          "ok": false,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✗ 1 条：",
+            "[C08-leaf-curvature/medium] **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展",
+            "⇒ leaf.curvature_deg 取 0–6",
+            "⇒ 不进入后续流程",
+            "通过 0 / 1"
+          ],
+          "tokens": [
+            "conflict:C08-leaf-curvature",
+            "gate③"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py salt_urn_01",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 5 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py salt_urn_01 --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py salt_urn_01 --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                27494",
+            "顶点 14950 · 三角 27494 · OBJ 预估 1.1 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/salt_urn_01.json",
+        "presets/_forge/salt-01.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.822,
+        "skeleton_distance": 0.525,
+        "axes": {
+          "silhouette": 4,
+          "gesture": 4,
+          "flora": 2,
+          "palette": 2,
+          "surface": 5,
+          "rhythm": 7
+        },
+        "signature_keys": 53,
+        "judged_keys": 45,
+        "vector_keys": 47,
+        "skeleton_shared_keys": 44,
+        "petal_total": 10
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=salt_urn_01",
+      "signature_intent": "一句主张：三足鼎立的水器——下部一个鼓起的囊，上部六只朝天的漏斗，顶部三只闭合的壳 / 依据一：无风 ⇒ 曲率 0.03、无细枝、棱面感、枝序 0 / 依据二：取露 ⇒ 叶面卷 88° 成上开口漏斗、沟槽 12 道、叶厚 4mm / 依据三：盐与强紫外 ⇒ 灰蓝绿 168/0.22/0.34、粗糙 0.92、全哑无蜡无绒 / 依据四：繁殖靠囊 ⇒ 瓣杯 158° 全合拢、无雄蕊 / 节奏：3-6-3 三重辐射，不是五重",
+      "coverage": {
+        "(top)": 2,
+        "stem": 16,
+        "leaf": 17,
+        "flower": 15,
+        "inflorescence": 4
+      },
+      "coverage_total": 54,
+      "compiled_keys": 212,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "一句主张：三足鼎立的水器——下部一个鼓起的囊，上部六只朝天的漏斗，顶部三只闭合的壳 / 依据一：无风 ⇒ 曲率 0.03、无细枝、棱面感、枝序 0 / 依据二：取露 ⇒ 叶面卷 88° 成上开口漏斗、沟槽 12 道、叶厚 4mm / 依据三：盐与强紫外 ⇒ 灰蓝绿 168/0.22/0.34、粗糙 0.92、全哑无蜡无绒 / 依据四：繁殖靠囊 ⇒ 瓣杯 158° 全合拢、无雄蕊 / 节奏：3-6-3 三重辐射，不是五重",
+        "signature": {
+          "stem.ref_length_mm": 620,
+          "stem.axis_length": 0.55,
+          "stem.curvature": 0.03,
+          "stem.curvature_direction_deg": 4,
+          "stem.diameter_base": 0.09,
+          "stem.diameter_tip": 0.006,
+          "stem.stem_diameter_profile": -0.85,
+          "stem.internode_count": 2,
+          "stem.internode_length": 0.26,
+          "stem.count": 3,
+          "stem.scale": 0.97,
+          "stem.tilt_deg": 9,
+          "stem.base_hue": 172,
+          "stem.base_saturation": 0.18,
+          "stem.base_lightness": 0.42,
+          "stem.roughness": 0.92,
+          "leaf.ref_length_mm": 300,
+          "leaf.outline_shape": "orbicular",
+          "leaf.length_width_ratio": 1.4,
+          "leaf.leaf_angle_deg": 58,
+          "leaf.leaf_thickness": 0.004,
+          "leaf.count": 6,
+          "leaf.leaf_arrangement": "alternate",
+          "leaf.margin_type": "entire",
+          "leaf.base_hue": 168,
+          "leaf.base_saturation": 0.22,
+          "leaf.base_lightness": 0.34,
+          "leaf.apex_hue": 152,
+          "leaf.apex_lightness": 0.28,
+          "leaf.secondary_vein_count": 12,
+          "leaf.velvet_sheen": "0.02",
+          "leaf.gloss_strength": "0.03",
+          "flower.petal_count": 5,
+          "flower.whorls": 2,
+          "flower.petal_cup_deg": 158,
+          "flower.petal_tip_inward_ratio": "0.42",
+          "flower.petal_tip_inward_exp": "3.4",
+          "flower.throat_radius": "0.1",
+          "flower.stamen_count": 0,
+          "flower.base_hue": 14,
+          "flower.base_saturation": 0.55,
+          "flower.base_lightness": 0.35,
+          "flower.ad_ab_color_ratio": "0.5",
+          "flower.pigment_class": "anthocyanin",
+          "flower.thickness_center_mm": "0.9",
+          "flower.velvet_sheen": "0.04",
+          "flower.gloss_strength": "0.04",
+          "flower_mode": "terminal",
+          "inflorescence.inflorescence_type": "umbel",
+          "inflorescence.flower_count": 3,
+          "inflorescence.axis_length_mm": 70,
+          "inflorescence.spread_deg": 120,
+          "leaf.curvature_deg": 52
+        },
+        "batch": "salt-01",
+        "slug": "salt_urn_01",
+        "concept": "盐滩植物：无风、昼夜温差极大、水只以夜露形式出现。因此没有细枝、没有柔曲，全株是低矮的三足刚性结构；六片厚叶卷成漏斗朝上接露，水顺中沟汇到膨大的基部水囊；顶端三只合拢的囊壳是繁殖器，不是花。",
+        "seed": 704219,
+        "generated_at": "2024-01-09T03:36:59Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "amaryllidaceae",
+          "contract": "sha256:580e4c4fc948",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "salt-01.json",
+          "life_form": "herb"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/salt-01.report.json"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "enum_id": "bract_position",
+  "version": "1.0",
+  "module": "floral",
+  "description": "苞片位置（§8.10）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "subtend",
+      "label_cn": "小苞片",
+      "label_en": "subtend",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "involucre",
+      "label_cn": "总苞片",
+      "label_en": "involucre",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

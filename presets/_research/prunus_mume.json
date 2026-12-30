@@ -1,0 +1,85 @@
+{
+ "cn": "梅（春梅、干枝梅）",
+ "sci": "Prunus mume Sieb. et Zucc.",
+ "family": "Rosaceae",
+ "life_form": "落叶小乔木，稀灌木；树皮浅灰色或带绿色、平滑；小枝绿色、光滑无毛",
+ "leaf_arrangement": "互生（叶芽花芽并生，2–3 枚簇生叶腋）",
+ "leaves_per_node": 1,
+ "inflorescence": "花单生或有时 2 朵同生于 1 芽内，先于叶开放，无花序轴；花梗短，长约 1–3 mm，近无梗（腋生单花/双花）",
+ "flower_hue_deg": [
+  340,
+  355
+ ],
+ "ranges": {
+  "plant_height_mm": [
+   3000,
+   4500
+  ],
+  "leaf_length_mm": [
+   40,
+   80
+  ],
+  "leaf_width_mm": [
+   25,
+   50
+  ],
+  "leaf_lw_ratio": [
+   1.4,
+   2.4
+  ],
+  "petiole_mm": [
+   10,
+   20
+  ],
+  "internode_mm": [
+   35,
+   45
+  ],
+  "flower_length_mm": [
+   10,
+   13
+  ],
+  "flowers_per_inflorescence": [
+   1,
+   2
+  ]
+ },
+ "organs": {
+  "stamens": 30,
+  "carpels": 1,
+  "sepals": 5
+ },
+ "flower_density_per_m": 300,
+ "sources": [
+  "《中国植物志》第38卷(1986) 282页 梅（原变种）Armeniaca mume Sieb. var. mume（iPlant 植物志全文接口 https://www.iplant.cn/ashx/getfrps.ashx?key=Armeniaca%20mume ；PDF https://www.iplant.cn/frps/pdf/38(1)/282.PDF）—— 小乔木，稀灌木，高4-10米；树皮浅灰色或带绿色，平滑；小枝绿色，光滑无毛。叶片卵形或椭圆形，长4-8厘米，宽2.5-5厘米，先端尾尖，基部宽楔形至圆形，叶边常具小锐锯齿，灰绿色；叶柄长1-2厘米，常有腺体。花单生或有时2朵同生于1芽内，直径2-2.5厘米，香味浓，先于叶开放；花梗短，长约1-3毫米，常无毛；萼筒宽钟形；花瓣倒卵形，白色至粉红色；雄蕊短或稍长于花瓣；子房密被柔毛，花柱短或稍长于雄蕊。花期冬春季。",
+  "《中国植物志》第38卷(1986) 24页 杏属 Armeniaca Mill. 属描述（https://www.iplant.cn/ashx/getfrps.ashx?key=Armeniaca）—— 落叶乔木，极稀灌木；花常单生，稀2朵，先于叶开放，近无梗或有短梗；萼5裂；花瓣5，着生于花萼口部；雄蕊15-45；心皮1，花柱顶生；子房具毛，1室，具2胚珠。果实为核果。"
+ ],
+ "notes": "建模对象：3.0–4.5 m 园中梅树（mid 3750 mm）；志书记野生/成株高 4–10 m，取栽培园中低端尺度以压住低模面数与 OBJ 体积，冠形取开张小乔木冠。叶长 4–8 cm（mid 60 mm），叶宽 2.5–5 cm，lwr 1.4–2.4（卵形至椭圆形，由 40/50=0.8 与 80/25=3.2 反解后取中段）；叶柄 1–2 cm（mid 15 mm）。花瓣倒卵形，志书给花径 2–2.5 cm 未给瓣长；瓣长 engineering_derived：花径/2 ≈ 10–13 mm（引擎 flower.length_mm 语义为瓣长）。花单生或 2 朵同芽、先叶开放、近无梗 ⇒ flower_mode=axillary + organ.pedicel_length_mm≈0 + stem.flower_stem.enabled=false（无花序轴）。器官数：雄蕊属级区间 15–45 取中值 30（单轮排列），心皮 1（李属/杏属单心皮、子房上位 1 室），花萼 5 裂。花色白色至粉红色；建模取粉红基线（anthocyanin，色相 340–355°），白花变型（玉碟/绿萼）与重瓣品种不建。叶序互生、每节 1 叶。\nengineering_derived 项（志书不载的建模参量）：① 节间 35–45 mm（mid 40）：真实长梢节间 2–3 cm，引擎不变量「叶长 ≤ 节间×2.6」要求 60 mm 叶至少 23 mm 节间 ⇒ 取 40 mm 满足不变量且在真实范围内；② 节数 = 3750 ÷ 40 ≈ 94 节（internode_count × internode_length = axis_length 守恒）；③ 全株花数 = flower_density × ref_mm ÷ 1000 = 300 × 3.75 ≈ 1125 朵（盛花期建模目标，非志书数值）；④ 叶密度期望 = 1000 ÷ 40 × 1 ≈ 25 片/m（由节间派生）。\n\n已知简化：① 梅先花后叶，建模为盛花期叶花同框（叶量按常态布站）；② 核果（径 2–3 cm，黄色/绿白色被柔毛）本阶段无果实器官落点，未建模；③ 重瓣/垂枝/龙游等品种枝姿与花型未覆盖，模型对应原变种单瓣直枝型。",
+ "cached": true,
+ "cached_at": "2026-11-12",
+ "wiring_audit": [
+  {
+   "dimension": "fruit",
+   "verdict": "not_applicable",
+   "reason": "果实为核果（径 2–3 cm），本阶段引擎无果实器官建模，preset 不写 fruit 段；仅作描述性性状记录，不影响几何",
+   "ref": "FRPS 38:282 梅；FRPS 38:24 杏属",
+   "param": "plant.fruit_type"
+  }
+ ],
+ "wiring_checked_at": "2026-11-12",
+ "wiring_note": "Rosaceae 契约内维度（叶序/花序型/瓣数/花托/心皮/分枝型）均有引擎落点；fruit 为描述性无落点项，已在上条裁决",
+ "value_sources": {
+  "plant_height_mm": 0,
+  "leaf_length_mm": 0,
+  "leaf_width_mm": 0,
+  "leaf_lw_ratio": 0,
+  "petiole_mm": 0,
+  "internode_mm": 0,
+  "flower_length_mm": 0,
+  "flowers_per_inflorescence": 0,
+  "stamens": 1,
+  "carpels": 1,
+  "sepals": 1,
+  "flower_density_per_m": 0
+ }
+}

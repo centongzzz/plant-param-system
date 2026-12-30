@@ -1,0 +1,47 @@
+{
+  "enum_id": "rhizome_shape",
+  "version": "1.0",
+  "module": "root",
+  "description": "根茎形状（§40 §3.6）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/40-root.md §3.6",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "cylindrical",
+      "label_cn": "圆柱形",
+      "label_en": "cylindrical",
+      "description": "根茎横走呈圆柱形",
+      "program_hint": "地下茎的外形（横走 / 斜生 / 块状）",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "flattened",
+      "label_cn": "扁形",
+      "label_en": "flattened",
+      "description": "根茎压扁",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "jointed",
+      "label_cn": "节状",
+      "label_en": "jointed",
+      "description": "根茎具明显节部",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "tuberous",
+      "label_cn": "块状",
+      "label_en": "tuberous",
+      "description": "根茎膨大成块",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

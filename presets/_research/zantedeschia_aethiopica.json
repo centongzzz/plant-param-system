@@ -1,0 +1,112 @@
+{
+ "cn": "马蹄莲",
+ "sci": "Zantedeschia aethiopica (L.) Spreng.",
+ "family": "Araceae",
+ "cached": true,
+ "cached_at": "2026-11-25",
+ "card_contract_version": 2,
+ "life_form": "多年生粗壮草本，具块茎/根状茎；无地上茎，叶与花序柄（花葶）均自地下茎基生出，丛生成大株；株高 0.6–1 m（叶柄 0.4–1(–1.5) m + 叶片）。建模对象为盆栽/花境成株，非水生浮叶型",
+ "leaf_arrangement": "叶基生（basal rosette），螺旋排列，每节 1 叶；叶柄下部具鞘",
+ "leaves_per_node": 1,
+ "inflorescence": "花葶（无叶花序柄）顶生单花：1 枚白色佛焰苞（spathe）包被 1 枚黄色肉穗花序（spadix）；佛焰苞漏斗状、下部短管、檐部后仰、先端渐尖成锥状尖头；肉穗花序圆柱形，下部雌花序、上部雄花序，无花被",
+ "flower_hue_deg": [
+  0,
+  0
+ ],
+ "flower_saturation": [
+  0.0,
+  0.06
+ ],
+ "flower_lightness": [
+  0.93,
+  1.0
+ ],
+ "ranges": {
+  "plant_height_mm": [
+   600,
+   1100
+  ],
+  "leaf_length_mm": [
+   150,
+   450
+  ],
+  "leaf_width_mm": [
+   100,
+   250
+  ],
+  "leaf_lw_ratio": [
+   1.6,
+   2.4
+  ],
+  "petiole_mm": [
+   400,
+   1000
+  ],
+  "internode_mm": [
+   0,
+   0
+  ],
+  "flower_length_mm": [
+   100,
+   250
+  ],
+  "flowers_per_inflorescence": [
+   1,
+   1
+  ],
+  "pedicel_mm": [
+   0,
+   0
+  ],
+  "inflorescence_length_mm": [
+   60,
+   90
+  ]
+ },
+ "organs": {
+  "stamens": 6,
+  "carpels": 3,
+  "sepals": 0,
+  "petals": 1
+ },
+ "flower_density_per_m": 1.7,
+ "engineering_derived": {
+  "internode_mm": "无地上茎，叶与花葶直接自地下茎生出，节间不参与装配 ⇒ 0；引擎以单轴花葶承载顶生单花近似",
+  "plant_height_mm": "建模株高 = 叶柄 600 + 叶片 300 ≈ 900 mm，落在志书 0.6–1 m 与叶柄 0.4–1 m 区间中段；花葶 520 mm 使佛焰苞顶低于叶尖约 200 mm",
+  "flower_density_per_m": "每花葶顶生 1 枚佛焰苞；按建模 1 葶/株 ⇒ 1 花/m 轴长（引擎 = density × stem.ref/1000 = 1 朵）",
+  "leaf_width_mm": "叶宽=300÷1.8≈167 mm（志书 100–250 内）",
+  "leaf_length_mm": "叶片本体长 300 mm（志书 150–450 取中值）；3D 叶柄按 petiole_length=2.0×叶长 ≈600 mm 单独生成"
+ },
+ "sources": [
+  "《中国植物志》第13(2)卷 046页 马蹄莲属 Zantedeschia Spreng.（iPlant https://www.iplant.cn/z/frps/16323 ；PDF https://www.iplant.cn/frps/pdf/13(2)/046.pdf）—— 多年生粗壮草本，具块茎；叶基生，叶柄长0.4-1(-1.5)米、下部具鞘；叶片较厚、绿色、心状箭形或箭形，先端锐尖、渐尖或具尾状尖头，基部心形或戟形，全缘，长15-45厘米、宽10-25厘米，后裂片长6-7厘米；花序柄长40-50厘米光滑；佛焰苞长10-25厘米，管部短、黄色，檐部略后仰、锐尖或渐尖、具锥状尖头、亮白色有时带绿色；肉穗花序圆柱形长6-9厘米、粗4-7毫米、黄色，雌花序长1-2.5厘米、雄花序长5-6.5厘米；子房3-5室；花期2-3月。",
+  "Royal Horticultural Society, Zantedeschia aethiopica (arum lily)（https://www.rhs.org.uk/plants/19190/zantedeschia-aethiopica/details）—— clump-forming herbaceous perennial, erect long-stalked dark glossy green arrow-shaped leaves to 40 cm, funnel-shaped white spathes to 25 cm with yellow spadices; ultimate height 0.5–1 m, spread 0.1–0.5 m.",
+  "Wikipedia, Zantedeschia aethiopica（http://www.shturl.cc/1e9b8844ec62fa187de9a51460306b85）—— rhizomatous herbaceous perennial 0.6–1 m tall, broad arrow-shaped dark green leaves up to 45 cm, pure white spathe up to 25 cm, yellow spadix up to 9 cm."
+ ],
+ "notes": {
+  "habit": "丛生草本，无地上茎；地下具块茎/根状茎；叶与花葶自基部抽出，叶柄粗壮直立、下部具鞘",
+  "leaf": "心状箭形（sagittate）至箭形，先端锐尖/渐尖/尾尖，基部心形或戟形，两后裂片长 6–7 cm 向外下张开，全缘但边缘波状起伏，厚革质、深绿具光泽，羽状脉、中脉粗壮",
+  "flower": "佛焰苞 1 枚，亮白色（有时基部带绿），漏斗状、管部短，檐部一侧后仰展开、先端锥状尖头；肉穗花序黄色圆柱形、表面颗粒状，下部雌花、上部雄花，无花被；无花梗",
+  "fruit": "浆果短卵圆形、淡黄色、径 1–1.2 cm，具宿存花柱；本阶段不建果",
+  "phenology": "花期 2–3 月（栽培可春夏秋不断）；果 8–9 月成熟",
+  "identity": "天南星科马蹄莲属代表种；园艺品种极多（彩色佛焰苞品种为杂交种，本卡按原种白苞建模）",
+  "modeling_unit": "叶片用实体 mesh 高模（顶点色，3D 叶柄单独生成）：心状箭形叶片 300×167 mm、叶柄 600 mm；花仍为 quad α 卡（白色佛焰苞+黄色肉穗，190 mm）；花葶为绿色草本条带",
+  "derivation": "叶宽 = 300 ÷ 1.8 ≈ 167 mm；株高 = 600 叶柄 + 300 叶长 ≈ 900 mm；花葶 520 mm、佛焰苞卡 190 mm；每葶 1 苞"
+ },
+ "wiring_audit": [],
+ "value_sources": {
+  "plant_height_mm": 0,
+  "leaf_length_mm": 0,
+  "leaf_width_mm": 0,
+  "leaf_lw_ratio": 0,
+  "petiole_mm": 0,
+  "internode_mm": 0,
+  "flower_length_mm": 0,
+  "flowers_per_inflorescence": 0,
+  "pedicel_mm": 0,
+  "stamens": 0,
+  "carpels": 0,
+  "sepals": 0,
+  "petals": 0,
+  "flower_density_per_m": 0
+ }
+}

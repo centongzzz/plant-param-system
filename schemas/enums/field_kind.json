@@ -1,0 +1,101 @@
+{
+  "enum_id": "field_kind",
+  "version": "1.0",
+  "module": "cross_organ",
+  "description": "场类型（T_FIELD）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §3.8.1",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "fractal_noise",
+      "label_cn": "分形噪声",
+      "label_en": "fractal_noise",
+      "description": "多倍频噪声",
+      "program_hint": "标准 fbm",
+      "default": true,
+      "status": "confirmed"
+    },
+    {
+      "value": "perlin",
+      "label_cn": "Perlin",
+      "label_en": "perlin",
+      "description": "梯度噪声",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "simplex",
+      "label_cn": "Simplex",
+      "label_en": "simplex",
+      "description": "单纯形噪声",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "value_noise",
+      "label_cn": "值噪声",
+      "label_en": "value_noise",
+      "description": "插值值噪声",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "worley",
+      "label_cn": "Worley",
+      "label_en": "worley",
+      "description": "细胞噪声",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "gradient",
+      "label_cn": "梯度场",
+      "label_en": "gradient",
+      "description": "线性梯度场",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "curl",
+      "label_cn": "旋度场",
+      "label_en": "curl",
+      "description": "无散度场",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "wave",
+      "label_cn": "波形",
+      "label_en": "wave",
+      "description": "正弦/三角波",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "spline",
+      "label_cn": "样条",
+      "label_en": "spline",
+      "description": "插值样条",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "none",
+      "label_cn": "无",
+      "label_en": "none",
+      "description": "不生成场",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

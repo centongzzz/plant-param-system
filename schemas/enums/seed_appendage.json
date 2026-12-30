@@ -1,0 +1,83 @@
+{
+  "enum_id": "seed_appendage",
+  "version": "1.0",
+  "module": "seed",
+  "description": "种子附属结构",
+  "value_case": "lower_snake_case",
+  "authority": "待 docs/01-organ-taxonomy.md §8 术语映射表确认",
+  "status": "pending_01",
+  "values": [
+    {
+      "value": "none",
+      "label_cn": "无",
+      "label_en": "none",
+      "description": "无附属物",
+      "program_hint": "",
+      "default": true,
+      "status": "pending_01"
+    },
+    {
+      "value": "aril",
+      "label_cn": "假种皮",
+      "label_en": "aril",
+      "description": "肉质或彩色附属物",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "caruncle",
+      "label_cn": "种脐附属物",
+      "label_en": "caruncle",
+      "description": "小瘤状附属",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "coma",
+      "label_cn": "冠毛",
+      "label_en": "coma",
+      "description": "顶端毛簇",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "wing",
+      "label_cn": "翅",
+      "label_en": "wing",
+      "description": "膜质翅状",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "tail",
+      "label_cn": "尾",
+      "label_en": "tail",
+      "description": "宿存尾状结构",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "elaiosome",
+      "label_cn": "油质体",
+      "label_en": "elaiosome",
+      "description": "蚂蚁传播附属",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "strophiole",
+      "label_cn": "种脐垫",
+      "label_en": "strophiole",
+      "description": "种孔附属垫",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    }
+  ]
+}

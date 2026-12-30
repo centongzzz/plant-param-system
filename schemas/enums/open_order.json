@@ -1,0 +1,38 @@
+{
+  "enum_id": "open_order",
+  "version": "1.0",
+  "module": "inflorescence",
+  "description": "开花顺序（§8.12）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "acropetal",
+      "label_cn": "向顶开花",
+      "label_en": "acropetal",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "basipetal",
+      "label_cn": "向基开花",
+      "label_en": "basipetal",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "centripetal",
+      "label_cn": "向心开花",
+      "label_en": "centripetal",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

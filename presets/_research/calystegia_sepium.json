@@ -1,0 +1,90 @@
+{
+  "cn": "旋花",
+  "sci": "Calystegia sepium (L.) R.Br.",
+  "family": "Convolvulaceae",
+  "life_form": "多年生缠绕草本（ rhizomatous perennial twining herb）",
+  "leaf_arrangement": "互生（每节 1 叶）",
+  "inflorescence": "腋生单花（每序 1 朵，cyme 1-flowered）",
+  "flower_hue_deg": [
+    [
+      285,
+      360
+    ],
+    [
+      0,
+      30
+    ]
+  ],
+  "ranges": {
+    "plant_height_mm": [
+      500,
+      3000
+    ],
+    "leaf_length_mm": [
+      40,
+      150
+    ],
+    "leaf_width_mm": [
+      20,
+      100
+    ],
+    "leaf_lw_ratio": [
+      1.4,
+      2.0
+    ],
+    "internode_mm": [
+      60,
+      150
+    ],
+    "leaf_internode_mm": [
+      60,
+      150
+    ],
+    "flower_length_mm": [
+      40,
+      70
+    ],
+    "flowers_per_inflorescence": [
+      1,
+      1
+    ]
+  },
+  "leaves_per_node": 1,
+  "flower_density_per_m": 10,
+  "organs": {
+    "tepals": 5,
+    "stamens": 5,
+    "carpels": 2,
+    "sepals": 5
+  },
+  "attachment_mode": {
+    "suggest": "axillary",
+    "terminal": false,
+    "both": false,
+    "whole_plant_flowers": [
+      8,
+      30
+    ],
+    "derivation": "腋生单花（每节/每叶腋 1 朵）× 节点数 = 株高/节间 = 500-3000mm / 60-150mm ≈ 4-50 节点；取常见 8-30 朵"
+  },
+  "sources": [
+    "中国植物志 64(1):188 旋花（原变种）Calystegia sepium var. sepium — 多年生草本，茎缠绕伸长；叶三角状卵形或宽卵形 长4-10(-15)cm 宽2-6(-10)cm，基部戟形或心形；花腋生1朵；花梗长达10cm；苞片宽卵形 长1.5-2.3cm；萼片卵形 长1.2-1.6cm；花冠漏斗状 长5-6(-7)cm 通常白色有时淡红或紫色；雄蕊花丝基部扩大；子房无毛，柱头2裂；花期5-9月 https://www.iplant.cn/z/frps/18805",
+    "Flora of China Vol.16:288 Calystegia sepium subsp. spectabilis — Stems climbing to several meters tall; petiole 2-8 cm; leaf blade ±triangular with basal lobes 1/3-1/2 X as long as midvein; bracteoles to 3 X 2.2 cm; corolla (4.5-)5.5-6.5 cm; stamens (2.2-)2.5-3 cm, anthers 5.5-6.5 mm; Fl. Jun-Aug http://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=210000163",
+    "Flora of China Vol.16:286 genus Calystegia — Herbs prostrate or erect to twining to several meters tall; inflorescences axillary, 1-flowered [or few-flowered] cymes; bracteoles 2, sepal-like; sepals subequal; corolla white, pink [or pale yellow], funnelform; stigmas 2 http://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=105355",
+    "Flora of North America Vol.14:333-334 Calystegia sepium — Perennials, rhizomatous; stems trailing or twining-climbing; leaf blade (24-)36-50(-150) mm; sepals 10-19(-25) mm; corolla pink or white (28-)30-70(-80) mm; peduncles 1(-4)-flowered http://www.efloras.org/florataxon.aspx?flora_id=1&taxon_id=210003017",
+    "Hypp/INRAE (J. Gasquez, J. Lonchamp) Calystegia sepium — Tige volubile, grimpante, glabre, pouvant atteindre 500 cm; feuilles alternes; fleurs blanches (rarement roses), très grandes (4 à 6 cm), solitaires, portées par un pédoncule plus ou moins long; calice partiellement recouvert par 2 larges bractées foliacées et cordiformes; floraison juin-octobre; entrenœuds longs https://ephytia.inrae.fr/fr/C/17297/Hypp-encyclopedie-en-protection-des-plantes-Calystegia-sepium"
+  ],
+  "notes": "株高 500-3000mm（INRAE 'atteindre 500 cm' + FOC 'several meters'）。花冠漏斗状长 4-7cm ⇒ 花长=花径≈40-70mm。节间长与叶间距为【推算值】：中国植物志/FNA 未给节间数值，依据 INRAE 'entrenœuds longs'（长节间）+ 叶长 40-150mm + 株高 500-3000mm 推得 60-150mm，preset 取该区间并须以 internode_count×internode_length≈axis_length 自洽。全株花数≠每序朵数：每序 1 朵、全株约 8-30 朵（由节点数推得），用 flower_mode=axillary + flower_density_per_m≈10 控制。萼片 5、苞片 2（盾状/心形大苞片）、雄蕊 5、心皮 2（子房 1 室 4 胚珠，柱头 2 裂）。花色：原变种白花为主（HSL hue 0，低饱和），淡红/紫色型 hue 约 285-325（对应 FOC subsp. spectabilis 粉花 / 中国植物志 '淡红或紫色'）。生活型=草本 ⇒ 冠/高比按草本档 [0.6,1.2]。 节间/叶间距为 engineering_derived（轴长 500–3000mm ÷ 8–14 节 ⇒ 60–150mm）；花密度 12/m 为 engineering_derived（每节 1 朵 × 上部 65% 叶腋着花折算）。",
+  "cached": true,
+  "cached_at": "2026-11-08",
+  "flower_hue_bands": [
+    [
+      285,
+      360
+    ],
+    [
+      0,
+      30
+    ]
+  ]
+}

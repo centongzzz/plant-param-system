@@ -1,0 +1,70 @@
+{
+  "_note": "植物学真值卡（《中国植物志》第37卷 1985，草莓 Fragaria × ananassa）。L5 杠杆/线路键/减面比不进卡。",
+  "cn": "草莓（凤梨草莓）",
+  "sci": "Fragaria × ananassa (Weston) Duch. ex Rozier",
+  "family": "Rosaceae",
+  "life_form": "多年生草本；茎短缩，叶基生莲座状叶丛；花葶从叶丛抽出；具匍匐茎（runners，花后抽生，本开花株不建模）",
+  "leaf_arrangement": "基生（basal/rosulate），三出复叶，小叶具短柄",
+  "inflorescence": "聚伞花序（cymose），5–15 花，花序下具一短柄小叶状苞片；花两性",
+  "flower_hue_deg": [
+    40,
+    60
+  ],
+  "flower_hue_bands": [
+    [
+      40,
+      60
+    ]
+  ],
+  "flower_color_note": "花瓣白色、近圆形；低饱和高明度，无明确色相。雄蕊黄（花药），雌蕊多数着生于凸起花托。",
+  "ranges": {
+    "plant_height_mm": [
+      100,
+      400
+    ],
+    "leaf_length_mm": [
+      30,
+      70
+    ],
+    "leaf_width_mm": [
+      20,
+      60
+    ],
+    "leaf_lw_ratio": [
+      0.8,
+      1.5
+    ],
+    "internode_mm": [
+      5,
+      20
+    ],
+    "leaf_internode_mm": [
+      5,
+      20
+    ],
+    "flower_length_mm": [
+      15,
+      20
+    ],
+    "flowers_per_inflorescence": [
+      5,
+      15
+    ]
+  },
+  "leaves_per_node": 1,
+  "flower_density_per_m": 6,
+  "organs": {
+    "petals": 5,
+    "stamens": 20,
+    "carpels": 20,
+    "sepals": 5,
+    "bracts": 1
+  },
+  "sources": [
+    "《中国植物志》第37卷 (1985) 355 页 草莓 Fragaria × ananassa：多年生草本，高10-40厘米；茎低于叶或近相等，密被开展黄色柔毛；叶三出，小叶具短柄，质地较厚，倒卵形或菱形，稀几圆形，长3-7厘米，宽2-6厘米，顶端圆钝，基部阔楔形，侧生小叶基部偏斜，边缘具缺刻状锯齿，锯齿急尖，上面深绿色几无毛，下面淡白绿色疏生毛沿脉较密；叶柄长2-10厘米；聚伞花序有花5-15朵；花两性，直径1.5-2厘米；花瓣白色，近圆形或倒卵椭圆形；雄蕊20枚不等长；雌蕊极多；聚合果直径达3厘米，鲜红色（本管线暂不出果）。花期4-5月，果期6-7月。",
+    "iPlant 植物智（FOC 9:337, 2003）：二歧聚伞花序 3-15 花；花瓣白色；雄蕊约20；心皮多数。"
+  ],
+  "notes": "① flower_length_mm 取花径口径（15–20mm），非单瓣长。② 草莓为八倍体园艺杂种（F. virginiana × F. chiloensis），原产南美，各地栽培。③ 匍匐茎/不定根属花后营养繁殖结构，引擎当前无 stolon 落点，开花株以短缩茎 + 基生叶丛表达，不建模 runner；聚合果不在开花株范围。④ leaf_lw_ratio、internode_mm 为 engineering_derived：长宽比由志书小叶长3-7×宽2-6cm 推得（倒卵形宽圆 0.8–1.5）；短缩茎节间取 5–20mm（叶柄长2-10cm 内的叶丛间距），非志书直接数值。",
+  "wiring_audit": [],
+  "cached": false
+}

@@ -1,0 +1,56 @@
+{
+  "enum_id": "leaf_texture",
+  "version": "1.0",
+  "module": "leaf",
+  "description": "叶片质地",
+  "value_case": "lower_snake_case",
+  "authority": "待 docs/01-organ-taxonomy.md §8 术语映射表确认",
+  "status": "pending_01",
+  "values": [
+    {
+      "value": "herbaceous",
+      "label_cn": "草质",
+      "label_en": "herbaceous",
+      "description": "薄而软",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "coriaceous",
+      "label_cn": "革质",
+      "label_en": "coriaceous",
+      "description": "硬而有韧性",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "succulent",
+      "label_cn": "肉质",
+      "label_en": "succulent",
+      "description": "厚而多汁",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "membranous",
+      "label_cn": "膜质",
+      "label_en": "membranous",
+      "description": "薄而干",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "papery",
+      "label_cn": "纸质",
+      "label_en": "papery",
+      "description": "干而脆",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    }
+  ]
+}

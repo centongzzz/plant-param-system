@@ -1,0 +1,110 @@
+{
+  "enum_id": "data_type_code",
+  "version": "1.0",
+  "module": "cross_organ",
+  "description": "类型 code（§3.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §3.1",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "T_RLEN",
+      "label_cn": "归一化长度",
+      "label_en": "T_RLEN",
+      "description": "[0,1]",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "T_ALEN",
+      "label_cn": "绝对长度",
+      "label_en": "T_ALEN",
+      "description": "mm，> 0",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "T_RATIO",
+      "label_cn": "比例",
+      "label_en": "T_RATIO",
+      "description": "> 0",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "T_ANG",
+      "label_cn": "角度",
+      "label_en": "T_ANG",
+      "description": "-180..180 度",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "T_PROB",
+      "label_cn": "概率/强度",
+      "label_en": "T_PROB",
+      "description": "[0,1]",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "T_COUNT",
+      "label_cn": "计数",
+      "label_en": "T_COUNT",
+      "description": ">= 0 整数",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "T_ENUM",
+      "label_cn": "枚举",
+      "label_en": "T_ENUM",
+      "description": "在权威词表内",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "T_COLOR",
+      "label_cn": "颜色",
+      "label_en": "T_COLOR",
+      "description": "HSL 或 RGB",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "T_FIELD",
+      "label_cn": "场/函数",
+      "label_en": "T_FIELD",
+      "description": "结构化对象",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "T_BOOL",
+      "label_cn": "布尔",
+      "label_en": "T_BOOL",
+      "description": "true/false",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "T_STR",
+      "label_cn": "自由文本",
+      "label_en": "T_STR",
+      "description": "元数据字段",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

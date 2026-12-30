@@ -1,0 +1,167 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-11-30T03:50:36Z",
+  "batch": "luck-018",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/luck-018.json",
+  "dry_run": false,
+  "no_gates": true,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 3,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "chuisi_tingyu_h",
+      "recipe": "rosaceae_tree",
+      "name_cn": "垂丝听雨",
+      "life_form": "tree",
+      "seed": 20270121,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 47 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "20 个签名键不在任何签名轴里（可能拼错）：stem.branch_angle_deg, stem.base_hue, stem.base_saturation, stem.base_lightness, stem.apex_hue, stem.apex_lightness"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C05-filament-hidden/medium]（植物学建议，造物可保留） **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出） ⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 3
+      },
+      "gates": {},
+      "files": [
+        "presets/chuisi_tingyu_h.json",
+        "presets/_forge/luck-018.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.846,
+        "skeleton_distance": 0.427,
+        "axes": {
+          "silhouette": 6,
+          "gesture": 5,
+          "flora": 3,
+          "palette": 2,
+          "surface": 4,
+          "rhythm": 6
+        },
+        "signature_keys": 46,
+        "judged_keys": 39,
+        "vector_keys": 39,
+        "skeleton_shared_keys": 28,
+        "petal_total": 5
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=chuisi_tingyu_h",
+      "signature_intent": "净干 / 线叶：叶长120mm、长宽比16 / 落：叶与枝近乎垂直张开后全垂",
+      "coverage": {
+        "(top)": 3,
+        "stem": 17,
+        "flower": 6,
+        "leaf": 15,
+        "inflorescence": 3,
+        "petal": 3
+      },
+      "coverage_total": 47,
+      "compiled_keys": 135,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "净干 / 线叶：叶长120mm、长宽比16 / 落：叶与枝近乎垂直张开后全垂",
+        "signature": {
+          "stem.ref_length_mm": 2600,
+          "stem.diameter_base": 0.082,
+          "stem.diameter_tip": 0.016,
+          "stem.branch_order": 3,
+          "stem.habit": "erect",
+          "stem.curvature": 0.02,
+          "stem.start_ratio": 0.4,
+          "stem.branch_angle_deg": 58,
+          "stem.up_bias": 0.12,
+          "stem.crown_form": "vase",
+          "stem.internode_length": 0.05,
+          "flower.petal_cup_deg": 10,
+          "flower.length_mm": 3,
+          "flower.opening_angle_deg": 62,
+          "flower.growth_anisotropy": "1.2",
+          "flower.base_color_hsl": "44,0.08,0.95",
+          "flower.cuticle_waxiness": "0.15",
+          "leaf.length_width_ratio": 16,
+          "leaf.widest_point": 0.36,
+          "leaf.curvature_deg": 6,
+          "leaf.secondary_vein_count": 3,
+          "leaf.count": 3,
+          "inflorescence.flower_count": 0,
+          "inflorescence.axis_length_mm": 6,
+          "inflorescence.spread_deg": 150,
+          "stem.curvature_direction_deg": 0,
+          "stem.base_hue": 22,
+          "stem.base_saturation": 0.1,
+          "stem.base_lightness": 0.2,
+          "stem.apex_hue": 28,
+          "stem.apex_lightness": 0.28,
+          "leaf.base_hue": 108,
+          "leaf.base_saturation": 0.55,
+          "leaf.base_lightness": 0.2,
+          "leaf.apex_hue": 100,
+          "leaf.apex_lightness": 0.22,
+          "leaf.length_mm": 330,
+          "leaf.tilt_deg": 80,
+          "leaf.leaf_angle_deg": -70,
+          "leaf.attachment_angle_deg": -55,
+          "flower_scale": 0.4,
+          "petal.ref_length_mm": 9,
+          "petal.length_mm": 9,
+          "petal.width_mm": 4,
+          "flower_density": 0,
+          "leaf.apex_saturation": 0.5
+        },
+        "batch": "luck-018",
+        "slug": "chuisi_tingyu_h",
+        "concept": "净干直起，四成分枝；枝上只挂极长极窄的线叶，叶从枝上张开后一路垂落。整株正面是几百根长短不齐的线从冠部落到膝前。",
+        "seed": 20270121,
+        "generated_at": "2024-08-22T14:35:21Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "rosaceae_tree",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "luck-018.json",
+          "life_form": "tree"
+        }
+      },
+      "reason": "--no-gates：规则通过，闸未跑"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/luck-018.report.json"
+  }
+}

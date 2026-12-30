@@ -1,0 +1,56 @@
+{
+  "enum_id": "anther_dehiscence",
+  "version": "1.0",
+  "module": "stamen",
+  "description": "药室开裂方式（§3.3.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "poricidal",
+      "label_cn": "顶孔开裂",
+      "label_en": "poricidal",
+      "description": "以顶孔散出花粉",
+      "program_hint": "开裂缝的走向",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "longitudinal",
+      "label_cn": "纵裂",
+      "label_en": "longitudinal",
+      "description": "沿纵向裂缝开裂",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "transverse",
+      "label_cn": "横裂",
+      "label_en": "transverse",
+      "description": "横向开裂",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "apical",
+      "label_cn": "顶端开裂",
+      "label_en": "apical",
+      "description": "顶端开裂",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "circumscissile",
+      "label_cn": "环裂",
+      "label_en": "circumscissile",
+      "description": "环向开裂",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

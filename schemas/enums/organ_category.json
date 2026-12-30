@@ -1,0 +1,83 @@
+{
+  "enum_id": "organ_category",
+  "version": "1.0",
+  "module": "modeling",
+  "description": "器官大类（organ_profile.category）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §7.2（模块体系派生）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "reproductive_flower",
+      "label_cn": "生殖·花",
+      "label_en": "reproductive_flower",
+      "description": "花部器官",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "reproductive_fruit",
+      "label_cn": "生殖·果",
+      "label_en": "reproductive_fruit",
+      "description": "果实",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "reproductive_seed",
+      "label_cn": "生殖·种子",
+      "label_en": "reproductive_seed",
+      "description": "种子",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "vegetative_leaf",
+      "label_cn": "营养·叶",
+      "label_en": "vegetative_leaf",
+      "description": "叶与叶柄",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "vegetative_stem",
+      "label_cn": "营养·茎",
+      "label_en": "vegetative_stem",
+      "description": "茎枝等",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "vegetative_root",
+      "label_cn": "营养·根",
+      "label_en": "vegetative_root",
+      "description": "根与地下器官",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "structural",
+      "label_cn": "结构",
+      "label_en": "structural",
+      "description": "支撑/特化结构",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "whole_organism",
+      "label_cn": "整株",
+      "label_en": "whole_organism",
+      "description": "整体生物体",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

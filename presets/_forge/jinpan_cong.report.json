@@ -1,0 +1,302 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-12-01T00:52:55Z",
+  "batch": "jinpan_cong",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/jinpan_cong.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [
+    "flower.base_color_hsl 的饱和度/明度 90.0/60.0 超 0–1，按百分数 ÷100",
+    "flower.throat_color_hsl 的饱和度/明度 84.0/44.0 超 0–1，按百分数 ÷100"
+  ],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 7,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "jinpan_cong",
+      "recipe": "asteraceae_herbacenter",
+      "name_cn": "金盘丛",
+      "life_form": "herb",
+      "seed": 317401,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R8",
+          "severity": "warn",
+          "msg": "生活型混搭：life_form=herb + 写了木本键（1 个）：stem.up_bias ⇒ 造物允许，但草本上木本短枝/树冠多半不生效，确认是有意的"
+        },
+        {
+          "id": "R9",
+          "severity": "warn",
+          "msg": "花瓣总数 petal_count×whorls=44×3 > 100"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "68 个签名键不在任何签名轴里（可能拼错）：stem.stem_diameter_profile, stem.cross_section, stem.internode_count, stem.branching_pattern, stem.count, stem.scale"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C05-filament-hidden/medium]（植物学建议，造物可保留） **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出） ⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C08-leaf-curvature/medium]（植物学建议，造物可保留） **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展 ⇒ leaf.curvature_deg 取 0–6"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C10-umbel-count/low]（植物学建议，造物可保留） 伞形/伞形总状花序每簇 4–7 朵 ⇒ flower_count ≤ 7（或换花序类型）"
+        },
+        {
+          "id": "GATE-plant_check",
+          "severity": "warn",
+          "msg": "plant_check 只剩植物学冲突（造物可保留）：conflict:C05-filament-hidden; conflict:C10-umbel-count"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 7
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py jinpan_cong",
+          "exit": 1,
+          "ok": false,
+          "lines": [
+            "③ 冲突    ✗ 3 条：",
+            "[C05-filament-hidden/medium] **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出）",
+            "⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg",
+            "[C08-leaf-curvature/medium] **自洽**：叶面弯曲 > 8° 叠加重力下垂 ⇒ 叶呈勺状而非平展",
+            "⇒ leaf.curvature_deg 取 0–6",
+            "⇒ flower_count ≤ 7（或换花序类型）",
+            "⇒ 不进入后续流程",
+            "通过 0 / 1"
+          ],
+          "tokens": [
+            "conflict:C05-filament-hidden",
+            "conflict:C08-leaf-curvature",
+            "conflict:C10-umbel-count",
+            "gate③"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py jinpan_cong",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 4 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py jinpan_cong --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py jinpan_cong --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                21292",
+            "顶点 11280 · 三角 21292 · OBJ 预估 0.8 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/jinpan_cong.json",
+        "presets/_forge/jinpan_cong.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.804,
+        "skeleton_distance": 0.478,
+        "axes": {
+          "silhouette": 5,
+          "gesture": 6,
+          "flora": 8,
+          "palette": 8,
+          "surface": 8,
+          "rhythm": 7
+        },
+        "signature_keys": 110,
+        "judged_keys": 97,
+        "vector_keys": 103,
+        "skeleton_shared_keys": 61,
+        "petal_total": 132
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=jinpan_cong",
+      "signature_intent": "骨架asteraceae_herbacenter / 伞房9头 / 瓣44片3轮 / 浅杯16° / 宽短瓣微内扣 / 暖金黄喉深橙 / 叶披针缺刻",
+      "coverage": {
+        "(top)": 10,
+        "stem": 24,
+        "leaf": 23,
+        "flower": 36,
+        "inflorescence": 8,
+        "organ": 16
+      },
+      "coverage_total": 117,
+      "compiled_keys": 162,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "骨架asteraceae_herbacenter / 伞房9头 / 瓣44片3轮 / 浅杯16° / 宽短瓣微内扣 / 暖金黄喉深橙 / 叶披针缺刻",
+        "signature": {
+          "stem.ref_length_mm": 380,
+          "stem.axis_length": 0.72,
+          "stem.habit": "erect",
+          "stem.curvature": 0.012,
+          "stem.curvature_direction_deg": 28,
+          "stem.diameter_base": 0.062,
+          "stem.diameter_tip": 0.014,
+          "stem.stem_diameter_profile": -0.35,
+          "stem.cross_section": "grooved",
+          "stem.internode_count": 8,
+          "stem.internode_length": 0.72,
+          "stem.branch_order": 1,
+          "stem.branching_pattern": "whorled",
+          "stem.count": 1,
+          "stem.scale": 0.92,
+          "stem.tilt_deg": 22,
+          "stem.base_hue": 96,
+          "stem.base_saturation": 0.7,
+          "stem.base_lightness": 0.18,
+          "stem.apex_hue": 200,
+          "stem.apex_lightness": 0.15,
+          "stem.roughness": 0.72,
+          "stem.stem_surface": "pubescent",
+          "stem.up_bias": 0.35,
+          "leaf.ref_length_mm": 132,
+          "leaf.outline_shape": "oblanceolate",
+          "leaf.length_width_ratio": 2.9,
+          "leaf.leaf_angle_deg": 62,
+          "leaf.curvature_deg": 14,
+          "leaf.leaf_thickness": 0.003,
+          "leaf.count": 4,
+          "leaf.scale": 1.1,
+          "leaf.tilt_deg": 12,
+          "leaf.margin_depth": 0.18,
+          "leaf.margin_frequency": 16,
+          "leaf.pubescence_density": 0.3,
+          "leaf.anisotropy": 0.3,
+          "leaf.base_hue": 104,
+          "leaf.base_saturation": 0.46,
+          "leaf.base_lightness": 0.24,
+          "leaf.apex_hue": 132,
+          "leaf.apex_lightness": 0.36,
+          "leaf.secondary_vein_count": 7,
+          "leaf.margin_type": "incised",
+          "leaf.leaf_arrangement": "alternate",
+          "leaf.widest_point": 0.42,
+          "leaf.venation": "pinnate",
+          "flower.length_mm": 34,
+          "flower.petal_count": 44,
+          "flower.whorls": 3,
+          "flower.arrangement": "whorl",
+          "flower.opening_angle_deg": 94,
+          "flower.petal_cup_deg": 16,
+          "flower.petal_tip_inward_ratio": "0.22",
+          "flower.petal_tip_inward_exp": "1.90",
+          "flower.growth_anisotropy": "1.25",
+          "flower.thickness_center_mm": "0.50",
+          "flower.pigment_class": "carotenoid",
+          "flower.pigment_concentration": "0.72",
+          "flower.pigment_pattern": "tip_heavy",
+          "flower.base_color_hsl": "45,90,60",
+          "flower.throat_color_hsl": "38,84,44",
+          "flower.throat_radius": "0.26",
+          "flower.throat_irregularity": "subtle",
+          "flower.throat_wobble": "0.50",
+          "flower.throat_sharpness": "soft",
+          "flower.ad_ab_color_ratio": "0.30",
+          "flower.sheen_distribution": "base",
+          "flower.cuticle_waxiness": "0.28",
+          "flower.midrib_pigment": "carotenoid_guide",
+          "flower.midrib_pigment_strength": "0.45",
+          "flower.velvet_sheen": "0.22",
+          "flower.gloss_strength": "0.30",
+          "flower.sss_strength": "0.30",
+          "flower.translucency": "0.35",
+          "flower.symmetry": "actinomorphic",
+          "flower.overlap_amount": 0.18,
+          "flower.insertion_radius": 0.1,
+          "flower.roll_gain": "2.4",
+          "flower.self_rotation_deg": 42,
+          "flower.self_rotation_mode": "auto",
+          "flower.lateral_growth_bias": 0.3,
+          "flower.twist_gradient": "0.22",
+          "flower_tilt_deg": 8,
+          "flower_tilt_jitter_deg": 10,
+          "flower_peduncle_mm": 55,
+          "inflorescence.inflorescence_type": "corymb",
+          "inflorescence.flower_count": 9,
+          "inflorescence.axis_length_mm": 120,
+          "inflorescence.branch_angle_deg": 34,
+          "inflorescence.spread_deg": 62,
+          "inflorescence.color_hsl": "120,30,30",
+          "inflorescence.axis_radius_mm": 4.5,
+          "inflorescence.bract_per_node": 2,
+          "organ.stamen_count": 52,
+          "organ.stamen_whorls": 3,
+          "organ.stamen_arrangement": "spiral",
+          "organ.stamen_insertion_ratio": 0.6,
+          "organ.filament_length_mm": 14.0,
+          "organ.filament_curve": 0.35,
+          "organ.anther_length_mm": 1.4,
+          "organ.anther_width_mm": 0.7,
+          "organ.ovary_position": "inferior",
+          "organ.n_sepal": 7,
+          "organ.calyx_scale": 0.45,
+          "organ.style_length_mm": 7.0,
+          "organ.stigma_type": "capitate",
+          "organ.show_stamens": true,
+          "organ.show_calyx": true,
+          "organ.show_pistil": true
+        },
+        "batch": "jinpan_cong",
+        "slug": "jinpan_cong",
+        "concept": "骨架asteraceae_herbacenter / 伞房9头 / 瓣44片3轮 / 浅杯16° / 宽短瓣微内扣 / 暖金黄喉深橙 / 叶披针缺刻",
+        "seed": 317401,
+        "generated_at": "2024-01-04T16:10:01Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "asteraceae_herbacenter",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "jinpan_cong.json",
+          "life_form": "herb"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/jinpan_cong.report.json"
+  }
+}

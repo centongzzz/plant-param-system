@@ -1,0 +1,411 @@
+{
+  "enum_id": "leaf_margin",
+  "version": "1.0",
+  "module": "leaf",
+  "description": "叶缘类型",
+  "value_case": "lower_snake_case",
+  "authority": "待 docs/01-organ-taxonomy.md §8 术语映射表确认",
+  "status": "pending_01",
+  "values": [
+    {
+      "value": "entire",
+      "label_cn": "全缘",
+      "label_en": "entire",
+      "description": "边缘平滑",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_modulation",
+        "family": "neutral",
+        "params": {
+          "tooth_depth": 0.0,
+          "tooth_freq": 0.0,
+          "tooth_sharp": 0.0,
+          "wave_amp": 0.0,
+          "wave_freq": 0.0,
+          "curl_deg": 0.0,
+          "hair": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "边缘平滑"
+      }
+    },
+    {
+      "value": "serrate",
+      "label_cn": "锯齿",
+      "label_en": "serrate",
+      "description": "尖齿朝先端",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_modulation",
+        "family": "dentate",
+        "params": {
+          "tooth_depth": 0.02,
+          "tooth_freq": 14.0,
+          "tooth_sharp": 0.8,
+          "wave_amp": 0.0,
+          "wave_freq": 0.0,
+          "curl_deg": 0.0,
+          "hair": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "尖齿朝先端"
+      }
+    },
+    {
+      "value": "serrulate",
+      "label_cn": "细锯齿",
+      "label_en": "serrulate",
+      "description": "细密尖齿",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_modulation",
+        "family": "dentate",
+        "params": {
+          "tooth_depth": 0.01,
+          "tooth_freq": 22.0,
+          "tooth_sharp": 0.8,
+          "wave_amp": 0.0,
+          "wave_freq": 0.0,
+          "curl_deg": 0.0,
+          "hair": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "细密尖齿"
+      }
+    },
+    {
+      "value": "crenate",
+      "label_cn": "钝齿",
+      "label_en": "crenate",
+      "description": "钝圆齿",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_modulation",
+        "family": "dentate",
+        "params": {
+          "tooth_depth": 0.018,
+          "tooth_freq": 10.0,
+          "tooth_sharp": 0.0,
+          "wave_amp": 0.0,
+          "wave_freq": 0.0,
+          "curl_deg": 0.0,
+          "hair": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "钝圆齿"
+      }
+    },
+    {
+      "value": "crenulate",
+      "label_cn": "细钝齿",
+      "label_en": "crenulate",
+      "description": "细密钝齿",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_modulation",
+        "family": "dentate",
+        "params": {
+          "tooth_depth": 0.009,
+          "tooth_freq": 18.0,
+          "tooth_sharp": 0.0,
+          "wave_amp": 0.0,
+          "wave_freq": 0.0,
+          "curl_deg": 0.0,
+          "hair": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "细密钝齿"
+      }
+    },
+    {
+      "value": "dentate",
+      "label_cn": "齿状",
+      "label_en": "dentate",
+      "description": "齿尖朝基部",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_modulation",
+        "family": "dentate",
+        "params": {
+          "tooth_depth": 0.02,
+          "tooth_freq": 12.0,
+          "tooth_sharp": 0.4,
+          "wave_amp": 0.0,
+          "wave_freq": 0.0,
+          "curl_deg": 0.0,
+          "hair": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "齿尖朝基部"
+      }
+    },
+    {
+      "value": "doubly_serrate",
+      "label_cn": "重锯齿",
+      "label_en": "doubly_serrate",
+      "description": "大齿上再生小齿",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_modulation",
+        "family": "dentate",
+        "params": {
+          "tooth_depth": 0.022,
+          "tooth_freq": 14.0,
+          "tooth_sharp": 0.8,
+          "wave_amp": 0.0,
+          "wave_freq": 0.0,
+          "curl_deg": 0.0,
+          "hair": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "大齿上再生小齿"
+      }
+    },
+    {
+      "value": "undulate",
+      "label_cn": "波状",
+      "label_en": "undulate",
+      "description": "边缘起伏",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_modulation",
+        "family": "undulate",
+        "params": {
+          "tooth_depth": 0.0,
+          "tooth_freq": 0.0,
+          "tooth_sharp": 0.0,
+          "wave_amp": 0.02,
+          "wave_freq": 6.0,
+          "curl_deg": 0.0,
+          "hair": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "边缘起伏"
+      }
+    },
+    {
+      "value": "sinuate",
+      "label_cn": "深波状",
+      "label_en": "sinuate",
+      "description": "波状起伏深",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_modulation",
+        "family": "undulate",
+        "params": {
+          "tooth_depth": 0.0,
+          "tooth_freq": 0.0,
+          "tooth_sharp": 0.0,
+          "wave_amp": 0.045,
+          "wave_freq": 4.0,
+          "curl_deg": 0.0,
+          "hair": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "波状起伏深"
+      }
+    },
+    {
+      "value": "lobed",
+      "label_cn": "浅裂",
+      "label_en": "lobed",
+      "description": "浅裂",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_modulation",
+        "family": "lobed",
+        "params": {
+          "tooth_depth": 0.0,
+          "tooth_freq": 0.0,
+          "tooth_sharp": 0.3,
+          "wave_amp": 0.055,
+          "wave_freq": 5.0,
+          "curl_deg": 0.0,
+          "hair": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "浅裂"
+      }
+    },
+    {
+      "value": "incised",
+      "label_cn": "深裂",
+      "label_en": "incised",
+      "description": "深裂刻",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_modulation",
+        "family": "incised",
+        "params": {
+          "tooth_depth": 0.0,
+          "tooth_freq": 0.0,
+          "tooth_sharp": 1.0,
+          "wave_amp": 0.06,
+          "wave_freq": 8.0,
+          "curl_deg": 0.0,
+          "hair": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "深裂刻"
+      }
+    },
+    {
+      "value": "revolute",
+      "label_cn": "反卷",
+      "label_en": "revolute",
+      "description": "边缘下卷",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_modulation",
+        "family": "rolled",
+        "params": {
+          "tooth_depth": 0.0,
+          "tooth_freq": 0.0,
+          "tooth_sharp": 0.0,
+          "wave_amp": 0.0,
+          "wave_freq": 0.0,
+          "curl_deg": -45.0,
+          "hair": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "边缘下卷"
+      }
+    },
+    {
+      "value": "involute",
+      "label_cn": "内卷",
+      "label_en": "involute",
+      "description": "边缘上卷",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_modulation",
+        "family": "rolled",
+        "params": {
+          "tooth_depth": 0.0,
+          "tooth_freq": 0.0,
+          "tooth_sharp": 0.0,
+          "wave_amp": 0.0,
+          "wave_freq": 0.0,
+          "curl_deg": 45.0,
+          "hair": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "边缘上卷"
+      }
+    },
+    {
+      "value": "ciliate",
+      "label_cn": "缘毛",
+      "label_en": "ciliate",
+      "description": "边缘具细毛",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_modulation",
+        "family": "rolled",
+        "params": {
+          "tooth_depth": 0.0,
+          "tooth_freq": 0.0,
+          "tooth_sharp": 0.0,
+          "wave_amp": 0.0,
+          "wave_freq": 0.0,
+          "curl_deg": 0.0,
+          "hair": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "边缘具细毛"
+      }
+    },
+    {
+      "value": "spinose",
+      "label_cn": "具刺",
+      "label_en": "spinose",
+      "description": "边缘生刺",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_modulation",
+        "family": "dentate",
+        "params": {
+          "tooth_depth": 0.03,
+          "tooth_freq": 12.0,
+          "tooth_sharp": 1.0,
+          "wave_amp": 0.0,
+          "wave_freq": 0.0,
+          "curl_deg": 0.0,
+          "hair": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "边缘生刺"
+      }
+    },
+    {
+      "value": "crisped",
+      "label_cn": "皱波",
+      "label_en": "crisped",
+      "description": "边缘强皱缩",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "margin_modulation",
+        "family": "rolled",
+        "params": {
+          "tooth_depth": 0.0,
+          "tooth_freq": 0.0,
+          "tooth_sharp": 0.0,
+          "wave_amp": 0.03,
+          "wave_freq": 20.0,
+          "curl_deg": 25.0,
+          "hair": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20 §3.1 + LAWG 1999 Manual of Leaf Architecture",
+        "note": "边缘强皱缩"
+      }
+    }
+  ]
+}

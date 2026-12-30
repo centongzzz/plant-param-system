@@ -1,0 +1,123 @@
+{
+  "enum_id": "flower_bearing",
+  "version": "1.0",
+  "module": "stem",
+  "description": "茎上着生花盘（头状花序）的站选择方式（docs/116 §1.2）。",
+  "value_case": "snake_case",
+  "authority": "docs/116-flower-stem.md",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "apex",
+      "label_cn": "仅茎顶",
+      "label_en": "apex",
+      "description": "只在轴的最顶端站（u=1）着生花盘 —— 顶生头状花序（向日葵）。",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "select_bearing_stations",
+        "mode": "apex",
+        "source": "botanical_standard",
+        "ref": "docs/116-flower-stem.md",
+        "note": ""
+      }
+    },
+    {
+      "value": "all",
+      "label_cn": "全部着生",
+      "label_en": "all",
+      "description": "所有着生站都着生花盘。",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "select_bearing_stations",
+        "mode": "all",
+        "source": "botanical_standard",
+        "ref": "docs/116-flower-stem.md",
+        "note": ""
+      }
+    },
+    {
+      "value": "top",
+      "label_cn": "仅上部",
+      "label_en": "top",
+      "description": "轴向最上 bearing_ratio 比例的站着生花盘。",
+      "program_hint": "",
+      "default": true,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "select_bearing_stations",
+        "mode": "top",
+        "source": "botanical_standard",
+        "ref": "docs/116-flower-stem.md",
+        "note": ""
+      }
+    },
+    {
+      "value": "alternating",
+      "label_cn": "隔一着生",
+      "label_en": "alternating",
+      "description": "隔一个站着生一个花盘。",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "select_bearing_stations",
+        "mode": "alternating",
+        "source": "botanical_standard",
+        "ref": "docs/116-flower-stem.md",
+        "note": ""
+      }
+    },
+    {
+      "value": "ratio",
+      "label_cn": "按比例",
+      "label_en": "ratio",
+      "description": "按 bearing_ratio 随机取子集（子种子 flower_stem.bearing）。",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "select_bearing_stations",
+        "mode": "ratio",
+        "source": "botanical_standard",
+        "ref": "docs/116-flower-stem.md",
+        "note": ""
+      }
+    },
+    {
+      "value": "list",
+      "label_cn": "按清单",
+      "label_en": "list",
+      "description": "只取 bearing_nodes 列出的站。",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "select_bearing_stations",
+        "mode": "list",
+        "source": "botanical_standard",
+        "ref": "docs/116-flower-stem.md",
+        "note": ""
+      }
+    },
+    {
+      "value": "none",
+      "label_cn": "不着生",
+      "label_en": "none",
+      "description": "该段不着生花盘。",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "select_bearing_stations",
+        "mode": "none",
+        "source": "botanical_standard",
+        "ref": "docs/116-flower-stem.md",
+        "note": ""
+      }
+    }
+  ]
+}

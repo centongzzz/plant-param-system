@@ -1,0 +1,644 @@
+{
+ "_comment": "物种事实模板（Phase A 的唯一人工/LLM 输入）。事实卡由本模板确定性生成（data/species_facts/gen_fact_card.py），preset 再由事实卡经 solver 求解。",
+ "schema_version": "1.0",
+ "meta": {
+  "species": "ginkgo_biloba",
+  "family": "Ginkgoaceae",
+  "species_hint": "Ginkgo biloba L.",
+  "default_age_years": 50.0,
+  "default_age_class": "mature",
+  "default_seed": 20261108,
+  "age_class_years": {
+   "sapling": 10.0,
+   "mature": 50.0,
+   "ancient": 150.0
+  }
+ },
+ "anchors": [
+  {
+   "age_years": 10.0,
+   "height_mm": 2000.0,
+   "base_diameter_mm": 20.0,
+   "tip_diameter_mm": 8.0
+  },
+  {
+   "age_years": 50.0,
+   "height_mm": 10000.0,
+   "base_diameter_mm": 320.0,
+   "tip_diameter_mm": 14.0
+  },
+  {
+   "age_years": 150.0,
+   "height_mm": 18000.0,
+   "base_diameter_mm": 950.004,
+   "tip_diameter_mm": 16.002
+  }
+ ],
+ "relations": {
+  "_note": "Phase A 关系层（docs/183）：参数之间怎么连。ginkgo 参数按现有标定校准。",
+  "phyllotaxy": {
+   "arrangement": "alternate",
+   "leaves_per_node": 1
+  },
+  "pipe": {
+   "order": 3,
+   "exponent": 1.2
+  },
+  "spur_whip": {
+   "spur_switch_m": 0.7,
+   "spur_level_high": 3
+  },
+  "crown_target": {
+   "target_by_form": {
+    "conical": 0.42,
+    "ovoid": 0.68,
+    "round": 0.9,
+    "rounded": 0.9
+   },
+   "m_mature": 0.873,
+   "exponent": 0.5,
+   "_note": "冠形随年龄变（conical→ovoid→round）⇒ 冠高比随冠形变（ginkgo 标定 0.42/0.68/0.9）"
+  }
+ },
+ "constants": {
+  "stem": {
+   "apex_hue": 28,
+   "apex_lightness": 0.34,
+   "axis_length": 1.0,
+   "base_hue": 25,
+   "base_lightness": 0.3,
+   "base_saturation": 0.35,
+   "branching_pattern": "monopodial",
+   "bud_arrangement": "alternate",
+   "bud_count": 0,
+   "bud_shape": "ovoid",
+   "count": 2,
+   "cross_section": "terete",
+   "curvature": 0.02,
+   "curvature_direction_deg": 0.0,
+   "flower_stem.bear_capitulum": false,
+   "flower_stem.bearing_mode": "apex",
+   "flower_stem.enabled": false,
+   "habit": "erect",
+   "has_nodes": true,
+   "has_thorns": false,
+   "internode_count": 27,
+   "internode_length": 0.037037,
+   "is_pith_solid": true,
+   "leaf_end_frac": 0.98,
+   "length_taper": 0.45,
+   "lignified": true,
+   "node_ring_count": 0,
+   "node_trace": "collar",
+   "roughness": 0.45,
+   "scale_jitter": 0.08,
+   "spur_internode_mm": 4.0,
+   "stem_surface": "fissured",
+   "tilt_jitter_deg": 8.0,
+   "woodiness": "woody"
+  },
+  "leaf": {
+   "apex": "truncate",
+   "apex_hue": 95,
+   "apex_lightness": 0.4,
+   "base": "cuneate",
+   "base_hue": 100,
+   "base_lightness": 0.36,
+   "base_saturation": 0.62,
+   "count": 1,
+   "curvature_deg": 10.0,
+   "lamina_type": "simple",
+   "leaf_angle_deg": 22.0,
+   "leaf_arrangement": "alternate",
+   "leaf_mode": "quad",
+   "leaf_thickness": 0.005,
+   "length_width_ratio": 1.025,
+   "margin_curl_angle_deg": 0.0,
+   "margin_depth": 0.06,
+   "margin_type": "undulate",
+   "outline_shape": "flabellate",
+   "petiole_diameter": 0.009,
+   "petiole_length": 0.619,
+   "phyllotaxy_angle_deg": 137.5,
+   "quad_cross": false,
+   "quad_planes": 1,
+   "quad_tex": "assets/leaf_tex/ginkgo_leaf_green.png",
+   "radial_jitter_deg": 10.0,
+   "ref_length_mm": 105.0,
+   "scale": 1.0,
+   "secondary_vein_angle_deg": 70.0,
+   "secondary_vein_count": 10,
+   "tilt_deg": 55.0,
+   "tilt_jitter_deg": 8.0,
+   "venation": "dichotomous",
+   "widest_point": 0.9
+  }
+ },
+ "top_level": {
+  "flower_mode": "none",
+  "leaves_mode": "on"
+ },
+ "sources": [],
+ "traits": {
+  "phyllotaxy": {
+   "arrangement": "alternate",
+   "leaves_per_node": 1
+  }
+ },
+ "policies": {
+  "axial_spacing_mm": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     100
+    ],
+    [
+     50.0,
+     200
+    ],
+    [
+     150.0,
+     200
+    ]
+   ]
+  },
+  "branch_angle_deg": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     45.0
+    ],
+    [
+     50.0,
+     62.0
+    ],
+    [
+     150.0,
+     72.0
+    ]
+   ]
+  },
+  "branch_diameter_order_taper": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     0.6
+    ],
+    [
+     50.0,
+     0.5
+    ],
+    [
+     150.0,
+     0.35
+    ]
+   ]
+  },
+  "branch_diameter_ratio": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     0.5
+    ],
+    [
+     50.0,
+     0.52
+    ],
+    [
+     150.0,
+     0.42
+    ]
+   ]
+  },
+  "branch_order": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     2
+    ],
+    [
+     50.0,
+     3
+    ],
+    [
+     150.0,
+     3
+    ]
+   ]
+  },
+  "branch_spacing_mm": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     90.0
+    ],
+    [
+     50.0,
+     170.0
+    ],
+    [
+     150.0,
+     600.0
+    ]
+   ]
+  },
+  "crown_form": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     "conical"
+    ],
+    [
+     50.0,
+     "ovoid"
+    ],
+    [
+     150.0,
+     "rounded"
+    ]
+   ]
+  },
+  "crown_height_ratio": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     0.42
+    ],
+    [
+     50.0,
+     0.68
+    ],
+    [
+     150.0,
+     0.9
+    ]
+   ]
+  },
+  "leader_droop_deg": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     35
+    ],
+    [
+     50.0,
+     22
+    ],
+    [
+     150.0,
+     32.0
+    ]
+   ]
+  },
+  "leader_ratio": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     0.45
+    ],
+    [
+     50.0,
+     0.5
+    ],
+    [
+     150.0,
+     0.4
+    ]
+   ]
+  },
+  "leaf_max_stations": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     60
+    ],
+    [
+     50.0,
+     90
+    ],
+    [
+     150.0,
+     100
+    ]
+   ]
+  },
+  "leaf_spacing_mm": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     22.0
+    ],
+    [
+     50.0,
+     25.0
+    ],
+    [
+     150.0,
+     25.0
+    ]
+   ]
+  },
+  "max_branches": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     2000
+    ],
+    [
+     50.0,
+     12000
+    ],
+    [
+     150.0,
+     12000
+    ]
+   ]
+  },
+  "min_branch_diameter_mm": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     6.0
+    ],
+    [
+     50.0,
+     6.0
+    ],
+    [
+     150.0,
+     6.0
+    ]
+   ]
+  },
+  "ribbon_diameter_mm": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     8.0
+    ],
+    [
+     50.0,
+     8.0
+    ],
+    [
+     150.0,
+     8.0
+    ]
+   ]
+  },
+  "scale": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     0.7
+    ],
+    [
+     50.0,
+     1.0
+    ],
+    [
+     150.0,
+     1.15
+    ]
+   ]
+  },
+  "spur_diameter_ratio": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     0.1
+    ],
+    [
+     50.0,
+     0.1
+    ],
+    [
+     150.0,
+     0.1
+    ]
+   ]
+  },
+  "spur_level": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     0
+    ],
+    [
+     50.0,
+     0
+    ],
+    [
+     150.0,
+     3
+    ]
+   ]
+  },
+  "spur_nodes": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     3
+    ],
+    [
+     50.0,
+     5
+    ],
+    [
+     150.0,
+     4
+    ]
+   ]
+  },
+  "spur_spacing_mm": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     45.0
+    ],
+    [
+     50.0,
+     100.0
+    ],
+    [
+     150.0,
+     333.0
+    ]
+   ]
+  },
+  "start_ratio": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     0.12
+    ],
+    [
+     50.0,
+     0.15
+    ],
+    [
+     150.0,
+     0.15
+    ]
+   ]
+  },
+  "stem_diameter_profile": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     -0.42
+    ],
+    [
+     50.0,
+     -0.45
+    ],
+    [
+     150.0,
+     -0.88
+    ]
+   ]
+  },
+  "sub_branch_length_ratio": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     0.55
+    ],
+    [
+     50.0,
+     0.13
+    ],
+    [
+     150.0,
+     0.45
+    ]
+   ]
+  },
+  "tilt_deg": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     45.0
+    ],
+    [
+     50.0,
+     62.0
+    ],
+    [
+     150.0,
+     72.0
+    ]
+   ]
+  },
+  "tilt_taper": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     0.12
+    ],
+    [
+     50.0,
+     0.12
+    ],
+    [
+     150.0,
+     0.12
+    ]
+   ]
+  },
+  "twig_sides": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     5
+    ],
+    [
+     50.0,
+     6
+    ],
+    [
+     150.0,
+     6
+    ]
+   ]
+  },
+  "up_bias": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     0.15
+    ],
+    [
+     50.0,
+     0.15
+    ],
+    [
+     150.0,
+     0.15
+    ]
+   ]
+  },
+  "whip_leaf_spacing_mm": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     20.0
+    ],
+    [
+     50.0,
+     28.0
+    ],
+    [
+     150.0,
+     40.0
+    ]
+   ]
+  },
+  "whip_ratio": {
+   "rule": "by_stage",
+   "points": [
+    [
+     10.0,
+     0.0
+    ],
+    [
+     50.0,
+     0.4
+    ],
+    [
+     150.0,
+     0.702
+    ]
+   ]
+  }
+ },
+ "_note": "policies = 成熟度策略（物种事实），**按档位年龄锚定**（rule=by_stage）。L0 三键由 growth 方程生成；L2 反解产物 branch_length_ratio 由引擎反解。"
+}

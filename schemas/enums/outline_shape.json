@@ -1,0 +1,487 @@
+{
+  "enum_id": "outline_shape",
+  "version": "1.0",
+  "module": "geometry",
+  "description": "整体轮廓形状（§8.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "ovate",
+      "label_cn": "卵形",
+      "label_en": "ovate",
+      "description": "最宽处偏基部",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.35,
+          "exponent": 0.85,
+          "x_scale": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1",
+        "note": "最宽处偏基部"
+      }
+    },
+    {
+      "value": "obovate",
+      "label_cn": "倒卵形",
+      "label_en": "obovate",
+      "description": "最宽处偏先端",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.65,
+          "exponent": 0.85,
+          "x_scale": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1",
+        "note": "最宽处偏先端"
+      }
+    },
+    {
+      "value": "lanceolate",
+      "label_cn": "披针形",
+      "label_en": "lanceolate",
+      "description": "长宽比 3–8，渐尖",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.4,
+          "exponent": 1.55,
+          "x_scale": 0.72
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1",
+        "note": "披针形，长宽比3-8"
+      }
+    },
+    {
+      "value": "oblanceolate",
+      "label_cn": "倒披针形",
+      "label_en": "oblanceolate",
+      "description": "倒披针",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.62,
+          "exponent": 1.55,
+          "x_scale": 0.72
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1",
+        "note": "倒披针形"
+      }
+    },
+    {
+      "value": "elliptic",
+      "label_cn": "椭圆形",
+      "label_en": "elliptic",
+      "description": "最宽处居中",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.5,
+          "exponent": 1.05,
+          "x_scale": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1",
+        "note": "椭圆形，最宽居中"
+      }
+    },
+    {
+      "value": "orbicular",
+      "label_cn": "圆形",
+      "label_en": "orbicular",
+      "description": "长宽比 ≈ 1",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.5,
+          "exponent": 0.7,
+          "x_scale": 1.15
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1",
+        "note": "圆形，近等径"
+      }
+    },
+    {
+      "value": "spatulate",
+      "label_cn": "匙形",
+      "label_en": "spatulate",
+      "description": "先端圆、基部渐狭",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.72,
+          "exponent": 0.62,
+          "x_scale": 1.1
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1",
+        "note": "匙形，端宽基窄"
+      }
+    },
+    {
+      "value": "ligulate",
+      "label_cn": "舌状",
+      "label_en": "ligulate",
+      "description": "长条、先端 3 齿等",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.5,
+          "exponent": 1.85,
+          "x_scale": 0.62
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1",
+        "note": "舌状，长条"
+      }
+    },
+    {
+      "value": "cordate",
+      "label_cn": "心形",
+      "label_en": "cordate",
+      "description": "基部凹入",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.42,
+          "exponent": 0.8,
+          "x_scale": 1.05
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1",
+        "note": "心形"
+      }
+    },
+    {
+      "value": "oblique",
+      "label_cn": "斜卵形",
+      "label_en": "oblique",
+      "description": "不对称",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.5,
+          "exponent": 0.95,
+          "x_scale": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1",
+        "note": "斜卵形"
+      }
+    },
+    {
+      "value": "triangular",
+      "label_cn": "三角形",
+      "label_en": "triangular",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.3,
+          "exponent": 1.2,
+          "x_scale": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20-leaf.md §3.1 + NYBG Steere Glossary",
+        "note": "三角形，最宽在基部"
+      }
+    },
+    {
+      "value": "rhombic",
+      "label_cn": "菱形",
+      "label_en": "rhombic",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.5,
+          "exponent": 1.35,
+          "x_scale": 0.95
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20-leaf.md §3.1 + NYBG Steere Glossary",
+        "note": "菱形"
+      }
+    },
+    {
+      "value": "obtriangular",
+      "label_cn": "倒三角",
+      "label_en": "obtriangular",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.7,
+          "exponent": 1.2,
+          "x_scale": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20-leaf.md §3.1 + NYBG Steere Glossary",
+        "note": "倒三角形，最宽在先端"
+      }
+    },
+    {
+      "value": "flabellate",
+      "label_cn": "扇形",
+      "label_en": "flabellate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.8,
+          "exponent": 0.75,
+          "x_scale": 1.15
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20-leaf.md §3.1 + NYBG Steere Glossary",
+        "note": "扇形，端宽基窄"
+      }
+    },
+    {
+      "value": "oblong",
+      "label_cn": "矩圆形",
+      "label_en": "oblong",
+      "description": "与 oblong 合并（§8.1 备注：矩形与矩圆形同义）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.5,
+          "exponent": 1.25,
+          "x_scale": 0.85
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20-leaf.md §3.1 + NYBG Steere Glossary",
+        "note": "长圆形，两端圆钝"
+      }
+    },
+    {
+      "value": "semicircular",
+      "label_cn": "半月形",
+      "label_en": "semicircular",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.55,
+          "exponent": 0.65,
+          "x_scale": 1.2
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20-leaf.md §3.1 + NYBG Steere Glossary",
+        "note": "半圆形"
+      }
+    },
+    {
+      "value": "peltate",
+      "label_cn": "盾形",
+      "label_en": "peltate",
+      "description": "叶柄着生于叶面内",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.5,
+          "exponent": 0.8,
+          "x_scale": 1.05
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20-leaf.md §3.1 + NYBG Steere Glossary",
+        "note": "盾形"
+      }
+    },
+    {
+      "value": "sagittate",
+      "label_cn": "箭形",
+      "label_en": "sagittate",
+      "description": "基部两裂片下垂",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.35,
+          "exponent": 1.1,
+          "x_scale": 0.95
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20-leaf.md §3.1 + NYBG Steere Glossary",
+        "note": "箭形，基部两侧下指"
+      }
+    },
+    {
+      "value": "hastate",
+      "label_cn": "戟形",
+      "label_en": "hastate",
+      "description": "基部两裂片平伸",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.35,
+          "exponent": 1.15,
+          "x_scale": 0.95
+        },
+        "source": "botanical_standard",
+        "ref": "docs/20-leaf.md §3.1 + NYBG Steere Glossary",
+        "note": "戟形，基部两侧后掠"
+      }
+    },
+    {
+      "value": "spherical",
+      "label_cn": "球形（果实/种子）",
+      "label_en": "spherical",
+      "description": "球形（果实/种子）",
+      "program_hint": "",
+      "default": false,
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.5,
+          "exponent": 0.55,
+          "x_scale": 1.05
+        },
+        "source": "botanical_standard",
+        "ref": "docs/50-fruit-seed.md / docs/40-root.md + NYBG Glossary",
+        "note": "球形（果实/种子）"
+      }
+    },
+    {
+      "value": "oblate",
+      "label_cn": "扁球形，横径大于纵径",
+      "label_en": "oblate",
+      "description": "扁球形，横径大于纵径",
+      "program_hint": "",
+      "default": false,
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.5,
+          "exponent": 0.45,
+          "x_scale": 1.2
+        },
+        "source": "botanical_standard",
+        "ref": "docs/50-fruit-seed.md / docs/40-root.md + NYBG Glossary",
+        "note": "扁球形，横径大于纵径"
+      }
+    },
+    {
+      "value": "reniform",
+      "label_cn": "肾形，一侧凹陷",
+      "label_en": "reniform",
+      "description": "肾形，一侧凹陷",
+      "program_hint": "",
+      "default": false,
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.45,
+          "exponent": 0.75,
+          "x_scale": 1.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/50-fruit-seed.md / docs/40-root.md + NYBG Glossary",
+        "note": "肾形，一侧凹陷"
+      }
+    },
+    {
+      "value": "linear",
+      "label_cn": "线形，极狭长",
+      "label_en": "linear",
+      "description": "线形，极狭长",
+      "program_hint": "",
+      "default": false,
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.5,
+          "exponent": 1.9,
+          "x_scale": 0.55
+        },
+        "source": "botanical_standard",
+        "ref": "docs/50-fruit-seed.md / docs/40-root.md + NYBG Glossary",
+        "note": "线形，极狭长"
+      }
+    },
+    {
+      "value": "spathulate",
+      "label_cn": "匙形",
+      "label_en": "spathulate",
+      "description": "先端圆、基部渐狭（别名）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "width_envelope",
+        "params": {
+          "widest_point": 0.72,
+          "exponent": 0.62,
+          "x_scale": 1.1
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1",
+        "note": "借用 spatulate 的包络参数（docs/117 P0-10）"
+      }
+    }
+  ]
+}

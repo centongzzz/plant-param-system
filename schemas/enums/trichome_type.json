@@ -1,0 +1,191 @@
+{
+  "enum_id": "trichome_type",
+  "version": "1.0",
+  "module": "surface",
+  "description": "毛被类型（§8.6）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "none",
+      "label_cn": "无毛",
+      "label_en": "none",
+      "description": "无毛被",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "trichome_layer",
+        "params": {
+          "density_scale": 0.0,
+          "length_scale": 0.0,
+          "style": "none"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "无毛"
+      }
+    },
+    {
+      "value": "glabrous",
+      "label_cn": "无毛",
+      "label_en": "glabrous",
+      "description": "trichome_density = 0",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "trichome_layer",
+        "params": {
+          "density_scale": 0.0,
+          "length_scale": 0.0,
+          "style": "none"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "光滑无毛"
+      }
+    },
+    {
+      "value": "pubescent",
+      "label_cn": "被毛",
+      "label_en": "pubescent",
+      "description": "trichome_density > 0",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "trichome_layer",
+        "params": {
+          "density_scale": 1.0,
+          "length_scale": 0.6,
+          "style": "simple"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "短柔毛"
+      }
+    },
+    {
+      "value": "villous",
+      "label_cn": "柔毛",
+      "label_en": "villous",
+      "description": "长软毛",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "trichome_layer",
+        "params": {
+          "density_scale": 1.2,
+          "length_scale": 1.5,
+          "style": "long_soft"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "长软毛"
+      }
+    },
+    {
+      "value": "tomentose",
+      "label_cn": "绒毛",
+      "label_en": "tomentose",
+      "description": "密毡毛",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "trichome_layer",
+        "params": {
+          "density_scale": 2.0,
+          "length_scale": 0.8,
+          "style": "matted"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "密毡毛"
+      }
+    },
+    {
+      "value": "glandular_hairy",
+      "label_cn": "腺毛",
+      "label_en": "glandular_hairy",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "trichome_layer",
+        "params": {
+          "density_scale": 1.0,
+          "length_scale": 0.7,
+          "style": "glandular"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "腺毛"
+      }
+    },
+    {
+      "value": "hispid",
+      "label_cn": "糙毛",
+      "label_en": "hispid",
+      "description": "硬毛",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "trichome_layer",
+        "params": {
+          "density_scale": 1.2,
+          "length_scale": 0.9,
+          "style": "stiff"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "硬毛"
+      }
+    },
+    {
+      "value": "stellate",
+      "label_cn": "星状毛",
+      "label_en": "stellate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "trichome_layer",
+        "params": {
+          "density_scale": 1.0,
+          "length_scale": 0.8,
+          "style": "stellate"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "星状毛"
+      }
+    },
+    {
+      "value": "lepidote",
+      "label_cn": "鳞片",
+      "label_en": "lepidote",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "trichome_layer",
+        "params": {
+          "density_scale": 1.5,
+          "length_scale": 0.3,
+          "style": "scale"
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "鳞片状"
+      }
+    }
+  ]
+}

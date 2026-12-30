@@ -1,0 +1,131 @@
+{
+  "version": "2026-11-06",
+  "note": "改动文件 → 该跑哪些门禁。用于 `tools/plant_check.py --affected`。L1（迭代期）按改动跑；delivery_only 的门禁在**交付/上架前**必须全跑（回归伤买家，不伤开发者）。",
+  "file_rules": [
+    {
+      "pattern": "engine/flower/",
+      "gates": [
+        "flower_check",
+        "perianth_check",
+        "morph_param_check",
+        "param3d_check",
+        "frame_constraint_check",
+        "texture_assert",
+        "shape_selfcheck"
+      ]
+    },
+    {
+      "pattern": "engine/leaf/",
+      "gates": [
+        "leaf_check",
+        "vein_check",
+        "morph_param_check",
+        "param3d_check",
+        "frame_constraint_check",
+        "texture_assert",
+        "shape_selfcheck"
+      ]
+    },
+    {
+      "pattern": "engine/stem/",
+      "gates": [
+        "stem_check",
+        "param3d_check",
+        "shape_selfcheck"
+      ]
+    },
+    {
+      "pattern": "engine/tex/",
+      "gates": [
+        "texture_assert",
+        "frame_constraint_check"
+      ]
+    },
+    {
+      "pattern": "engine/mesh/",
+      "gates": [
+        "param3d_check"
+      ]
+    },
+    {
+      "pattern": "engine/assemble/",
+      "gates": [
+        "assembly_coverage_check",
+        "assembly_rule_check",
+        "flower_attach_check",
+        "cross_organ_check"
+      ]
+    },
+    {
+      "pattern": "engine/geom/",
+      "gates": [
+        "param3d_check"
+      ]
+    },
+    {
+      "pattern": "engine/qa/preset_",
+      "gates": [
+        "preset_completeness_check",
+        "preset_schema_check",
+        "preset_conflict_check"
+      ]
+    },
+    {
+      "pattern": "engine/qa/",
+      "gates": [
+        "__SELF__"
+      ]
+    },
+    {
+      "pattern": "schemas/",
+      "gates": [
+        "preset_schema_check",
+        "algo_map_check",
+        "shape_selfcheck"
+      ]
+    },
+    {
+      "pattern": "presets/",
+      "gates": [
+        "preset_completeness_check",
+        "preset_schema_check",
+        "preset_conflict_check",
+        "shape_selfcheck"
+      ]
+    },
+    {
+      "pattern": "tools/plant_package.py",
+      "gates": []
+    },
+    {
+      "pattern": "tools/",
+      "gates": [
+        "preset_schema_check",
+        "organ_tier_check"
+      ]
+    },
+    {
+      "pattern": "db/",
+      "gates": []
+    },
+    {
+      "pattern": "schemas/_tier_map.json",
+      "gates": [
+        "organ_tier_check"
+      ]
+    }
+  ],
+  "always": [
+    "param_driven_check"
+  ],
+  "delivery_only": [
+    "snap_geo",
+    "param_coverage_check",
+    "algo_map_check",
+    "assembly_coverage_check",
+    "assembly_rule_check",
+    "param_effective_check",
+    "param_exec_check",
+    "organ_tier_check"
+  ]
+}

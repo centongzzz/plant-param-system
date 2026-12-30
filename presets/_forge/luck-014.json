@@ -1,0 +1,56 @@
+{
+  "batch": "luck-014",
+  "creatures": [
+    {
+      "slug": "kupan_qianfan",
+      "name_cn": "枯畔千帆",
+      "recipe": "rosaceae_tree",
+      "life_form": "tree",
+      "seed": 20261224,
+      "concept": "短粗枯桩从岸边立起，中段一个近乎直角的硬弯，把整棵树甩向一侧；弯点以下一无所有，弯点以上几根主枝顺着甩出去的方向铺开，枝端挂零星白花。像一棵探身出岸、把身子交给水面的老树。",
+      "signature_intent": "弯：干短而粗、曲率极大、中段硬拐相 / 甩：枝只两级、角度开到极限、上偏近零 / 空：弯下全裸、枝端零星白花",
+      "signature": {
+        "stem.ref_length_mm": 2250,
+        "stem.diameter_base": 0.118,
+        "stem.diameter_tip": 0.017,
+        "stem.branch_order": 2,
+        "stem.habit": "erect",
+        "stem.curvature": 0.27,
+        "stem.start_ratio": 0.6,
+        "stem.branch_angle_deg": 78,
+        "stem.up_bias": 0.06,
+        "stem.crown_form": "vase",
+        "stem.internode_length": 0.042,
+        "flower.petal_cup_deg": 10,
+        "flower.length_mm": 16,
+        "flower.opening_angle_deg": 62,
+        "flower.growth_anisotropy": "1.2",
+        "flower.base_color_hsl": "44,0.08,0.95",
+        "flower.cuticle_waxiness": "0.15",
+        "leaf.length_width_ratio": 2.05,
+        "leaf.widest_point": 0.36,
+        "leaf.curvature_deg": 3,
+        "leaf.secondary_vein_count": 4,
+        "leaf.count": 2,
+        "inflorescence.flower_count": 3,
+        "inflorescence.axis_length_mm": 26.5,
+        "inflorescence.spread_deg": 150,
+        "stem.curvature_direction_deg": 0,
+        "stem.base_hue": 22,
+        "stem.base_saturation": 0.1,
+        "stem.base_lightness": 0.2,
+        "stem.apex_hue": 28,
+        "stem.apex_lightness": 0.28,
+        "leaf.base_hue": 108,
+        "leaf.base_saturation": 0.52,
+        "leaf.base_lightness": 0.24,
+        "leaf.apex_hue": 92,
+        "leaf.apex_lightness": 0.44
+      },
+      "overrides": {
+        "leaf_mode": "mesh"
+      },
+      "notes": "矮粗枯桩前倾，两级枝大开角斜出成帆，叶花皆稀。"
+    }
+  ]
+}

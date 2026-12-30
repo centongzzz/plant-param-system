@@ -1,0 +1,47 @@
+{
+  "enum_id": "confidence_level",
+  "version": "1.0",
+  "module": "meta",
+  "description": "置信度分级",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §4.2",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "A",
+      "label_cn": "实测标定",
+      "label_en": "A",
+      "description": "有可复核的原始记录",
+      "program_hint": "自建采集台/实测尺寸",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "B",
+      "label_cn": "志书转写",
+      "label_en": "B",
+      "description": "志书文字描述转写",
+      "program_hint": "中国植物志/Flora",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "C",
+      "label_cn": "工程估计",
+      "label_en": "C",
+      "description": "依据近缘种/类群典型值估计",
+      "program_hint": "必须带 estimate_basis",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "D",
+      "label_cn": "占位",
+      "label_en": "D",
+      "description": "尚未填写，不得进入正式产物",
+      "program_hint": "模板态默认",
+      "default": true,
+      "status": "confirmed"
+    }
+  ]
+}

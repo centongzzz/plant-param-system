@@ -1,0 +1,38 @@
+{
+  "enum_id": "spine_position",
+  "version": "1.0",
+  "module": "thorn",
+  "description": "刺的着生位置（§30 §3.1.7 / §3.6）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/30-stem-branch.md §3.7",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "node",
+      "label_cn": "节部",
+      "label_en": "node",
+      "description": "刺着生于节部",
+      "program_hint": "沿轴的分布模式",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "internode",
+      "label_cn": "节间",
+      "label_en": "internode",
+      "description": "刺着生于节间",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "scattered",
+      "label_cn": "散布",
+      "label_en": "scattered",
+      "description": "刺沿轴散布",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

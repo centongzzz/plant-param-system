@@ -1,0 +1,258 @@
+{
+ "schema_version": "1.0",
+ "meta": {
+  "species": "prunus_mume",
+  "family": "Rosaceae",
+  "species_hint": "Prunus mume Sieb. et Zucc.",
+  "display_name_cn": "梅（春梅、干枝梅）",
+  "default_age_years": 50.0,
+  "default_age_class": "mature",
+  "default_seed": 20261110,
+  "age_class_years": {
+   "sapling": 10.0,
+   "mature": 50.0,
+   "ancient": 150.0
+  },
+  "life_form": "落叶小乔木，稀灌木；树皮浅灰色或带绿色、平滑；小枝绿色、光滑无毛"
+ },
+ "anchors": [
+  {
+   "age_years": 10.0,
+   "height_mm": 3375.0,
+   "base_diameter_mm": 112.5,
+   "tip_diameter_mm": 45.0
+  },
+  {
+   "age_years": 50.0,
+   "height_mm": 3975.0,
+   "base_diameter_mm": 132.5,
+   "tip_diameter_mm": 53.0
+  },
+  {
+   "age_years": 150.0,
+   "height_mm": 4500.0,
+   "base_diameter_mm": 150.0,
+   "tip_diameter_mm": 60.0
+  }
+ ],
+ "growth": {
+  "height": {
+   "model": "monomolecular",
+   "Hmax_mm": 4627.9756,
+   "k": 0.016296,
+   "t0_years": -70.1754,
+   "seedling_exp": 0.58
+  },
+  "base_diameter": {
+   "model": "power_on_height",
+   "a": 0.033333333333337635,
+   "b": 0.9999999999999847
+  },
+  "tip_diameter": {
+   "model": "power_on_height",
+   "a": 0.013333333333334687,
+   "b": 0.999999999999988
+  }
+ },
+ "fit_residual": {
+  "height_pct": [
+   -0.002,
+   0.001,
+   -0.0
+  ],
+  "base_diameter_pct": [
+   -0.002,
+   0.001,
+   -0.0
+  ],
+  "tip_diameter_pct": [
+   -0.002,
+   0.001,
+   -0.0
+  ]
+ },
+ "tolerance": {
+  "height": 0.05,
+  "base_diameter": 0.05,
+  "tip_diameter": 0.05
+ },
+ "constants": {
+  "stem": {
+   "axis_length": 1.0,
+   "cross_section": "terete",
+   "habit": "erect",
+   "curvature": 0.03,
+   "internode_count": 94,
+   "internode_length": 0.010667,
+   "branching_pattern": "sympodial",
+   "branch_order": 3,
+   "count": 1,
+   "woodiness": "woody",
+   "has_nodes": true,
+   "base_hue": 95,
+   "base_saturation": 0.3,
+   "base_lightness": 0.34,
+   "flower_stem.enabled": false,
+   "flower_stem.bearing_mode": "apex",
+   "flower_stem.bear_capitulum": false,
+   "branch_diameter_ratio": 0.55,
+   "branch_spacing_mm": 250.0,
+   "sub_branch_length_ratio": 0.15,
+   "twig_sides": 8,
+   "up_bias": 0.35,
+   "up_bias_jitter": 0.25,
+   "spur_level": 3,
+   "spur_spacing_mm": 60.0,
+   "spur_nodes": 5,
+   "spur_stem_mesh": 0.0,
+   "max_branches": 8000,
+   "length_taper": 0.5,
+   "branch_diameter_order_taper": 0.5,
+   "start_ratio": 0.2,
+   "leaf_spacing_mm": 40.0,
+   "leaf_max_stations": 40,
+   "scale": 1.0,
+   "tilt_deg": 45.0,
+   "stem_diameter_profile": 0.0,
+   "branch_angle_deg": 42.0,
+   "stem_surface": "glabrous"
+  },
+  "leaf": {
+   "ref_length_mm": 60.0,
+   "outline_shape": "ovate",
+   "length_width_ratio": 1.9,
+   "apex": "caudate",
+   "base": "cuneate",
+   "margin_type": "serrate",
+   "venation": "pinnate",
+   "leaf_arrangement": "alternate",
+   "phyllotaxy_angle_deg": 137.5,
+   "leaf_angle_deg": 5,
+   "tilt_deg": 62,
+   "petiole_length": 0.25,
+   "petiole_diameter": 0.01,
+   "leaf_thickness": 0.004,
+   "count": 1,
+   "scale": 1.0,
+   "tilt_jitter_deg": 6,
+   "radial_jitter_deg": 8,
+   "curvature_deg": 14.0,
+   "base_hue": 105,
+   "base_saturation": 0.35,
+   "base_lightness": 0.3,
+   "widest_point": 0.35,
+   "lamina_type": "simple",
+   "margin_depth": 0.035,
+   "margin_curl_angle_deg": 0.0
+  },
+  "flower": {
+   "petal_count": 5,
+   "whorls": 1,
+   "opening_angle_deg": 52.0,
+   "length_mm": 11.5,
+   "pigment_class": "anthocyanin",
+   "pigment_pattern": "uniform",
+   "pigment_concentration": 0.55,
+   "base_color_hsl": "345,0.50,0.78",
+   "gradient_strength": 0.5,
+   "insertion_radius": 0.06,
+   "overlap_amount": 0.16,
+   "arrangement": "whorl",
+   "aestivation": "imbricate",
+   "symmetry": "actinomorphic",
+   "growth_anisotropy": "1.35",
+   "auxin_peak_pos": "0.68"
+  },
+  "organ": {
+   "stamen_count": 30,
+   "stamen_whorls": 1,
+   "carpel_count": 1,
+   "receptacle_shape": "domed",
+   "receptacle_radius_mm": 2.2,
+   "receptacle_height_mm": 1.8,
+   "show_calyx": true,
+   "show_pedicel": false,
+   "show_stamens": true,
+   "show_pistil": true,
+   "show_receptacle": true,
+   "pedicel_length_mm": 2.0,
+   "pedicel_radius_mm": 0.9,
+   "pedicel_bend_deg": 78.0,
+   "calyx_opening_deg": 70.0,
+   "calyx_scale": 0.6,
+   "n_sepal": 5,
+   "filament_length_mm": 10.0,
+   "anther_length_mm": 1.6,
+   "anther_width_mm": 1.0,
+   "ovary_position": "superior",
+   "style_length_mm": 10.0,
+   "stigma_type": "capitate"
+  },
+  "inflorescence": {
+   "inflorescence_type": "cyme",
+   "flower_count": 1,
+   "spread_deg": 72.0,
+   "axis_length": 0.05,
+   "branch_angle_deg": 66.0,
+   "color_hsl": "110,0.30,0.30",
+   "capitulum_radius_mm": 0.0,
+   "capitulum_dome_height_frac": 0.0,
+   "capitulum_shape": "none",
+   "disc_floret_style": "none",
+   "ray_floret_count": 0,
+   "ray_whorl_count": 0,
+   "ray_floret_length_mm": 0.0
+  }
+ },
+ "policies": {
+  "ref_length_mm": {
+   "rule": "macro",
+   "value": "H"
+  },
+  "diameter_base": {
+   "rule": "ratio",
+   "numerator": "D_base",
+   "denominator": "H"
+  },
+  "diameter_tip": {
+   "rule": "ratio",
+   "numerator": "D_tip",
+   "denominator": "H"
+  }
+ },
+ "top_level": {
+  "flower_mode": "both",
+  "flower_density": 300,
+  "flower_scale": 1.7,
+  "flower_peduncle_mm": 24.0,
+  "flower_tilt_deg": 60.0,
+  "pedicel_bend_deg": 70.0,
+  "petal_length_width_ratio": 0.78,
+  "capitulum_radius_mm": 0.0,
+  "separate_sepals": true,
+  "leaves_mode": "on",
+  "flower_workflow": "quad"
+ },
+ "relations": {
+  "phyllotaxy": {
+   "arrangement": "alternate",
+   "leaves_per_node": 1
+  }
+ },
+ "traits": {
+  "crown": {
+   "crown_form": "vase",
+   "target_by_form": {
+    "conical": 0.6,
+    "ovoid": 0.68,
+    "rounded": 0.85,
+    "vase": 0.9
+   }
+  }
+ },
+ "sources": [
+  "《中国植物志》第38卷(1986) 282页 梅（原变种）Armeniaca mume Sieb. var. mume（iPlant 植物志全文接口 https://www.iplant.cn/ashx/getfrps.ashx?key=Armeniaca%20mume ；PDF https://www.iplant.cn/frps/pdf/38(1)/282.PDF）—— 小乔木，稀灌木，高4-10米；树皮浅灰色或带绿色，平滑；小枝绿色，光滑无毛。叶片卵形或椭圆形，长4-8厘米，宽2.5-5厘米，先端尾尖，基部宽楔形至圆形，叶边常具小锐锯齿，灰绿色；叶柄长1-2厘米，常有腺体。花单生或有时2朵同生于1芽内，直径2-2.5厘米，香味浓，先于叶开放；花梗短，长约1-3毫米，常无毛；萼筒宽钟形；花瓣倒卵形，白色至粉红色；雄蕊短或稍长于花瓣；子房密被柔毛，花柱短或稍长于雄蕊。花期冬春季。",
+  "《中国植物志》第38卷(1986) 24页 杏属 Armeniaca Mill. 属描述（https://www.iplant.cn/ashx/getfrps.ashx?key=Armeniaca）—— 落叶乔木，极稀灌木；花常单生，稀2朵，先于叶开放，近无梗或有短梗；萼5裂；花瓣5，着生于花萼口部；雄蕊15-45；心皮1，花柱顶生；子房具毛，1室，具2胚珠。果实为核果。"
+ ],
+ "_generated": "由 data/species_facts/gen_fact_card.py 从模板生成（模板 = 物种事实；系数为最小二乘拟合，残差 ≤ 5%）"
+}

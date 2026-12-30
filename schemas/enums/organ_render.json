@@ -1,0 +1,29 @@
+{
+  "enum_id": "organ_render",
+  "version": "1.0",
+  "module": "flower",
+  "description": "雄蕊/雌蕊（花器官）的渲染工艺档：实体网格 / 花心 POM 卡（SDF 档 2026-11-24 废弃下线，见 docs/197）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/216-lowpoly-blade-workflow.md",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "mesh",
+      "label_cn": "实体网格",
+      "label_en": "mesh",
+      "description": "雄蕊/蜜蕊/胚珠/雌蕊全部按几何生成（单花 1,230 三角）",
+      "program_hint": "engine/flower/full.py::_build_full_flower_uncached",
+      "default": true,
+      "status": "confirmed"
+    },
+    {
+      "value": "pom_card",
+      "label_cn": "花心 POM 卡",
+      "label_en": "POM card",
+      "description": "3 片交叉卡（6 三角）+ 花心 α 卡 + 高度图，viewer 用视差贴图（Parallax Occlusion Mapping）出立体",
+      "program_hint": "engine/flower/organs.py::build_organ_card",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

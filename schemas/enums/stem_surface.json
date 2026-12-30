@@ -1,0 +1,92 @@
+{
+  "enum_id": "stem_surface",
+  "version": "1.0",
+  "module": "stem",
+  "description": "茎的表面类型（§30 §3.2）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/30-stem-branch.md §3.2",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "smooth",
+      "label_cn": "平滑",
+      "label_en": "smooth",
+      "description": "无表皮纹理",
+      "program_hint": "选择表皮纹理生成器：平滑",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "ribbed",
+      "label_cn": "具棱",
+      "label_en": "ribbed",
+      "description": "纵向棱线纹理",
+      "program_hint": "同上：纵棱纹理",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "fissured",
+      "label_cn": "纵裂",
+      "label_en": "fissured",
+      "description": "纵向深裂（树皮）",
+      "program_hint": "同上：纵向深裂",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "glandular_dotted",
+      "label_cn": "具腺点",
+      "label_en": "glandular_dotted",
+      "description": "散布腺点",
+      "program_hint": "同上：腺点",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "glabrous",
+      "label_cn": "无毛",
+      "label_en": "glabrous",
+      "description": "无毛光洁",
+      "program_hint": "同上：无毛光洁",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "pubescent",
+      "label_cn": "被毛",
+      "label_en": "pubescent",
+      "description": "被柔毛",
+      "program_hint": "同上：被毛",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "spiny",
+      "label_cn": "具刺",
+      "label_en": "spiny",
+      "description": "具刺",
+      "program_hint": "同上：具刺",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "waxy",
+      "label_cn": "蜡被",
+      "label_en": "waxy",
+      "description": "表面蜡层",
+      "program_hint": "同上：蜡被",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "papery",
+      "label_cn": "膜质剥落",
+      "label_en": "papery",
+      "description": "外皮纸状剥落",
+      "program_hint": "同上：膜质剥落",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

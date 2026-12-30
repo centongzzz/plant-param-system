@@ -1,0 +1,62 @@
+{
+  "batch": "softline-01",
+  "creatures": [
+    {
+      "slug": "soft_line_tree_01",
+      "name_cn": "流苏枝",
+      "recipe": "rosaceae_tree",
+      "life_form": "tree",
+      "seed": 774130,
+      "concept": "一株细干小树，主干轻轻划一道弧，二级枝向上斜生、末梢自然回垂，整树轮廓是柔和的漏斗；叶小而薄，沿枝疏落，风一过整枝是线，不是团。无花。",
+      "signature_intent": "线：主干单弧曲率 0.09，枝序 2 级、枝端回垂 / 疏：叶长 62mm、叶角 66°、每节一叶，叶间留空 / 柔：叶薄 2mm、叶面微弯 18°、浅青灰绿，无花",
+      "signature": {
+        "stem.ref_length_mm": 1680,
+        "stem.axis_length": 0.92,
+        "stem.habit": "erect",
+        "stem.curvature": 0.09,
+        "stem.curvature_direction_deg": 12,
+        "stem.diameter_base": 0.032,
+        "stem.diameter_tip": 0.007,
+        "stem.stem_diameter_profile": -0.55,
+        "stem.cross_section": "terete",
+        "stem.internode_count": 13,
+        "stem.internode_length": 0.11,
+        "stem.branch_order": 2,
+        "stem.branching_pattern": "monopodial",
+        "stem.count": 2,
+        "stem.scale": 0.98,
+        "stem.tilt_deg": 3,
+        "stem.base_hue": 26,
+        "stem.base_saturation": 0.17,
+        "stem.base_lightness": 0.21,
+        "stem.apex_hue": 88,
+        "stem.apex_lightness": 0.4,
+        "stem.roughness": 0.63,
+        "leaf.ref_length_mm": 62,
+        "leaf.outline_shape": "lanceolate",
+        "leaf.length_width_ratio": 4.6,
+        "leaf.leaf_angle_deg": 66,
+        "leaf.curvature_deg": 18,
+        "leaf.leaf_thickness": 0.0021,
+        "leaf.count": 1,
+        "leaf.scale": 0.94,
+        "leaf.tilt_deg": 31,
+        "leaf.base_hue": 141,
+        "leaf.base_saturation": 0.31,
+        "leaf.base_lightness": 0.32,
+        "leaf.apex_hue": 118,
+        "leaf.apex_lightness": 0.44,
+        "leaf.secondary_vein_count": 6,
+        "leaf.margin_type": "entire",
+        "leaf.leaf_arrangement": "alternate"
+      },
+      "overrides": {
+        "flower_mode": "none",
+        "flower_count": 0,
+        "leaf_mode": "blade",
+        "flower_workflow": "none"
+      },
+      "notes": "无花小树：机制上关闭花，不留 lowpoly 花与短枝；全部张力放在枝线与叶疏。"
+    }
+  ]
+}

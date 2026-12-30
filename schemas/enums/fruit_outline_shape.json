@@ -1,0 +1,121 @@
+{
+  "enum_id": "fruit_outline_shape",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/50-fruit-seed.md §3 / §9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "spherical",
+      "label_cn": "球形",
+      "label_en": "spherical",
+      "description": "长宽高近似相等",
+      "program_hint": "超椭球 n≈2，三轴等长",
+      "default": true
+    },
+    {
+      "value": "elliptic",
+      "label_cn": "椭圆形",
+      "label_en": "elliptic",
+      "description": "长轴明显长于横轴",
+      "program_hint": "超椭球 n≈2，长轴比 1.5–2",
+      "default": false
+    },
+    {
+      "value": "oblong",
+      "label_cn": "长圆形",
+      "label_en": "oblong",
+      "description": "两端钝圆、长宽比 <2",
+      "program_hint": "超椭球 n≈2.5",
+      "default": false
+    },
+    {
+      "value": "oblate",
+      "label_cn": "扁球形",
+      "label_en": "oblate",
+      "description": "横径大于纵径",
+      "program_hint": "超椭球 n≈2，纵轴压缩",
+      "default": false
+    },
+    {
+      "value": "reniform",
+      "label_cn": "肾形",
+      "label_en": "reniform",
+      "description": "一侧凹陷的椭圆",
+      "program_hint": "椭圆 + 单侧内凹变形",
+      "default": false
+    },
+    {
+      "value": "cordate",
+      "label_cn": "心形",
+      "label_en": "cordate",
+      "description": "基部凹入，先端圆钝",
+      "program_hint": "心形样条",
+      "default": false
+    },
+    {
+      "value": "obovate",
+      "label_cn": "倒卵形",
+      "label_en": "obovate",
+      "description": "最宽处在近先端",
+      "program_hint": "倒卵样条",
+      "default": false
+    },
+    {
+      "value": "pyriform",
+      "label_cn": "梨形",
+      "label_en": "pyriform",
+      "description": "基部细、先端膨大",
+      "program_hint": "半径沿长轴先缩后膨",
+      "default": false
+    },
+    {
+      "value": "ampulliform",
+      "label_cn": "壶形",
+      "label_en": "ampulliform",
+      "description": "基部膨大如壶",
+      "program_hint": "半径沿长轴凸包",
+      "default": false
+    },
+    {
+      "value": "globose",
+      "label_cn": "近球形",
+      "label_en": "globose",
+      "description": "略扁于正球",
+      "program_hint": "√ 近球，轴向比 0.85–1.0",
+      "default": false
+    },
+    {
+      "value": "ellipsoid",
+      "label_cn": "椭球",
+      "label_en": "ellipsoid",
+      "description": "三轴皆不等",
+      "program_hint": "超椭球 n=2，三轴独立",
+      "default": false
+    },
+    {
+      "value": "cylindrical",
+      "label_cn": "圆柱形",
+      "label_en": "cylindrical",
+      "description": "长轴远长，横径近恒定",
+      "program_hint": "沿轴半径恒定",
+      "default": false
+    },
+    {
+      "value": "flattened",
+      "label_cn": "扁形",
+      "label_en": "flattened",
+      "description": "单一方向明显压扁",
+      "program_hint": "纵轴压缩 0.3–0.6",
+      "default": false
+    },
+    {
+      "value": "fusiform",
+      "label_cn": "纺锤形",
+      "label_en": "fusiform",
+      "description": "两端尖、中部膨大",
+      "program_hint": "两端收口 + 中部凸",
+      "default": false
+    }
+  ]
+}

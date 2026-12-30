@@ -1,0 +1,47 @@
+{
+  "enum_id": "compound_type",
+  "version": "1.0",
+  "module": "leaf",
+  "description": "复叶类型（§8.13）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "simple",
+      "label_cn": "单叶",
+      "label_en": "simple",
+      "description": "is_compound = false",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "pinnate_compound",
+      "label_cn": "羽状复叶",
+      "label_en": "pinnate_compound",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "palmate_compound",
+      "label_cn": "掌状复叶",
+      "label_en": "palmate_compound",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "trifoliate",
+      "label_cn": "三出复叶",
+      "label_en": "trifoliate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

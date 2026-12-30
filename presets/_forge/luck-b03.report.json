@@ -1,0 +1,137 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-11-29T17:33:01Z",
+  "batch": "luck-b03",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/luck-b03.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 0,
+    "ok_total": "0/1",
+    "fail": 1,
+    "errors": 1,
+    "warns": 2,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "sizhao_xuanzhu",
+      "recipe": "cornaceae",
+      "name_cn": "四照悬珠",
+      "life_form": "woody",
+      "seed": 20261203,
+      "ok": false,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 19 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R12",
+          "severity": "error",
+          "msg": "签名轴 palette 只有 1 键 < 2：flower.base_color_hsl"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "2 个签名键不在任何签名轴里（可能拼错）：leaf.ref_length_mm, flower.pigment_concentration"
+        }
+      ],
+      "counts": {
+        "error": 1,
+        "warn": 2
+      },
+      "gates": {},
+      "files": [
+        "presets/_forge/luck-b03.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.889,
+        "skeleton_distance": 0.223,
+        "axes": {
+          "silhouette": 2,
+          "gesture": 2,
+          "flora": 3,
+          "palette": 1,
+          "surface": 3,
+          "rhythm": 5
+        },
+        "signature_keys": 18,
+        "judged_keys": 18,
+        "vector_keys": 18,
+        "skeleton_shared_keys": 16,
+        "petal_total": 4
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=sizhao_xuanzhu",
+      "signature_intent": "直：主干直立、近零曲率 / 姿：冠形收拢不铺张 / 光：哑光不发光",
+      "coverage": {
+        "(top)": 1,
+        "stem": 5,
+        "flower": 5,
+        "leaf": 5,
+        "inflorescence": 3
+      },
+      "coverage_total": 19,
+      "compiled_keys": 128,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "直：主干直立、近零曲率 / 姿：冠形收拢不铺张 / 光：哑光不发光",
+        "signature": {
+          "stem.ref_length_mm": 1140.0,
+          "flower.length_mm": 22.0,
+          "flower.base_color_hsl": "46,0.14,0.90",
+          "flower.opening_angle_deg": 66.0,
+          "stem.habit": "erect",
+          "stem.curvature": 0.006,
+          "leaf.length_width_ratio": 1.55,
+          "inflorescence.flower_count": 3,
+          "inflorescence.axis_length_mm": 26.5,
+          "leaf.ref_length_mm": 56.2,
+          "leaf.count": 1,
+          "stem.internode_length": 0.0916,
+          "inflorescence.spread_deg": 86.0,
+          "stem.diameter_base": 0.0055,
+          "leaf.widest_point": 0.5,
+          "flower.pigment_concentration": 0.7,
+          "flower.growth_anisotropy": "1.6",
+          "leaf.curvature_deg": 4.0
+        },
+        "batch": "luck-b03",
+        "slug": "sizhao_xuanzhu",
+        "concept": "直干挺立，四枚白黄花被平展成十字，枝端四向照出，花心聚成一点黄珠。",
+        "seed": 20261203,
+        "generated_at": "2024-08-22T12:06:43Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "cornaceae",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "luck-b03.json",
+          "life_form": "woody"
+        }
+      },
+      "reason": "规则不过（1 条 error）⇒ 不落盘、不跑闸"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/luck-b03.report.json"
+  }
+}

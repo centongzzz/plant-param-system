@@ -1,0 +1,135 @@
+{
+ "schema_version": "1.0",
+ "meta": {
+  "species": "rhodomyrtus_tomentosa",
+  "family": "Myrtaceae 桃金娘科",
+  "species_hint": "Rhodomyrtus tomentosa",
+  "display_name_cn": "桃金娘",
+  "default_age_years": 50.0,
+  "default_age_class": "mature",
+  "default_seed": 20261113,
+  "age_class_years": {
+   "sapling": 10.0,
+   "mature": 50.0,
+   "ancient": 150.0
+  },
+  "life_form": "shrub"
+ },
+ "anchors": [
+  {
+   "age_years": 10.0,
+   "height_mm": 600.0,
+   "base_diameter_mm": 6.0,
+   "tip_diameter_mm": 2.5
+  },
+  {
+   "age_years": 50.0,
+   "height_mm": 1500.0,
+   "base_diameter_mm": 12.0,
+   "tip_diameter_mm": 5.0
+  },
+  {
+   "age_years": 150.0,
+   "height_mm": 2000.0,
+   "base_diameter_mm": 16.0,
+   "tip_diameter_mm": 6.5
+  }
+ ],
+ "growth": {
+  "height": {
+   "model": "monomolecular",
+   "Hmax_mm": 2048.3362,
+   "k": 0.024286,
+   "t0_years": -4.2695
+  },
+  "base_diameter": {
+   "model": "power_on_height",
+   "a": 0.03554484774518395,
+   "b": 0.8005299141804779
+  },
+  "tip_diameter": {
+   "model": "power_on_height",
+   "a": 0.016444518157562812,
+   "b": 0.7846078986379882
+  }
+ },
+ "fit_residual": {
+  "height_pct": [
+   -0.015,
+   0.003,
+   -0.0
+  ],
+  "base_diameter_pct": [
+   -0.788,
+   3.315,
+   -2.449
+  ],
+  "tip_diameter_pct": [
+   -0.508,
+   2.106,
+   -1.571
+  ]
+ },
+ "tolerance": {
+  "height": 0.05,
+  "base_diameter": 0.05,
+  "tip_diameter": 0.05
+ },
+ "constants": {},
+ "policies": {
+  "ref_length_mm": {
+   "rule": "macro",
+   "value": "H"
+  },
+  "diameter_base": {
+   "rule": "ratio",
+   "numerator": "D_base",
+   "denominator": "H"
+  },
+  "diameter_tip": {
+   "rule": "ratio",
+   "numerator": "D_tip",
+   "denominator": "H"
+  }
+ },
+ "top_level": {
+  "family": "Myrtaceae",
+  "seed": 20261113,
+  "flower_mode": "axillary",
+  "flower_maturity": 1.0,
+  "flower_density": 10.0,
+  "flower_scale": 1.0,
+  "flower_tilt_deg": 35.0,
+  "flower_tilt_jitter_deg": 10.0,
+  "flower_peduncle_mm": 0.0,
+  "petal_length_width_ratio": 0.625,
+  "capitulum_radius_mm": 0.0,
+  "pedicel_bend_deg": 0.0,
+  "separate_sepals": true,
+  "flower_workflow": "lowpoly"
+ },
+ "relations": {
+  "phyllotaxy": {
+   "arrangement": "opposite",
+   "leaves_per_node": 2
+  }
+ },
+ "traits": {
+  "leaf_shape": {
+   "lamina_type": "simple",
+   "outline_shape": "elliptic",
+   "base": "cuneate",
+   "margin_type": "entire",
+   "apex": "retuse"
+  },
+  "phyllotaxy": {
+   "arrangement": "opposite",
+   "leaves_per_node": 2
+  }
+ },
+ "sources": [
+  "FRPS《中国植物志》第53(1)卷 121页 · https://www.iplant.cn/info/桃金娘?t=z · 灌木高1-2m；叶对生革质椭圆/倒卵形3-8×1-4cm；花单生叶腋紫红色径2-4cm，花瓣5长1.3-2cm；雄蕊红色长7-8mm；子房下位3室，花柱1cm；浆果1.5-2cm。",
+  "engineering_derived：干径=H/100（小灌木细干，志书不载胸径）；梢径=基径×0.4；锚点高度按志书区间 0.3/0.75/1.0 分档。"
+ ],
+ "_generated": "由 data/species_facts/gen_fact_card.py 从模板生成（模板 = 物种事实；系数为最小二乘拟合，残差 ≤ 5%）"
+}

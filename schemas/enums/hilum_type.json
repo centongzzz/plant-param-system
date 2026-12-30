@@ -1,0 +1,49 @@
+{
+  "enum_id": "hilum_type",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/50-fruit-seed.md §3 / §9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "punctate",
+      "label_cn": "点状种脐",
+      "label_en": "punctate",
+      "description": "种脐为小圆点",
+      "program_hint": "单点染色 + 微量 Normal 凸起",
+      "default": true
+    },
+    {
+      "value": "linear",
+      "label_cn": "线状种脐",
+      "label_en": "linear",
+      "description": "种脐为狭长线",
+      "program_hint": "沿长轴短线带",
+      "default": false
+    },
+    {
+      "value": "oval",
+      "label_cn": "椭圆种脐",
+      "label_en": "oval",
+      "description": "种脐为椭圆面",
+      "program_hint": "椭圆斑块",
+      "default": false
+    },
+    {
+      "value": "raised",
+      "label_cn": "隆起种脐",
+      "label_en": "raised",
+      "description": "种脐凸出于种皮",
+      "program_hint": "局部 Normal 凸起",
+      "default": false
+    },
+    {
+      "value": "sunken",
+      "label_cn": "凹陷种脐",
+      "label_en": "sunken",
+      "description": "种脐凹入种皮",
+      "program_hint": "局部 Normal 凹陷",
+      "default": false
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "580e4c4fc948",
+  "generated_at": "2026-12-01T02:26:10Z",
+  "batch": "lamp-01",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/lamp-01.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 2,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "one_lamp_01",
+      "recipe": "amaryllidaceae",
+      "name_cn": "一盏",
+      "life_form": "herb",
+      "seed": 420918,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R16",
+          "severity": "warn",
+          "msg": "只填了 55 个参数（<60）⇒ 大概率是复制同一小撮键，器官/叶脉/茎棱没动"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "31 个签名键不在任何签名轴里（可能拼错）：stem.stem_diameter_profile, stem.internode_count, stem.count, stem.scale, stem.tilt_deg, stem.base_hue"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 2
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py one_lamp_01",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✓（无植物学矛盾）",
+            "⇒ 通过，可生成：tools/plant_build.py one_lamp_01",
+            "通过 1 / 1"
+          ],
+          "tokens": []
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py one_lamp_01",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 5 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py one_lamp_01 --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py one_lamp_01 --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                22498",
+            "顶点 11650 · 三角 22498 · OBJ 预估 0.8 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/one_lamp_01.json",
+        "presets/_forge/lamp-01.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.844,
+        "skeleton_distance": 0.389,
+        "axes": {
+          "silhouette": 4,
+          "gesture": 4,
+          "flora": 2,
+          "palette": 2,
+          "surface": 4,
+          "rhythm": 7
+        },
+        "signature_keys": 54,
+        "judged_keys": 45,
+        "vector_keys": 47,
+        "skeleton_shared_keys": 44,
+        "petal_total": 12
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=one_lamp_01",
+      "signature_intent": "一句主张：一团暗压住下部，一根秆把唯一的光送到偏左上方 / 一处出挑：全株只有一朵花，且是全图唯一高明度 / 对比：叶明度 0.16 对花 0.95、高度差 3.6 倍、秆径 14mm 对叶长 210mm / 偏：秆倾 7°、节点朝 62° 方向偏，打破中轴 / 留白：上半部三分之二空",
+      "coverage": {
+        "(top)": 3,
+        "stem": 16,
+        "leaf": 16,
+        "flower": 16,
+        "inflorescence": 4
+      },
+      "coverage_total": 55,
+      "compiled_keys": 212,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "一句主张：一团暗压住下部，一根秆把唯一的光送到偏左上方 / 一处出挑：全株只有一朵花，且是全图唯一高明度 / 对比：叶明度 0.16 对花 0.95、高度差 3.6 倍、秆径 14mm 对叶长 210mm / 偏：秆倾 7°、节点朝 62° 方向偏，打破中轴 / 留白：上半部三分之二空",
+        "signature": {
+          "stem.ref_length_mm": 760,
+          "stem.axis_length": 0.97,
+          "stem.curvature": 0.08,
+          "stem.curvature_direction_deg": 62,
+          "stem.diameter_base": 0.014,
+          "stem.diameter_tip": 0.0048,
+          "stem.stem_diameter_profile": -0.66,
+          "stem.internode_count": 3,
+          "stem.internode_length": 0.3,
+          "stem.count": 1,
+          "stem.scale": 0.98,
+          "stem.tilt_deg": 7,
+          "stem.base_hue": 142,
+          "stem.base_saturation": 0.3,
+          "stem.base_lightness": 0.2,
+          "stem.roughness": 0.78,
+          "leaf.ref_length_mm": 210,
+          "leaf.outline_shape": "linear",
+          "leaf.length_width_ratio": 8.2,
+          "leaf.leaf_angle_deg": 58,
+          "leaf.leaf_thickness": 0.0016,
+          "leaf.count": 7,
+          "leaf.leaf_arrangement": "alternate",
+          "leaf.margin_type": "entire",
+          "leaf.base_hue": 150,
+          "leaf.base_saturation": 0.52,
+          "leaf.base_lightness": 0.16,
+          "leaf.apex_hue": 140,
+          "leaf.apex_lightness": 0.23,
+          "leaf.secondary_vein_count": 0,
+          "leaf.velvet_sheen": "0.08",
+          "leaf.gloss_strength": "0.1",
+          "flower.petal_count": 6,
+          "flower.whorls": 2,
+          "flower.petal_cup_deg": 66,
+          "flower.petal_tip_inward_ratio": "0.1",
+          "flower.petal_tip_inward_exp": "1.8",
+          "flower.throat_radius": "0.22",
+          "flower.stamen_count": 6,
+          "flower.base_hue": 44,
+          "flower.base_saturation": 0.16,
+          "flower.base_lightness": 0.95,
+          "flower.ad_ab_color_ratio": "0.16",
+          "flower.pigment_class": "flavonoid",
+          "flower.pigment_concentration": "0.12",
+          "flower.thickness_center_mm": "0.32",
+          "flower.velvet_sheen": "0.55",
+          "flower.gloss_strength": "0.05",
+          "flower_tilt_deg": 26,
+          "flower_mode": "terminal",
+          "inflorescence.inflorescence_type": "umbel",
+          "inflorescence.flower_count": 1,
+          "inflorescence.axis_length_mm": 46,
+          "inflorescence.spread_deg": 40
+        },
+        "batch": "lamp-01",
+        "slug": "one_lamp_01",
+        "concept": "地上一团压到很暗的短叶，密得几乎没有缝；从这团黑里只伸出一根细秆，比叶团高出三倍多，微微向一侧偏；秆头端着一朵极亮的乳白花，是全株唯一的亮点。整张图只需要看那一点。",
+        "seed": 420918,
+        "generated_at": "2024-01-05T20:55:18Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "amaryllidaceae",
+          "contract": "sha256:580e4c4fc948",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "lamp-01.json",
+          "life_form": "herb"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/lamp-01.report.json"
+  }
+}

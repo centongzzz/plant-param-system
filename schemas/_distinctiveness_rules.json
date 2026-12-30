@@ -1,0 +1,40 @@
+{
+  "version": "2026-11-10",
+  "note": "区分度门禁（docs/176 T5）：不同物种的 preset 不得长出同一骨架指纹。按「维度分开 + 成对判定」执行：每对物种必须在足够多的维度上分开，且核心骨架维度至少分开 2 项。",
+  "source_docs": [
+    "docs/176-botanical-distinctiveness-plan.md",
+    "docs/151-shape-selfcheck-prompt.md",
+    "docs/171-taxonomic-character-dictionary.md",
+    "docs/30-stem-branch.md"
+  ],
+  "tiers": {
+    "core": ["crown_ratio", "crown_form", "branching_pattern", "bud_arrangement"],
+    "leaf": ["leaf_lw", "internode_leaf_ratio", "leaf_arrangement"],
+    "scale": ["height_mm", "n_branches", "spur_frac"]
+  },
+  "dimensions": [
+    {"id": "crown_ratio", "field": "crown_ratio", "mode": "abs_diff", "min_diff": 0.10,
+     "why": "冠/高比是树形最直接的可测量（docs/151 第 7 项）"},
+    {"id": "crown_form", "field": "crown_form", "mode": "categorical",
+     "why": "树冠形态词表（锥形/柱形/卵形/圆头/开心/垂枝）"},
+    {"id": "branching_pattern", "field": "branching_pattern", "mode": "categorical",
+     "why": "单轴 / 合轴 / 二叉（docs/30 §4.3）"},
+    {"id": "bud_arrangement", "field": "bud_arrangement", "mode": "categorical",
+     "why": "互生 / 对生 / 交互对生 / 轮生（docs/30 §3.1.6）"},
+    {"id": "leaf_lw", "field": "leaf_lw", "mode": "rel_diff", "min_diff": 0.15,
+     "why": "叶长宽比是叶层第一可辨量"},
+    {"id": "internode_leaf_ratio", "field": "internode_leaf_ratio", "mode": "rel_diff", "min_diff": 0.25,
+     "why": "节间/叶长比决定叶密度观感"},
+    {"id": "height_mm", "field": "height_mm", "mode": "rel_diff", "min_diff": 0.30,
+     "why": "株高量级"},
+    {"id": "n_branches", "field": "n_branches", "mode": "rel_diff", "min_diff": 0.30,
+     "why": "枝系规模（长枝/短枝比例的外显）"}
+  ],
+  "pass_rule": {"min_dims_per_pair": 3, "min_core_per_pair": 2},
+  "groups": {
+    "woody_distinctive": {
+      "note": "木本三远缘单元：蔷薇目(桃) / 无患子目(槭) / 银杏目(银杏)",
+      "presets": ["prunus_persica", "acer_pictum_quad_low", "ginkgo_biloba_quad"]
+    }
+  }
+}

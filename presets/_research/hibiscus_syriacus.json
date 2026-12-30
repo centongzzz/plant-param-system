@@ -1,0 +1,138 @@
+{
+  "sci": "Hibiscus syriacus",
+  "cn": "木槿",
+  "family": "Malvaceae 锦葵科",
+  "wiring_audit": [],
+  "wiring_checked_at": "2026-11-11",
+  "card_contract_version": 2,
+  "fetches": 2,
+  "life_form": "shrub",
+  "leaf_arrangement": "alternate",
+  "leaves_per_node": 1,
+  "inflorescence": "solitary（花单生枝端叶腋间，非花序；花钟形淡紫色，直径 5–6 cm；花瓣 5 枚倒卵形、长 3.5–4.5 cm，基部与雄蕊柱合生；雄蕊柱长约 3 cm，花药多数生于柱顶；子房 5 室，花柱 5 裂，柱头头状；花萼钟形 5 齿，长 1.4–2 cm；小苞片 6–8 枚线形。落叶灌木，高 3–4 m，小枝密被黄色星状绒毛，花期 7–10 月）",
+  "ranges": {
+    "plant_height_mm": [
+      3000,
+      4000
+    ],
+    "leaf_length_mm": [
+      30,
+      100
+    ],
+    "leaf_width_mm": [
+      20,
+      40
+    ],
+    "leaf_lw_ratio": [
+      1.5,
+      2.5
+    ],
+    "petiole_mm": [
+      5,
+      25
+    ],
+    "flower_length_mm": [
+      35,
+      45
+    ],
+    "flower_width_mm": [
+      50,
+      60
+    ],
+    "flowers_per_inflorescence": [
+      1,
+      1
+    ],
+    "flower_hue_deg": [
+      270,
+      290
+    ],
+    "internode_mm": [
+      40,
+      75
+    ]
+  },
+  "organs": {
+    "pedicel_length_mm": 10,
+    "filament_length_mm": 30,
+    "anther_length_mm": 1.5,
+    "style_length_mm": 38,
+    "ovary_length_mm": 5,
+    "ovary_width_mm": 5,
+    "stamens": 40,
+    "carpels": 5,
+    "sepals": 5,
+    "tepals": 5
+  },
+  "flower_density_per_m": 16,
+  "sources": [
+    "FRPS《中国植物志》第49(2)卷 075页 · https://www.iplant.cn/ashx/getfrps.ashx?key=Hibiscus%20syriacus · 75. 木槿 Hibiscus syriacus Linn.（原变种 var. syriacus）落叶灌木，高3-4米；小枝密被黄色星状绒毛。叶菱形至三角状卵形，长3-10厘米，宽2-4厘米，具深浅不同的3裂或不裂，先端钝，基部楔形，边缘具不整齐齿缺，下面沿叶脉微被毛或近无毛；叶柄长5-25毫米；托叶线形，长约6毫米。花单生于枝端叶腋间，花梗长4-14毫米，被星状短绒毛；小苞片6-8，线形，长6-15毫米，宽1-2毫米，密被星状短绒毛；花萼钟形，长14-20毫米，密被星状短绒毛，裂片5，三角形；花钟形，淡紫色，直径5-6厘米，花瓣倒卵形，长3.5-4.5厘米，外面疏被纤毛，内面基部洋红色；雄蕊柱长约3厘米；花柱枝无毛。蒴果卵圆形，直径约12毫米。花期7-10月。",
+    "FRPS《中国植物志》第49(2)卷 061页 · https://www.iplant.cn/ashx/getfrps.ashx?key=Hibiscus · 12. 木槿属 Hibiscus Linn.：草本、灌木或乔木。叶互生，掌状分裂或不分裂，具掌状叶脉，具托叶。花两性，5数，花常单生于叶腋间；小苞片5或多数，分离或于基部合生；花萼钟状，很少为浅杯状或管状，5齿裂，宿存；花瓣5，各色，基部与雄蕊柱合生；雄蕊柱顶端平截或5齿裂，花药多数，生于柱顶；子房5室，每室具胚珠3至多数，花柱5裂，柱头头状。蒴果胞背开裂成5果爿。检索表（灌木支）：叶基部楔形至宽楔形，有3-5脉；花柱枝平滑无毛。",
+    "engineering_derived 建模参量推导：internode_mm = 叶长 30–100mm 的 0.6–0.75 倍 ⇒ 40–75mm（志书不载节间）；leaf_lw_ratio = 取典型组合（长5–7.5cm/宽3–4cm）⇒ 1.5–2.5（志书长宽为两条独立区间，直接组合域过宽）；flower_density_per_m = 1000mm ÷ 节间中值 60mm ≈ 16.7 个节，花单生每叶腋一朵 ⇒ 16 朵/m；stamens = 属级「花药多数生于柱顶」取显示上限 40；stamen_whorls = 柱顶密集近似 3 轮；anther_length_mm = 花径 55mm 的 2.7% ⇒ 1.5mm；style_length_mm = 雄蕊柱 30mm + 柱头外露 8mm ⇒ 38mm；ovary_length/width_mm = 花径 55mm ÷10 ⇒ 5mm；receptacle_radius_mm = 花径 ÷ 9 ⇒ 6mm。"
+  ],
+  "notes": "出处：单一权威中文志书 —— 种级 FRPS 49(2):075（木槿原变种 var. syriacus），属级 FRPS 49(2):061（木槿属）。\n2 次抓取（iPlant getfrps 接口），无二次采信。\n\n志书直接给出（未做任何换算）：\n- 株高 3–4 m；落叶灌木；小枝密被黄色星状绒毛\n- 叶菱形至三角状卵形，长 3–10 cm，宽 2–4 cm；3 裂或不裂；先端钝；基部楔形；边缘具不整齐齿缺；坚纸质；叶柄长 5–25 mm\n- 叶互生；具掌状叶脉（属级）；检索表「有 3–5 脉」\n- 花单生于枝端叶腋间；花梗长 4–14 mm\n- 花钟形，淡紫色，直径 5–6 cm；花瓣倒卵形，长 3.5–4.5 cm；花瓣 5\n- 雄蕊柱长约 3 cm；花药多数，生于柱顶（属级）\n- 子房 5 室，每室胚珠 3 至多数；花柱 5 裂，柱头头状（属级）\n- 花萼钟形，长 14–20 mm，裂片 5；小苞片 6–8 枚，线形，长 6–15 mm\n- 花期 7–10 月\n\n工程派生（可复核，全部标 engineering_derived）：\n- internode_mm [40,75]：志书不载节间。按叶长 30–100 mm 与互生排列取 0.6–0.75 倍叶长 ⇒ 40–75 mm\n- leaf_lw_ratio [1.5,2.5]：志书长/宽是两条独立区间（3–10 / 2–4），组合域过宽（0.75–5）。取典型组合（长 5–7.5 cm、宽 3–4 cm）⇒ 1.5–2.5\n- stamens 40：属级只写「花药多数生于柱顶」，无枚数。锦葵科雄蕊柱典型含 40–70 枚，取显示上限 40\n- stamen_whorls 3：雄蕊柱花药密集于柱顶而非轮状排列，用 3 轮近似\n- anther_length_mm 1.5：志书未给；锦葵科花药小，按花径 55 mm 的 2.7% 取 1.5 mm\n- ovary_length/width_mm 5：志书只给「5 室」，按花径 55 mm / 10 取 5 mm\n- style_length_mm 38：= 雄蕊柱 30 mm + 柱头外露 8 mm（花柱 5 裂明显伸出柱顶）\n- flower_density_per_m 16：每 m = 1000 / 节间中值 60 mm ≈ 16.7 个节；木槿花单生每个叶腋 ⇒ 16 朵/m\n\n引擎约束登记（不算数据错，见 docs/152）：\n- E01 花冠筒：木槿花瓣基部与雄蕊柱合生，引擎只能出 5 枚分离花瓣（用 `insertion_radius=0.10` 近似合生感）\n- 【本种独有】雄蕊柱（staminal column）：锦葵科核心特征「花丝合生成柱、花药生于柱顶」，引擎 `organ.stamen_arrangement` 只有 whorl，无 column ⇒ 用 3 轮紧密雄蕊近似，视觉上柱状感可保留但花药分布会散开\n- 【本种独有】anthocyanin 色相约束 300–360°（`engine` 的 hue_constraint），木槿淡紫 278° 落在区间外 ⇒ 引擎会吸附到 ~300°，出图偏粉紫而非志书淡紫。按「不改判据迁就数据」如实记 278°，偏差在交付报告里写明\n",
+  "value_sources": {
+    "plant_height_mm": "FRPS《中国植物志》第49(2)卷 075页 · https://",
+    "leaf_length_mm": "FRPS《中国植物志》第49(2)卷 075页 · https://",
+    "leaf_width_mm": "FRPS《中国植物志》第49(2)卷 075页 · https://",
+    "leaf_lw_ratio": "engineering_derived 建模参量推导：int",
+    "petiole_mm": "FRPS《中国植物志》第49(2)卷 075页 · https://",
+    "flower_length_mm": "FRPS《中国植物志》第49(2)卷 075页 · https://",
+    "flower_width_mm": "FRPS《中国植物志》第49(2)卷 075页 · https://",
+    "flowers_per_inflorescence": "FRPS《中国植物志》第49(2)卷 075页 · https://",
+    "flower_hue_deg": "FRPS《中国植物志》第49(2)卷 075页 · https://",
+    "internode_mm": "engineering_derived 建模参量推导：int",
+    "pedicel_length_mm": "FRPS《中国植物志》第49(2)卷 075页 · https://",
+    "filament_length_mm": "FRPS《中国植物志》第49(2)卷 075页 · https://",
+    "anther_length_mm": "engineering_derived 建模参量推导：int",
+    "style_length_mm": "engineering_derived 建模参量推导：int",
+    "ovary_length_mm": "engineering_derived 建模参量推导：int",
+    "ovary_width_mm": "engineering_derived 建模参量推导：int",
+    "stamens": "engineering_derived 建模参量推导：int",
+    "carpels": "FRPS《中国植物志》第49(2)卷 061页 · https://",
+    "sepals": "FRPS《中国植物志》第49(2)卷 075页 · https://",
+    "tepals": "FRPS《中国植物志》第49(2)卷 075页 · https://"
+  },
+  "_extraction": {
+    "values": {
+      "plant_height_mm": [
+        3000,
+        4000
+      ],
+      "leaf_length_mm": [
+        30,
+        100
+      ],
+      "leaf_width_mm": [
+        20,
+        40
+      ],
+      "petiole_mm": [
+        5,
+        25
+      ],
+      "flower_length_mm": [
+        35,
+        45
+      ],
+      "flower_width_mm": [
+        50,
+        60
+      ],
+      "flowers_per_inflorescence": [
+        1,
+        1
+      ],
+      "leaf_shape": "rhombic to deltoid-ovate",
+      "leaf_base": "cuneate",
+      "leaf_apex": "obtuse",
+      "leaf_margin": "irregularly dentate",
+      "leaf_texture": "chartaceous",
+      "leaf_fall": "deciduous",
+      "leaf_arrangement": "alternate",
+      "inflorescence_type": "solitary",
+      "inflorescence_pos": "axillary",
+      "flower_color": "pale violet"
+    }
+  }
+}

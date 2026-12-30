@@ -1,0 +1,67 @@
+{
+  "library_id": "__FILL__",
+  "version": "__FILL__",
+  "description": "__FILL__",
+  "created_at": "__FILL__",
+  "updated_at": "__FILL__",
+  "entries": [
+    {
+      "code": "fill_me",
+      "label_cn": "__FILL__",
+      "label_en": "__FILL__",
+      "module": "meta",
+      "organ_scope": [
+        "root"
+      ],
+      "unit": "mm",
+      "data_type": "T_RLEN",
+      "domain": {
+        "min": null,
+        "max": null,
+        "step": null,
+        "enum_ref": {
+          "enum_id": "__FILL__",
+          "version": "__FILL__",
+          "value": "__FILL__",
+          "label_cn": "__FILL__",
+          "label_en": "__FILL__",
+          "path": "__FILL__"
+        },
+        "allowed_values": [
+          "__FILL__"
+        ],
+        "unit_note": "__FILL__",
+        "normalization": "none"
+      },
+      "level": null,
+      "priority": "__FILL__",
+      "program_description": "__FILL__",
+      "program_hint": "__FILL__",
+      "source_ref": {
+        "source_type": "capture_rig",
+        "citation": "__FILL__",
+        "url": "__FILL__",
+        "access_date": "__FILL__",
+        "license": "public_domain",
+        "field": "__FILL__",
+        "locator": "__FILL__",
+        "confidence": "A",
+        "evidence_id": "__FILL__",
+        "note": "__FILL__"
+      },
+      "default_value": "__FILL__",
+      "nullable": true,
+      "confidence": "A",
+      "estimate_basis": "family_typical",
+      "related": [
+        "__FILL__"
+      ],
+      "tags": [
+        "__FILL__"
+      ],
+      "version": "__FILL__",
+      "notes": "__FILL__"
+    }
+  ],
+  "notes": "__FILL__"
+}

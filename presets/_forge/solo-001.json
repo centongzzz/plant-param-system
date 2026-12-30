@@ -1,0 +1,48 @@
+{
+  "batch": "solo",
+  "creatures": [
+    {
+      "slug": "solo_bell_69",
+      "name_cn": "孤钟70",
+      "recipe": "liliaceae_bulb",
+      "life_form": "herb",
+      "seed": 20263023,
+      "concept": "单顶生钟形花的草本，420mm 高，剑形叶",
+      "signature_intent": "单花 / 冷紫钟形 / 直茎",
+      "signature": {
+        "stem.ref_length_mm": 420,
+        "stem.axis_length": 1.0,
+        "stem.diameter_base": 0.019,
+        "stem.diameter_tip": 0.007,
+        "stem.curvature": 0.09,
+        "stem.curvature_direction_deg": 10,
+        "flower.petal_count": 6,
+        "flower.whorls": 1,
+        "flower.opening_angle_deg": 20,
+        "flower.length_mm": 34,
+        "flower.growth_anisotropy": "2.76",
+        "flower.tip_incurvature_deg": 40,
+        "flower.petal_cup_deg": 40,
+        "flower.base_color_hsl": "268,54,44",
+        "flower.pigment_class": "anthocyanin",
+        "flower.pigment_pattern": "throat_distinct",
+        "flower.throat_radius": "0.36",
+        "leaf.length_width_ratio": 7.5,
+        "leaf.outline_shape": "lanceolate",
+        "leaf.margin_type": "entire",
+        "leaf.curvature_deg": -12,
+        "stem.internode_length": 0.063,
+        "inflorescence.flower_count": 1,
+        "inflorescence.inflorescence_type": "raceme"
+      },
+      "overrides": {
+        "leaf.count": 2,
+        "flower_scale": 1.0,
+        "flower_workflow": "mesh",
+        "organ.filament_length_mm": 48,
+        "organ.stamen_count": 6
+      },
+      "notes": "单花：flower_count=1，不需要花序轴长"
+    }
+  ]
+}

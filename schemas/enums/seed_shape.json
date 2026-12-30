@@ -1,0 +1,119 @@
+{
+  "enum_id": "seed_shape",
+  "version": "1.0",
+  "module": "seed",
+  "description": "种子形状（§8.8）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "reniform",
+      "label_cn": "肾形",
+      "label_en": "reniform",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "spherical",
+      "label_cn": "圆形",
+      "label_en": "spherical",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "elliptic",
+      "label_cn": "椭圆形",
+      "label_en": "elliptic",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "oblong",
+      "label_cn": "长圆形",
+      "label_en": "oblong",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "oblate",
+      "label_cn": "扁球形",
+      "label_en": "oblate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "lenticular",
+      "label_cn": "透镜形",
+      "label_en": "lenticular",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "cordate",
+      "label_cn": "心形",
+      "label_en": "cordate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "obovate",
+      "label_cn": "倒卵形",
+      "label_en": "obovate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "pyramidal",
+      "label_cn": "三角锥形",
+      "label_en": "pyramidal",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "banana",
+      "label_cn": "香蕉形",
+      "label_en": "banana",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "discoid",
+      "label_cn": "圆盘状",
+      "label_en": "discoid",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "acicular",
+      "label_cn": "针状",
+      "label_en": "acicular",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "_note": "植物学真值卡（FNA Vol.21）。L5 杠杆 / 线路键 / 减面比不进卡。",
+  "cn": "紫松果菊（紫锥花）",
+  "sci": "Echinacea purpurea (L.) Moench",
+  "family": "Asteraceae",
+  "life_form": "多年生草本（北美大草原原生）",
+  "leaf_arrangement": "互生，基部叶较密",
+  "inflorescence": "头状花序单生茎顶（舌状花 1 轮 + 管状花盘 + 锥形花托）",
+  "flower_hue_deg": [
+    [
+      300,
+      320
+    ]
+  ],
+  "flower_hue_bands": [
+    [
+      300,
+      320
+    ]
+  ],
+  "ranges": {
+    "plant_height_mm": [
+      600,
+      1200
+    ],
+    "leaf_length_mm": [
+      80,
+      200
+    ],
+    "leaf_width_mm": [
+      25,
+      70
+    ],
+    "leaf_lw_ratio": [
+      2.5,
+      5.0
+    ],
+    "internode_mm": [
+      60,
+      110
+    ],
+    "leaf_internode_mm": [
+      60,
+      110
+    ],
+    "flower_length_mm": [
+      60,
+      100
+    ],
+    "flowers_per_inflorescence": [
+      1,
+      1
+    ]
+  },
+  "leaves_per_node": 1,
+  "flower_density_per_m": 3,
+  "organs": {
+    "ray_florets": 14,
+    "disc_florets": 200,
+    "stamens": 5,
+    "carpels": 2,
+    "sepals": 0
+  },
+  "sources": [
+    "Flora of North America Vol.21 (2006) Echinacea purpurea —— 茎 60–120 cm，密被糙硬毛；叶卵状披针形至卵形，长 8–20 cm、宽 2.5–7 cm，全缘或具细齿，两面被糙毛；头状花序单生茎顶，径 6–10 cm；舌状花 12–20 枚，长 3–5 cm，紫红至粉红，明显下垂；管状花橙褐至紫褐；花托锥形，高 1.5–2.5 cm。"
+  ],
+  "notes": "① flower_length_mm 取头状花序直径口径（60–100mm），非单朵小花长度；单舌片长 30–50mm 写进 preset ray_floret_length_mm。② 盘心橙褐与舌瓣紫红为异色，引擎单一花被色通道无法分离 ⇒ 缺口登记，不放宽判据。③ 北美原产（美国中部至东南部大草原），中国为引种栽培。",
+  "wiring_audit": [],
+  "cached": false
+}

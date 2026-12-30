@@ -1,0 +1,32 @@
+[
+ {
+  "ver": "v01",
+  "tag": "v1",
+  "note": "蒹葭苍苍 v1",
+  "shot": "reed_plume_01_plant_20261129-210213.png",
+  "at": "2026-11-29T21:02:22",
+  "stats": {
+   "tris": 9774,
+   "n_branches": 13,
+   "n_leaves": 28,
+   "n_flowers": 30,
+   "height_mm": 1387.107576356424,
+   "diameter_mm": 637.9306848366606
+  }
+ },
+ {
+  "ver": "v02",
+  "tag": "v2",
+  "note": "压短主干：ref 1350→760，高 895 / 冠 721",
+  "shot": "reed_plume_01_plant_20261129-210325.png",
+  "at": "2026-11-29T21:03:33",
+  "stats": {
+   "tris": 8720,
+   "n_branches": 13,
+   "n_leaves": 28,
+   "n_flowers": 28,
+   "height_mm": 895.4071372121123,
+   "diameter_mm": 721.2141918512461
+  }
+ }
+]

@@ -1,0 +1,38 @@
+{
+  "enum_id": "anther_position",
+  "version": "1.0",
+  "module": "stamen",
+  "description": "花药着生于花丝的位置（§3.3.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "basifixed",
+      "label_cn": "基部固定",
+      "label_en": "basifixed",
+      "description": "花药以基部固定于丝顶端",
+      "program_hint": "花药与丝顶端的连接方式",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "versatile",
+      "label_cn": " versatile",
+      "label_en": "versatile",
+      "description": "花药活动中摆动（以中段连接）",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "dorsifixed",
+      "label_cn": "背部固定",
+      "label_en": "dorsifixed",
+      "description": "花药以背部固定于丝",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

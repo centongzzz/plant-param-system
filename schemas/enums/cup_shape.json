@@ -1,0 +1,182 @@
+{
+  "enum_id": "cup_shape",
+  "version": "1.0",
+  "module": "deformation",
+  "description": "三维弯曲形态（§3.1.7 + §3.5.2 扩展）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "flat",
+      "label_cn": "平展",
+      "label_en": "flat",
+      "description": "近乎平面",
+      "program_hint": "零曲率",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "deform_2d",
+        "params": {
+          "degrade": "none",
+          "strength": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "平展"
+      }
+    },
+    {
+      "value": "cup",
+      "label_cn": "杯状",
+      "label_en": "cup",
+      "description": "向上兜起",
+      "program_hint": "正向二次曲率",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "deform_2d",
+        "params": {
+          "degrade": "ellipse_squash",
+          "strength": 0.2
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "杯状→轮廓椭圆化"
+      }
+    },
+    {
+      "value": "revolute",
+      "label_cn": "反卷",
+      "label_en": "revolute",
+      "description": "向外反卷",
+      "program_hint": "负向曲率",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "deform_2d",
+        "params": {
+          "degrade": "edge_band",
+          "strength": 0.3
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "反卷→边缘明暗带"
+      }
+    },
+    {
+      "value": "galeate",
+      "label_cn": "盔状",
+      "label_en": "galeate",
+      "description": "上缘成盔",
+      "program_hint": "顶端强下卷",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "deform_2d",
+        "params": {
+          "degrade": "ellipse_squash",
+          "strength": 0.3
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "盔状"
+      }
+    },
+    {
+      "value": "campanulate",
+      "label_cn": "钟形",
+      "label_en": "campanulate",
+      "description": "下部膨大上部收口（倒锥 / 钟形）",
+      "program_hint": "半径曲线",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "deform_2d",
+        "params": {
+          "degrade": "ellipse_squash",
+          "strength": 0.25
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "钟状"
+      }
+    },
+    {
+      "value": "folded",
+      "label_cn": "折叠",
+      "label_en": "folded",
+      "description": "沿中线对折",
+      "program_hint": "V 形截面",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "deform_2d",
+        "params": {
+          "degrade": "edge_band",
+          "strength": 0.2
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "折叠"
+      }
+    },
+    {
+      "value": "reflexed",
+      "label_cn": "反折",
+      "label_en": "reflexed",
+      "description": "先端反折",
+      "program_hint": "y>阈值段曲率反号",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "deform_2d",
+        "params": {
+          "degrade": "edge_band",
+          "strength": 0.35
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "反折"
+      }
+    },
+    {
+      "value": "involute",
+      "label_cn": "内卷",
+      "label_en": "involute",
+      "description": "两侧内卷",
+      "program_hint": "横向内卷",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "deform_2d",
+        "params": {
+          "degrade": "edge_band",
+          "strength": 0.25
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "内卷"
+      }
+    },
+    {
+      "value": "conduplicate",
+      "label_cn": "折叠贴合",
+      "label_en": "conduplicate",
+      "description": "两侧贴合重叠",
+      "program_hint": "强横向内卷",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "deform_2d",
+        "params": {
+          "degrade": "ellipse_squash",
+          "strength": 0.15
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "对折"
+      }
+    }
+  ]
+}

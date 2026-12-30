@@ -1,0 +1,57 @@
+{
+  "enum_id": "variegation",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/20-leaf.md §3/§9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "none",
+      "label_cn": "无斑锦",
+      "label_en": "none",
+      "description": "叶面颜色均一",
+      "program_hint": "不生成斑锦层",
+      "default": true
+    },
+    {
+      "value": "marginal",
+      "label_cn": "边缘斑锦",
+      "label_en": "marginal",
+      "description": "斑纹沿叶缘分布",
+      "program_hint": "边缘色带层，羽化",
+      "default": false
+    },
+    {
+      "value": "sectoral",
+      "label_cn": "扇形斑锦",
+      "label_en": "sectoral",
+      "description": "放射状扇区变色",
+      "program_hint": "扇区遮罩",
+      "default": false
+    },
+    {
+      "value": "blotched",
+      "label_cn": "斑块",
+      "label_en": "blotched",
+      "description": "不规则色块",
+      "program_hint": "噪声斑块",
+      "default": false
+    },
+    {
+      "value": "reticulate",
+      "label_cn": "网纹斑锦",
+      "label_en": "reticulate",
+      "description": "网状纹路",
+      "program_hint": "网纹叠加",
+      "default": false
+    },
+    {
+      "value": "spotted",
+      "label_cn": "斑点",
+      "label_en": "spotted",
+      "description": "散生斑点",
+      "program_hint": "斑点层",
+      "default": false
+    }
+  ]
+}

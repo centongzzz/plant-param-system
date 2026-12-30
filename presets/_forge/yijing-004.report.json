@@ -1,0 +1,201 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-11-29T14:46:32Z",
+  "batch": "yijing-004",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/yijing-004.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 0,
+    "ok_total": "0/1",
+    "fail": 1,
+    "errors": 1,
+    "warns": 4,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "yicun_huihuan",
+      "recipe": "caryophyllaceae_herb",
+      "name_cn": "一寸回环",
+      "life_form": "herb",
+      "seed": 20261202,
+      "ok": false,
+      "findings": [
+        {
+          "id": "R5",
+          "severity": "warn",
+          "msg": "leaf.petiole_diameter 当前不适用（条件 `leaf.lamina_type != 'simple'` 为假，docs/130 叶：叶柄直径只对复叶叶轴有效）⇒ 造物允许保留，但它在当前组合下不改变形态"
+        },
+        {
+          "id": "R8",
+          "severity": "warn",
+          "msg": "生活型混搭：life_form=herb + 写了木本键（1 个）：stem.up_bias ⇒ 造物允许，但草本上木本短枝/树冠多半不生效，确认是有意的"
+        },
+        {
+          "id": "R8",
+          "severity": "warn",
+          "msg": "配方骨架自带 1 个草本禁用的木本键（非本次决策，配方层待清理）：stem.branch_diameter_order_taper"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "37 个签名键不在任何签名轴里（可能拼错）：stem.base_hue, stem.base_saturation, stem.base_lightness, stem.apex_hue, stem.apex_lightness, stem.leaf_max_stations"
+        },
+        {
+          "id": "R13",
+          "severity": "error",
+          "msg": "非默认率 0.78 < 0.78（14/63 键仍落在默认/区间中位）：stem.habit, stem.base_hue, stem.base_lightness, stem.apex_hue, flower.base_color_hsl, leaf.phyllotaxy_angle_deg"
+        }
+      ],
+      "counts": {
+        "error": 1,
+        "warn": 4
+      },
+      "gates": {},
+      "files": [
+        "presets/_forge/yijing-004.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.778,
+        "skeleton_distance": 0.362,
+        "axes": {
+          "silhouette": 7,
+          "gesture": 7,
+          "flora": 5,
+          "palette": 2,
+          "surface": 8,
+          "rhythm": 5
+        },
+        "signature_keys": 71,
+        "judged_keys": 63,
+        "vector_keys": 69,
+        "skeleton_shared_keys": 57,
+        "petal_total": 3
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=yicun_huihuan",
+      "signature_intent": "直：单轴零弯（曲率0.006）、不分枝 / 环：圆盘叶远端自己卷回半圈，卷成挂在节上的小环 / 顶端只结一个绿疙瘩似的闭合小蕾，不开花、不发光",
+      "coverage": {
+        "(top)": 4,
+        "stem": 23,
+        "flower": 9,
+        "organ": 4,
+        "inflorescence": 1,
+        "leaf": 37
+      },
+      "coverage_total": 78,
+      "compiled_keys": 147,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "直：单轴零弯（曲率0.006）、不分枝 / 环：圆盘叶远端自己卷回半圈，卷成挂在节上的小环 / 顶端只结一个绿疙瘩似的闭合小蕾，不开花、不发光",
+        "signature": {
+          "stem.ref_length_mm": 560,
+          "stem.axis_length": 0.94,
+          "stem.diameter_base": 0.0055,
+          "stem.diameter_tip": 0.0016,
+          "stem.branch_order": 2,
+          "stem.start_ratio": 0.05,
+          "stem.length_taper": 0.62,
+          "stem.habit": "erect",
+          "stem.curvature": 0.006,
+          "stem.curvature_direction_deg": 45,
+          "stem.tilt_taper": 0.02,
+          "stem.up_bias": 1.0,
+          "stem.internode_length": 0.075,
+          "stem.base_hue": 214,
+          "stem.base_saturation": 0.16,
+          "stem.base_lightness": 0.46,
+          "stem.apex_hue": 188,
+          "stem.apex_lightness": 0.7,
+          "stem.leaf_max_stations": 40,
+          "flower.petal_count": 3,
+          "flower.whorls": 1,
+          "flower.length_mm": 5,
+          "flower.petal_cup_deg": 20,
+          "flower.tip_incurvature_deg": -4,
+          "flower.opening_angle_deg": 6,
+          "flower.base_color_hsl": "118,0.42,0.24",
+          "flower.growth_anisotropy": "1.1",
+          "flower.cuticle_waxiness": "0.15",
+          "organ.show_stamens": false,
+          "organ.show_pistil": false,
+          "organ.show_pedicel": false,
+          "organ.show_calyx": false,
+          "inflorescence.flower_count": 1,
+          "flower_density": 1,
+          "leaf.ref_length_mm": 46,
+          "leaf.outline_shape": "orbicular",
+          "leaf.length_width_ratio": 1.2,
+          "leaf.apex": "rounded",
+          "leaf.base": "rounded",
+          "leaf.margin_type": "entire",
+          "leaf.venation": "parallel",
+          "leaf.leaf_arrangement": "opposite",
+          "leaf.phyllotaxy_angle_deg": 137.5,
+          "leaf.leaf_angle_deg": 58,
+          "leaf.tilt_deg": 26,
+          "leaf.petiole_length": 0.0,
+          "leaf.petiole_diameter": 0.02,
+          "leaf.leaf_thickness": 0.004,
+          "leaf.count": 2,
+          "leaf.scale": 1.0,
+          "leaf.tilt_jitter_deg": 8,
+          "leaf.radial_jitter_deg": 10,
+          "leaf.curvature_deg": -6,
+          "leaf.base_hue": 104,
+          "leaf.base_saturation": 0.3,
+          "leaf.base_lightness": 0.24,
+          "leaf.leaf_mode": "mesh",
+          "leaf.lamina_type": "simple",
+          "leaf.leaflet_count": 1,
+          "leaf.has_rachis": false,
+          "leaf.rachis_length": 0.55,
+          "leaf.leaflet_size": 0.62,
+          "leaf.widest_point": 0.42,
+          "leaf.margin_curl_angle_deg": 0.0,
+          "leaf.apex_hue": 70,
+          "leaf.abaxial_difference": 0.3,
+          "leaf.secondary_vein_count": 1,
+          "leaf.apex_lightness": 0.42,
+          "leaf.curl_turns": -0.5,
+          "leaf.curl_radius_ratio": 0.25,
+          "leaf.curl_start_ratio": 0.3
+        },
+        "batch": "yijing-004",
+        "slug": "yicun_huihuan",
+        "concept": "一根细茎从头到尾笔直向上，没有一个弯；每一节上各挂一枚圆叶，叶不起到展开，而是从刚离茎的那一寸就开始卷，卷成一圈、再卷半圈，绕回自己身上，像把一句话咽回去又绕回来。整株上没有一个花、一点光，只有一节一节的环，越往上越小。",
+        "seed": 20261202,
+        "generated_at": "2024-08-22T12:06:42Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "caryophyllaceae_herb",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "yijing-004.json",
+          "life_form": "herb"
+        }
+      },
+      "reason": "规则不过（1 条 error）⇒ 不落盘、不跑闸"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/yijing-004.report.json"
+  }
+}

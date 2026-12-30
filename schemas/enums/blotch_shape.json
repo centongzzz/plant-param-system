@@ -1,0 +1,38 @@
+{
+  "enum_id": "blotch_shape",
+  "version": "1.0",
+  "module": "color",
+  "description": "色晕/斑块形状",
+  "value_case": "lower_snake_case",
+  "authority": "petal v0.4 模块 E（§11.1 沿用，值不变）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "round",
+      "label_cn": "圆形",
+      "label_en": "round",
+      "description": "圆形斑块",
+      "program_hint": "圆形衰减遮罩",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "triangle",
+      "label_cn": "三角形",
+      "label_en": "triangle",
+      "description": "三角形斑块",
+      "program_hint": "三角衰减遮罩",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "cloud",
+      "label_cn": "云雾状",
+      "label_en": "cloud",
+      "description": "不规则云雾状",
+      "program_hint": "fbm 遮罩",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

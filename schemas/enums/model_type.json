@@ -1,0 +1,38 @@
+{
+  "enum_id": "model_type",
+  "version": "1.0",
+  "module": "modeling",
+  "description": "建模方式",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §1.3（三种产物形态）",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "2d",
+      "label_cn": "仅 2D",
+      "label_en": "2d",
+      "description": "只生成平面贴图",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "3d",
+      "label_cn": "仅 3D",
+      "label_en": "3d",
+      "description": "只生成参数化曲面/网格",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "both",
+      "label_cn": "2D + 3D",
+      "label_en": "both",
+      "description": "平面贴图与三维网格都产出",
+      "program_hint": "",
+      "default": true,
+      "status": "confirmed"
+    }
+  ]
+}

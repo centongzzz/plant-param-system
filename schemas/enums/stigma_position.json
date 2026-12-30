@@ -1,0 +1,38 @@
+{
+  "enum_id": "stigma_position",
+  "version": "1.0",
+  "module": "carpel",
+  "description": "柱头位置（§3.4.1）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/10-flower-parts.md §3",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "terminal",
+      "label_cn": "顶生",
+      "label_en": "terminal",
+      "description": "柱头在花柱顶端",
+      "program_hint": "柱头在花柱上的位置",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "lateral",
+      "label_cn": "侧生",
+      "label_en": "lateral",
+      "description": "柱头在花柱侧面",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "subterminal",
+      "label_cn": "近顶生",
+      "label_en": "subterminal",
+      "description": "柱头近花柱顶端但偏下",
+      "program_hint": "同上",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

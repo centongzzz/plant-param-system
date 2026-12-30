@@ -1,0 +1,14 @@
+{
+  "_readme": "已人工确认、**暂不修**的数据债登记册。键 = preset 名；值 = [{rule, issue, reason, registered}]。命中的 FAIL 会被降级为 WARN 并附 GAP 编号 ⇒ 不阻断管线，但债不会被静默吞掉。",
+  "_howto": "每条必须有 issue（GAP 编号，可被缺口清单追踪）与 reason（为什么不改）。修好后请从本表移除。",
+  "presets": {
+    "rhododendron": [
+      {
+        "rule": "INV-01",
+        "issue": "GAP-LEAF-COUNT-RHODO-001",
+        "reason": "leaf_arrangement=alternate（互生）但 leaf.count=2 ⇒ 引擎每节 2 叶；改 1 会改变叶数与冠形（几何可见），属植物学判断（互生 or 假轮生），需调研卡/志书出处后再定",
+        "registered": "2026-11-09"
+      }
+    ]
+  }
+}

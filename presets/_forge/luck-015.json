@@ -1,0 +1,62 @@
+{
+  "batch": "luck-015",
+  "creatures": [
+    {
+      "slug": "cuisi_tingyu",
+      "name_cn": "垂丝听雨",
+      "recipe": "fabaceae_wisteria",
+      "life_form": "tree",
+      "seed": 20270112,
+      "concept": "净干直起，四成二分枝；冠上不生花球，只从枝端垂下几十串细长花序，串串齐落，长短不齐地交错在干前；叶退到最外圈做衬。整棵树像把雨一根一根挂起来。",
+      "signature_intent": "净干：下段全裸、干直 / 垂串：花序极长极窄、几乎竖直下垂、串内小花密排 / 衬：叶只在外圈、色压暗",
+      "signature": {
+        "stem.ref_length_mm": 2600,
+        "stem.diameter_base": 0.092,
+        "stem.diameter_tip": 0.021,
+        "stem.branch_order": 2,
+        "stem.curvature": 0.02,
+        "stem.start_ratio": 0.42,
+        "stem.branch_angle_deg": 54,
+        "stem.up_bias": 0.12,
+        "stem.crown_form": "vase",
+        "stem.internode_length": 0.05,
+        "leaf.length_width_ratio": 2.4,
+        "leaf.widest_point": 0.3,
+        "leaf.curvature_deg": 4,
+        "leaf.secondary_vein_count": 6,
+        "leaf.count": 2,
+        "leaf.base_hue": 104,
+        "leaf.base_saturation": 0.4,
+        "leaf.base_lightness": 0.22,
+        "leaf.apex_hue": 96,
+        "leaf.apex_lightness": 0.34,
+        "stem.base_hue": 20,
+        "stem.base_saturation": 0.09,
+        "stem.base_lightness": 0.24,
+        "stem.apex_hue": 30,
+        "stem.apex_lightness": 0.34,
+        "leaf.apex_saturation": 0.46,
+        "leaf.petiole_ratio": 0.09,
+        "stem.branch_spacing_mm": 52,
+        "flower.length_mm": 13,
+        "flower.petal_cup_deg": 6,
+        "flower.opening_angle_deg": 66,
+        "flower.base_color_hsl": "282,0.26,0.82",
+        "flower.cuticle_waxiness": "0.42",
+        "inflorescence.flower_count": 16,
+        "inflorescence.axis_length_mm": 240,
+        "inflorescence.spread_deg": 14,
+        "leaf.length_mm": 46,
+        "petal.ref_length_mm": 6,
+        "petal.length_mm": 6,
+        "petal.width_mm": 3.2,
+        "petal.count": 5,
+        "stem.crown_height_ratio": 1.0
+      },
+      "overrides": {
+        "leaf_mode": "mesh"
+      },
+      "notes": "垂冠净干，无花，靠三级细分枝与窄长叶落成帘。"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "enum_id": "crown_mode",
+  "version": "1.0",
+  "module": "stem",
+  "description": "树冠生成逻辑分支（同一 preset 可切两套算法做 A/B 对比）；默认 envelope",
+  "value_case": "lower_snake_case",
+  "authority": "docs/210-crown-envelope-lab.md §8",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "legacy",
+      "label_cn": "旧逻辑（反解）",
+      "label_en": "legacy",
+      "description": "现有引擎路径：以 branch_length_ratio 为自由量按实测冠/高反解，几何逐字节不变",
+      "program_hint": "build_branch_system → _build_branch_system_once",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "envelope",
+      "label_cn": "包络驱动",
+      "label_en": "envelope",
+      "description": "包络定形状 + SCA-lite 生长出骨架，触界即停；形状由 profile 曲线显式给出",
+      "program_hint": "build_branch_system → _build_branch_system_envelope",
+      "default": true,
+      "status": "confirmed"
+    }
+  ]
+}

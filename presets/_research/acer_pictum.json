@@ -1,0 +1,66 @@
+{
+  "cn": "色木槭（五角枫／地锦槭／色树）",
+  "sci": "Acer pictum subsp. mono (Maxim.) H. Ohashi",
+  "family": "Sapindaceae 无患子科（APG 口径；旧置槭树科 Aceraceae）",
+  "life_form": "落叶乔木，高 15–20 m，雄花与两性花同株（andromonoecious），树皮灰色纵裂",
+  "leaf_arrangement": "对生（每节 2 叶，opposite）",
+  "leaves_per_node": 2,
+  "inflorescence": "顶生圆锥状伞房花序，约 4×4 cm，总花梗 1–2 cm，花与叶同放；杂性，雄花两性花同株",
+  "flower_hue_deg": [
+    55,
+    80
+  ],
+  "ranges": {
+    "plant_height_mm": [
+      3000,
+      6000
+    ],
+    "leaf_length_mm": [
+      80,
+      120
+    ],
+    "leaf_width_mm": [
+      60,
+      110
+    ],
+    "leaf_lw_ratio": [
+      1.3,
+      1.6
+    ],
+    "internode_mm": [
+      100,
+      180
+    ],
+    "leaf_internode_mm": [
+      40,
+      90
+    ],
+    "flower_length_mm": [
+      3,
+      8
+    ],
+    "flowers_per_inflorescence": [
+      15,
+      30
+    ]
+  },
+  "flower_density_per_m": 240,
+  "organs": {
+    "tepals": 5,
+    "sepals": 5,
+    "stamens": 8,
+    "carpels": 2
+  },
+  "sources": [
+    "Flora of China Vol.11: 516,521（Acer pictum，FOC 242300456）http://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=242300456 —— Trees to 20 m, andromonoecious；petiole 4–6 cm；leaf blade oblong (8–)9–11(–12) × (4–)6–8(–12) cm，base truncate/subtruncate/hastate，3/5/7/9-lobed，lobes triangular-ovate、margin entire、apex acuminate；inflorescence terminal paniculate-corymbose ca. 4×4 cm，peduncle 1–2 cm，pedicel ca. 1 cm；sepals 5 greenish-yellow 2–8 mm，petals 5 whitish ca. 3 mm，stamens 8；nutlet 1–1.3 cm，wing including nutlet 3–3.5 cm；Fl. Apr–May, 2n=26。",
+    "中国植物志/植物智·色木槭 Acer pictum subsp. mono（FRPS 口径）https://www.iplant.cn/info/Acer%20pictum%20subsp.%20mono —— 落叶乔木高达 15–20 m；叶纸质、基部截形或近心形，裂片常 5（间 3/7），全缘，叶柄 4–6 cm；顶生圆锥状伞房花序长与宽均约 4 cm，萼片 5 黄绿色长 2–3 mm，花瓣 5 淡白色长约 3 mm，雄蕊 8 短于花瓣，子房无毛、柱头 2 裂反卷；翅果连同小坚果长 2–2.5 cm、张开锐角或近钝角；花期 4–5 月、果期 9 月。",
+    "GBIF 分类核名 https://www.gbif.org/species/6359081 —— 接受名 Acer pictum subsp. mono (Maxim.) H. Ohashi，rank subspecies，隶属于 Acer pictum；异名含 Acer mono Maxim.。",
+    "engineering_derived（推导项，非志书直引）：internode_mm 100–180（以 5 m 建模树、stem ref=1600 ⇒ axis=5000÷1600=3.125，按 28 节：internode_length=3.125÷28=0.1116，节间 mm=1600×0.1116≈179；轴覆盖 count×len÷axis=1.0，落在 [0.85,1.3]）；leaf_internode_mm 40–90（枝上对生叶间距，小于主干节间）；flowers_per_inflorescence 15–30（志书仅载「多数/numerous」，按 4 cm 伞房花序、小花梗 1 cm 估）；flower_density_per_m≈240（全株 60 序×20 朵≈1200 朵 ÷ 5 m；全株花数区间 600–2400 ⇒ flower_density 375–1500，中位 750）。"
+  ],
+  "notes": "建模对象取 3–6 m 幼/中树（引擎整株尺度与网格预算；成熟株高 15–20 m 见 FOC/FRPS）。**叶长宽口径冲突**：FOC 载 oblong 长 9–11 × 宽 6–8（长>宽），FRPS/植物智作「长 6–8、宽 9–11」（宽>长），二者长宽互换；本卡以 FOC 为权威（oblong 长圆形本即长>宽），leaf_length 80–120、leaf_width 60–110 兼容两口径，lwr 1.3–1.6，部分校园网站转录长宽颠倒已在此标注，非物种错。**花色近无彩色**：花瓣淡白色、萼片黄绿色，S≤0.12 免判彩色色相带；flower_hue_deg 55–80 仅反映黄绿色萼片，不代表花瓣有饱和色。节间/叶间距/每序朵数/花密度均为 engineering_derived（公式见 sources 末条），FRPS 未载节间长与每序朵数。守恒：叶宽下限 60≤叶长下限 80；叶长 120 ≤ 节间 179×2.6=465。",
+  "cached": false,
+  "cached_at": "2026-11-09",
+  "wiring_audit": [],
+  "wiring_checked_at": "2026-11-10",
+  "wiring_note": "Sapindaceae 骨架维度全部有引擎落点（tools/research_contract.py --with-dimensions 复核）"
+}

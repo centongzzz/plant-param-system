@@ -1,0 +1,56 @@
+{
+  "enum_id": "lobe_type",
+  "version": "1.0",
+  "module": "leaf",
+  "description": "叶片分裂类型（§8.13）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "palmate",
+      "label_cn": "掌状分裂",
+      "label_en": "palmate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "pinnate",
+      "label_cn": "羽状分裂",
+      "label_en": "pinnate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "palmatifid",
+      "label_cn": "掌状深裂",
+      "label_en": "palmatifid",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "pinnatifid",
+      "label_cn": "羽状深裂",
+      "label_en": "pinnatifid",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "pinnatisect",
+      "label_cn": "全缘羽裂",
+      "label_en": "pinnatisect",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

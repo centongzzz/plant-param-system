@@ -1,0 +1,38 @@
+{
+  "enum_id": "color_space",
+  "version": "1.0",
+  "module": "meta",
+  "description": "色彩空间",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §3.7.1",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "hsl_srgb",
+      "label_cn": "HSL(sRGB)",
+      "label_en": "hsl_srgb",
+      "description": "h∈[0,360], s/l∈[0,1]",
+      "program_hint": "默认，与既有 petal 体系一致",
+      "default": true,
+      "status": "confirmed"
+    },
+    {
+      "value": "srgb",
+      "label_cn": "sRGB",
+      "label_en": "srgb",
+      "description": "8-bit 量化 0-1",
+      "program_hint": "贴图输入/屏幕显示",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "linear_srgb",
+      "label_cn": "线性 sRGB",
+      "label_en": "linear_srgb",
+      "description": "gamma 解码后",
+      "program_hint": "渲染计算/混合运算",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

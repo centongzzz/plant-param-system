@@ -1,0 +1,1402 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plant-params.local/schemas/_common/v1.0",
+  "title": "植物参数化模板体系 · 共享类型定义 (_common) v1.0",
+  "description": "全项目共享 $defs。严格对齐 docs/00-meta-conventions.md v1.0（§3 类型系统 / §4 缺测与置信度 / §5 证据 / §7 命名 / §12 词表治理）。本文件不直接校验实例，只提供被其它 schema 引用的类型定义。",
+  "$defs": {
+    "hslColor": {
+      "title": "HSL 颜色 (T_COLOR, hsl_srgb)",
+      "description": "§3.7.2 HSL 分支：h ∈ [0,360]（360 ≡ 0），s/l ∈ [0,1]。与既有 petal v0.1 的 $defs/hslColor 完全一致。档案内不得混用 HSL 与 RGB 颜色对象（V-13）。",
+      "required": [
+        "h",
+        "s",
+        "l"
+      ],
+      "properties": {
+        "h": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 360,
+          "description": "色相 0-360",
+          "normalization": "dimensionless"
+        },
+        "s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "饱和度 0-1",
+          "normalization": "dimensionless"
+        },
+        "l": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "明度 0-1",
+          "normalization": "dimensionless"
+        }
+      },
+      "additionalProperties": false
+    },
+    "rgbColor": {
+      "title": "RGB 颜色 (T_COLOR, srgb/linear_srgb)",
+      "description": "§3.7.2 RGB 分支：三通道 ∈ [0,1]。无 alpha 通道（透明度由 *_opacity 表达）。",
+      "required": [
+        "r",
+        "g",
+        "b"
+      ],
+      "properties": {
+        "r": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless"
+        },
+        "g": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless"
+        },
+        "b": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "normalization": "dimensionless"
+        }
+      },
+      "additionalProperties": false
+    },
+    "colorSpace": {
+      "type": "string",
+      "title": "色彩空间 (meta.color_space)",
+      "description": "§3.7.1。默认 hsl_srgb，与既有 petal 体系一致。",
+      "enum": [
+        "srgb",
+        "linear_srgb",
+        "hsl_srgb"
+      ],
+      "default": "hsl_srgb"
+    },
+    "normalizedLength": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "title": "归一化长度 (T_RLEN)",
+      "description": "§3.2。值 = 该长度 / ref_length（该器官自身最长轴长度）。取值域 [0,1]。字段名不带单位后缀。"
+    },
+    "angleDeg": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "title": "角度 (T_ANG, 度)",
+      "description": "§3.4。-180 ≤ v ≤ 180；180 与 -180 等价，规范化为 -180。符号约定：内卷/内弯为负，外卷/反卷为正。",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "probability": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "title": "概率 / 强度 (T_PROB)",
+      "description": "§3.5。统一使用 [0,1] 纯小数，项目内永不出现 0-100 量纲。强度类字段 0 = 结构不存在，生成器必须跳过该图层。",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "title": "计数 (T_COUNT)",
+      "minimum": 0
+    },
+    "seed": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "title": "随机种子 (T_COUNT)",
+      "description": "§6。整数随机种子，保证同一 seed 产出同一结果。子种子按路径派生。",
+      "minimum": 0
+    },
+    "confidence": {
+      "type": "string",
+      "title": "置信度等级",
+      "description": "§4.2。A=实测标定；B=志书转写；C=工程估计（必须带 estimate_basis）；D=占位未填（不得进入正式产物）。",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "estimateBasis": {
+      "type": "string",
+      "title": "推断依据",
+      "description": "§4.2 规则 2：C 级字段必须携带的依据。",
+      "enum": [
+        "family_typical",
+        "congeneric",
+        "congeneric_morph",
+        "aesthetic_default",
+        "derived",
+        "measured",
+        "flora_transcription"
+      ]
+    },
+    "parameterValue": {
+      "type": "object",
+      "title": "带置信度的参数值",
+      "description": "§4.2 + §4.5。标量参数的带置信度包装形式。A/B 级必须带 evidence 引用；C 级必须带 estimate_basis。存在 tolerance 时该字段从标量升级为 {value, tolerance} 对象（同一模块内不得混用两种形式）。",
+      "required": [
+        "value",
+        "confidence"
+      ],
+      "properties": {
+        "value": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object"
+            },
+            {
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "参数值本身。缺测时为 null（§4.1）。"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "estimate_basis": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/estimateBasis"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "C 级必填：推断依据"
+        },
+        "tolerance": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "§4.5 误差带半宽，归一化单位；存在时该字段升级为 {value, tolerance} 对象"
+        },
+        "evidence_ref": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "指向支撑该参数的 evidence 条目的 evidence_id"
+        },
+        "note": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceRef": {
+      "type": "object",
+      "title": "证据来源引用",
+      "description": "§5.1 证据来源引用。ai_generated / artist_reference / community / photo / engineering_estimate / template 六类永远不能支撑 A 或 B 级（V-22）。",
+      "required": [],
+      "properties": {
+        "source_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "§5.2 来源类型。ai_generated / artist_reference / community 永远不能支撑 A 或 B 级（V-22）。",
+          "enum": [
+            "capture_rig",
+            "measurement",
+            "herbarium_specimen",
+            "flora",
+            "monograph",
+            "database",
+            "literature",
+            "ai_generated",
+            "artist_reference",
+            "community",
+            "derived",
+            "photo",
+            "engineering_estimate",
+            "template",
+            null
+          ]
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "人类可读出处（志书卷页 / 论文标题 / 标本号）"
+        },
+        "url": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "线上来源链接"
+        },
+        "access_date": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "访问/拍摄日期 YYYY-MM-DD"
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "§5.3 许可。cc_by_nc / cc_by_nd / all_rights_reserved 只能支撑 C 级（V-23）。志书文字转写默认 citation_only。",
+          "enum": [
+            "public_domain",
+            "cc0",
+            "cc_by",
+            "cc_by_sa",
+            "cc_by_nc",
+            "cc_by_nd",
+            "all_rights_reserved",
+            "citation_only",
+            "internal",
+            null
+          ]
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "description": "该证据支撑的字段路径（点分，如 geometry.outline_shape；* 表示支撑档案元数据）"
+        },
+        "locator": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "证据在源中的定位（页码 / 段落 / 图像区域）"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "evidence_id": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "证据条目 id，供参数级 evidence_ref 引用"
+        },
+        "note": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "转写说明"
+        }
+      },
+      "additionalProperties": false
+    },
+    "license": {
+      "type": "string",
+      "title": "许可 (T_ENUM)",
+      "description": "§5.3。档案级许可（与 evidence[].license 同一词表）。",
+      "enum": [
+        "public_domain",
+        "cc0",
+        "cc_by",
+        "cc_by_sa",
+        "cc_by_nc",
+        "cc_by_nd",
+        "all_rights_reserved",
+        "citation_only",
+        "internal"
+      ]
+    },
+    "measurement": {
+      "type": "object",
+      "title": "测量记录",
+      "description": "§4.5 实测记录：值 + 单位 + 不确定度 + 方法 + 样本数 + 来源。缺测时 value 为 null。",
+      "required": [],
+      "properties": {
+        "value": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "测得值；缺测为 null"
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "单位符号（mm / deg / ratio）"
+        },
+        "tolerance": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "绝对不确定度（与 value 同单位）"
+        },
+        "method": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "测量方法，如 caliper / image_segmentation"
+        },
+        "n_samples": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "样本数"
+        },
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confidence": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/confidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "enumRef": {
+      "type": "object",
+      "title": "枚举词表引用",
+      "description": "指向 schemas/enums/ 下的词表文件，供程序按 enum_id 解析取值集合。",
+      "required": [
+        "enum_id"
+      ],
+      "properties": {
+        "enum_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "词表 id，如 outline_shape"
+        },
+        "version": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "词表版本"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "当前取值（lower_snake_case）"
+        },
+        "label_cn": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label_en": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "词表文件相对路径，如 enums/outline_shape.json"
+        }
+      },
+      "additionalProperties": false
+    },
+    "bounds": {
+      "type": "object",
+      "title": "取值区间",
+      "description": "§3.6 区间对象。V-10：0 ≤ min ≤ max ≤ min + 50。",
+      "properties": {
+        "min": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nominal": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "代表值"
+        },
+        "tolerance": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": []
+    },
+    "vec2": {
+      "type": "array",
+      "title": "二维向量",
+      "description": "§2.4.3 归一化横向坐标等。",
+      "items": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "vec3": {
+      "type": "array",
+      "title": "三维向量",
+      "description": "§10.2 insertion_point / insertion_axis。三元组。",
+      "items": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "fieldSpec": {
+      "type": "object",
+      "title": "场 / 函数参数 (T_FIELD)",
+      "description": "§3.8。形状不规则、起伏、纹理等连续量一律参数化为可求值的场。",
+      "required": [],
+      "properties": {
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "场类型",
+          "enum": [
+            "fractal_noise",
+            "perlin",
+            "simplex",
+            "value_noise",
+            "worley",
+            "gradient",
+            "curl",
+            "wave",
+            "spline",
+            "none",
+            null
+          ]
+        },
+        "seed": {
+          "$ref": "#/$defs/seed"
+        },
+        "amplitude": {
+          "$ref": "#/$defs/probability"
+        },
+        "frequency": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "normalization": "dimensionless"
+        },
+        "octaves": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 8,
+          "default": 1,
+          "normalization": "dimensionless"
+        },
+        "lacunarity": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "default": 2,
+          "normalization": "dimensionless"
+        },
+        "gain": {
+          "$ref": "#/$defs/probability"
+        },
+        "warp": {
+          "$ref": "#/$defs/probability"
+        },
+        "direction": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "none",
+                "parallel",
+                "radiate",
+                "random",
+                "transverse"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "splineSpec": {
+      "type": "object",
+      "title": "样条规格",
+      "description": "轮廓/轴线等曲线的控制点描述。§2.3 归一化坐标：x ∈ [-0.5,+0.5]（V-31），y ∈ [0,1]，0=基部，1=先端。V-15：t 严格递增、首 0 末 1。",
+      "required": [],
+      "properties": {
+        "control_points": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "控制点序列，每个点为 [x, y]。x ∈ [-0.5,+0.5]，y ∈ [0,1]。",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "closed": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "default": false
+        },
+        "interpolation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "linear",
+            "catmull_rom",
+            "bezier",
+            "cubic",
+            "bspline",
+            "chordal",
+            null
+          ],
+          "default": "catmull_rom"
+        },
+        "tension": {
+          "$ref": "#/$defs/probability",
+          "type": [
+            "number",
+            "null"
+          ],
+          "normalization": "dimensionless"
+        }
+      },
+      "additionalProperties": false
+    },
+    "countDistribution": {
+      "type": "object",
+      "title": "计数分布",
+      "description": "§3.6.3 分布形状。V-10：0 ≤ min ≤ max ≤ min + 50。",
+      "required": [],
+      "properties": {
+        "min": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "normalization": "dimensionless"
+        },
+        "max": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "normalization": "dimensionless"
+        },
+        "shape": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "fixed",
+            "uniform",
+            "normal",
+            "binomial",
+            "poisson",
+            "weighted",
+            "triangular",
+            null
+          ]
+        },
+        "mean": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stddev": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mode": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "triangular 分布的众数位置",
+          "normalization": "dimensionless"
+        }
+      },
+      "additionalProperties": false
+    },
+    "distribution": {
+      "type": "object",
+      "title": "散布分布",
+      "description": "§10.3 散布分布对象。",
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "none",
+            "uniform_grid",
+            "jittered_grid",
+            "poisson_disk",
+            "fibonacci",
+            "phyllotaxis",
+            "clustered",
+            "hierarchy"
+          ]
+        },
+        "density": {
+          "$ref": "#/$defs/probability",
+          "type": [
+            "number",
+            "null"
+          ],
+          "normalization": "dimensionless"
+        },
+        "min_distance": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "normalization": "dimensionless"
+        },
+        "domain": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "receptacle_surface",
+            "sphere",
+            "cylinder",
+            "hemisphere",
+            "volume",
+            "plane",
+            null
+          ]
+        },
+        "edge_fade": {
+          "$ref": "#/$defs/probability",
+          "type": [
+            "number",
+            "null"
+          ],
+          "normalization": "dimensionless"
+        }
+      },
+      "additionalProperties": false
+    },
+    "organCode": {
+      "type": "string",
+      "title": "器官 code",
+      "description": "§2.2 器官 code 全表（权威）。R-1 必须在表内；R-2 下级 code 可与上级共存。",
+      "enum": [
+        "root",
+        "rhizome",
+        "stem",
+        "branch",
+        "thorn",
+        "tendril",
+        "bulb",
+        "corm",
+        "tuber",
+        "leaf",
+        "lamina",
+        "petiole",
+        "flower",
+        "petal",
+        "sepal",
+        "ligule",
+        "floret",
+        "tepal",
+        "corolla_tube",
+        "bract",
+        "stamen",
+        "filament",
+        "anther",
+        "carpel",
+        "ovary",
+        "style",
+        "stigma",
+        "receptacle",
+        "pedicel",
+        "fruit",
+        "seed",
+        "inflorescence",
+        "whole_plant",
+        "bud",
+        "fruit_follicle",
+        "fruit_capsule",
+        "fruit_achene",
+        "fruit_nut",
+        "fruit_drupe",
+        "fruit_berry",
+        "fruit_pepo",
+        "fruit_samara",
+        "fruit_schizocarp",
+        "fruit_pome",
+        "fruit_fig",
+        "fruit_aggregate",
+        "fruit_multiple",
+        "inflorescence_raceme",
+        "inflorescence_spike",
+        "inflorescence_panicle",
+        "inflorescence_umbel",
+        "inflorescence_capitulum",
+        "inflorescence_cyme",
+        "inflorescence_verticillaster",
+        "inflorescence_thyrse"
+      ]
+    },
+    "taxonRef": {
+      "type": "object",
+      "title": "分类单元引用",
+      "description": "指向 species.schema.json 中某条物种档案的引用。",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "物种档案 id（§7.5 主键：latin 标准化串）"
+        },
+        "latin_name": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "chinese_name": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "family": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "genus": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rank": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "species",
+                "subspecies",
+                "variety",
+                "cultivar",
+                "hybrid",
+                "genus",
+                "family",
+                "lineage"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "taxon_code": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "标准分类编码（POWO / GBIF / COL）"
+        },
+        "taxon_code_system": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "powo",
+                "gbif",
+                "col",
+                "wfo",
+                "cnflp"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "bloomStage": {
+      "type": "string",
+      "title": "物候阶段",
+      "description": "§5.5。既有 v0.1 的 bud/half_open/full_open/aging 全部保留，新增 senescent（§11.2 向后兼容扩值）。",
+      "enum": [
+        "bud",
+        "half_open",
+        "full_open",
+        "aging",
+        "senescent"
+      ],
+      "default": "full_open"
+    },
+    "growthStage": {
+      "type": "string",
+      "title": "生长阶段",
+      "enum": [
+        "dormant",
+        "budding",
+        "juvenile",
+        "mature",
+        "flowering",
+        "fruiting",
+        "senescent",
+        "dying"
+      ]
+    },
+    "orientation": {
+      "type": "string",
+      "title": "朝向 (T_ENUM)",
+      "description": "§2.4.1 全局唯一词表。V-26：同一批次贴图表内必须唯一。radial/free 只能用于程序化装配。",
+      "enum": [
+        "apex_up",
+        "base_up",
+        "tip_down",
+        "horizontal",
+        "radial",
+        "free"
+      ]
+    },
+    "face": {
+      "type": "string",
+      "title": "正背面 (T_ENUM)",
+      "description": "§2.4.2。有正背面的器官必须声明；茎/根/花轴为 n_a（V-27）。",
+      "enum": [
+        "adaxial",
+        "abaxial",
+        "both",
+        "n_a"
+      ],
+      "default": "adaxial"
+    },
+    "uvMode": {
+      "type": "string",
+      "title": "UV 模式",
+      "description": "§2.5.2。离瓣器官一律 full。",
+      "enum": [
+        "full",
+        "mirrored_half"
+      ],
+      "default": "full"
+    },
+    "symmetryAxisCode": {
+      "type": "string",
+      "title": "对称型",
+      "description": "§2.4.3。actinomorphic / zygomorphic 用于花整体，单片器官不用。",
+      "enum": [
+        "symmetric",
+        "asymmetric",
+        "oblique_base",
+        "actinomorphic",
+        "zygomorphic"
+      ]
+    },
+    "colorShift": {
+      "type": "object",
+      "title": "色彩修饰 (color_shift)",
+      "description": "§3.7.3。颜色不得用『比主色深一点』这类相对描述，必须写成可计算的 delta。",
+      "properties": {
+        "delta_l": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delta_h": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delta_s": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": []
+    },
+    "colorMix": {
+      "type": "object",
+      "title": "色彩混合 (color_mix)",
+      "description": "§3.7.3。线性空间插值（先转 linear 再混）。",
+      "required": [],
+      "properties": {
+        "target": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/hslColor"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "weight": {
+          "$ref": "#/$defs/probability",
+          "type": [
+            "number",
+            "null"
+          ],
+          "normalization": "dimensionless"
+        }
+      },
+      "additionalProperties": false
+    },
+    "tint": {
+      "type": "object",
+      "title": "状态叠加 (tint)",
+      "description": "§3.7.3。物种固有色 + 状态色（如花瓣衰老转黄）。",
+      "required": [],
+      "properties": {
+        "state": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "bud",
+            "half_open",
+            "full_open",
+            "aging",
+            "senescent",
+            "dormant",
+            "fruiting",
+            null
+          ]
+        },
+        "color": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/hslColor"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "weight": {
+          "$ref": "#/$defs/probability",
+          "type": [
+            "number",
+            "null"
+          ],
+          "normalization": "dimensionless"
+        }
+      },
+      "additionalProperties": false
+    },
+    "absoluteScale": {
+      "type": "object",
+      "title": "绝对尺度轨",
+      "description": "§2.3 辅轨。绝对量只在此对象内出现，不散落在各模块内（V-07 / V-30）。",
+      "required": [
+        "ref_length_mm"
+      ],
+      "properties": {
+        "ref_length_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "ref_length 的毫米值；所有 _mm 字段以此为锚",
+          "unit": "mm",
+          "normalization": "absolute"
+        },
+        "length_mm": {
+          "oneOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "width_mm": {
+          "oneOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "height_mm": {
+          "oneOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "templatePlaceholder": {
+      "type": "string",
+      "const": "__FILL__",
+      "description": "模板态占位符。模板实例中未测量的字符串字段使用该常量。"
+    },
+    "uvDomain": {
+      "type": "object",
+      "title": "UV 域约定 (§2.6.1)",
+      "description": "§2.6.1 统一约定：所有单器官 UV 使用 [0,1]² 的矩形域布局。UV 原点 (0,0) = 贴图左下角（OpenGL 约定），v 向上；U 轴横向：贴图左→右，对应局部 -X→+X；V 轴纵向：贴图下→上，对应局部 -Y→+Y。换算式：u = x + 0.5（几何 x ∈ [-0.5,+0.5]），v = t（长轴 t ∈ [0,1]，t=0 为基部）。几何域保持 [-0.5,+0.5] 不变，UV 域是 [0,1]²。器官本体占画幅 70%（内容边界 0.15~0.85）。",
+      "properties": {
+        "u_min": {
+          "type": "number",
+          "const": 0.0,
+          "normalization": "dimensionless"
+        },
+        "u_max": {
+          "type": "number",
+          "const": 1.0,
+          "normalization": "dimensionless"
+        },
+        "v_min": {
+          "type": "number",
+          "const": 0.0,
+          "normalization": "dimensionless"
+        },
+        "v_max": {
+          "type": "number",
+          "const": 1.0,
+          "normalization": "dimensionless"
+        },
+        "x_min": {
+          "type": "number",
+          "const": -0.5,
+          "normalization": "dimensionless"
+        },
+        "x_max": {
+          "type": "number",
+          "const": 0.5,
+          "normalization": "dimensionless"
+        },
+        "t_min": {
+          "type": "number",
+          "const": 0.0,
+          "normalization": "dimensionless"
+        },
+        "t_max": {
+          "type": "number",
+          "const": 1.0,
+          "normalization": "dimensionless"
+        },
+        "content_span_ratio": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "default": 0.7,
+          "normalization": "dimensionless"
+        }
+      },
+      "additionalProperties": false
+    },
+    "deformationPipeline": {
+      "type": "array",
+      "title": "形变管线顺序 (§2.6.2，强制)",
+      "description": "§2.6.2 强制顺序：轮廓 → 边缘 → 纵向弯曲 → 横向卷曲 → 褶皱 → 厚度 → 微观。褶皱必须在横向卷曲之后（否则褶皱方向随卷曲错位）；微观必须最后（否则被后续形变平滑掉）；厚度是沿法线挤壳，不是 z 累加。",
+      "items": {
+        "type": "string",
+        "enum": [
+          "outline",
+          "margin",
+          "longitudinal_curve",
+          "transverse_curl",
+          "wrinkle",
+          "thickness",
+          "micro"
+        ]
+      },
+      "minItems": 7,
+      "maxItems": 7,
+      "default": [
+        "outline",
+        "margin",
+        "longitudinal_curve",
+        "transverse_curl",
+        "wrinkle",
+        "thickness",
+        "micro"
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "enum_id": "bloom_stage",
+  "version": "1.0",
+  "module": "meta",
+  "description": "物候阶段",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §5.5 + §11.2",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "bud",
+      "label_cn": "花蕾期",
+      "label_en": "bud",
+      "description": "未展开",
+      "program_hint": "瓣紧包",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "half_open",
+      "label_cn": "半开",
+      "label_en": "half_open",
+      "description": "半展开",
+      "program_hint": "部分展开",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "full_open",
+      "label_cn": "盛开",
+      "label_en": "full_open",
+      "description": "完全展开",
+      "program_hint": "标准展开态",
+      "default": true,
+      "status": "confirmed"
+    },
+    {
+      "value": "aging",
+      "label_cn": "衰老期",
+      "label_en": "aging",
+      "description": "展开后逐渐萎蔫",
+      "program_hint": "边缘卷曲褪色",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "senescent",
+      "label_cn": "凋谢期",
+      "label_en": "senescent",
+      "description": "凋谢",
+      "program_hint": "§11.2 新增，向后兼容扩值",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

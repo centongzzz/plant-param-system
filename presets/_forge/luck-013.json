@@ -1,0 +1,45 @@
+{
+  "batch": "luck-013",
+  "creatures": [
+    {
+      "slug": "kupan_yangfan",
+      "name_cn": "枯畔扬帆",
+      "recipe": "moraceae_fig",
+      "life_form": "tree",
+      "seed": 20261223,
+      "concept": "一株树，两套矛盾的语言长在同一根主干上。下半截是病树：主干中段起微微前倾，皮压暗成灰褐，六成高处断一口，断口露浅色木质；这一截一片叶也没有。上半截是千帆：新枝从断口裂处齐刷刷朝同一斜上方冲出，角度统一、长短递进，像一排被同一阵风推起来的帆；枝亮绿，末端开细密小白花。整株的动势是那条斜线，枯干倾多少，新枝就同向扬多少。",
+      "signature_intent": "倾：主干前倾、冠位抬到六成、下段全秃 / 帆：分枝角统一且大、上偏弱、枝长递进 / 断：冠叶亮绿、花细密白、与枯段形成硬断层",
+      "signature": {
+        "stem.ref_length_mm": 3050,
+        "stem.diameter_base": 0.078,
+        "stem.diameter_tip": 0.019,
+        "stem.branch_order": 3,
+        "stem.habit": "erect",
+        "stem.curvature": 0.07,
+        "stem.start_ratio": 0.62,
+        "stem.branch_angle_deg": 64,
+        "stem.up_bias": 0.16,
+        "stem.crown_form": "vase",
+        "stem.internode_length": 0.03,
+        "flower.petal_cup_deg": 18,
+        "flower.length_mm": 11,
+        "flower.opening_angle_deg": 46,
+        "flower.growth_anisotropy": "1.25",
+        "flower.base_color_hsl": "46,0.16,0.90",
+        "flower.cuticle_waxiness": "0.18",
+        "leaf.length_width_ratio": 1.5,
+        "leaf.widest_point": 0.46,
+        "leaf.curvature_deg": 5,
+        "leaf.secondary_vein_count": 6,
+        "leaf.count": 2,
+        "inflorescence.flower_count": 3,
+        "inflorescence.axis_length_mm": 26.5,
+        "inflorescence.spread_deg": 95
+      },
+      "overrides": {
+        "leaf_mode": "mesh"
+      },
+      "notes": "枯干前倾六成处断口，新枝同向斜出成帆，白花细密。"
+    }
+  ]
+}

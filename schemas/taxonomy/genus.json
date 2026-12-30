@@ -1,0 +1,724 @@
+{
+  "Malus": {
+    "traits": {
+      "leaf_outline": "ovate",
+      "leaf_margin": "serrate",
+      "fruit_detail": "pome_fleshy",
+      "inflorescence_detail": "fascicle_umbel"
+    },
+    "param_map": {
+      "leaf.outline_shape": {
+        "from": "leaf_outline",
+        "override": "default"
+      },
+      "leaf.margin_type": {
+        "from": "leaf_margin",
+        "override": "default"
+      },
+      "plant.fruit_detail": {
+        "from": "fruit_detail",
+        "override": "fixed",
+        "note": "梨果肉质化，未注册"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Acer": {
+    "traits": {
+      "leaf_outline": "palmate",
+      "leaf_margin": "entire",
+      "fruit_detail": "winged_samara",
+      "inflorescence_detail": "paniculate_corymb",
+      "leaf_venation": "palmate"
+    },
+    "param_map": {
+      "leaf.outline_shape": {
+        "from": "leaf_outline",
+        "override": "default"
+      },
+      "leaf.margin_type": {
+        "from": "leaf_margin",
+        "override": "default"
+      },
+      "plant.fruit_detail": {
+        "from": "fruit_detail",
+        "override": "fixed",
+        "note": "翅果，未注册"
+      },
+      "leaf.venation": {
+        "from": "leaf_venation",
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Ginkgo": {
+    "traits": {
+      "leaf_outline": "flabellate",
+      "leaf_margin": "entire",
+      "shoot_dimorphism": true,
+      "fruit_detail": "fleshy_seed_coat"
+    },
+    "param_map": {
+      "leaf.outline_shape": {
+        "from": "leaf_outline",
+        "override": "fixed"
+      },
+      "leaf.margin_type": {
+        "from": "leaf_margin",
+        "override": "default"
+      },
+      "plant.shoot_dimorphism": {
+        "from": "shoot_dimorphism",
+        "override": "fixed",
+        "note": "长短枝两型，未注册"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Prunus": {
+    "traits": {
+      "leaf_outline": "lanceolate",
+      "leaf_margin": "serrate",
+      "fruit_detail": "drupe",
+      "inflorescence_detail": "solitary_or_fascicle"
+    },
+    "param_map": {
+      "leaf.outline_shape": {
+        "from": "leaf_outline",
+        "override": "default"
+      },
+      "leaf.margin_type": {
+        "from": "leaf_margin",
+        "override": "default"
+      },
+      "plant.fruit_detail": {
+        "from": "fruit_detail",
+        "override": "fixed",
+        "note": "核果（未注册，docs 果实 code 待补）"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Pyrus": {
+    "traits": {},
+    "param_map": {},
+    "constraints": []
+  },
+  "Mangifera": {
+    "traits": {},
+    "param_map": {},
+    "constraints": []
+  },
+  "Rhododendron": {
+    "traits": {
+      "leaf_outline": "elliptic",
+      "leaf_margin": "entire",
+      "leaf_venation": "pinnate",
+      "inflorescence_detail": "terminal_fascicle",
+      "stamen_count": 10,
+      "petal_fusion": "sympetalous",
+      "special": "terminal_few_flowered_fascicle",
+      "value_source": "FRPS 57(1):13（属级）+ 57(2):386（R. simsii）"
+    },
+    "param_map": {
+      "leaf.outline_shape": {
+        "from": "leaf_outline",
+        "override": "default"
+      },
+      "leaf.venation": {
+        "from": "leaf_venation",
+        "override": "default"
+      },
+      "organ.stamen_count": {
+        "value": 10,
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": [
+      "terminal_fascicle: 花 2-3(-6) 朵簇生枝顶（假伞形）。引擎只有 terminal=恒 1 朵、axillary=腋生簇生两条通道，无顶生簇生 ⇒ 用 axillary 近似，readme 必须标注"
+    ]
+  },
+  "Hibiscus": {
+    "traits": {
+      "life_form": "shrub",
+      "petal_count": 5,
+      "carpel_count": 5,
+      "leaf_venation": "palmate",
+      "value_source": "FRPS 49(2):061 木槿属 — 落叶灌木或小乔木；叶互生，掌状分裂或不分裂，具掌状叶脉，具托叶；花两性，5数，常单生于叶腋间；花瓣5，基部与雄蕊柱合生；雄蕊柱顶端平截或5齿裂，花药多数生于柱顶；子房5室，每室胚珠3至多数，花柱5裂，柱头头状；蒴果胞背开裂成5果爿。检索表灌木支：叶基部楔形至宽楔形、有3–5脉；花柱枝平滑无毛"
+    },
+    "param_map": {
+      "leaf.venation": {
+        "value": "palmate",
+        "override": "default",
+        "note": "属级「具掌状叶脉」；检索表「有3–5脉」⇒ leaf.secondary_vein_count=5"
+      },
+      "flower.petal_count": {
+        "value": 5,
+        "override": "fixed"
+      },
+      "organ.carpel_count": {
+        "value": 5,
+        "override": "fixed",
+        "note": "「子房5室」"
+      },
+      "flower.insertion_radius": {
+        "value": 0.1,
+        "override": "default",
+        "note": "花瓣基部与雄蕊柱合生 ⇒ 近似合生感（引擎无花冠筒）"
+      }
+    },
+    "constraints": [
+      {
+        "path": "flower.petal_count",
+        "op": "eq",
+        "value": 5
+      },
+      {
+        "path": "organ.carpel_count",
+        "op": "eq",
+        "value": 5
+      }
+    ],
+    "engine_gaps": []
+  },
+  "Cornus": {
+    "traits": {
+      "leaf_outline": "ovate",
+      "leaf_margin": "entire",
+      "leaf_venation": "pinnate",
+      "inflorescence_detail": "flat_topped_head_with_petaloid_bracts",
+      "special": "opposite_leaves_4petal_4stamen_inferior_ovary_petaloid_bracts",
+      "value_source": "FNA Vol.12 Cornus 属描述：叶对生；花序头状或聚伞；花 4 数；雄蕊与瓣互生；子房下位；核果。具体头状花序与大型苞片见 C. florida 种级（TSO RHS / VNPS）",
+      "leaf_arrangement": "opposite"
+    },
+    "param_map": {
+      "leaf.outline_shape": {
+        "from": "leaf_outline",
+        "override": "default"
+      },
+      "leaf.venation": {
+        "from": "leaf_venation",
+        "override": "default"
+      },
+      "leaf.leaf_arrangement": {
+        "from": "leaf_arrangement",
+        "override": "fixed"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Eriobotrya": {
+    "traits": {
+      "leaf_outline": "oblanceolate",
+      "leaf_margin": "serrate",
+      "fruit_detail": "pome_fleshy",
+      "inflorescence_detail": "panicle_terminal"
+    },
+    "param_map": {
+      "leaf.outline_shape": {
+        "from": "leaf_outline",
+        "override": "default"
+      },
+      "leaf.margin_type": {
+        "from": "leaf_margin",
+        "override": "default"
+      },
+      "plant.fruit_detail": {
+        "from": "fruit_detail",
+        "override": "fixed",
+        "note": "枇杷属果实为梨果（仁果类），引擎未注册果实器官"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": []
+  },
+  "Ipomoea": {
+    "traits": {
+      "life_form": "herbaceous_twining",
+      "petal_count": 5,
+      "carpel_count": 2,
+      "value_source": "FRPS 64(1):110 茑萝松（1979，志书作茑萝属 Quamoclit pennata，WFO 已并入番薯属 Ipomoea）— 一年生柔弱缠绕草本无毛；花序腋生由少数花组成聚伞花序；花冠高脚碟状深红色、管柔弱上部稍膨大、冠檐开展5浅裂；雄蕊及花柱伸出；子房无毛4室"
+    },
+    "param_map": {
+      "stem.habit": {
+        "value": "twining",
+        "override": "default",
+        "note": "属级缠绕性状（同科打碗花/旋花同此）"
+      },
+      "stem.woodiness": {
+        "value": "herbaceous",
+        "override": "fixed",
+        "note": "柔弱草本"
+      },
+      "flower.petal_count": {
+        "value": 5,
+        "override": "fixed",
+        "note": "冠檐5浅裂"
+      },
+      "organ.carpel_count": {
+        "value": 2,
+        "override": "fixed",
+        "note": "子房4室=2心皮"
+      }
+    },
+    "constraints": [
+      {
+        "path": "flower.petal_count",
+        "op": "eq",
+        "value": 5
+      },
+      {
+        "path": "organ.carpel_count",
+        "op": "eq",
+        "value": 2
+      }
+    ],
+    "engine_gaps": []
+  },
+  "Lycoris": {
+    "traits": {
+      "life_form": "herbaceous_bulbous",
+      "petal_count": 6,
+      "stamen_count": 6,
+      "ovary": "inferior",
+      "carpel_count": 3,
+      "value_source": "FRPS 16(1):018 石蒜属 Lycoris（1985）— 多年生草本具鳞茎；叶带状、基生，与花同时或花后发出（石蒜为花后发叶）；花葶顶生伞形花序，具总苞；花被片6、基部合生成短筒、裂片强烈反卷；雄蕊6、长伸出花被外；子房下位、3室"
+    },
+    "param_map": {
+      "stem.woodiness": {
+        "value": "herbaceous",
+        "override": "fixed"
+      },
+      "flower.petal_count": {
+        "value": 6,
+        "override": "fixed"
+      },
+      "organ.stamen_count": {
+        "value": 6,
+        "override": "fixed"
+      },
+      "organ.ovary_position": {
+        "value": "inferior",
+        "override": "fixed"
+      },
+      "organ.carpel_count": {
+        "value": 3,
+        "override": "fixed"
+      }
+    },
+    "constraints": [
+      {
+        "path": "flower.petal_count",
+        "op": "eq",
+        "value": 6
+      }
+    ],
+    "engine_gaps": []
+  },
+  "Ficus": {
+    "traits": {},
+    "param_map": {},
+    "constraints": []
+  },
+  "Vaccinium": {
+    "traits": {
+      "life_form": "shrub",
+      "leaf_arrangement": "alternate",
+      "leaf_margin": "entire",
+      "inflorescence": "raceme",
+      "petal_count": 5,
+      "petal_fusion": "sympetalous",
+      "corolla_shape": "urceolate",
+      "stamen_count": 10,
+      "ovary": "inferior",
+      "carpel_count": 5,
+      "fruit": "berry",
+      "branching_pattern": "sympodial",
+      "crown_form": "rounded",
+      "bud_arrangement": "alternate",
+      "spur_ratio": 0.0,
+      "value_source": "《中国植物志》57(3):75 越橘属 Vaccinium —— 灌木或小乔木；叶互生，全缘或具锯齿；花冠筒状/坛状/钟状，4-5 裂；雄蕊 8-10，花药孔裂、背部有芒；子房下位或半下位，4-5 室；浆果"
+    },
+    "param_map": {
+      "leaf.leaf_arrangement": {
+        "from": "leaf_arrangement",
+        "override": "default"
+      },
+      "leaf.margin_type": {
+        "from": "leaf_margin",
+        "override": "default"
+      },
+      "flower.petal_count": {
+        "from": "petal_count",
+        "override": "default"
+      },
+      "flower.whorls": {
+        "value": 1,
+        "override": "default"
+      },
+      "organ.stamen_count": {
+        "from": "stamen_count",
+        "override": "default"
+      },
+      "organ.ovary_position": {
+        "from": "ovary",
+        "override": "default"
+      },
+      "organ.carpel_count": {
+        "from": "carpel_count",
+        "override": "default"
+      },
+      "stem.branching_pattern": {
+        "from": "branching_pattern",
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": [
+      "sympetalous_corolla: 越橘属花冠坛状合瓣（5 裂片连成壶形筒，口部收缩）。引擎无 corolla_fusion/筒长筒径参数 ⇒ 只能用 petal_cup_deg 深杯近似，观感偏 5 片离瓣（E01）"
+    ]
+  },
+  "Rhodomyrtus": {
+    "traits": {
+      "life_form": "shrub",
+      "leaf_arrangement": "opposite",
+      "petal_count": 5,
+      "carpel_count": 3,
+      "leaf_venation": "palmate",
+      "value_source": "FRPS 53(1):121 桃金娘属 Rhodomyrtus：灌木；叶对生，革质，离基三出脉直达先端且相结合；花1-3朵腋生；花瓣5；雄蕊多数；子房下位3室；浆果卵状壶形"
+    },
+    "param_map": {
+      "leaf.leaf_arrangement": {
+        "value": "opposite",
+        "override": "fixed"
+      },
+      "flower.petal_count": {
+        "value": 5,
+        "override": "fixed"
+      },
+      "organ.carpel_count": {
+        "value": 3,
+        "override": "fixed",
+        "note": "子房下位3室"
+      },
+      "leaf.venation": {
+        "value": "palmate",
+        "override": "default",
+        "note": "离基三出脉直达先端"
+      }
+    },
+    "constraints": [
+      {
+        "path": "flower.petal_count",
+        "op": "eq",
+        "value": 5
+      },
+      {
+        "path": "organ.carpel_count",
+        "op": "eq",
+        "value": 3
+      }
+    ],
+    "engine_gaps": []
+  },
+  "Salvia": {
+    "traits": {
+      "life_form": "herb",
+      "leaf_arrangement": "opposite",
+      "inflorescence": "spike",
+      "symmetry": "zygomorphic",
+      "stamens": 2,
+      "petal_count": 5
+    },
+    "param_map": {
+      "leaf.leaf_arrangement": {
+        "value": "opposite",
+        "override": "fixed"
+      },
+      "flower.petal_count": {
+        "value": 5,
+        "override": "fixed"
+      },
+      "organ.stamen_count": {
+        "value": 2,
+        "override": "fixed",
+        "note": "鼠尾草属能育雄蕊2枚"
+      }
+    },
+    "constraints": [
+      {
+        "path": "flower.petal_count",
+        "op": "eq",
+        "value": 5
+      },
+      {
+        "path": "organ.stamen_count",
+        "op": "eq",
+        "value": 2
+      }
+    ]
+  },
+  "Salix": {
+    "traits": {
+      "leaf_outline": "linear_lanceolate",
+      "leaf_margin": "serrulate",
+      "venation": "pinnate",
+      "bud_arrangement": "alternate",
+      "bud_shape": "fusiform",
+      "branching_pattern": "monopodial",
+      "value_source": "《中国植物志》20(2) 柳属：乔木或灌木；枝圆柱形；无顶芽、侧芽贴枝、芽鳞单一（线形芽）；叶互生多为披针形，羽状脉，锯齿缘或全缘；葇荑花序直立或斜展，先叶开放"
+    },
+    "param_map": {
+      "leaf.outline_shape": {
+        "from": "leaf_outline",
+        "override": "default"
+      },
+      "leaf.margin_type": {
+        "from": "leaf_margin",
+        "override": "default"
+      },
+      "stem.geometry.bud_arrangement": {
+        "from": "bud_arrangement",
+        "override": "fixed"
+      }
+    },
+    "constraints": [
+      {
+        "path": "leaf.leaf_arrangement",
+        "op": "eq",
+        "value": "alternate"
+      }
+    ],
+    "engine_gaps": []
+  },
+  "Diospyros": {
+    "traits": {},
+    "param_map": {},
+    "constraints": []
+  },
+  "Portulaca": {
+    "traits": {
+      "life_form": "herb",
+      "stem_habit": "prostrate",
+      "leaf_arrangement": "alternate",
+      "leaf_texture": "succulent",
+      "leaf_surface": "glabrous",
+      "inflorescence": "inflorescence_cyme",
+      "petal_count": 5,
+      "stamen_count": 8,
+      "sepal_count": 2,
+      "value_source": "FRPS 26:36 马齿苋属 Portulaca：一年生或多年生草本，常肉质；茎平卧或斜倚、铺散多分枝；叶互生或近对生，扁平肥厚、全缘；花无梗，3–5 朵簇生枝端；萼片 2、对生、盔形；花瓣 5（稀 4）、黄色或红紫色、基部合生；雄蕊 8 或更多；子房半下位 1 室；柱头 4–6 裂；蒴果盖裂、种子多数",
+      "note": "属内皮刺毛有无、花色（黄/紫红/粉）为分种依据；本节点取马齿苋 P. oleracea 口径"
+    },
+    "param_map": {
+      "leaf.leaf_arrangement": {
+        "value": "alternate",
+        "override": "fixed"
+      },
+      "flower.petal_count": {
+        "value": 5,
+        "override": "fixed"
+      },
+      "organ.stamen_count": {
+        "value": 8,
+        "override": "fixed",
+        "note": "雄蕊通常 8，或更多"
+      }
+    },
+    "constraints": [
+      {
+        "path": "flower.petal_count",
+        "op": "eq",
+        "value": 5
+      }
+    ],
+    "engine_gaps": []
+  },
+  "Iris": {
+    "traits": {
+      "leaf_outline": "linear",
+      "leaf_margin": "entire",
+      "leaf_venation": "parallel",
+      "inflorescence_detail": "terminal_cyme",
+      "stamen_count": 3,
+      "style_petaloid": true,
+      "value_source": "FRPS 16(1) 鸢尾属 Iris：叶剑形线形二列套叠；花被6、2轮，外轮垂瓣常大于内轮旗瓣；雄蕊3贴生于外轮花被基部；花柱3分枝扁平花瓣状、顶端2裂、与雄蕊对生；子房下位3室"
+    },
+    "param_map": {
+      "leaf.outline_shape": {
+        "from": "leaf_outline",
+        "override": "default"
+      },
+      "leaf.venation": {
+        "from": "leaf_venation",
+        "override": "default"
+      },
+      "organ.stamen_count": {
+        "value": 3,
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": [
+      "花柱分枝花瓣状（鸢尾属标志）未建模，只出柱头"
+    ]
+  },
+  "Magnolia": {
+    "traits": {
+      "life_form": "shrub_or_tree",
+      "leaf_arrangement": "alternate",
+      "leaf_margin": "entire",
+      "inflorescence": "solitary",
+      "petal_count": 9,
+      "petal_fusion": "apopetalous",
+      "stamen_count": 36,
+      "ovary": "superior",
+      "carpel_count": 12,
+      "branching_pattern": "sympodial",
+      "crown_form": "rounded",
+      "bud_arrangement": "terminal",
+      "spur_ratio": 0.0,
+      "value_source": "FRPS 30(1):82 木兰属 Magnolia — 落叶或常绿乔木/灌木；叶互生、全缘、具托叶痕；花顶生、单生，花被片 9-15（3 基数多轮，同型），雄蕊多数、螺旋状着生，心皮多数、离生；聚合蓇葖果"
+    },
+    "param_map": {
+      "leaf.leaf_arrangement": {
+        "from": "leaf_arrangement",
+        "override": "default"
+      },
+      "leaf.margin_type": {
+        "from": "leaf_margin",
+        "override": "default"
+      },
+      "flower.petal_count": {
+        "value": 3,
+        "override": "default",
+        "note": "3 轮各 3 片 ⇒ 花被 9"
+      },
+      "flower.whorls": {
+        "value": 3,
+        "override": "default"
+      },
+      "organ.stamen_count": {
+        "from": "stamen_count",
+        "override": "default"
+      },
+      "organ.carpel_count": {
+        "from": "carpel_count",
+        "override": "default"
+      },
+      "organ.ovary_position": {
+        "from": "ovary",
+        "override": "default"
+      },
+      "stem.crown_form": {
+        "from": "crown_form",
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": [
+      "tepal_undifferentiated: 属内花被片 3 基数多轮同型，引擎按『萼片 + 花瓣』两套器官建模，外轮只能用 calyx 近似"
+    ]
+  },
+  "Davidia": {
+    "traits": {
+      "monotypic_genus": "Davidia is the only genus in Davidiaceae/Nyssaceae subfam. Davidioideae",
+      "life_form": "deciduous tree",
+      "leaf_arrangement": "alternate, crowded at tips of young shoots",
+      "leaf_shape": "broadly ovate to suborbicular, cordate base, acuminate apex",
+      "leaf_margin": "dentate-serrate with acuminate teeth",
+      "venation": "8-9 pairs of lateral veins, strong",
+      "inflorescence": "terminal globose capitulum ca. 2 cm diam, on slender peduncle ca. 7 cm, borne on short lateral spurs",
+      "bracts": "2 (or 3), petaloid, white, very unequal (larger to 16 cm, smaller ca. 1/2 as long)",
+      "flower": "polygamous, staminate flowers apetalous with 1-7 stamens; bisexual flower with inferior ovary 6-10 locular"
+    },
+    "param_map": {},
+    "constraints": {},
+    "engine_gaps": []
+  },
+  "Cercis": {
+    "traits": {
+      "leaf_outline": "orbicular_cordate",
+      "leaf_venation": "palmate",
+      "leaf_margin": "entire",
+      "inflorescence_detail": "fascicle_on_old_wood",
+      "corolla_detail": "pseudopapilionaceous",
+      "value_source": "FRPS 39(1):136 紫荆属；叶近心形掌状脉全缘，花簇生老枝，假蝶形花冠"
+    },
+    "param_map": {},
+    "constraints": []
+  },
+  "Wisteria": {
+    "traits": {
+      "plant_habit": "vine",
+      "stem_habit": "twining",
+      "leaf_compound": "pinnate_compound",
+      "leaflet_count": [
+        7,
+        13
+      ],
+      "inflorescence_type": "raceme",
+      "inflorescence_detail": "pendulous_raceme_on_last_year_short_shoot",
+      "corolla_detail": "papilionaceous_standard_reflexed",
+      "flower_symmetry": "zygomorphic",
+      "fruit": "legume_flat",
+      "value_source": "FRPS 40(1):184 紫藤属 Wisteria；落叶大藤本，茎缠绕；奇数羽状复叶互生，小叶全缘具小托叶；总状花序顶生下垂；蝶形花冠，旗瓣反折；荚果线形扁平"
+    },
+    "param_map": {},
+    "constraints": []
+  },
+  "Fragaria": {
+    "traits": {
+      "woodiness": "herbaceous",
+      "leaf_arrangement": "basal",
+      "leaf_compound": "trifoliate",
+      "leaf_outline": "obovate",
+      "leaf_margin": "serrate",
+      "inflorescence": "cyme",
+      "petal_count": 5,
+      "stamen_count": 20,
+      "fruit": "aggregate"
+    },
+    "param_map": {
+      "stem.woodiness": {
+        "from": "woodiness",
+        "override": "fixed"
+      },
+      "leaf.leaf_arrangement": {
+        "from": "leaf_arrangement",
+        "override": "fixed"
+      },
+      "leaf.outline_shape": {
+        "from": "leaf_outline",
+        "override": "default"
+      },
+      "leaf.margin_type": {
+        "from": "leaf_margin",
+        "override": "default"
+      },
+      "inflorescence.inflorescence_type": {
+        "from": "inflorescence",
+        "override": "fixed"
+      },
+      "flower.petal_count": {
+        "from": "petal_count",
+        "override": "fixed"
+      },
+      "organ.stamen_count": {
+        "from": "stamen_count",
+        "override": "default"
+      }
+    },
+    "constraints": [],
+    "engine_gaps": [
+      "聚合果（瘦果聚生凸起花托）本开花株阶段未建模；花后匍匐茎未建模"
+    ]
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "version": "1.0",
+  "note": "preset → web 控件映射（数据层，唯一事实源）。tools/gen_preset_web_map.py 生成 docs/145。",
+  "tabs": {
+    "茎": {
+      "url_tab": "stem",
+      "desc": "茎/分枝：主轴长度、粗细、锥度、横截面、姿态、分枝式"
+    },
+    "叶": {
+      "url_tab": "leaf",
+      "desc": "叶：叶形/叶尖/叶基/叶缘/叶脉/叶序/柄/颜色/材质"
+    },
+    "花瓣": {
+      "url_tab": "petal",
+      "desc": "花瓣源（morph）：形状/卷曲/厚度/色素/材质 + 颜色区"
+    },
+    "花朵": {
+      "url_tab": "flower",
+      "desc": "花朵构型（枚数/轮数/排列/卷叠/对称）+ 器官（萼/托/柄/雄/雌/蜜腺/胚珠）"
+    },
+    "花苞": {
+      "url_tab": "bud",
+      "desc": "花苞发育态（阶段/蜷缩/萼片包裹）"
+    },
+    "花序": {
+      "url_tab": "infl",
+      "desc": "花序装配（类型/花数/轴/头状花序形态）"
+    },
+    "整株": {
+      "url_tab": "plant",
+      "desc": "整株 = 叶 + 茎 + 花序着生（flower_mode/density/scale/tilt/count）"
+    }
+  },
+  "sections": {
+    "stem": {
+      "tab": "茎",
+      "alt_tab": "整株",
+      "note": "整株 tab 里同一批控件也在（值共享）"
+    },
+    "leaf": {
+      "tab": "叶",
+      "alt_tab": "整株",
+      "note": "整株 tab 里同一批控件也在（值共享）"
+    },
+    "flower": {
+      "tab": "花朵",
+      "alt_tab": "花瓣",
+      "note": "构型在「花朵」，花瓣源参数（curl_*/thickness_*/色素/材质）在「花瓣」，两者同名键共享"
+    },
+    "organ": {
+      "tab": "花朵",
+      "alt_tab": null,
+      "note": "花朵 tab 下半部「器官」折叠组"
+    },
+    "inflorescence": {
+      "tab": "花序",
+      "alt_tab": "整株",
+      "note": "花序 tab 管花序本体；整株 tab 的「着生模式」决定它长在哪"
+    }
+  },
+  "aliases": [
+    {
+      "preset": "flower.base_color_hsl",
+      "web": [
+        "base_hue",
+        "base_saturation",
+        "base_lightness"
+      ],
+      "tab": "花瓣",
+      "rel": "1→N",
+      "how": "HSL 三元组 → 「花瓣」tab 颜色区的色相/饱和度/明度三个滑杆（或取色盘）"
+    },
+    {
+      "preset": "flower.pigment_pattern",
+      "web": [
+        "pigment_concentration"
+      ],
+      "tab": "花瓣",
+      "rel": "1→1",
+      "how": "色素分布图案在 web 用「色素浓度」近似；pattern 差异靠 throat/albedo 组合表达"
+    },
+    {
+      "preset": "flower.pigment_class",
+      "web": [
+        "base_hue"
+      ],
+      "tab": "花瓣",
+      "rel": "1→1",
+      "how": "色素类别（花青素/类胡萝卜素）→ 色相主色调"
+    },
+    {
+      "preset": "flower.length_mm",
+      "web": [],
+      "tab": null,
+      "rel": "无控件",
+      "how": "web 端花瓣长度固定 30mm；要放大整朵花用「整株」flower_scale 或「花序」的花头尺度"
+    },
+    {
+      "preset": "stem.flower_stem.enabled",
+      "web": [
+        "flower_mode"
+      ],
+      "tab": "整株",
+      "rel": "N→1",
+      "how": "花茎段开关 → 整株「着生模式」（terminal/axillary/both；none=不长花）"
+    },
+    {
+      "preset": "inflorescence.color_hsl",
+      "web": [
+        "base_hue",
+        "base_saturation",
+        "base_lightness"
+      ],
+      "tab": "花瓣",
+      "rel": "1→N",
+      "how": "花序颜色 → 颜色区三个滑杆（花被同色时改这一处即可）"
+    }
+  ],
+  "combos": [
+    {
+      "preset": [
+        "flower.whorl_scale_step",
+        "flower.whorl_angle_step_deg",
+        "flower.whorl_tilt_step_deg",
+        "flower.whorl_z_step",
+        "flower.whorl_auto"
+      ],
+      "web": [
+        "花朵 ① 「轮间自适应（按枚数×轮数自动派生）」开关",
+        "花朵 ② 对应 4 个手动滑杆"
+      ],
+      "rel": "1→N",
+      "how": "preset 若写了逐轮手值 ⇒ **先把「轮间自适应」关掉**，再逐个设 4 个手动滑杆；若 preset 的 whorl_auto=true ⇒ 这 4 个滑杆置灰（派生值取代），只需设 petal_count/whorls"
+    },
+    {
+      "preset": [
+        "flower.aestivation"
+      ],
+      "web": [
+        "花朵 ⑤ 「花被卷叠式」下拉",
+        "花朵 ③ 「卷叠错位」(overlap_amount)"
+      ],
+      "rel": "1→2",
+      "how": "选 valvate（镊合状）时 overlap_amount 必须 = 0（否则判为矛盾）；选 imbricate/quincuncial/cochlear 才给 overlap_amount 正数"
+    },
+    {
+      "preset": [
+        "flower.curl_radius_ratio",
+        "flower.curl_turns",
+        "flower.curl_start_ratio",
+        "flower.curl_gap_ratio"
+      ],
+      "web": [
+        "花朵 ④ 花被卷曲 4 个滑杆（= 花瓣 tab 同名键）"
+      ],
+      "rel": "1→1（同名共享）",
+      "how": "启用卷曲后 engine 会**抑制** `longitudinal_growth_bias`（旧弓形通道）⇒ 不要同时依赖它"
+    },
+    {
+      "preset": [
+        "flower.symmetry",
+        "flower.zygomorphy"
+      ],
+      "web": [
+        "花朵 ① 「对称性」下拉",
+        "花朵 ⑤ 「两侧对称量」(zygomorphy)"
+      ],
+      "rel": "N→1",
+      "how": "symmetry=actinomorphic 时 zygomorphy 不适用（必须为 0）；zygomorphic 才给正数"
+    },
+    {
+      "preset": [
+        "inflorescence.inflorescence_type"
+      ],
+      "web": [
+        "花序 tab 「花序类型」下拉",
+        "花序 tab capitulum_* 5 项 + 「花盘形状」/「盘花花冠形态」（仅 capitulum 生效）"
+      ],
+      "rel": "1→N",
+      "how": "capitulum ⇒ 这 7 项才有意义；raceme/spike/umbel 等改用 flower_count / axis_length_mm / branch_angle_deg"
+    },
+    {
+      "preset": [
+        "flower.petal_count",
+        "flower.whorls"
+      ],
+      "web": [
+        "花朵 ① 「每轮枚数」「轮数」"
+      ],
+      "rel": "1→1 + 派生",
+      "how": "轮间自适应开 ⇒ 逐轮缩放/张开/高度全部由这两个量派生（docs/10 §3.1.9）"
+    },
+    {
+      "preset": [
+        "organ.stamen_count",
+        "organ.stamen_whorls"
+      ],
+      "web": [
+        "花朵 「器官·雄蕊」组：雄蕊数 / 雄蕊轮数"
+      ],
+      "rel": "1→1",
+      "how": "注意 0 = 关闭雄蕊（部分 preset 用 0 表示无雄蕊）"
+    },
+    {
+      "preset": [
+        "flower.petal_count",
+        "flower.whorls",
+        "flower.aestivation"
+      ],
+      "web": [
+        "花朵 ① 枚数/轮数",
+        "花朵 ⑤ 卷叠式"
+      ],
+      "rel": "组合冲突检查",
+      "how": "n≤4 时 contorted 会自交叠穿 ⇒ 卷叠式=auto 或 valvate；n≥5 才能 imbricate/quincuncial"
+    }
+  ],
+  "verify": {
+    "stats_keys": [
+      "petals",
+      "diameter_mm",
+      "height_mm",
+      "verts",
+      "whorl_plan",
+      "n_flowers"
+    ],
+    "tolerance": {
+      "diameter_mm": 0.05,
+      "height_mm": 0.05,
+      "petals": 0,
+      "verts": 0
+    },
+    "engine_side": "tools/plant_export.py <preset> → 解析 PLY 包围盒/顶点数，或 tools/quick_check.py <preset>",
+    "note": "web 端 stats 与引擎端同源（都走 engine 生成），差异 > 容差 ⇒ 参数没映射全"
+  },
+  "order": [
+    "茎",
+    "叶",
+    "花瓣",
+    "花朵",
+    "花序",
+    "整株"
+  ],
+  "non_required_notes": [
+    {
+      "preset": "flower.base_color_hsl",
+      "web": [
+        "颜色区 · 色相/饱和度/明度"
+      ],
+      "rel": "1→N",
+      "how": "花瓣 tab 颜色区的三个滑杆（或取色盘）；改完整花与器官一起变色"
+    },
+    {
+      "preset": "flower.throat_color_hsl",
+      "web": [
+        "颜色区 · 色相/饱和度/明度"
+      ],
+      "rel": "1→N",
+      "how": "喉部色（睡莲的黄心）走同一组颜色滑杆，配合 throat_radius 控制范围"
+    },
+    {
+      "preset": "flower.length_mm",
+      "web": [],
+      "rel": "无控件",
+      "how": "web 花瓣长度固定 30mm；放大整朵用整株 flower_scale 或花序 capitulum_radius_mm"
+    },
+    {
+      "preset": "flower.longitudinal_bend_pos",
+      "web": [],
+      "rel": "无控件",
+      "how": "曲线模式已下线（2026-11-06）；等效手段：longitudinal_growth_bias + 卷曲参数"
+    },
+    {
+      "preset": "flower.apex_arrest_shape",
+      "web": [],
+      "rel": "无控件",
+      "how": "瓣尖轮廓枚举 web 未暴露；用 apex_arrest_length（钝圆）+ arrest_indent（凹缺）近似"
+    },
+    {
+      "preset": "flower.base_arrest_shape",
+      "web": [],
+      "rel": "无控件",
+      "how": "瓣基轮廓枚举 web 未暴露；用 growth_anisotropy + auxin_peak_pos 调基部收窄"
+    },
+    {
+      "preset": "flower.pigment_pattern",
+      "web": [],
+      "rel": "无控件（近似）",
+      "how": "图案枚举未暴露；用 pigment_concentration + throat_radius + ad_ab_color_ratio 近似"
+    },
+    {
+      "preset": "flower.pigment_class",
+      "web": [
+        "颜色区 · 色相"
+      ],
+      "rel": "1→1（近似）",
+      "how": "色素类别决定色相合法区间（花青素/类胡萝卜素），改色相即生效"
+    },
+    {
+      "preset": "flower.midrib_pigment",
+      "web": [],
+      "rel": "无控件",
+      "how": "中脉色素枚举未暴露；用 midrib_pigment_strength + midrib_groove_ratio 近似"
+    },
+    {
+      "preset": "flower.sheen_distribution",
+      "web": [],
+      "rel": "无控件",
+      "how": "光泽分布枚举未暴露；用 cuticle_waxiness + sheen_distribution 之外的材质滑杆近似"
+    },
+    {
+      "preset": "flower.throat_sharpness",
+      "web": [],
+      "rel": "无控件",
+      "how": "喉部过渡锐度枚举 web 未暴露 ⇒ 只能改 throat_radius 控制范围"
+    },
+    {
+      "preset": "flower.throat_irregularity",
+      "web": [],
+      "rel": "无控件",
+      "how": "边缘不规则类别枚举未暴露；用 throat_wobble 调幅度"
+    },
+    {
+      "preset": "flower.vein_primary_count",
+      "web": [],
+      "rel": "无控件",
+      "how": "花瓣脉序参数（web 只在叶 tab 有脉序）；web 端无法调，需引擎侧改"
+    },
+    {
+      "preset": "flower.vein_density",
+      "web": [],
+      "rel": "无控件",
+      "how": "同上（花瓣脉序未暴露到 web）"
+    },
+    {
+      "preset": "flower.vein_branch_orders",
+      "web": [],
+      "rel": "无控件",
+      "how": "同上（花瓣脉序未暴露到 web）"
+    },
+    {
+      "preset": "flower.whorl_scale_step",
+      "web": [
+        "花朵 ② 「轮间缩放步长」"
+      ],
+      "rel": "1:1（2026-11-07 补控件）",
+      "how": "此前 FLOWER_GROUPS 已列但 FLOWER_PARAM_META 漏登 ⇒ 无滑杆；现已补，可与 preset 逐值对齐"
+    }
+  ]
+}

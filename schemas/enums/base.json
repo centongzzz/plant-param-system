@@ -1,0 +1,336 @@
+{
+  "enum_id": "base",
+  "version": "1.0",
+  "module": "geometry",
+  "description": "基部形态（§8.3）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "cuneate",
+      "label_cn": "楔形",
+      "label_en": "cuneate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "base_shape",
+        "params": {
+          "curvature": 1.45,
+          "cap_ratio": 0.26,
+          "flat_bottom": false,
+          "notch_depth": 0.0,
+          "claw_ratio": 0.0,
+          "asymmetry": 0.0,
+          "lobe_width": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "楔形，直线收窄",
+        "family": "wedge"
+      }
+    },
+    {
+      "value": "rounded",
+      "label_cn": "圆形",
+      "label_en": "rounded",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "base_shape",
+        "params": {
+          "curvature": 0.5,
+          "cap_ratio": 0.26,
+          "flat_bottom": false,
+          "notch_depth": 0.0,
+          "claw_ratio": 0.0,
+          "asymmetry": 0.0,
+          "lobe_width": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "圆形",
+        "family": "round"
+      }
+    },
+    {
+      "value": "cordate",
+      "label_cn": "心形",
+      "label_en": "cordate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "base_shape",
+        "params": {
+          "curvature": 0.7,
+          "cap_ratio": 0.24,
+          "flat_bottom": false,
+          "notch_depth": 0.18,
+          "claw_ratio": 0.0,
+          "asymmetry": 0.0,
+          "lobe_width": 0.52
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "心形，中央凹入",
+        "family": "cordate"
+      }
+    },
+    {
+      "value": "truncate",
+      "label_cn": "截形",
+      "label_en": "truncate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "base_shape",
+        "params": {
+          "curvature": 0.9,
+          "cap_ratio": 0.18,
+          "flat_bottom": true,
+          "notch_depth": 0.0,
+          "claw_ratio": 0.0,
+          "asymmetry": 0.0,
+          "lobe_width": 0.78
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "平截",
+        "family": "round"
+      }
+    },
+    {
+      "value": "oblique",
+      "label_cn": "偏斜",
+      "label_en": "oblique",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "base_shape",
+        "params": {
+          "curvature": 1.0,
+          "cap_ratio": 0.22,
+          "flat_bottom": false,
+          "notch_depth": 0.0,
+          "claw_ratio": 0.0,
+          "asymmetry": 0.3,
+          "lobe_width": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "偏斜，左右不等",
+        "family": "oblique"
+      }
+    },
+    {
+      "value": "attenuate",
+      "label_cn": "渐狭",
+      "label_en": "attenuate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "base_shape",
+        "params": {
+          "curvature": 1.2,
+          "cap_ratio": 0.34,
+          "flat_bottom": false,
+          "notch_depth": 0.0,
+          "claw_ratio": 0.0,
+          "asymmetry": 0.0,
+          "lobe_width": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "渐狭",
+        "family": "wedge"
+      }
+    },
+    {
+      "value": "clawed",
+      "label_cn": "爪状",
+      "label_en": "clawed",
+      "description": "具狭长爪",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "base_shape",
+        "params": {
+          "curvature": 1.8,
+          "cap_ratio": 0.3,
+          "flat_bottom": false,
+          "notch_depth": 0.0,
+          "claw_ratio": 0.22,
+          "asymmetry": 0.0,
+          "lobe_width": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "爪状，细爪后展开",
+        "family": "wedge"
+      }
+    },
+    {
+      "value": "auriculate",
+      "label_cn": "耳状",
+      "label_en": "auriculate",
+      "description": "基部两耳",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "base_shape",
+        "params": {
+          "curvature": 1.3,
+          "cap_ratio": 0.2,
+          "flat_bottom": false,
+          "notch_depth": -0.1,
+          "claw_ratio": 0.0,
+          "asymmetry": 0.0,
+          "lobe_width": 0.4
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "耳状，两侧小耳",
+        "family": "cordate"
+      }
+    },
+    {
+      "value": "hastate",
+      "label_cn": "戟形",
+      "label_en": "hastate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "base_shape",
+        "params": {
+          "curvature": 1.6,
+          "cap_ratio": 0.22,
+          "flat_bottom": false,
+          "notch_depth": 0.0,
+          "claw_ratio": 0.0,
+          "asymmetry": -0.15,
+          "lobe_width": 0.62
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "戟形，两侧后掠",
+        "family": "cordate"
+      }
+    },
+    {
+      "value": "sagittate",
+      "label_cn": "箭形",
+      "label_en": "sagittate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "base_shape",
+        "params": {
+          "curvature": 1.7,
+          "cap_ratio": 0.22,
+          "flat_bottom": false,
+          "notch_depth": 0.12,
+          "claw_ratio": 0.0,
+          "asymmetry": 0.0,
+          "lobe_width": 0.46
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "箭形，两侧下指",
+        "family": "cordate"
+      }
+    },
+    {
+      "value": "acuminate",
+      "label_cn": "渐尖",
+      "label_en": "acuminate",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "base_shape",
+        "params": {
+          "curvature": 2.2,
+          "cap_ratio": 0.28,
+          "flat_bottom": false,
+          "notch_depth": 0.0,
+          "claw_ratio": 0.0,
+          "asymmetry": 0.0,
+          "lobe_width": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "基部渐尖",
+        "family": "wedge"
+      }
+    },
+    {
+      "value": "peltate",
+      "label_cn": "盾形",
+      "label_en": "peltate",
+      "description": "全叶着生",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "base_shape",
+        "params": {
+          "curvature": 0.8,
+          "cap_ratio": 0.2,
+          "flat_bottom": false,
+          "notch_depth": 0.0,
+          "claw_ratio": 0.0,
+          "asymmetry": 0.0,
+          "lobe_width": 0.88
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "盾形，着生点居中",
+        "family": "peltate_center"
+      }
+    },
+    {
+      "value": "cucullate",
+      "label_cn": "兜状",
+      "label_en": "cucullate",
+      "description": "呈勺状兜起",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "base_shape",
+        "params": {
+          "curvature": 0.9,
+          "cap_ratio": 0.24,
+          "flat_bottom": false,
+          "notch_depth": 0.08,
+          "claw_ratio": 0.0,
+          "asymmetry": 0.0,
+          "lobe_width": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10 §3.1.1 + NYBG Steere Glossary",
+        "note": "兜状，向内包",
+        "family": "round"
+      }
+    }
+  ]
+}

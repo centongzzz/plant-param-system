@@ -1,0 +1,515 @@
+{
+  "enum_id": "surface_quality",
+  "version": "1.0",
+  "module": "surface",
+  "description": "表面质感（§8.6）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "smooth",
+      "label_cn": "无毛被",
+      "label_en": "smooth",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.45,
+          "clearcoat": 0.1,
+          "sss": 0.15,
+          "sheen": 0.05
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "平滑"
+      }
+    },
+    {
+      "value": "waxy",
+      "label_cn": "蜡质",
+      "label_en": "waxy",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.15,
+          "clearcoat": 0.6,
+          "sss": 0.15,
+          "sheen": 0.0
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "蜡质，厚角质层"
+      }
+    },
+    {
+      "value": "glossy",
+      "label_cn": "光泽",
+      "label_en": "glossy",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.3,
+          "clearcoat": 0.3,
+          "sss": 0.2,
+          "sheen": 0.05
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "光泽"
+      }
+    },
+    {
+      "value": "velvety",
+      "label_cn": "绒面",
+      "label_en": "velvety",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.75,
+          "clearcoat": 0.0,
+          "sss": 0.1,
+          "sheen": 0.6
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "绒面，锥形细胞+深底"
+      }
+    },
+    {
+      "value": "succulent",
+      "label_cn": "肉质",
+      "label_en": "succulent",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.4,
+          "clearcoat": 0.25,
+          "sss": 0.2,
+          "sheen": 0.05
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "肉质"
+      }
+    },
+    {
+      "value": "thin_membranous",
+      "label_cn": "薄膜质",
+      "label_en": "thin_membranous",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.55,
+          "clearcoat": 0.05,
+          "sss": 0.6,
+          "sheen": 0.1
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "薄软膜质"
+      }
+    },
+    {
+      "value": "translucent",
+      "label_cn": "半透明",
+      "label_en": "translucent",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.35,
+          "clearcoat": 0.1,
+          "sss": 0.8,
+          "sheen": 0.1
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "半透明"
+      }
+    },
+    {
+      "value": "wrinkled",
+      "label_cn": "皱质",
+      "label_en": "wrinkled",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.65,
+          "clearcoat": 0.0,
+          "sss": 0.15,
+          "sheen": 0.15
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1 + docs/71-field-layer-map.md",
+        "note": "皱质"
+      }
+    },
+    {
+      "value": "rough",
+      "label_cn": "粗糙",
+      "label_en": "rough",
+      "description": "新增",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.85,
+          "clearcoat": 0.0,
+          "sss": 0.1,
+          "sheen": 0.2
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "粗糙"
+      }
+    },
+    {
+      "value": "ribbed",
+      "label_cn": "具棱",
+      "label_en": "ribbed",
+      "description": "新增（果实 / 茎）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.55,
+          "clearcoat": 0.05,
+          "sss": 0.15,
+          "sheen": 0.1
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "具肋"
+      }
+    },
+    {
+      "value": "warty",
+      "label_cn": "具瘤",
+      "label_en": "warty",
+      "description": "新增（果实）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.75,
+          "clearcoat": 0.0,
+          "sss": 0.1,
+          "sheen": 0.25
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "具疣"
+      }
+    },
+    {
+      "value": "farinose",
+      "label_cn": "粉被",
+      "label_en": "farinose",
+      "description": "新增",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.7,
+          "clearcoat": 0.0,
+          "sss": 0.15,
+          "sheen": 0.2
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "被粉"
+      }
+    },
+    {
+      "value": "viscid",
+      "label_cn": "黏质",
+      "label_en": "viscid",
+      "description": "新增",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.2,
+          "clearcoat": 0.7,
+          "sss": 0.2,
+          "sheen": 0.05
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "粘质"
+      }
+    },
+    {
+      "value": "coriaceous",
+      "label_cn": "革质",
+      "label_en": "coriaceous",
+      "description": "新增（叶）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.5,
+          "clearcoat": 0.25,
+          "sss": 0.1,
+          "sheen": 0.15
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "革质"
+      }
+    },
+    {
+      "value": "membranous",
+      "label_cn": "膜质",
+      "label_en": "membranous",
+      "description": "新增（叶）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.6,
+          "clearcoat": 0.05,
+          "sss": 0.5,
+          "sheen": 0.1
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "膜质"
+      }
+    },
+    {
+      "value": "matte",
+      "label_cn": "哑光",
+      "label_en": "matte",
+      "description": "无光泽、漫反射为主",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.45,
+          "clearcoat": 0.1,
+          "sss": 0.15,
+          "sheen": 0.05
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "平滑"
+      }
+    },
+    {
+      "value": "sericeous",
+      "label_cn": "绢毛",
+      "label_en": "sericeous",
+      "description": "贴伏绢丝状毛",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.45,
+          "clearcoat": 0.1,
+          "sss": 0.15,
+          "sheen": 0.05
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "平滑"
+      }
+    },
+    {
+      "value": "araneous",
+      "label_cn": "蛛丝状毛",
+      "label_en": "araneous",
+      "description": "蛛网状细毛",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.45,
+          "clearcoat": 0.1,
+          "sss": 0.15,
+          "sheen": 0.05
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "平滑"
+      }
+    },
+    {
+      "value": "glabrous",
+      "label_cn": "无毛",
+      "label_en": "glabrous",
+      "description": "光滑无毛",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.45,
+          "clearcoat": 0.1,
+          "sss": 0.15,
+          "sheen": 0.05
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "平滑"
+      }
+    },
+    {
+      "value": "pubescent",
+      "label_cn": "短柔毛",
+      "label_en": "pubescent",
+      "description": "被短柔毛",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.45,
+          "clearcoat": 0.1,
+          "sss": 0.15,
+          "sheen": 0.05
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "平滑"
+      }
+    },
+    {
+      "value": "tomentose",
+      "label_cn": "绒毛",
+      "label_en": "tomentose",
+      "description": "密被毡状毛",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.45,
+          "clearcoat": 0.1,
+          "sss": 0.15,
+          "sheen": 0.05
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "平滑"
+      }
+    },
+    {
+      "value": "scabrous",
+      "label_cn": "粗糙",
+      "label_en": "scabrous",
+      "description": "表面粗糙",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.45,
+          "clearcoat": 0.1,
+          "sss": 0.15,
+          "sheen": 0.05
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "平滑"
+      }
+    },
+    {
+      "value": "glaucous",
+      "label_cn": "苍白色",
+      "label_en": "glaucous",
+      "description": "被白粉呈灰蓝",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.45,
+          "clearcoat": 0.1,
+          "sss": 0.15,
+          "sheen": 0.05
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "平滑"
+      }
+    },
+    {
+      "value": "hispid",
+      "label_cn": "糙硬毛",
+      "label_en": "hispid",
+      "description": "被硬毛",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "material_preset",
+        "params": {
+          "roughness": 0.45,
+          "clearcoat": 0.1,
+          "sss": 0.15,
+          "sheen": 0.05
+        },
+        "source": "botanical_standard",
+        "ref": "docs/10-flower-parts.md §3.1.4",
+        "note": "平滑"
+      }
+    }
+  ]
+}

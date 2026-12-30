@@ -1,0 +1,17 @@
+[
+ {
+  "ver": "v01",
+  "tag": "v1",
+  "note": "裂木含光：分叉残桩 + 顶花（无叶）",
+  "shot": "cleft_trunk_01_plant_20261129-210012.png",
+  "at": "2026-11-29T21:00:22",
+  "stats": {
+   "tris": 3014,
+   "n_branches": 2,
+   "n_leaves": 0,
+   "n_flowers": 6,
+   "height_mm": 555.6484018639874,
+   "diameter_mm": 175.51546015161966
+  }
+ }
+]

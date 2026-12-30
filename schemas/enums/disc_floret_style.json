@@ -1,0 +1,87 @@
+{
+  "enum_id": "disc_floret_style",
+  "version": "1.0",
+  "module": "geometry",
+  "description": "盘花（小管状花）花冠顶端形态（docs/114 §2.4）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/114-capitulum-morphology.md",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "papillate",
+      "label_cn": "乳突状",
+      "label_en": "papillate",
+      "description": "花冠管顶端封闭具乳突（普通雏菊盘心）",
+      "program_hint": "",
+      "default": true,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_disc_florets",
+        "params": {
+          "tip_scale": 0.3,
+          "tip_lift": 1.18,
+          "open_top": false
+        },
+        "source": "botanical_standard",
+        "ref": "docs/114-capitulum-morphology.md",
+        "note": "闭合管 + 乳突尖端"
+      }
+    },
+    {
+      "value": "truncate",
+      "label_cn": "平截状",
+      "label_en": "truncate",
+      "description": "花冠顶端平截（剪平的一圈）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_disc_florets",
+        "params": {
+          "tip_scale": 0.52,
+          "tip_lift": 1.05,
+          "open_top": false
+        },
+        "source": "botanical_standard",
+        "ref": "docs/114-capitulum-morphology.md",
+        "note": "平顶"
+      }
+    },
+    {
+      "value": "tubular",
+      "label_cn": "管状",
+      "label_en": "tubular",
+      "description": "花冠管中空开口（水飞蓟、矢车菊）",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "build_disc_florets",
+        "params": {
+          "tip_scale": 0.38,
+          "tip_lift": 0.86,
+          "open_top": true
+        },
+        "source": "botanical_standard",
+        "ref": "docs/114-capitulum-morphology.md",
+        "note": "开口管：内壁可见"
+      }
+    },
+    {
+      "value": "none",
+      "label_cn": "不适用（非头状花序）",
+      "label_en": "n/a (not a capitulum)",
+      "description": "哨兵值：非头状花序的种显式写 none ⇒ 引擎不生成花盘几何（归一化为空串，走旧路径）。⚠ 不要写 null —— resolve 回退链会把 null 当作未给并回落到词表默认值（=启用头状花序几何）。",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed",
+      "algorithm": {
+        "primitive": "none",
+        "params": {},
+        "source": "sentinel",
+        "ref": "docs/114-capitulum-morphology.md",
+        "note": "不适用哨兵；归一化为空串后不参与任何几何生成"
+      }
+    }
+  ]
+}

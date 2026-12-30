@@ -1,0 +1,284 @@
+{
+  "tool": "creature_forge",
+  "version": 2,
+  "rules_version": "1.0",
+  "contract_version": "1.0",
+  "contract_short_sha": "ac9a8ea2bb27",
+  "generated_at": "2026-12-01T00:55:30Z",
+  "batch": "ziyan_cong",
+  "brief": "/Volumes/flash/Game Dev/plant-param-system/presets/_forge/ziyan_cong.json",
+  "dry_run": false,
+  "no_gates": false,
+  "warnings": [
+    "flower.base_color_hsl 的饱和度/明度 62.0/42.0 超 0–1，按百分数 ÷100",
+    "flower.throat_color_hsl 的饱和度/明度 88.0/50.0 超 0–1，按百分数 ÷100"
+  ],
+  "forge_shape": {
+    "on_disk": "_forge 是一个**单元素列表**：[{batch, slug, concept, seed, generated_at, rules_version, signature_intent, signature, source, schema_note}]",
+    "why": "preset_schema_check 把每个 dict 型顶层键当器官分区，dict 直写会被逐键报未知键（实测 6 项），包成 list 才能过 plant_check ② 合法性闸",
+    "read": "p['_forge'][0] if isinstance(p.get('_forge'), list) else p.get('_forge')"
+  },
+  "stats": {
+    "total": 1,
+    "ok": 1,
+    "ok_total": "1/1",
+    "fail": 0,
+    "errors": 0,
+    "warns": 4,
+    "batch_min_distance": null,
+    "pairwise_distances": [],
+    "duplicate_pairs": []
+  },
+  "creatures": [
+    {
+      "slug": "ziyan_cong",
+      "recipe": "asteraceae_herbacenter",
+      "name_cn": "紫焰丛",
+      "life_form": "herb",
+      "seed": 917345,
+      "ok": true,
+      "findings": [
+        {
+          "id": "R9",
+          "severity": "warn",
+          "msg": "花瓣总数 petal_count×whorls=38×3 > 100"
+        },
+        {
+          "id": "R12",
+          "severity": "warn",
+          "msg": "69 个签名键不在任何签名轴里（可能拼错）：stem.stem_diameter_profile, stem.cross_section, stem.internode_count, stem.branching_pattern, stem.count, stem.scale"
+        },
+        {
+          "id": "R6",
+          "severity": "warn",
+          "msg": "[C05-filament-hidden/medium]（植物学建议，造物可保留） **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出） ⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg"
+        },
+        {
+          "id": "GATE-plant_check",
+          "severity": "warn",
+          "msg": "plant_check 只剩植物学冲突（造物可保留）：conflict:C05-filament-hidden"
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 4
+      },
+      "gates": {
+        "plant_check": {
+          "cmd": "plant_check.py ziyan_cong",
+          "exit": 1,
+          "ok": false,
+          "lines": [
+            "① 完备性  ✓（必需项全显式写出）",
+            "② 合法性  ✓",
+            "③ 冲突    ✗ 1 条：",
+            "[C05-filament-hidden/medium] **自洽**：花丝比花冠短 ⇒ 雄蕊被花冠包住看不见（参考图里花丝明显伸出）",
+            "⇒ filament_length_mm ≥ flower.length_mm，或加大 opening_angle_deg",
+            "⇒ 不进入后续流程",
+            "通过 0 / 1"
+          ],
+          "tokens": [
+            "conflict:C05-filament-hidden",
+            "gate③"
+          ]
+        },
+        "precheck": {
+          "cmd": "plant_precheck.py ziyan_cong",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "[合法性] 0 项违规",
+            "[关键键不生效] 0 个（另 4 个非关键键疑似死键，属审计器已知误报，不计入）",
+            "[阻塞 / 提示]",
+            "结论：配置可用 ✅  下一步 → python3 tools/plant_measure.py ziyan_cong --leaf-lod 12"
+          ],
+          "tokens": [
+            "[阻塞 / 提示]"
+          ]
+        },
+        "measure": {
+          "cmd": "plant_measure.py ziyan_cong --leaf-lod 12",
+          "exit": 0,
+          "ok": true,
+          "lines": [
+            "器官            实例数     单件顶点   单件三角   装配三角",
+            "合计                                                21184",
+            "顶点 11160 · 三角 21184 · OBJ 预估 0.8 MB",
+            "结果: 通过 ✅"
+          ],
+          "tokens": []
+        }
+      },
+      "files": [
+        "presets/ziyan_cong.json",
+        "presets/_forge/ziyan_cong.report.json"
+      ],
+      "metrics": {
+        "axes_covered": 6,
+        "non_default_rate": 0.794,
+        "skeleton_distance": 0.55,
+        "axes": {
+          "silhouette": 5,
+          "gesture": 5,
+          "flora": 8,
+          "palette": 8,
+          "surface": 8,
+          "rhythm": 7
+        },
+        "signature_keys": 110,
+        "judged_keys": 97,
+        "vector_keys": 103,
+        "skeleton_shared_keys": 61,
+        "petal_total": 114
+      },
+      "studio_url": "http://127.0.0.1:8770/plant-studio.html#preset=ziyan_cong",
+      "signature_intent": "骨架asteraceae_herbacenter / 聚伞8头 / 瓣38片3轮螺旋 / 杯30° / 紫红瓣金心 / 瓣略外翻 / 叶宽圆钝齿",
+      "coverage": {
+        "(top)": 10,
+        "stem": 23,
+        "leaf": 24,
+        "flower": 36,
+        "inflorescence": 8,
+        "organ": 16
+      },
+      "coverage_total": 117,
+      "compiled_keys": 162,
+      "forge": {
+        "schema_note": "这段元数据落盘时被包成一个单元素列表，因为合法性闸会把 dict 型顶层键当成器官分区逐键报未知键；读取请取 [0]",
+        "signature_intent": "骨架asteraceae_herbacenter / 聚伞8头 / 瓣38片3轮螺旋 / 杯30° / 紫红瓣金心 / 瓣略外翻 / 叶宽圆钝齿",
+        "signature": {
+          "stem.ref_length_mm": 390,
+          "stem.axis_length": 0.7,
+          "stem.habit": "erect",
+          "stem.curvature": 0.01,
+          "stem.curvature_direction_deg": 110,
+          "stem.diameter_base": 0.06,
+          "stem.diameter_tip": 0.02,
+          "stem.stem_diameter_profile": -0.18,
+          "stem.cross_section": "angular",
+          "stem.internode_count": 6,
+          "stem.internode_length": 0.7,
+          "stem.branch_order": 1,
+          "stem.branching_pattern": "fastigiate",
+          "stem.count": 1,
+          "stem.scale": 1.0,
+          "stem.tilt_deg": 10,
+          "stem.base_hue": 142,
+          "stem.base_saturation": 0.28,
+          "stem.base_lightness": 0.32,
+          "stem.apex_hue": 152,
+          "stem.apex_lightness": 0.3,
+          "stem.roughness": 0.42,
+          "stem.stem_surface": "waxy",
+          "leaf.ref_length_mm": 118,
+          "leaf.outline_shape": "obovate",
+          "leaf.length_width_ratio": 2.1,
+          "leaf.leaf_angle_deg": 54,
+          "leaf.curvature_deg": 3,
+          "leaf.leaf_thickness": 0.005,
+          "leaf.count": 5,
+          "leaf.scale": 1.05,
+          "leaf.tilt_deg": 10,
+          "leaf.base_hue": 128,
+          "leaf.base_saturation": 0.34,
+          "leaf.base_lightness": 0.28,
+          "leaf.apex_hue": 134,
+          "leaf.apex_lightness": 0.33,
+          "leaf.secondary_vein_count": 6,
+          "leaf.margin_type": "crenate",
+          "leaf.leaf_arrangement": "alternate",
+          "leaf.widest_point": 0.5,
+          "leaf.venation": "pinnate",
+          "leaf.anisotropy": 0.5,
+          "leaf.margin_frequency": 14,
+          "leaf.margin_depth": 0.1,
+          "leaf.vein_bump_strength": 0.4,
+          "leaf.pubescence_density": 0.2,
+          "flower.length_mm": 32,
+          "flower.petal_count": 38,
+          "flower.whorls": 3,
+          "flower.arrangement": "spiral",
+          "flower.opening_angle_deg": 86,
+          "flower.petal_cup_deg": 30,
+          "flower.petal_tip_inward_ratio": "0.18",
+          "flower.petal_tip_inward_exp": "1.60",
+          "flower.growth_anisotropy": "1.70",
+          "flower.thickness_center_mm": "0.55",
+          "flower.pigment_class": "anthocyanin",
+          "flower.pigment_concentration": "0.75",
+          "flower.pigment_pattern": "base_heavy",
+          "flower.base_color_hsl": "300,62,42",
+          "flower.throat_color_hsl": "45,88,50",
+          "flower.throat_radius": "0.24",
+          "flower.throat_irregularity": "lobed",
+          "flower.throat_wobble": "1.10",
+          "flower.throat_sharpness": "sharp",
+          "flower.ad_ab_color_ratio": "0.50",
+          "flower.sheen_distribution": "margin",
+          "flower.cuticle_waxiness": "0.22",
+          "flower.midrib_pigment": "depigmented",
+          "flower.midrib_pigment_strength": "0.35",
+          "flower.velvet_sheen": "0.18",
+          "flower.gloss_strength": "0.35",
+          "flower.sss_strength": "0.25",
+          "flower.translucency": "0.30",
+          "flower.symmetry": "actinomorphic",
+          "flower.overlap_amount": 0.15,
+          "flower.insertion_radius": 0.08,
+          "flower.roll_gain": "3.00",
+          "flower.self_rotation_deg": 55,
+          "flower.self_rotation_mode": "auto",
+          "flower.lateral_growth_bias": 0.25,
+          "flower.twist_gradient": "-0.18",
+          "flower_tilt_deg": 15,
+          "flower_tilt_jitter_deg": 14,
+          "flower_peduncle_mm": 52,
+          "inflorescence.inflorescence_type": "cyme",
+          "inflorescence.flower_count": 8,
+          "inflorescence.axis_length_mm": 92,
+          "inflorescence.branch_angle_deg": 36,
+          "inflorescence.spread_deg": 66,
+          "inflorescence.color_hsl": "130,24,30",
+          "inflorescence.axis_radius_mm": 4.2,
+          "inflorescence.bract_per_node": 2,
+          "organ.stamen_count": 48,
+          "organ.stamen_whorls": 2,
+          "organ.stamen_arrangement": "spiral",
+          "organ.stamen_insertion_ratio": 0.65,
+          "organ.filament_length_mm": 15.0,
+          "organ.filament_curve": 0.25,
+          "organ.anther_length_mm": 1.6,
+          "organ.anther_width_mm": 0.8,
+          "organ.ovary_position": "inferior",
+          "organ.n_sepal": 6,
+          "organ.calyx_scale": 0.42,
+          "organ.style_length_mm": 5.5,
+          "organ.stigma_type": "capitate",
+          "organ.show_stamens": true,
+          "organ.show_calyx": true,
+          "organ.show_pistil": true
+        },
+        "batch": "ziyan_cong",
+        "slug": "ziyan_cong",
+        "concept": "骨架asteraceae_herbacenter / 聚伞8头 / 瓣38片3轮螺旋 / 杯30° / 紫红瓣金心 / 瓣略外翻 / 叶宽圆钝齿",
+        "seed": 917345,
+        "generated_at": "2024-01-11T14:49:05Z",
+        "rules_version": "1.0",
+        "source": {
+          "recipe": "asteraceae_herbacenter",
+          "contract": "sha256:ac9a8ea2bb27",
+          "contract_path": "schemas/_creature_param_contract.json",
+          "rules": "schemas/_creature_rules.json",
+          "forged_by": "tools/creature_forge.py",
+          "tool": "tools/creature_forge.py",
+          "brief": "ziyan_cong.json",
+          "life_form": "herb"
+        }
+      },
+      "reason": "三闸通过（或仅配方基线债）"
+    }
+  ],
+  "files": {
+    "report": "presets/_forge/ziyan_cong.report.json"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "enum_id": "face",
+  "version": "1.0",
+  "module": "geometry",
+  "description": "正背面声明",
+  "value_case": "lower_snake_case",
+  "authority": "docs/00-meta-conventions.md §2.4.2",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "adaxial",
+      "label_cn": "腹面/正面",
+      "label_en": "adaxial",
+      "description": "上表皮面",
+      "program_hint": "贴图正面朝向观察者",
+      "default": true,
+      "status": "confirmed"
+    },
+    {
+      "value": "abaxial",
+      "label_cn": "背面",
+      "label_en": "abaxial",
+      "description": "下表皮面",
+      "program_hint": "背面朝向观察者",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "both",
+      "label_cn": "双面",
+      "label_en": "both",
+      "description": "不分正背",
+      "program_hint": "同一贴图双面渲染",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "n_a",
+      "label_cn": "不适用",
+      "label_en": "n_a",
+      "description": "无正背概念",
+      "program_hint": "茎/根/花轴",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

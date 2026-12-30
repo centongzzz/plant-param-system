@@ -1,0 +1,83 @@
+{
+  "enum_id": "plant_habit",
+  "version": "1.0",
+  "module": "whole_plant",
+  "description": "株型（§8.11）",
+  "value_case": "lower_snake_case",
+  "authority": "docs/01-organ-taxonomy.md §8 术语映射表",
+  "status": "confirmed",
+  "values": [
+    {
+      "value": "tree",
+      "label_cn": "树",
+      "label_en": "tree",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "shrub",
+      "label_cn": "灌木",
+      "label_en": "shrub",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "subshrub",
+      "label_cn": "亚灌木",
+      "label_en": "subshrub",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "herb",
+      "label_cn": "草本",
+      "label_en": "herb",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "vine",
+      "label_cn": "藤本",
+      "label_en": "vine",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "rosette",
+      "label_cn": "莲座状",
+      "label_en": "rosette",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "succulent",
+      "label_cn": "多肉",
+      "label_en": "succulent",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    },
+    {
+      "value": "grass",
+      "label_cn": "禾草",
+      "label_en": "grass",
+      "description": "—",
+      "program_hint": "",
+      "default": false,
+      "status": "confirmed"
+    }
+  ]
+}

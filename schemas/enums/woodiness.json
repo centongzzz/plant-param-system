@@ -1,0 +1,33 @@
+{
+  "enum_id": "woodiness",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/30-stem-branch.md §3/§9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "herbaceous",
+      "label_cn": "草质",
+      "label_en": "herbaceous",
+      "description": "茎未木质化，柔软",
+      "program_hint": "不做木栓化纹理，表面偏光滑",
+      "default": true
+    },
+    {
+      "value": "semi_woody",
+      "label_cn": "半木质",
+      "label_en": "semi woody",
+      "description": "基部木质化，上部草质",
+      "program_hint": "基部木栓化渐变",
+      "default": false
+    },
+    {
+      "value": "woody",
+      "label_cn": "木质",
+      "label_en": "woody",
+      "description": "充分木质化",
+      "program_hint": "全程木栓化 + 纵向裂纹",
+      "default": false
+    }
+  ]
+}

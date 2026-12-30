@@ -1,0 +1,33 @@
+{
+  "enum_id": "lignification",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/60-whole-plant.md §3/§9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "herbaceous",
+      "label_cn": "草质",
+      "label_en": "herbaceous",
+      "description": "未木质化",
+      "program_hint": "无木栓层",
+      "default": true
+    },
+    {
+      "value": "semi_woody",
+      "label_cn": "半木质",
+      "label_en": "semi woody",
+      "description": "部分木质化",
+      "program_hint": "基部木栓化",
+      "default": false
+    },
+    {
+      "value": "woody",
+      "label_cn": "木质",
+      "label_en": "woody",
+      "description": "充分木质化",
+      "program_hint": "全木栓化 + 树皮纹理",
+      "default": false
+    }
+  ]
+}

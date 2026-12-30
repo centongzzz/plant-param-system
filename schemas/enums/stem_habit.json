@@ -1,0 +1,83 @@
+{
+  "enum_id": "stem_habit",
+  "version": "1.0",
+  "module": "stem",
+  "description": "茎形态/习性",
+  "value_case": "lower_snake_case",
+  "authority": "待 docs/01-organ-taxonomy.md §8 术语映射表确认",
+  "status": "pending_01",
+  "values": [
+    {
+      "value": "erect",
+      "label_cn": "直立",
+      "label_en": "erect",
+      "description": "直立向上",
+      "program_hint": "",
+      "default": true,
+      "status": "pending_01"
+    },
+    {
+      "value": "ascending",
+      "label_cn": "斜升",
+      "label_en": "ascending",
+      "description": "斜向上",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "decumbent",
+      "label_cn": "倾卧",
+      "label_en": "decumbent",
+      "description": "斜卧地面",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "prostrate",
+      "label_cn": "匍匐",
+      "label_en": "prostrate",
+      "description": "贴地匍匐",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "climbing",
+      "label_cn": "攀援",
+      "label_en": "climbing",
+      "description": "借攀附器官上升",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "twining",
+      "label_cn": "缠绕",
+      "label_en": "twining",
+      "description": "茎自身缠绕",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "creeping",
+      "label_cn": "匍匐生长",
+      "label_en": "creeping",
+      "description": "水平蔓延生根",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    },
+    {
+      "value": "scandent",
+      "label_cn": "蔓生",
+      "label_en": "scandent",
+      "description": "蔓生攀援",
+      "program_hint": "",
+      "default": false,
+      "status": "pending_01"
+    }
+  ]
+}

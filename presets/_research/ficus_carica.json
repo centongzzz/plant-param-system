@@ -1,0 +1,90 @@
+{
+ "card_contract_version": 2,
+ "cn": "无花果",
+ "sci": "Ficus carica L.",
+ "family": "Moraceae",
+ "life_form": "落叶灌木（有时小乔木状），高 3–10 m，多分枝；树皮灰褐色、皮孔明显；小枝直立粗壮（FRPS 23(1):124 / FOC 5:52）",
+ "leaf_arrangement": "互生，螺旋排列（phyllotaxy 137.5°），每节 1 叶",
+ "leaves_per_node": 1,
+ "inflorescence": "隐头花序（syconium / 榕果）：单生叶腋，梨形，径 3–5 cm，顶部下陷，基生苞片 3；内壁生雄花、瘿花、雌花（花被片 4–5，雄蕊 3，柱头 2 裂）。雌雄异株。",
+ "flower_hue_deg": [
+  95,
+  125
+ ],
+ "ranges": {
+  "plant_height_mm": [
+   3000,
+   3500
+  ],
+  "leaf_length_mm": [
+   100,
+   200
+  ],
+  "leaf_width_mm": [
+   100,
+   200
+  ],
+  "leaf_lw_ratio": [
+   0.95,
+   1.1
+  ],
+  "petiole_mm": [
+   20,
+   50
+  ],
+  "internode_mm": [
+   80,
+   110
+  ],
+  "flower_length_mm": [
+   1,
+   3
+  ],
+  "flowers_per_inflorescence": [
+   1,
+   1
+  ]
+ },
+ "organs": {
+  "stamens": 3,
+  "carpels": 2,
+  "sepals": 4
+ },
+ "flower_density_per_m": 10,
+ "sources": [
+  "《中国植物志》第23(1)卷(1998) 124页 无花果 Ficus carica L.（iPlant 植物志全文 https://www.iplant.cn/info/Ficus%20carica?t=z ）—— 落叶灌木，高3-10米，多分枝；树皮灰褐色，皮孔明显；小枝直立，粗壮。叶互生，厚纸质，广卵圆形，长宽近相等，10-20厘米，通常3-5裂，小裂片卵形，边缘具不规则钝齿，表面粗糙，背面密生细小钟乳体及灰色短柔毛，基部浅心形，基生侧脉3-5条，侧脉5-7对；叶柄长2-5厘米，粗壮；托叶卵状披针形，长约1厘米，红色。雌雄异株，雄花和瘿花同生于一榕果内壁，雄花生内壁口部，花被片4-5，雄蕊3，有时1或5，瘿花花柱侧生，短；雌花花被与雄花同，子房卵圆形，光滑，花柱侧生，柱头2裂，线形。榕果单生叶腋，大而梨形，直径3-5厘米，顶部下陷，成熟时紫红色或黄色，基生苞片3，卵形；瘦果透镜状。花果期5-7月。",
+  "Flora of China Vol. 5: 52（http://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200006351 ）—— Shrubs, 3-10 m tall, many branched; bark grayish brown, distinctly lenticellate; branchlets straight, strong; leaves alternate, petiole 2-5 cm; leaf blade broadly ovate, usually with 3-5 ovate lobes, 10-20 × 10-20 cm, thickly papery, adaxially scabrous, base ± cordate, margin irregularly toothed; basal lateral veins 2-4, secondary veins 5-7 on each side of midvein; figs axillary on normal leafy shoots, solitary, pear-shaped, 3-5 cm in diam., apical pore concave, sessile; male flowers calyx lobes 4 or 5, stamens (1 or)3(-5); female flowers stigma 2-branched.",
+  "engineering_derived 派生量（志书不载的建模参量）：株高 3.0–3.5 m = FRPS 3–10 m 成年株高中取园栽修剪高度下段 ⇒ 3.0–3.5 m；节间 80–110 mm = 叶长上限 200 mm ÷ 2.6（引擎不变量「叶长 ≤ 节间×2.6」）⇒ 77 mm，取 80–110 mm；叶长宽比 0.95–1.1 = 「长宽近相等、广卵圆形」⇒ 1.0 ± 10%；花长 1–3 mm = 榕果径 30–50 mm 内壁极小花（花被片 4–5）；每序朵数 1 = 建模口径「一榕果 = 一个花序单元」，内壁小花不逐一建模（E08）；果密度 10 个/米 = 1000 ÷ 95 mm 节间 ≈ 10.5 ⇒ 取 10。"
+ ],
+ "sources_meta": {
+  "fetches": 2
+ },
+ "notes": "建模对象：3.0–3.5 m 园栽无花果灌木（mid 3400 mm，preset stem.ref_length_mm=3400）。志书成株 3–10 m，取栽培修剪高度下段以压住低模面数（口径同 docs/155 Phase B'：卡写建模尺度、判据表写物种真值）。\n叶：ref_length 150 mm、length_width_ratio 1.0（「长宽近相等」）、widest_point 0.45（广卵圆形最宽在中部偏基）、outline=ovate、base=cordate（浅心形）、apex=obtuse（小裂片卵形钝尖）、margin=dentate（不规则钝齿）、margin_depth 0.05；裂叶走 lobe_type=palmate + lobe_count=4 + lobe_depth 0.35（志书「通常3-5裂」，取中值 4；裂深 0.35 为半裂量级，裂片仍连成整叶，对应 palmatifid 裂型）；venation=palmate（「基生侧脉 3-5 条」= 基出掌状脉），secondary_vein_count 6（志书侧脉 5-7 对取中值）；leaf_surface=rugose + roughness 0.55（「表面粗糙」/ FOC scabrous）；pubescence_density 0.15 表达背面灰色短柔毛（单值通道，叶背毛被由贴图卡承担）；叶柄 35 mm（petiole_length=0.2333×150）、petiole_diameter 0.008（「叶柄粗壮」）；厚纸质 ⇒ leaf_thickness 0.08。\n花/果：隐头花序无独立几何（E08），把「一榕果」建成 flower_mode=axillary + inflorescence_type=cyme + flower_count=1 + 花托（receptacle_shape=domed、radius 18 mm、height 28 mm ⇒ 实测 30×33×34 mm）+ 极小内壁小花（花被片 4、长 2 mm、雄蕊 3、柱头 lobed 2 裂、基生苞片 3）。\n株型：branch_order=2、count=2（每节 2 侧枝，多分枝灌木）、branch_spacing 95 mm、sub_branch_length_ratio 0.4、twig_sides 6、crown_form=rounded（冠/高 0.7–0.95，由 FRPS「多分枝」+ 园栽灌木实测量级派生）。\n\n已知简化：① 榕果尺寸已达标（30×33×34 mm），但形状为穹顶/圆锥，缺梨形与顶端孔口下陷（E08，不计数据错）；② 内壁雄花/瘿花/雌花三型不区分，统一按花被片 4 + 雄蕊 3 + 柱头 2 裂；③ 托叶（长约 1 cm，红色）不建模；④ 叶背钟乳体与灰色短柔毛无几何落点，走贴图卡；⑤ 瘦果（透镜状）不建模。",
+ "cached": true,
+ "cached_at": "2026-11-13",
+ "wiring_audit": [
+  {
+   "dimension": "fruit",
+   "verdict": "engine_gap",
+   "param": "plant.fruit_type",
+   "ref": "E08",
+   "reason": "隐头花果（榕果，梨形径 3–5 cm、顶部下陷、内壁生小花）引擎无果实几何，现以膨大花托近似：尺寸达标但形状缺梨形/孔口/苞片三特征"
+  }
+ ],
+ "wiring_checked_at": "2026-11-13",
+ "wiring_note": "桑科契约维度 13 项：契约内 5 项全部有引擎落点；描述性 3 项（leaf_margin / leaf_venation / fruit）。leaf_margin 与 leaf_venation 由 preset 的 margin_type / venation 键承担（映射维度名为 taxonomy 旧名），fruit 裁为 E08。",
+ "value_sources": {
+  "plant_height_mm": 2,
+  "leaf_length_mm": 0,
+  "leaf_width_mm": 0,
+  "leaf_lw_ratio": 2,
+  "petiole_mm": 0,
+  "internode_mm": 2,
+  "flower_length_mm": 2,
+  "flowers_per_inflorescence": 2,
+  "stamens": 0,
+  "carpels": 0,
+  "sepals": 0,
+  "flower_density_per_m": 2
+ }
+}

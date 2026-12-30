@@ -1,0 +1,57 @@
+{
+  "enum_id": "stipule_shape",
+  "version": "1.0",
+  "module": "multi",
+  "authority": "docs/20-leaf.md §3/§9.4",
+  "description": "TF2 文档 §3 参数表枚举列收敛入表。",
+  "values": [
+    {
+      "value": "none",
+      "label_cn": "无托叶",
+      "label_en": "none",
+      "description": "不生成托叶",
+      "program_hint": "跳过",
+      "default": true
+    },
+    {
+      "value": "triangular",
+      "label_cn": "三角形",
+      "label_en": "triangular",
+      "description": "小而尖",
+      "program_hint": "三角片",
+      "default": false
+    },
+    {
+      "value": "leaf_like",
+      "label_cn": "叶状",
+      "label_en": "leaf-like",
+      "description": "展开成小叶",
+      "program_hint": "叶样条",
+      "default": false
+    },
+    {
+      "value": "spiny",
+      "label_cn": "刺状",
+      "label_en": "spiny",
+      "description": "硬化成刺",
+      "program_hint": "锥体",
+      "default": false
+    },
+    {
+      "value": "sheathing",
+      "label_cn": "鞘状",
+      "label_en": "sheathing",
+      "description": "包裹茎（叶鞘）",
+      "program_hint": "环形包裹面",
+      "default": false
+    },
+    {
+      "value": "linear",
+      "label_cn": "线形",
+      "label_en": "linear",
+      "description": "细长线状",
+      "program_hint": "细长片",
+      "default": false
+    }
+  ]
+}
