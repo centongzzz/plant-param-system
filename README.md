@@ -1,12 +1,34 @@
 # plant-param-system · 程序化植物形态参数系统
 
-把植物形态抽象成一份**参数化、可复现**的描述（preset），由同一套几何引擎同时驱动三种输出：
+**Parametric plant generation pipeline & browser studio**
+
+## 简介
+
+plant-param-system 是一套参数化植物生成管线与浏览器工作台。一株植物的形态——骨架、分枝、叶、花、花序、器官、整株装配——写成一份可复现的参数卡（preset），由同一套几何引擎生成 2D 形态预览、轻量 3D 预览和可直接进引擎的 GLB / PLY / OBJ 资产；浏览器工作台里可以按五个部位图层（花 → 花序 → 茎枝 → 叶片 → 整株）逐层核验，顶部九步管线实时显示磁盘上的真实状态。
+
+- **为游戏与场景批量出植物资产**：一份 preset + seed 重放同一株植物，改一个参数就得到一件新变体。
+- **参数有出处**：物种调研卡记录志书真值与来源，契约参数、科级配方与 schema / 词表 / 规则表负责约束和校验。
+- **九步流程全程可审计**：分类落位 → 调研卡 → 配方骨架 → 静态预检 → 四闸 → 规模测量 → 生产 → 验收 → 预览，每一步状态都直接从磁盘读取。
+
+三种输出，同一份 preset：
 
 - **2D 形态预览**（秒级，numpy + PIL 正交投影）
 - **轻量 3D 预览 / 正式资产**（GLB / PLY，低模拓扑）
 - **浏览器实时工作台**（`web/plant-studio.html`，Three.js r169）
 
-一份 preset + seed 就能重放同一株植物；造一张新卡就能出一件新资产。
+## English
+
+plant-param-system is a parametric plant generation pipeline with a browser studio. A plant's form — skeleton, branching, leaves, flowers, inflorescences, organs and whole-plant assembly — is described by one reproducible parameter card (preset). A single geometry engine turns that card into 2D silhouettes, lightweight 3D previews, and engine-ready GLB / PLY / OBJ assets; the browser studio lets you inspect the result across five organ layers (flower → inflorescence → stem → leaf → whole plant) in real time, while the nine-stage pipeline rail reports live status from disk.
+
+- **Procedural plant assets for games and scenes**: one preset plus a seed reproduces the same plant; change a parameter and get a new variant.
+- **Grounded parameters**: species research cards cite flora sources; contract parameters, family recipes and schema / vocabulary / rule tables keep everything constrained and validated.
+- **A pipeline you can audit end to end**: taxonomy → research → recipe → precheck → four gates → measurement → build → acceptance → preview — every stage reports live status read directly from disk.
+
+Same preset, three outputs:
+
+- **2D silhouette preview** (numpy + PIL orthogonal projection)
+- **Lightweight 3D preview / final assets** (GLB / PLY, low-poly topology)
+- **Real-time browser studio** (`web/plant-studio.html`, Three.js r169)
 
 ---
 
@@ -19,7 +41,7 @@
 | 浏览器工作台 | `web/` + `tools/web_preview_server.py` | `plant-studio.html`（花 / 花序 / 茎 / 叶 / 整株五个图层）+ 本地 HTTP 服务（stdlib，无第三方依赖） |
 | 参数契约与校验 | `schemas/` | 63 个 schema / 词表 / 规则表；核心是 `_creature_param_contract.json`（346 个参数）、`_preset_recipes.json`（26 个科级配方）、`_creature_rules.json`（R1–R15 造物规则） |
 | 数据层 | `templates/`、`db/`、`examples/` | 器官模板骨架（空值模板）、SQLite DDL 与种子、使用示例 |
-| 资产卡 | `presets/` | 326 份物种 / 造物 preset（批量生成的 gacha_ / wp_ / swarm_ / show_* / forge_ 系列与 wip/test 草稿未收录）；`presets/_forge/` 是造物卡（brief）与编译报告，`presets/_research/` 是调研卡 |
+| 资产卡 | `presets/` | 327 份物种 / 造物 preset（批量生成的 gacha_ / wp_ / swarm_ / show_* / forge_ 系列与 wip/test 草稿未收录）；`presets/_forge/` 是造物卡（brief）与编译报告，`presets/_research/` 是调研卡 |
 
 ---
 
